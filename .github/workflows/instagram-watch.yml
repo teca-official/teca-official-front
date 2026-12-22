@@ -1,0 +1,53 @@
+name: 인스타그램 모집 공고 감지
+
+on:
+  schedule:
+    - cron: "30 23 * * 0" # 매주 월요일 08:30 KST
+  pull_request:
+    paths:
+      - "scripts/check-instagram-posts.js"
+      - ".github/workflows/instagram-watch.yml"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "최근 며칠 동안의 게시물을 검사할지"
+        default: "8"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 인스타그램 게시물 검사
+        id: check
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          # PR에서는 동작 확인용으로 넓은 기간을 검사하고 캡션 샘플을 로그에 남김
+          DAYS: ${{ github.event_name == 'pull_request' && '120' || inputs.days || '8' }}
+          DEBUG: ${{ github.event_name == 'pull_request' && '--debug' || '' }}
+        run: |
+          node scripts/check-instagram-posts.js --days "$DAYS" --out report.md $DEBUG
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 감지 결과 이슈 생성
+        if: github.event_name != 'pull_request' && steps.check.outputs.hits != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HITS: ${{ steps.check.outputs.hits }}
+        run: |
+          LABEL="instagram-recruit"
+          gh label create "$LABEL" --color E4405F --description "인스타그램에서 감지된 모집 공고" 2>/dev/null || true
+          gh issue create \
+            --title "[chore] 인스타그램 모집 공고 감지 ${HITS}건 ($(TZ=Asia/Seoul date +%Y-%m-%d))" \
+            --body-file report.md \
+            --label "$LABEL"
