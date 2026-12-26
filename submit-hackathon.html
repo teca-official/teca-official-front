@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>해커톤·대회 직접 등록 | TECA</title>
+<meta name="description" content="해커톤·대회를 여는 곳에서 대회 정보를 직접 등록하세요. 검토 후 teca 해커톤·대회 목록과 상세 페이지에 무료로 올라갑니다."/>
+<link rel="canonical" href="https://teca-official.co.kr/hackathon/submit"/>
+<meta property="og:title" content="해커톤·대회 직접 등록 | TECA"/>
+<meta property="og:description" content="대회 정보를 직접 등록하면 검토 후 teca에 무료로 올라갑니다"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://teca-official.co.kr/hackathon/submit"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="해커톤·대회 직접 등록 | TECA"/>
+<meta name="twitter:description" content="대회 정보를 직접 등록하면 검토 후 teca에 무료로 올라갑니다"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/gh/catturtle123/og-image/favicon.ico" rel="icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<script>
+        const darkModeMatcher = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function updateDarkMode(e) {
+            if (e.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        updateDarkMode(darkModeMatcher);
+        darkModeMatcher.addEventListener('change', updateDarkMode);
+
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#c2410c",
+                        "background-light": "#ffffff",
+                        "background-dark": "#0b0f19",
+                        "card-dark": "#0f172a",
+                        "border-dark": "#1e293b",
+                    },
+                    fontFamily: {
+                        sans: ["Pretendard Variable", "Pretendard", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
+                        display: ["Pretendard Variable", "Pretendard", "sans-serif"],
+                        body: ["Pretendard Variable", "Pretendard", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+<link href="/style.css" rel="stylesheet"/>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xf80ewqiem");
+</script>
+</head>
+<body class="font-sans bg-white dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="min-h-screen flex flex-col">
+<header class="border-b border-slate-900 dark:border-slate-700">
+<div class="max-w-7xl mx-auto w-full px-4 sm:px-6 flex flex-wrap items-center gap-x-8">
+<div class="flex items-center gap-2 py-3">
+<img src="/logo.png" alt="Logo" class="h-7 w-auto" />
+<a href="/" class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">teca</a>
+</div>
+<nav aria-label="카테고리" class="order-last sm:order-none w-full sm:w-auto flex gap-6 text-[15px] overflow-x-auto whitespace-nowrap -mb-px">
+<a href="/hackathon" class="py-3 font-bold text-slate-900 dark:text-white border-b-2 border-slate-900 dark:border-white">해커톤·대회</a>
+<a href="/" class="py-3 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">IT 동아리</a>
+<a href="/marketing" class="py-3 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">마케팅·경영</a>
+<a href="/bootcamp" class="py-3 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">부트캠프</a>
+</nav>
+<div class="ml-auto flex items-center gap-4 text-sm py-3">
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSck-SUA47ybqzMpW6tWSV_iUrPmEU2TH6emzOeg5Sa6jC-b8Q/viewform?usp=dialog" target="_blank" rel="noopener" class="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">제휴 문의</a>
+<a href="https://docs.google.com/forms/d/1A7zV5F8fGpHuC7NPs3juTnIlfEuo8hlMfpoo_aKC7rs/edit" target="_blank" rel="noopener" class="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">피드백</a>
+</div>
+</div>
+</header>
+<main class="flex-1 px-4 sm:px-6 pb-12">
+<div class="max-w-5xl mx-auto w-full pt-8">
+<nav class="text-[13px] text-slate-500 dark:text-slate-400 mb-3"><a href="/hackathon" class="hover:text-slate-900 dark:hover:text-white">해커톤·대회</a> <span aria-hidden="true">/</span> 대회 등록</nav>
+<h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">대회 직접 등록하기</h1>
+<p class="mt-2 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">해커톤·대회를 여는 곳에서 정보를 직접 보내 주세요. teca가 공식 페이지와 맞는지 확인한 뒤 목록과 대회별 상세 페이지에 올려요. 등록은 무료예요.</p>
+<ol class="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-[13px] text-slate-500 dark:text-slate-400">
+<li><span class="font-semibold text-slate-900 dark:text-slate-100 tabular-nums">1</span> 정보 입력</li>
+<li><span class="font-semibold text-slate-900 dark:text-slate-100 tabular-nums">2</span> teca 검토 (공식 페이지 대조)</li>
+<li><span class="font-semibold text-slate-900 dark:text-slate-100 tabular-nums">3</span> 목록·상세 페이지에 게시</li>
+</ol>
+
+<div class="mt-8 lg:flex lg:items-start lg:gap-10">
+<form id="submit-form" class="min-w-0 lg:flex-1 space-y-10" novalidate>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] w-px h-px opacity-0">
+
+<section class="space-y-4" aria-labelledby="s-basic">
+<h2 id="s-basic" class="font-bold pb-2 border-b border-slate-900 dark:border-slate-300">기본 정보</h2>
+<div data-f="name"><label class="lbl" for="f-name">대회 이름 <span class="req">*</span></label><input id="f-name" name="name" maxlength="80" class="inp" placeholder="예: 2027 서울 AI 해커톤" required></div>
+<div data-f="link"><label class="lbl" for="f-link">공식 페이지 <span class="req">*</span></label><input id="f-link" name="link" type="url" maxlength="300" class="inp" placeholder="https://" required><p class="hint">주최 측이 운영하는 공식 공고 페이지만 받아요. 공모전 모음 사이트 주소는 넣을 수 없어요.</p></div>
+<div data-f="slug"><label class="lbl" for="f-slug">teca 페이지 주소 <span class="req">*</span></label>
+<div class="flex items-stretch"><span class="shrink-0 inline-flex items-center px-3 rounded-l border border-r-0 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[13px] text-slate-500">teca-official.co.kr/hackathon/</span><input id="f-slug" name="slug" maxlength="40" class="inp rounded-l-none" placeholder="seoul-ai-hackathon-2027" required></div>
+<p class="hint">영문 소문자, 숫자, 하이픈(-)으로 적어 주세요. 검색에 쓰이는 주소라 나중에 바꾸지 않아요.</p></div>
+<div data-f="description"><label class="lbl" for="f-description">한 줄 소개 <span class="req">*</span> <span class="cnt" data-count="description">0/150</span></label><input id="f-description" name="description" maxlength="150" class="inp" placeholder="예: 서울시 주최 무박 2일 생성형 AI 해커톤. 총상금 1,000만원" required></div>
+<div data-f="organizer"><label class="lbl" for="f-organizer">주최·주관 <span class="req">*</span></label><input id="f-organizer" name="organizer" maxlength="150" class="inp" placeholder="예: 주최 서울시 / 주관 서울창업허브" required></div>
+</section>
+
+<section class="space-y-4" aria-labelledby="s-date">
+<h2 id="s-date" class="font-bold pb-2 border-b border-slate-900 dark:border-slate-300">접수·일정</h2>
+<div class="grid sm:grid-cols-3 gap-3">
+<div data-f="recruitStart"><label class="lbl" for="f-recruitStart">접수 시작일 <span class="req">*</span></label><input id="f-recruitStart" name="recruitStart" type="date" class="inp" required></div>
+<div data-f="recruitEnd"><label class="lbl" for="f-recruitEnd">접수 마감일 <span class="req">*</span></label><input id="f-recruitEnd" name="recruitEnd" type="date" class="inp" required></div>
+<div data-f="recruitEndTime"><label class="lbl" for="f-recruitEndTime">마감 시각</label><input id="f-recruitEndTime" name="recruitEndTime" type="time" class="inp"></div>
+</div>
+<div class="grid sm:grid-cols-3 gap-3">
+<div data-f="eventStart"><label class="lbl" for="f-eventStart">대회 시작일</label><input id="f-eventStart" name="eventStart" type="date" class="inp"></div>
+<div data-f="eventEnd"><label class="lbl" for="f-eventEnd">대회 종료일</label><input id="f-eventEnd" name="eventEnd" type="date" class="inp"></div>
+<div data-f="mode"><label class="lbl" for="f-mode">진행 방식</label><select id="f-mode" name="mode" class="inp"><option value="">선택 안 함</option><option>온라인</option><option>오프라인</option><option>온·오프라인</option></select></div>
+</div>
+<div data-f="schedule"><p class="lbl">단계별 일정</p><p class="hint mb-2">접수, 서류 발표, 본선, 시상식처럼 단계마다 한 줄씩 적어 주세요.</p>
+<div class="space-y-2" data-rows="schedule"></div>
+<button type="button" class="addrow" data-add="schedule">+ 일정 추가</button></div>
+</section>
+
+<section class="space-y-4" aria-labelledby="s-who">
+<h2 id="s-who" class="font-bold pb-2 border-b border-slate-900 dark:border-slate-300">참가 대상</h2>
+<fieldset data-f="eligibility"><legend class="lbl">참가 대상 <span class="req">*</span></legend><div class="flex flex-wrap gap-2" data-checks="eligibility"></div></fieldset>
+<fieldset data-f="fields"><legend class="lbl">모집 분야 <span class="req">*</span></legend><div class="flex flex-wrap gap-2" data-checks="fields"></div></fieldset>
+<div data-f="eligibilityText"><label class="lbl" for="f-eligibilityText">참가 자격</label><input id="f-eligibilityText" name="eligibilityText" maxlength="500" class="inp" placeholder="예: 전국 대학(원)생 및 만 34세 이하 예비 창업자"></div>
+<div class="grid sm:grid-cols-2 gap-3">
+<div data-f="team"><label class="lbl" for="f-team">팀 구성</label><input id="f-team" name="team" maxlength="150" class="inp" placeholder="예: 2~4인 1팀, 개인 참가 가능"></div>
+<div data-f="location"><label class="lbl" for="f-location">장소</label><input id="f-location" name="location" maxlength="150" class="inp" placeholder="예: 서울창업허브 공덕 / 온라인"></div>
+</div>
+<div data-f="howToApply"><label class="lbl" for="f-howToApply">접수 방법</label><input id="f-howToApply" name="howToApply" maxlength="500" class="inp" placeholder="예: 공식 페이지에서 신청서와 기획서 제출"></div>
+<div data-f="selection"><label class="lbl" for="f-selection">선발 절차</label><input id="f-selection" name="selection" maxlength="500" class="inp" placeholder="예: 서류 심사 후 본선 30팀 선발"></div>
+</section>
+
+<section class="space-y-4" aria-labelledby="s-theme">
+<h2 id="s-theme" class="font-bold pb-2 border-b border-slate-900 dark:border-slate-300">대회 주제</h2>
+<div data-f="theme"><label class="lbl" for="f-theme">주제와 트랙 <span class="cnt" data-count="theme">0/800</span></label><textarea id="f-theme" name="theme" maxlength="800" rows="4" class="inp" placeholder="예: 생성형 AI로 지역 관광 문제를 푸는 서비스. 트랙 1 관광 데이터, 트랙 2 자유 주제"></textarea></div>
+</section>
+
+<section class="space-y-4" aria-labelledby="s-prize">
+<h2 id="s-prize" class="font-bold pb-2 border-b border-slate-900 dark:border-slate-300">시상·혜택</h2>
+<div class="grid sm:grid-cols-2 gap-3">
+<div data-f="prizeAmount"><label class="lbl" for="f-prizeAmount">총상금</label><input id="f-prizeAmount" name="prizeAmount" maxlength="40" class="inp" placeholder="예: 1,000만원"></div>
+<fieldset data-f="prize"><legend class="lbl">혜택 종류</legend><div class="flex flex-wrap gap-2" data-checks="prize"></div></fieldset>
+</div>
+<div data-f="prizes"><p class="lbl">등수별 시상</p>
+<div class="space-y-2" data-rows="prizes"></div>
+<button type="button" class="addrow" data-add="prizes">+ 시상 추가</button></div>
+<div data-f="prizeNote"><label class="lbl" for="f-prizeNote">시상 참고</label><input id="f-prizeNote" name="prizeNote" maxlength="500" class="inp" placeholder="예: 세금 공제 후 지급, 대상 서울시장상"></div>
+<div data-f="benefits"><p class="lbl">그 밖의 혜택</p>
+<div class="space-y-2" data-rows="benefits"></div>
+<button type="button" class="addrow" data-add="benefits">+ 혜택 추가</button></div>
+</section>
+
+<section class="space-y-4" aria-labelledby="s-more">
+<h2 id="s-more" class="font-bold pb-2 border-b border-slate-900 dark:border-slate-300">이미지·지난 수상작</h2>
+<div data-f="images"><p class="lbl">공식 이미지 주소</p><p class="hint mb-2">공식 페이지에 올린 포스터나 대표 이미지 주소예요. 최대 3개, https 주소만 받아요.</p>
+<div class="space-y-2" data-rows="images"></div>
+<button type="button" class="addrow" data-add="images">+ 이미지 추가</button></div>
+<div data-f="pastWinners"><p class="lbl">지난 수상작</p><p class="hint mb-2">지난 회차 수상작 발표나 기사, 수상자 후기 링크가 있으면 넣어 주세요.</p>
+<div class="space-y-2" data-rows="pastWinners"></div>
+<button type="button" class="addrow" data-add="pastWinners">+ 수상작 추가</button></div>
+</section>
+
+<section class="space-y-4 pt-2">
+<label data-f="agree" class="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-200"><input type="checkbox" name="agree" class="mt-0.5 rounded border-slate-400"><span>주최 측이 공개한 공식 정보만 넣었어요. 보낸 내용은 teca 공개 검토 기록(GitHub)에 그대로 남는다는 점에 동의해요. 개인 연락처는 넣지 말아 주세요.</span></label>
+<p id="form-error" class="hidden text-sm text-red-600 dark:text-red-400" role="alert"></p>
+<div class="flex flex-wrap items-center gap-3">
+<button type="submit" id="submit-btn" class="px-5 py-2.5 rounded bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-sm font-semibold disabled:opacity-50">등록 요청 보내기</button>
+<span class="text-[13px] text-slate-500 dark:text-slate-400" id="draft-note">입력한 내용은 이 브라우저에 임시 저장돼요.</span>
+</div>
+</section>
+</form>
+
+<div id="submit-done" class="hidden min-w-0 lg:flex-1" role="status">
+<div class="p-6 rounded border border-slate-200 dark:border-border-dark">
+<h2 class="text-xl font-bold">등록 요청을 받았어요</h2>
+<p class="mt-2 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">teca가 공식 페이지와 대조해 확인한 뒤 <span id="done-path" class="font-medium text-slate-900 dark:text-slate-100"></span> 에 올려요. 고칠 내용이 생기면 같은 폼으로 다시 보내 주세요.</p>
+<p class="mt-3 text-[13px] text-slate-500 dark:text-slate-400"><a id="done-link" href="#" target="_blank" rel="noopener" class="underline underline-offset-4">검토 진행 상황 보기</a></p>
+<a href="/hackathon" class="inline-block mt-5 px-4 py-2 rounded border border-slate-300 dark:border-slate-700 text-sm font-medium">해커톤·대회 목록으로</a>
+</div>
+</div>
+
+<aside class="hidden lg:block lg:w-80 shrink-0 lg:sticky lg:top-6 mt-10 lg:mt-0">
+<p class="text-[13px] font-semibold text-slate-500 dark:text-slate-400 mb-2">목록에는 이렇게 보여요</p>
+<div class="p-4 rounded border border-slate-200 dark:border-border-dark">
+<div class="flex items-start justify-between gap-3"><p class="font-semibold leading-snug" id="pv-name">대회 이름</p><span class="shrink-0 px-1.5 rounded text-[12px] leading-5 font-semibold bg-slate-100 dark:bg-slate-800 tabular-nums" id="pv-dday">D-?</span></div>
+<p class="mt-1 text-[13px] text-slate-500 dark:text-slate-400 tabular-nums" id="pv-period">접수 기간</p>
+<p class="mt-2 text-sm text-slate-700 dark:text-slate-200 leading-relaxed" id="pv-desc">한 줄 소개가 여기에 보여요.</p>
+<div class="mt-2 flex flex-wrap gap-1" id="pv-tags"></div>
+<p class="mt-2 text-sm font-semibold tabular-nums" id="pv-prize"></p>
+</div>
+<p class="mt-3 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">상세 페이지에는 주제, 단계별 일정, 등수별 시상, 혜택, 공식 이미지, 지난 수상작이 같이 보여요. 홍보 옵션은 <a href="/partnership" class="underline underline-offset-4 text-slate-900 dark:text-slate-100">teca 제휴 안내</a>에 있어요.</p>
+</aside>
+</div>
+</div>
+</main>
+</div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+  import { getAnalytics, logEvent, setDefaultEventParameters } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-analytics.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBuvBZ3EZAE5GjdVVggGEa21wgTf6DAwqs",
+    authDomain: "teca-analytics.firebaseapp.com",
+    projectId: "teca-analytics",
+    storageBucket: "teca-analytics.firebasestorage.app",
+    messagingSenderId: "51789117987",
+    appId: "1:51789117987:web:aba99b0a76708c402f4f96",
+    measurementId: "G-H8PR0KJ2QX"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  setDefaultEventParameters({ page: 'hackathon_submit' });
+
+  const isDebug = new URLSearchParams(window.location.search).has('debug_mode');
+
+  window._firebaseLogEvent = function(name, params) {
+    if (isDebug) {
+      params = { ...params, debug_mode: true };
+      console.log('[Analytics]', name, params);
+    }
+    logEvent(analytics, name, params);
+  };
+</script>
+<style>
+.lbl{display:block;font-size:13px;font-weight:600;color:rgb(51 65 85);margin-bottom:6px}
+.dark .lbl{color:rgb(203 213 225)}
+.req{color:#c2410c}
+.cnt{float:right;font-weight:400;color:rgb(148 163 184);font-variant-numeric:tabular-nums}
+.hint{margin-top:6px;font-size:12px;line-height:1.5;color:rgb(100 116 139)}
+.inp{width:100%;border-radius:.375rem;border:1px solid rgb(203 213 225);background:#fff;padding:.55rem .75rem;font-size:14px;color:rgb(15 23 42)}
+.dark .inp{background:#0f172a;border-color:rgb(51 65 85);color:rgb(241 245 249)}
+.inp:focus{outline:2px solid rgb(15 23 42);outline-offset:-1px;border-color:transparent}
+.dark .inp:focus{outline-color:rgb(241 245 249)}
+.bad .inp,.bad.inp{border-color:#dc2626}
+.err{margin-top:6px;font-size:12px;color:#dc2626}
+.chk{display:inline-flex;align-items:center;gap:6px;padding:.4rem .7rem;border:1px solid rgb(203 213 225);border-radius:.375rem;font-size:13px;cursor:pointer}
+.dark .chk{border-color:rgb(51 65 85)}
+.chk:has(input:checked){border-color:rgb(15 23 42);background:rgb(15 23 42);color:#fff}
+.dark .chk:has(input:checked){border-color:rgb(241 245 249);background:rgb(241 245 249);color:rgb(15 23 42)}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.addrow{margin-top:8px;font-size:13px;font-weight:600;color:rgb(51 65 85);text-decoration:underline;text-underline-offset:4px}
+.dark .addrow{color:rgb(203 213 225)}
+.rowdel{flex-shrink:0;width:36px;border:1px solid rgb(203 213 225);border-radius:.375rem;color:rgb(100 116 139)}
+.dark .rowdel{border-color:rgb(51 65 85)}
+</style>
+<script>
+(function () {
+    // 서버 검사(scripts/lib/hackathon-submission.js)와 같은 선택지
+    const OPTIONS = {
+        eligibility: ["대학생", "현직자"],
+        prize: ["상금", "채용우대", "연구지원", "수료증"],
+        fields: [["AI","AI"],["LLM","LLM"],["DATA_ANALYSIS","데이터 분석"],["WEB","WEB"],["APP","앱"],["IOS","iOS"],["ANDROID","Android"],["BACKEND","Backend"],["CLOUD","클라우드"],["DESIGN","Design"],["PM","PM"],["DEVELOPER","Developer"],["MARKETING","Marketing"],["MANAGEMENT","경영"]],
+    };
+    const ROWS = {
+        schedule: { max: 12, cols: [["label", "단계 (예: 서류 접수)", 60], ["date", "날짜 (예: 2027년 1월 5일 ~ 1월 31일)", 80]] },
+        prizes: { max: 12, cols: [["rank", "등수 (예: 대상 1팀)", 60], ["amount", "상금 (예: 300만원)", 80]] },
+        benefits: { max: 10, cols: [["", "예: 숙소·식사 제공", 120]] },
+        images: { max: 3, cols: [["", "https://", 300]] },
+        pastWinners: { max: 10, cols: [["edition", "연도", 10, "w-20"], ["type", "", 0, "w-32", ["공식 발표", "기사·인터뷰", "블로그"]], ["title", "제목", 100], ["url", "https://", 300]] },
+    };
+    const SUBMIT_URL = "/api/hackathon-submissions";
+    const DRAFT_KEY = "teca-hackathon-submit-draft";
+    const startedAt = Date.now();
+    const form = document.getElementById("submit-form");
+    const $ = (sel, el = document) => el.querySelector(sel);
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+    // 체크 버튼
+    for (const [name, list] of Object.entries(OPTIONS)) {
+        $(`[data-checks="${name}"]`).innerHTML = list.map(o => {
+            const [v, l] = Array.isArray(o) ? o : [o, o];
+            return `<label class="chk"><input type="checkbox" name="${name}" value="${esc(v)}">${esc(l)}</label>`;
+        }).join("");
+    }
+
+    // 여러 줄 입력
+    function addRow(name, values = {}) {
+        const cfg = ROWS[name];
+        const box = $(`[data-rows="${name}"]`);
+        if (box.children.length >= cfg.max) return;
+        const row = document.createElement("div");
+        row.className = "flex gap-2";
+        row.innerHTML = cfg.cols.map(([k, ph, max, w, opts]) => {
+            const v = typeof values === "string" ? values : (values[k] || "");
+            if (opts) return `<select data-k="${k}" class="inp ${w || ""} shrink-0">${opts.map(o => `<option${o === v ? " selected" : ""}>${o}</option>`).join("")}</select>`;
+            return `<input data-k="${k}" maxlength="${max}" placeholder="${esc(ph)}" value="${esc(v)}" class="inp ${w ? w + " shrink-0" : "flex-1 min-w-0"}">`;
+        }).join("") + `<button type="button" class="rowdel" aria-label="이 줄 지우기">×</button>`;
+        row.querySelector(".rowdel").addEventListener("click", () => { row.remove(); onChange(); });
+        box.appendChild(row);
+        $(`[data-add="${name}"]`).hidden = box.children.length >= cfg.max;
+    }
+    document.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => { addRow(b.dataset.add); const r = $(`[data-rows="${b.dataset.add}"]`).lastElementChild; r && r.querySelector("input,select").focus(); }));
+
+    function collect() {
+        const fd = new FormData(form);
+        const data = {};
+        for (const el of form.querySelectorAll("input[name],select[name],textarea[name]")) {
+            if (el.type === "checkbox") continue;
+            data[el.name] = el.value.trim();
+        }
+        for (const name of Object.keys(OPTIONS)) data[name] = fd.getAll(name);
+        for (const [name, cfg] of Object.entries(ROWS)) {
+            data[name] = [...$(`[data-rows="${name}"]`).children].map(row => {
+                if (cfg.cols.length === 1) return row.querySelector("[data-k]").value.trim();
+                const o = {};
+                row.querySelectorAll("[data-k]").forEach(el => { o[el.dataset.k] = el.value.trim(); });
+                return o;
+            }).filter(v => typeof v === "string" ? v : Object.values(v).some(x => x && !["공식 발표", "기사·인터뷰", "블로그"].includes(x)));
+        }
+        data.agree = form.elements.agree.checked;
+        return data;
+    }
+
+    function restore(d) {
+        for (const el of form.querySelectorAll("input[name],select[name],textarea[name]")) {
+            if (el.name === "website") continue;
+            if (el.type === "checkbox") el.checked = el.name === "agree" ? false : (d[el.name] || []).includes(el.value);
+            else if (typeof d[el.name] === "string") el.value = d[el.name];
+        }
+        for (const name of Object.keys(ROWS)) (d[name] || []).forEach(v => addRow(name, v));
+    }
+
+    // 미리보기
+    const ymd = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? `${+m[1]}.${+m[2]}.${+m[3]}` : ""; };
+    function preview(d) {
+        $("#pv-name").textContent = d.name || "대회 이름";
+        $("#pv-desc").textContent = d.description || "한 줄 소개가 여기에 보여요.";
+        $("#pv-period").textContent = d.recruitStart || d.recruitEnd ? `접수 ${ymd(d.recruitStart) || "?"} ~ ${ymd(d.recruitEnd) || "?"}${d.recruitEndTime ? " " + d.recruitEndTime : ""}` : "접수 기간";
+        let dday = "D-?";
+        if (d.recruitEnd) {
+            const end = new Date(d.recruitEnd + "T00:00:00"), now = new Date(); now.setHours(0, 0, 0, 0);
+            const diff = Math.round((end - now) / 86400000);
+            dday = diff > 0 ? `D-${diff}` : diff === 0 ? "D-day" : "마감";
+        }
+        $("#pv-dday").textContent = dday;
+        const labels = Object.fromEntries(OPTIONS.fields);
+        $("#pv-tags").innerHTML = [...(d.mode ? [d.mode] : []), ...d.fields.map(f => labels[f] || f)].map(t => `<span class="px-1.5 rounded text-[11px] leading-5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(t)}</span>`).join("");
+        $("#pv-prize").textContent = d.prizeAmount ? `총상금 ${d.prizeAmount}` : "";
+        document.querySelectorAll("[data-count]").forEach(el => { const k = el.dataset.count; el.textContent = `${(d[k] || "").length}/${k === "theme" ? 800 : 150}`; });
+    }
+
+    let saveTimer = null;
+    function onChange() {
+        const d = collect();
+        preview(d);
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => { try { const s = { ...d }; delete s.agree; localStorage.setItem(DRAFT_KEY, JSON.stringify(s)); } catch (e) {} }, 400);
+    }
+    form.addEventListener("input", onChange);
+    form.addEventListener("change", onChange);
+
+    try { const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); if (saved) restore(saved); } catch (e) {}
+    if (!$('[data-rows="schedule"]').children.length) { addRow("schedule"); addRow("schedule"); }
+    if (!$('[data-rows="prizes"]').children.length) addRow("prizes");
+    onChange();
+
+    // 이름을 적으면 페이지 주소 칸에 영문만 골라 제안 (비어 있을 때만)
+    const slugEl = form.elements.slug;
+    let slugTouched = !!slugEl.value;
+    slugEl.addEventListener("input", () => { slugTouched = true; slugEl.value = slugEl.value.toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-"); });
+    form.elements.name.addEventListener("input", e => {
+        if (slugTouched) return;
+        slugEl.value = e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+    });
+
+    // 검사 (서버도 같은 규칙으로 다시 검사)
+    const AGG = ["linkareer.com", "allcon.or.kr", "all-con.co.kr", "wevity.com", "thinkcontest.com", "thinkgood.com", "campuspick.com", "contestkorea.com", "detizen.com", "spec.co.kr", "dev-event.vercel.app", "hackathon.kr", "gongmo.kr"];
+    function check(d) {
+        const errs = {};
+        const req = { name: "대회 이름", link: "공식 페이지", slug: "페이지 주소", description: "한 줄 소개", organizer: "주최·주관", recruitStart: "접수 시작일", recruitEnd: "접수 마감일" };
+        for (const [k, l] of Object.entries(req)) if (!d[k]) errs[k] = `${l}을(를) 적어 주세요.`;
+        if (d.link) {
+            try { const u = new URL(d.link); if (!/^https?:$/.test(u.protocol)) throw 0; if (AGG.some(a => u.hostname === a || u.hostname.endsWith("." + a))) errs.link = "모음 사이트가 아닌 공식 페이지 주소를 넣어 주세요."; }
+            catch (e) { errs.link = "주소 형식이 맞지 않아요. https:// 로 시작하는 주소를 넣어 주세요."; }
+        }
+        if (d.slug && !/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(d.slug)) errs.slug = "영문 소문자로 시작하고, 영문 소문자·숫자·하이픈(-)만 써 주세요.";
+        if (d.description && d.description.length < 10) errs.description = "한 줄 소개를 10자 이상 적어 주세요.";
+        if (d.recruitStart && d.recruitEnd && d.recruitEnd < d.recruitStart) errs.recruitEnd = "마감일이 시작일보다 빨라요.";
+        if (d.eventStart && d.eventEnd && d.eventEnd < d.eventStart) errs.eventEnd = "종료일이 시작일보다 빨라요.";
+        if (!d.eligibility.length) errs.eligibility = "하나 이상 골라 주세요.";
+        if (!d.fields.length) errs.fields = "하나 이상 골라 주세요.";
+        if (d.images.some(u => !/^https:\/\//.test(u))) errs.images = "https 로 시작하는 주소만 넣을 수 있어요.";
+        if (d.pastWinners.some(w => !w.title || !/^https?:\/\//.test(w.url || ""))) errs.pastWinners = "제목과 https 주소를 같이 넣어 주세요.";
+        if (!d.agree) errs.agree = "안내를 읽고 체크해 주세요.";
+        return errs;
+    }
+    function showErrors(errs) {
+        form.querySelectorAll("[data-f]").forEach(box => { box.classList.remove("bad"); const e = box.querySelector(".err"); e && e.remove(); });
+        let first = null;
+        for (const [k, msg] of Object.entries(errs)) {
+            const box = form.querySelector(`[data-f="${k}"]`);
+            if (!box) continue;
+            box.classList.add("bad");
+            const p = document.createElement("p"); p.className = "err"; p.textContent = msg; box.appendChild(p);
+            first = first || box;
+        }
+        if (first) { first.scrollIntoView({ behavior: "smooth", block: "center" }); const f = first.querySelector("input,select,textarea"); f && f.focus({ preventScroll: true }); }
+    }
+
+    form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const errBox = $("#form-error");
+        errBox.classList.add("hidden");
+        const d = collect();
+        const errs = check(d);
+        showErrors(errs);
+        if (Object.keys(errs).length) return;
+        const btn = $("#submit-btn");
+        btn.disabled = true; btn.textContent = "보내는 중";
+        try {
+            const r = await fetch(SUBMIT_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...d, website: form.elements.website.value, elapsedMs: Date.now() - startedAt }) });
+            const res = await r.json().catch(() => ({}));
+            if (!r.ok || !res.ok) {
+                if (res.field && form.querySelector(`[data-f="${res.field}"]`)) showErrors({ [res.field]: res.message });
+                else { errBox.textContent = res.message || "보내지 못했어요. 잠시 뒤 다시 시도해 주세요."; errBox.classList.remove("hidden"); }
+                return;
+            }
+            try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+            form.classList.add("hidden");
+            $("#done-path").textContent = `teca-official.co.kr/hackathon/${res.slug}`;
+            if (res.url) $("#done-link").href = res.url; else $("#done-link").parentElement.remove();
+            $("#submit-done").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (window._firebaseLogEvent) window._firebaseLogEvent("hackathon_submit", { slug: res.slug });
+        } catch (err) {
+            errBox.textContent = "네트워크 문제로 보내지 못했어요. 입력한 내용은 남아 있으니 다시 눌러 주세요.";
+            errBox.classList.remove("hidden");
+        } finally {
+            btn.disabled = false; btn.textContent = "등록 요청 보내기";
+        }
+    });
+})();
+</script>
+
+</body></html>

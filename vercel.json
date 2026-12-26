@@ -2,6 +2,10 @@
   "version": 2,
   "builds": [
     {
+      "src": "api/*.js",
+      "use": "@vercel/node"
+    },
+    {
       "src": "*.html",
       "use": "@vercel/static"
     },
@@ -62,6 +66,10 @@
     {
       "src": "/hackathon",
       "dest": "/hackathon.html"
+    },
+    {
+      "src": "/hackathon/submit/?",
+      "dest": "/submit-hackathon.html"
     },
     {
       "src": "/hackathon/([a-z0-9-]+)/?",
