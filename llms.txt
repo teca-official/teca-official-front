@@ -46,8 +46,8 @@ PM · Design · UX · Frontend (WEB) · Backend (SpringBoot / Node.js / Django) 
 - 멋쟁이사자처럼 (Likelion): Large-scale university developer club with campus chapters
 
 ### Bootcamps
-- 멋사 (Likelion) Bootcamp: Government-funded tracks for AI, web, Python, data, UX/UI, marketing
-- 내일배움캠프 (NBC / Sparta): Government-funded backend and Java intensive programs
+- 멋사 (Likelion) Bootcamp: Government-funded tracks for backend, cloud, AI (NLP), and AIoT
+- 내일배움캠프 (NBC / Sparta): Government-funded backend, game server, PM, and marketing programs
 - KT AIVLE School: 6-month government-funded AI specialist program by KT
 
 ### Hackathons
