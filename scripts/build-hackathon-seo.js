@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 /**
  * script.js의 Hackathon 데이터로 hackathon.html에
- *   1) 검색엔진이 스크립트 실행 없이도 읽을 수 있는 대회 목록(정적 HTML)
- *   2) 구조화 데이터(JSON-LD: CollectionPage + ItemList)
- * 를 생성해 넣는 스크립트
+ *   구조화 데이터(JSON-LD: CollectionPage + ItemList)
+ * 를 생성해 넣는 스크립트 (화면에 보이는 정적 목록은 화면 목록과 겹쳐서 없앴습니다)
  *
  * 대회 데이터(script.js의 Hackathon)를 수정한 뒤 실행해 주세요.
  *
@@ -56,14 +55,6 @@ function fmt(utc, sep = "-") {
     return [d.getUTCFullYear(), String(d.getUTCMonth() + 1).padStart(2, "0"), String(d.getUTCDate()).padStart(2, "0")].join(sep);
 }
 
-function escapeHtml(str) {
-    return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-}
-
 // script.js 앞부분(데이터 정의)만 실행해 Hackathon 객체를 가져온다
 function loadHackathons() {
     const source = fs.readFileSync(SCRIPT_PATH, "utf8");
@@ -84,41 +75,10 @@ function splitByDeadline(items, today) {
     return { open, past };
 }
 
-function renderItem(item) {
-    const period = `${fmt(item.start, ".")} ~ ${fmt(item.end, ".")}`;
-    const fields = (item.fields || []).map((f) => f.name).join(", ");
-    const prize = (item.prize || []).join(", ");
-    const meta = [`접수 ${period}`, item.prizeAmount && `총상금 ${item.prizeAmount}`, prize && `혜택 ${prize}`, fields && `분야 ${fields}`].filter(Boolean).join(" · ");
-    return [
-        `<li class="py-3">`,
-        `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener" class="font-semibold text-slate-900 dark:text-slate-100 hover:underline underline-offset-4">${escapeHtml(item.name)}</a>`,
-        `<p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(meta)}</p>`,
-        `<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(item.description)}</p>`,
-        `</li>`,
-    ].join("");
-}
-
-function renderStaticList({ open, past }, today) {
-    const list = (items) => `<ul class="divide-y divide-slate-200 dark:divide-border-dark">${items.map(renderItem).join("\n")}</ul>`;
-    const parts = [
-        `<section class="mt-8 md:mt-10 max-w-7xl mx-auto" id="hackathon-schedule-text" aria-label="해커톤·대회 접수 일정">`,
-        `<div class="pt-4 border-t-2 border-slate-900 dark:border-slate-300">`,
-    ];
-    if (open.length) {
-        parts.push(`<h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 mt-2">접수 중이거나 접수 예정인 대회 (${open.length})</h3>`, list(open));
-    } else {
-        parts.push(`<p class="text-sm text-slate-500">목록 갱신일 기준으로 접수 중이거나 예정된 대회가 없습니다.</p>`);
-    }
-    if (past.length) {
-        parts.push(
-            `<details class="mt-4">`,
-            `<summary class="cursor-pointer text-sm font-semibold text-slate-500 dark:text-slate-400">지난 대회 일정 보기 (${past.length})</summary>`,
-            list(past),
-            `</details>`
-        );
-    }
-    parts.push(`</div>`, `</section>`);
-    return parts.join("\n");
+// 화면 목록(script.js가 그리는 목록)과 겹쳐 보이던 정적 목록은 운영자 요청으로 없앴습니다.
+// 검색엔진용 대회 정보는 JSON-LD(ItemList)에만 넣습니다. 마커는 그대로 둡니다.
+function renderStaticList() {
+    return "<!-- 정적 목록 없음: 대회 정보는 위 JSON-LD에 있습니다 -->";
 }
 
 function renderJsonLd({ open, past }, today) {
