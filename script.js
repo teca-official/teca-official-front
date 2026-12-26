@@ -980,6 +980,102 @@ function renderBootcampSidebar() {
     }
 }
 
+// ── 사이드바 사진 배너 (부트캠프·해커톤/대회 페이지, '이번 주 마감' 위) ──
+// 정사각형(1:1) 사진 타일. 페이지마다 위에서부터 최대 4개를 보여 주고, 마감된 항목은 자동으로 빠집니다.
+// key: Hackathon 또는 Bootcamp의 키. 링크는 그 항목의 공식 link를 씁니다.
+// image: 그 항목 공식 페이지에 있는 공식 이미지 주소만 넣습니다 (링커리어 같은 모음 사이트 이미지 금지).
+// fit(선택): 'cover'(기본, 정사각형으로 잘라 꽉 채움) | 'contain'(글자가 많은 가로형 포스터: 다 보이게 넣고 빈 곳은 같은 사진을 흐리게 깔기)
+// position(선택): cover로 자를 때 기준 위치 (CSS object-position, 기본 'center'. 예: 'left center')
+// sponsored(선택): 제휴(광고) 배너면 true → 사진 위에 'AD' 표시
+// start / end(선택): 배너를 띄울 기간. 예: "12월 27일 2026"
+// 통계: 화면에 절반 이상 보이면 banner_impression, 누르면 banner_click (banner_id = "페이지:키")
+const SIDEBAR_BANNER_MAX = 4;
+const SidebarBanners = {
+    hackathon: [
+        { key: "DACON_HUMAN_IN_THE_LOOP", image: "https://teaser.daker.ai/dacon-human-in-the-loop/share-image?v=u3hm4h", fit: "contain" },
+        { key: "HACKON_WINTER_AI", image: "https://hackon.kr/og.png?v=1112", position: "left center" },
+        { key: "AICD_GLOBAL_HACKATHON", image: "https://aicommunitydays.ai/images/aicd-share.jpg" },
+        { key: "ASK_2027", image: "https://cdn.aifactory.space/images/20261211052025_5Aws2aypp1JD6PPmieauMW.png", fit: "contain" },
+        { key: "DEEPX_NPU_CHALLENGE", image: "https://challenge.deepx.ai/media/key-visual.jpg" },
+    ],
+    bootcamp: [
+        { key: "KRAFTON_JUNGLE", image: "https://jungle.krafton.com/images/courses/hero/art-sw-ai-lab.webp" },
+        { key: "CODEIT_AI", image: "https://codeit-assets.codeit.com/admin/production/65e80af5ea17f569453d32a9/image/1715158863335/sp-main-image.png" },
+        { key: "AIFFEL_AI_AGENT", image: "https://framerusercontent.com/assets/5dJFhTsNbElObs1MObhvFGz6Dc.png", position: "left center" },
+        { key: "AIFFEL_LLM", image: "https://framerusercontent.com/assets/OIjs5WF1ICscFpuWWNE7MJOidhA.png", position: "right center" },
+    ],
+};
+
+function getSidebarBanners(page, now = new Date()) {
+    const source = page === 'hackathon' ? Hackathon : Bootcamp;
+    const ddayOf = page === 'hackathon' ? getDdayInfo : getBootcampDdayInfo;
+    return (SidebarBanners[page] || [])
+        .map(b => ({ ...b, club: source[b.key] }))
+        .filter(b => b.club && b.club.link && b.image)
+        .filter(b => {
+            const start = b.start ? parseRecruitDateTime(b.start, false) : null;
+            const end = b.end ? parseRecruitDateTime(b.end, true) : null;
+            return (!start || now >= start) && (!end || now <= end);
+        })
+        .map(b => ({ ...b, info: ddayOf(b.club, now) }))
+        .filter(b => b.info.status !== 'closed')
+        .slice(0, SIDEBAR_BANNER_MAX);
+}
+
+function renderSidebarBanners(page) {
+    const container = document.getElementById(`${page}-banners`);
+    if (!container) return;
+    const banners = getSidebarBanners(page);
+    if (banners.length === 0) {
+        container.hidden = true;
+        container.innerHTML = '';
+        return;
+    }
+    container.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2">${banners.map((b, i) => {
+        const id = `${page}:${b.key}`;
+        const ad = b.sponsored ? `<span class="absolute top-1.5 left-1.5 px-1 py-px rounded-sm bg-white/90 text-[10px] font-bold text-slate-700 tracking-wide">AD</span>` : '';
+        return `
+        <a href="${b.club.link}" target="_blank" rel="noopener${b.sponsored ? ' sponsored' : ''}" class="group relative block aspect-square overflow-hidden rounded bg-slate-800 ring-1 ring-slate-200 dark:ring-slate-800" data-banner-id="${escapeAttr(id)}" data-banner-name="${escapeAttr(b.club.name)}" data-banner-slot="${i + 1}">
+            ${b.fit === 'contain' ? `<img src="${escapeAttr(b.image)}" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover scale-125 blur-md opacity-70">` : ''}
+            <img src="${escapeAttr(b.image)}" alt="${escapeAttr(b.club.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="absolute inset-0 w-full h-full ${b.fit === 'contain' ? 'object-contain' : 'object-cover'} transition-transform duration-300 group-hover:scale-105" style="object-position:${escapeAttr(b.position || 'center')}">
+            ${ad}
+            <span class="absolute inset-x-0 bottom-0 px-2 pb-2 pt-8 bg-gradient-to-t from-black/85 via-black/50 to-transparent text-white">
+                <span class="block text-[11px] font-bold tabular-nums">${b.info.label}</span>
+                <span class="block mt-0.5 text-[12px] font-semibold leading-snug line-clamp-2">${b.club.name}</span>
+            </span>
+        </a>`;
+    }).join('')}</div>`;
+    container.hidden = false;
+
+    // 노출: 배너가 화면에 절반 이상 보이면 페이지를 열 때마다 1번 기록
+    const tiles = container.querySelectorAll('a[data-banner-id]');
+    const logImpression = (el) => {
+        if (el.dataset.seen) return;
+        el.dataset.seen = '1';
+        trackEvent('banner_impression', { banner_id: el.dataset.bannerId, club_name: el.dataset.bannerName, slot: Number(el.dataset.bannerSlot), page: getPageName() });
+    };
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    logImpression(entry.target);
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        tiles.forEach(el => io.observe(el));
+    } else {
+        tiles.forEach(logImpression);
+    }
+
+    // 클릭
+    container.addEventListener('click', (e) => {
+        const el = e.target.closest('a[data-banner-id]');
+        if (!el) return;
+        trackEvent('banner_click', { banner_id: el.dataset.bannerId, club_name: el.dataset.bannerName, slot: Number(el.dataset.bannerSlot), link_url: el.href, page: getPageName() });
+    });
+}
+
 // ── 지난 수상작 ──
 // 대회별 지난 회차 수상작 링크. 키는 Hackathon의 키와 같아야 합니다.
 // type: PastWinnerType 중 하나. 공식 발표(주최 측 페이지)를 먼저 넣고, 인터뷰·블로그는 보조 자료로 붙입니다.
@@ -1688,6 +1784,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.isHackathonPage || window.isBootcampPage) {
         if (window.isHackathonPage) renderHackathonSidebar();
         else renderBootcampSidebar();
+        renderSidebarBanners(window.isHackathonPage ? 'hackathon' : 'bootcamp');
         const sidebar = document.getElementById(window.isHackathonPage ? 'hackathon-sidebar' : 'bootcamp-sidebar');
         if (sidebar) {
             sidebar.addEventListener('click', (e) => {
