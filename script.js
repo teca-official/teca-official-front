@@ -1586,14 +1586,22 @@ function renderItemDetailInner(page, key, now = null) {
 
     // 마감일 캘린더에 추가 (마감일이 날짜로 있고 아직 마감 전인 항목)
     const hasEndDate = !!parseDate(club.recruitEnd || '');
+    const calBtn = 'flex items-center justify-center gap-1.5 py-2.5 rounded border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800';
     const calendarHtml = hasEndDate && (!info || info.status !== 'closed') ? `
-        <div class="mt-4 flex items-center gap-2">
-            <a href="${getItemIcsPath(page, key)}" download="${getItemSlug(key)}.ics" data-calendar-add="ics" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_add_on</span>
-                마감일 캘린더에 추가
-            </a>
-            <a href="${escapeAttr(getGoogleCalendarUrl(page, key))}" target="_blank" rel="noopener nofollow" data-calendar-add="google" class="px-3 py-2 text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline-offset-4 hover:underline">구글 캘린더</a>
-        </div>` : '';
+        <section class="mt-5">
+            <h3 class="text-[13px] font-semibold text-slate-500 dark:text-slate-400 mb-2">마감일 캘린더에 추가</h3>
+            <div class="grid grid-cols-2 gap-2">
+                <a href="${getItemIcsPath(page, key)}" download="${getItemSlug(key)}.ics" data-calendar-add="ics" class="${calBtn}">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_add_on</span>
+                    애플 캘린더
+                </a>
+                <a href="${escapeAttr(getGoogleCalendarUrl(page, key))}" target="_blank" rel="noopener nofollow" data-calendar-add="google" class="${calBtn}">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_add_on</span>
+                    구글 캘린더
+                </a>
+            </div>
+            <p class="mt-1.5 text-xs text-slate-400 dark:text-slate-500">애플 캘린더는 일정 파일을 받아요. 아이폰 사파리에서는 바로 추가 창이 열려요.</p>
+        </section>` : '';
 
     const images = getItemImages(club);
     const imagesHtml = images.length ? `
