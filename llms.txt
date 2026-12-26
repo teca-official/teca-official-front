@@ -49,7 +49,6 @@ PM · Design · UX · Frontend (WEB) · Backend (SpringBoot / Node.js / Django) 
 - 멋사 (Likelion) Bootcamp: Government-funded tracks for AI, web, Python, data, UX/UI, marketing
 - 내일배움캠프 (NBC / Sparta): Government-funded backend and Java intensive programs
 - KT AIVLE School: 6-month government-funded AI specialist program by KT
-- 네이버 부스트캠프 (Naver Boostcamp AI Tech): Free, highly selective AI program by Naver Connect Foundation
 
 ### Hackathons
 - Apple Swift Student Challenge: Global Swift/App Playground contest, top 50 invited to WWDC
