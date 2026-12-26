@@ -571,15 +571,7 @@ function hasDevPosition(club) {
 
 function getAllClubs() {
     if (window.isHackathonPage) return sortHackathonsByStatus(Object.values(Hackathon));
-    if (window.isBootcampPage) return Object.values(Bootcamp).sort((a, b) => {
-        const dateA = parseMonthDay(a.recruitStart);
-        const dateB = parseMonthDay(b.recruitStart);
-        if (!dateA && !dateB) return 0;
-        if (!dateA) return 1;
-        if (!dateB) return -1;
-        if (dateA.month !== dateB.month) return dateA.month - dateB.month;
-        return dateA.day - dateB.day;
-    });
+    if (window.isBootcampPage) return sortBootcampsByStatus(Object.values(Bootcamp));
     if (window.isMarketingPage) return getMarketingClubs();
     return Object.values(Club).filter(club => hasDevPosition(club)).sort((a, b) => {
         const dateA = parseMonthDay(a.recruitStart);
@@ -815,6 +807,174 @@ function renderHackathonSidebar() {
         top.innerHTML = ranked.length
             ? ranked.map(x => linkItem(x.club, x.club.prizeAmount, 'text-slate-900 dark:text-slate-100')).join('')
             : `<li class="text-slate-500 dark:text-slate-400">상금이 공개된 접수 중 대회가 없어요.</li>`;
+    }
+}
+
+// ── 부트캠프 목록형 화면 (해커톤·대회 페이지와 같은 구성) ──
+// 'open'(모집 중) | 'upcoming'(모집 예정) | 'tbd'(일정 미정: 공고 확인·추후 공지) | 'closed'(마감)
+// '상시 지원'처럼 날짜 없이 늘 받는 곳은 모집 중으로 봅니다.
+function isAlwaysOpen(club) {
+    return /상시/.test(club.recruitStart || '') || /상시/.test(club.recruitEnd || '');
+}
+
+function getBootcampStatus(club, now = new Date()) {
+    if (isAlwaysOpen(club)) return 'open';
+    const start = parseRecruitDateTime(club.recruitStart, false);
+    const end = parseRecruitDateTime(club.recruitEnd, true);
+    if (end && now > end) return 'closed';
+    if (start && now < start) return 'upcoming';
+    if (end || start) return 'open';
+    return 'tbd';
+}
+
+// 모집 중(마감 임박 순, 상시는 뒤) → 모집 예정(시작 빠른 순) → 일정 미정 → 마감(최근 마감 순)
+function sortBootcampsByStatus(list, now = new Date()) {
+    const rank = { open: 0, upcoming: 1, tbd: 2, closed: 3 };
+    const time = d => (d ? d.getTime() : Infinity);
+    return list.map((club, i) => ({
+        club,
+        i,
+        status: getBootcampStatus(club, now),
+        start: parseRecruitDateTime(club.recruitStart, false),
+        end: parseRecruitDateTime(club.recruitEnd, true)
+    })).sort((a, b) => {
+        if (rank[a.status] !== rank[b.status]) return rank[a.status] - rank[b.status];
+        if (a.status === 'open') return (time(a.end) - time(b.end)) || (a.i - b.i);
+        if (a.status === 'upcoming') return (time(a.start) - time(b.start)) || (a.i - b.i);
+        if (a.status === 'closed') return (b.end.getTime() - a.end.getTime()) || (a.i - b.i);
+        return a.i - b.i;
+    }).map(x => x.club);
+}
+
+function getBootcampDdayInfo(club, now = new Date()) {
+    const status = getBootcampStatus(club, now);
+    if (status === 'open' && isAlwaysOpen(club)) return { status, label: '상시', days: null };
+    if (status === 'upcoming') {
+        const start = parseRecruitDateTime(club.recruitStart, false);
+        return { status, label: `${start.getMonth() + 1}.${String(start.getDate()).padStart(2, '0')} 시작`, days: null };
+    }
+    if (status === 'closed') return { status, label: '마감', days: null };
+    if (status === 'tbd') return { status, label: '공고 확인', days: null };
+    const end = parseRecruitDateTime(club.recruitEnd, true);
+    if (!end) return { status, label: '모집 중', days: null };
+    const days = Math.round((startOfDay(end) - startOfDay(now)) / 86400000);
+    return { status, label: days <= 0 ? 'D-day' : `D-${days}`, days };
+}
+
+function getBootcampDdayClass(info) {
+    if (info.status === 'tbd') return 'text-slate-500 dark:text-slate-400';
+    return getDdayClass(info);
+}
+
+// 마감일 칸: 날짜가 있으면 "1.03 (일)", 없으면 원문("공고 확인", "추후 공지" 등)
+function getBootcampEndText(club, now = new Date()) {
+    return parseDate(club.recruitEnd || '') ? formatShortDate(club.recruitEnd, now) : (club.recruitEnd || '');
+}
+
+// 교육 기간: ["12월", ..., "7월"] → "12월~7월 교육"
+function getBootcampActivityTag(club) {
+    const months = (club.activity || []).filter(m => /^\d+월$/.test(m));
+    if (months.length === 0) return '';
+    const text = months.length === 1 ? months[0] : `${months[0]}~${months[months.length - 1]}`;
+    return `<span class="font-medium text-slate-700 dark:text-slate-300">${text} 교육</span> · `;
+}
+
+function getBootcampCostHtml(club) {
+    return `<div class="flex flex-wrap justify-end gap-1">${(club.cost || []).map(c => getCostBadge(c)).join('')}</div>`;
+}
+
+function renderBootcampTable(clubs) {
+    const tbody = document.getElementById('club-list');
+    if (!tbody) return;
+    if (clubs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-12 text-slate-500">조건에 맞는 부트캠프가 없습니다.</td></tr>`;
+        return;
+    }
+    const now = new Date();
+    tbody.innerHTML = clubs.map(club => {
+        const info = getBootcampDdayInfo(club, now);
+        const closed = info.status === 'closed';
+        const name = club.link
+            ? `<a href="${club.link}" target="_blank" rel="noopener" class="font-semibold text-[15px] leading-snug hover:underline underline-offset-4 after:absolute after:inset-0">${club.name}</a>`
+            : `<span class="font-semibold text-[15px] leading-snug">${club.name}</span>`;
+        return `
+        <tr class="relative group hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors ${closed ? 'opacity-60' : ''}" data-club-name="${escapeAttr(club.name)}">
+            <td class="px-3 py-3.5 align-top"><span class="font-semibold tabular-nums whitespace-nowrap ${getBootcampDdayClass(info)}">${info.label}</span></td>
+            <td class="px-3 py-3.5 align-top"><div>${name}</div><p class="mt-0.5 text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1">${getBootcampActivityTag(club)}${club.description}</p></td>
+            <td class="px-3 py-3.5 align-top text-sm tabular-nums whitespace-nowrap">${getBootcampEndText(club, now)}</td>
+            <td class="px-3 py-3.5 align-top text-sm text-right">${getBootcampCostHtml(club)}</td>
+            <td class="px-3 py-3.5 align-top"><div class="flex flex-wrap gap-1">${getFieldTags(club)}</div></td>
+        </tr>`;
+    }).join('');
+}
+
+function renderBootcampMobile(clubs) {
+    const container = document.getElementById('club-list-mobile');
+    if (!container) return;
+    if (clubs.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 text-slate-500">조건에 맞는 부트캠프가 없습니다.</div>`;
+        return;
+    }
+    const now = new Date();
+    container.innerHTML = clubs.map(club => {
+        const info = getBootcampDdayInfo(club, now);
+        const Tag = club.link ? 'a' : 'div';
+        const hrefAttr = club.link ? `href="${club.link}" target="_blank" rel="noopener"` : '';
+        const endText = getBootcampEndText(club, now);
+        const hasEndDate = !!parseDate(club.recruitEnd || '');
+        return `
+        <${Tag} ${hrefAttr} class="flex gap-3 py-4 border-b border-slate-200 dark:border-slate-800 ${info.status === 'closed' ? 'opacity-60' : ''}" data-club-name="${escapeAttr(club.name)}">
+            <span class="w-14 shrink-0 font-semibold tabular-nums text-sm pt-0.5 ${getBootcampDdayClass(info)}">${info.label}</span>
+            <span class="min-w-0 flex-1">
+                <span class="block font-semibold leading-snug">${club.name}</span>
+                <span class="block mt-0.5 text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1">${club.description}</span>
+                <span class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-[13px]">
+                    ${hasEndDate ? `<span class="tabular-nums text-slate-600 dark:text-slate-300">마감 ${endText}</span>` : ''}
+                    ${(club.cost || []).map(c => getCostBadge(c)).join('')}
+                    ${getFieldTags(club)}
+                </span>
+            </span>
+        </${Tag}>`;
+    }).join('');
+}
+
+function renderBootcampSidebar() {
+    const now = new Date();
+    const withInfo = Object.values(Bootcamp).map(club => ({ club, info: getBootcampDdayInfo(club, now) }));
+    const open = withInfo.filter(x => x.info.status === 'open');
+    const upcoming = withInfo.filter(x => x.info.status === 'upcoming');
+
+    const summary = document.getElementById('bootcamp-summary');
+    if (summary) summary.textContent = `모집 중 ${open.length} · 모집 예정 ${upcoming.length} · ${now.getMonth() + 1}월 ${now.getDate()}일 기준`;
+
+    const linkItem = (club, right, rightClass) => {
+        const name = club.link ? `<a href="${club.link}" target="_blank" rel="noopener" class="hover:underline underline-offset-4" data-club-name="${escapeAttr(club.name)}">${club.name}</a>` : club.name;
+        return `<li class="flex gap-3 justify-between"><span class="min-w-0">${name}</span><span class="shrink-0 tabular-nums font-semibold ${rightClass}">${right}</span></li>`;
+    };
+
+    const week = document.getElementById('bootcamp-this-week');
+    if (week) {
+        const dated = open.filter(x => x.info.days !== null).sort((a, b) => a.info.days - b.info.days);
+        let soon = dated.filter(x => x.info.days <= 7);
+        let note = '';
+        if (dated.length === 0) {
+            note = `<li class="text-slate-500 dark:text-slate-400">마감일이 나온 모집 중 부트캠프가 없어요.</li>`;
+        } else if (soon.length === 0) {
+            note = `<li class="text-slate-500 dark:text-slate-400">이번 주에 마감되는 부트캠프가 없어요. 가장 가까운 마감은 아래와 같아요.</li>`;
+            soon = dated.slice(0, 3);
+        }
+        week.innerHTML = note + soon.slice(0, 6).map(x => linkItem(x.club, x.info.label, getDdayClass(x.info))).join('');
+    }
+
+    const next = document.getElementById('bootcamp-upcoming');
+    if (next) {
+        const list = upcoming
+            .map(x => ({ ...x, start: parseRecruitDateTime(x.club.recruitStart, false) }))
+            .sort((a, b) => a.start - b.start)
+            .slice(0, 5);
+        next.innerHTML = list.length
+            ? list.map(x => linkItem(x.club, x.info.label, 'text-blue-700 dark:text-blue-400')).join('')
+            : `<li class="text-slate-500 dark:text-slate-400">모집 시작일이 나온 부트캠프가 없어요.</li>`;
     }
 }
 
@@ -1145,6 +1305,7 @@ function getYearBadge(dateStr) {
 
 function renderTable(clubs = getAllClubs()) {
     if (window.isHackathonPage) return renderHackathonTable(clubs);
+    if (window.isBootcampPage) return renderBootcampTable(clubs);
     const tbody = document.getElementById('club-list');
     if (!tbody) return;
 
@@ -1174,6 +1335,7 @@ function renderTable(clubs = getAllClubs()) {
 
 function renderMobileCards(clubs = getAllClubs()) {
     if (window.isHackathonPage) return renderHackathonMobile(clubs);
+    if (window.isBootcampPage) return renderBootcampMobile(clubs);
     const container = document.getElementById('club-list-mobile');
     if (!container) return;
 
@@ -1315,6 +1477,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let filteredClubs = getAllClubs().filter(club => {
             // 해커톤 접수 상태 탭
             if (window.isHackathonPage && hackathonStatus !== 'all' && getRecruitStatus(club) !== hackathonStatus) return false;
+            if (window.isBootcampPage && hackathonStatus !== 'all' && getBootcampStatus(club) !== hackathonStatus) return false;
 
             // 0. Search Filter
             if (searchTerm) {
@@ -1520,9 +1683,10 @@ document.addEventListener('DOMContentLoaded', () => {
     renderTable();
     renderMobileCards();
     renderDeadlines();
-    if (window.isHackathonPage) {
-        renderHackathonSidebar();
-        const sidebar = document.getElementById('hackathon-sidebar');
+    if (window.isHackathonPage || window.isBootcampPage) {
+        if (window.isHackathonPage) renderHackathonSidebar();
+        else renderBootcampSidebar();
+        const sidebar = document.getElementById(window.isHackathonPage ? 'hackathon-sidebar' : 'bootcamp-sidebar');
         if (sidebar) {
             sidebar.addEventListener('click', (e) => {
                 const link = e.target.closest('a[data-club-name]');
