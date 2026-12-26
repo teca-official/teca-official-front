@@ -1,0 +1,117 @@
+name: 대회 등록 요청 → PR
+
+# 주최 측이 /hackathon/submit 폼으로 보낸 등록 요청(이슈)을 script.js 에 넣고 PR 을 엽니다.
+# 머지는 사람이 검토한 뒤에만 합니다. (자동 머지 없음)
+# 이슈는 등록 폼(Vercel 함수)이 저장소 관리자 토큰으로 만들기 때문에, 관리자·멤버가 만든 이슈만 처리합니다.
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "다시 처리할 이슈 번호"
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: hackathon-submission
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (startsWith(github.event.issue.title, '[대회 등록 요청] ') &&
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 이슈 내용 준비
+        id: issue
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_ISSUE: ${{ github.event.inputs.issue }}
+          EVENT_ISSUE: ${{ github.event.issue.number }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            NUM="$INPUT_ISSUE"
+            case "$NUM" in (*[!0-9]*|'') echo "이슈 번호가 숫자가 아닙니다"; exit 1;; esac
+            gh api "repos/${{ github.repository }}/issues/$NUM" --jq '{issue: .}' > "$RUNNER_TEMP/event.json"
+          else
+            cp "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/event.json"
+            NUM="$EVENT_ISSUE"
+          fi
+          echo "number=$NUM" >> "$GITHUB_OUTPUT"
+
+      - name: script.js 에 넣기
+        id: apply
+        run: |
+          if ! node scripts/apply-hackathon-submission.js "$RUNNER_TEMP/event.json" > "$RUNNER_TEMP/result.json" 2> "$RUNNER_TEMP/error.txt"; then
+            cat "$RUNNER_TEMP/error.txt"
+            echo "failed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          cat "$RUNNER_TEMP/result.json"
+          echo "failed=false" >> "$GITHUB_OUTPUT"
+
+      - name: 실패 알리기
+        if: steps.apply.outputs.failed == 'true'
+        run: |
+          {
+            echo "자동으로 PR 을 만들지 못했어요."
+            echo
+            echo '```text'
+            sed 's/```//g' "$RUNNER_TEMP/error.txt"
+            echo '```'
+            echo
+            echo "내용을 고친 뒤 Actions 의 '대회 등록 요청 → PR' 을 이 이슈 번호로 다시 실행하거나, 직접 script.js 에 넣어 주세요."
+          } > "$RUNNER_TEMP/comment.md"
+          gh issue comment "${{ steps.issue.outputs.number }}" --body-file "$RUNNER_TEMP/comment.md"
+          exit 1
+
+      - name: 목록·상세 페이지 다시 만들기
+        run: |
+          node scripts/build-hackathon-seo.js
+          node scripts/build-detail-pages.js
+
+      - name: 브랜치·커밋·PR
+        run: |
+          NUM="${{ steps.issue.outputs.number }}"
+          NAME=$(node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).name)' "$RUNNER_TEMP/result.json")
+          SLUG=$(node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).slug)' "$RUNNER_TEMP/result.json")
+          BRANCH="feat/#${NUM}-script"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add script.js hackathon.html hackathon sitemap.xml
+          TITLE=$(node -e 'const n=process.argv[1]; const t=`[feat] ${n} 대회 추가`; process.stdout.write(t.length>50 ? t.slice(0,49)+"…" : t)' "$NAME")
+          git commit -m "$TITLE" -m "주최 측 등록 요청 #${NUM} (등록 폼)"
+          git push --force origin "$BRANCH"
+          {
+            echo "주최 측이 등록 폼으로 보낸 대회를 넣었어요. Closes #${NUM}"
+            echo
+            echo "확인할 것"
+            echo "- 공식 페이지 링크가 모음 사이트가 아닌 주최 측 공식 페이지인지"
+            echo "- 접수 기간·시상·일정이 공식 페이지와 같은지"
+            echo "- 상세 페이지: /hackathon/${SLUG} (Vercel 미리보기에서 확인)"
+            echo "- 아이콘(🏆)·별점(🌕)은 기본값이라 필요하면 바꿔 주세요"
+          } > "$RUNNER_TEMP/pr.md"
+          if gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
+            echo "이미 PR 이 있어 브랜치만 갱신했습니다."
+          else
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/pr.md"
+          fi
+          PR_URL=$(gh pr view "$BRANCH" --json url --jq .url)
+          gh issue comment "$NUM" --body "검토용 PR 을 만들었어요: $PR_URL"
