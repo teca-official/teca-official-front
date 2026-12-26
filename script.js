@@ -306,9 +306,9 @@ const Bootcamp = {
     KT_AIVLE_2: { name: "KT AIVLE School (하반기)", link: "https://aivle.kt.co.kr/", dots: "🌕🌕", icon: "🔴", themeColor: "slate-500", recruitStart: "12월 8일 2026", recruitEnd: "1월 7일 2027", activity: ["2월", "3월", "4월", "5월", "6월", "7월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "KT에서 운영하는 AI 전문가 양성 6개월 과정. 내일배움카드 필요", fields: [Field.AI] },
 
     // 내일배움캠프 트랙별
-    NBC_UNREAL: { name: "내일배움캠프 언리얼 게임 개발", link: "https://nbcamp.spartacodingclub.kr/", dots: "🌕", icon: "🏋️", themeColor: "slate-500", recruitStart: "2월 1일 2026", recruitEnd: "2월 22일 2026", activity: ["3월", "4월", "5월", "6월", "7월", "8월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], cost: [BootcampCost.GOV_FUNDED], description: "스파르타 내일배움캠프 언리얼 게임 개발 과정. 국비지원", fields: [Field.BACKEND] },
-    NBC_BACKEND: { name: "내일배움캠프 백엔드", link: "https://nbcamp.spartacodingclub.kr/", dots: "🌕", icon: "🏋️", themeColor: "slate-500", recruitStart: "2월 1일 2026", recruitEnd: "3월 8일 2026", activity: ["3월", "4월", "5월", "6월", "7월", "8월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], cost: [BootcampCost.GOV_FUNDED], description: "스파르타 내일배움캠프 백엔드 과정. 국비지원", fields: [Field.BACKEND] },
-    NBC_JAVA: { name: "내일배움캠프 Java", link: "https://nbcamp.spartacodingclub.kr/", dots: "🌕", icon: "🏋️", themeColor: "slate-500", recruitStart: "3월 5일 2026", recruitEnd: "4월 6일 2026", activity: ["4월", "5월", "6월", "7월", "8월", "9월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], cost: [BootcampCost.GOV_FUNDED], description: "스파르타 내일배움캠프 Java 과정. 국비지원", fields: [Field.BACKEND] },
+    NBC_UNREAL: { name: "내일배움캠프 언리얼 게임 개발", link: "https://nbcamp.spartaclub.kr/", dots: "🌕", icon: "🏋️", themeColor: "slate-500", recruitStart: "2월 1일 2026", recruitEnd: "2월 22일 2026", activity: ["3월", "4월", "5월", "6월", "7월", "8월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], cost: [BootcampCost.GOV_FUNDED], description: "스파르타 내일배움캠프 언리얼 게임 개발 과정. 국비지원", fields: [Field.BACKEND] },
+    NBC_BACKEND: { name: "내일배움캠프 백엔드", link: "https://nbcamp.spartaclub.kr/", dots: "🌕", icon: "🏋️", themeColor: "slate-500", recruitStart: "2월 1일 2026", recruitEnd: "3월 8일 2026", activity: ["3월", "4월", "5월", "6월", "7월", "8월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], cost: [BootcampCost.GOV_FUNDED], description: "스파르타 내일배움캠프 백엔드 과정. 국비지원", fields: [Field.BACKEND] },
+    NBC_JAVA: { name: "내일배움캠프 Java", link: "https://nbcamp.spartaclub.kr/", dots: "🌕", icon: "🏋️", themeColor: "slate-500", recruitStart: "3월 5일 2026", recruitEnd: "4월 6일 2026", activity: ["4월", "5월", "6월", "7월", "8월", "9월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], cost: [BootcampCost.GOV_FUNDED], description: "스파르타 내일배움캠프 Java 과정. 국비지원", fields: [Field.BACKEND] },
 
     // 멋사 부트캠프 트랙별 (모집 마감)
     LIKELION_PYTHON: { name: "멋사 Python", link: "https://bootcamp.likelion.net/", dots: "🌕", icon: "🦁", themeColor: "slate-500", recruitStart: "9월 26일 2025", recruitEnd: "11월 23일 2025", activity: ["12월", "1월", "2월", "3월", "4월", "5월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], cost: [BootcampCost.GOV_FUNDED], description: "멋쟁이사자처럼 Python 부트캠프. Django, FastAPI 중심 6개월 과정", fields: [Field.BACKEND] },
@@ -376,13 +376,13 @@ const Hackathon = {
     HACKON_WINTER_AI: { name: "HACK:ON 겨울 AI 해커톤", link: "https://hackon.kr/e/629ff289", dots: "🌕", icon: "⛄", themeColor: "slate-500", recruitStart: "12월 6일 2026", recruitEnd: "1월 4일 2027 23:59", activity: ["1월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE], prizeAmount: "", description: "HACK:ON 주관 오프라인(디캠프 마포) 하루 AI 해커톤(1/9). 주제 자유, 상품·ElevenLabs 크레딧. 접수 기간은 Dev-Event 기준", fields: [Field.AI, Field.WEB] },
     GGJ27_HACKON_ONLINE: { name: "GGJ27 HACK:ON Online (글로벌 게임잼 2027)", link: "https://hackon.kr/e/a197e855", dots: "🌕", icon: "🕹️", themeColor: "slate-500", recruitStart: "12월 1일 2026", recruitEnd: "1월 29일 2027 19:00", activity: ["1월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.CERTIFICATE], prizeAmount: "", description: "글로벌 게임잼 공식 온라인 장소. 1/29 19:00~1/31 17:00 게임 제작, 참가비 없음, 1~4인. 접수 시작일은 글로벌 게임잼 등록 시작일 기준", fields: [Field.DEVELOPER] },
     SPEED_DEMON_2: { name: "Speed Demon II: Golden Gate Grand Prix", link: "https://speeddemon.dev/2027/kr/", dots: "🌕", icon: "🏎️", themeColor: "slate-500", recruitStart: "12월 14일 2026", recruitEnd: "1월 29일 2027 23:59", activity: ["12월", "1월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE], prizeAmount: "", description: "Hackathon Raptors 주최 온라인 해커톤. 느린 언어로 짠 코드를 최적화하는 대회, 한국 시각 1/29 23:59 마감", fields: [Field.BACKEND, Field.DEVELOPER] },
-    CAU_AI_STARTUP_HACKATHON: { name: "CAU AI 창업 해커톤", link: "https://linkareer.com/activity/372944", dots: "🌕", icon: "🦉", themeColor: "slate-500", recruitStart: "12월 22일 2026", recruitEnd: "1월 3일 2027", activity: ["1월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.CERTIFICATE], prizeAmount: "", description: "(주)스타트런·중앙대 캠퍼스타운 AI 창업 해커톤. AI 전공 대학(원)생·예비 창업자·AI 기업 재직자 대상, 대상·최우수상·우수상 상장. 링커리어 공고 기준", fields: [Field.AI, Field.PM] },
+    CAU_AI_STARTUP_HACKATHON: { name: "CAU AI 창업 해커톤", link: "https://forms.gle/1FFpjPvKxya1V4q1A", dots: "🌕", icon: "🦉", themeColor: "slate-500", recruitStart: "12월 22일 2026", recruitEnd: "1월 3일 2027", activity: ["1월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.CERTIFICATE], prizeAmount: "", description: "(주)스타트런·중앙대 캠퍼스타운 AI 창업 해커톤. AI 전공 대학(원)생·예비 창업자·AI 기업 재직자 대상, 대상·최우수상·우수상 상장", fields: [Field.AI, Field.PM] },
     WOOSUK_AI_JOB_CONTEST: { name: "2027년 AI 직무 실무 과제 경진대회", link: "https://linkareer.com/activity/370697", dots: "🌕", icon: "📝", themeColor: "slate-500", recruitStart: "12월 14일 2026", recruitEnd: "1월 1일 2027", activity: ["1월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE], prizeAmount: "140만원", description: "우석대 대학일자리본부 주관 AI 실무 과제 경진대회. 졸업예정자·졸업생·만 34세 이하 미취업 청년(타 대학 가능), 총상금 140만원. 링커리어 공고 기준", fields: [Field.AI] },
-    CHEONAN_AI_IDEA_CONTEST: { name: "2026 천안시 AI 기본사회를 위한 아이디어 경진대회", link: "https://linkareer.com/activity/370190", dots: "🌕", icon: "💡", themeColor: "slate-500", recruitStart: "12월 8일 2026", recruitEnd: "1월 2일 2027 23:59", activity: ["1월"], eligibility: [Eligibility.UNIVERSITY], prize: [HackathonPrize.PRIZE], prizeAmount: "300만원", description: "한국기술교육대 앵커사업단 주최·주관 AI 아이디어 경진대회. 전국 대학(원)생 2~4인 팀, 총상금 300만원 상당", fields: [Field.AI, Field.PM] },
+    CHEONAN_AI_IDEA_CONTEST: { name: "2026 천안시 AI 기본사회를 위한 아이디어 경진대회", link: "https://walla.my/v/tl4z1eDix3EfJ11qyOrR", dots: "🌕", icon: "💡", themeColor: "slate-500", recruitStart: "12월 8일 2026", recruitEnd: "1월 2일 2027 23:59", activity: ["1월"], eligibility: [Eligibility.UNIVERSITY], prize: [HackathonPrize.PRIZE], prizeAmount: "300만원", description: "한국기술교육대 앵커사업단 주최·주관 AI 아이디어 경진대회. 전국 대학(원)생 2~4인 팀, 총상금 300만원 상당", fields: [Field.AI, Field.PM] },
     NEBIUS_AI_BUILDER: { name: "Nebius AI Builder Hackathon", link: "https://nebiusaibuilderhackathon.devpost.com/", dots: "🌕🌕", icon: "☁️", themeColor: "slate-500", recruitStart: "12월 18일 2026", recruitEnd: "3월 12일 2027 05:00", activity: ["1월", "2월", "3월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE], prizeAmount: "$50,000", description: "Nebius 주최 온라인 글로벌 AI 해커톤(Devpost, 영어). 한국 참가 가능, 한국 시각 3/12 05:00 마감, 총상금 5만 달러", fields: [Field.AI, Field.CLOUD] },
     OPEN_AGENTIC_WEB: { name: "Open Agentic Web Challenge", link: "https://cognizant-agenticweb.devpost.com/", dots: "🌕", icon: "🕸️", themeColor: "slate-500", recruitStart: "11월 11일 2026", recruitEnd: "1월 12일 2027 01:00", activity: ["12월", "1월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE], prizeAmount: "$10,000", description: "Cognizant 주최 온라인 AI 에이전트 챌린지(Devpost, 영어). MIT NANDA·Mozilla·AWS 기술 참여, 한국 시각 1/12 01:00 마감, 총상금 1만 달러", fields: [Field.AI, Field.WEB] },
     MOBIS_ROBOTICS_CHALLENGE_2027: { name: "2027 MOBIS Robotics Challenge (현대모비스 로보틱스 경진대회)", link: "https://mobis-robotics-challenge.com/", dots: "🌕🌕🌕", icon: "🦾", themeColor: "slate-500", recruitStart: "11월 9일 2026", recruitEnd: "12월 4일 2026 17:00", activity: ["1월", "2월"], eligibility: [Eligibility.UNIVERSITY], prize: [HackathonPrize.PRIZE, HackathonPrize.RECRUITMENT], prizeAmount: "4,500만원", description: "현대모비스 주최 로보틱스 경진대회. 국내 대학(원) 재학생 3인 팀 권장, 1월 온라인 교육 후 2월 집중 교육·본선, 1~3위 특별 전형, 총상금 4,500만원", fields: [Field.AI, Field.DEVELOPER] },
-    GG_AUTONOMOUS_DRIVING_2027: { name: "2027 경기도 대학생 자율주행 경진대회", link: "https://www.all-con.co.kr/view/contest/542910", dots: "🌕", icon: "🚗", themeColor: "slate-500", recruitStart: "9월 21일 2026", recruitEnd: "10월 5일 2026 17:00", activity: ["10월", "11월", "12월", "1월", "2월"], eligibility: [Eligibility.UNIVERSITY], prize: [HackathonPrize.PRIZE], prizeAmount: "", description: "경기도 주최, 차세대융합기술연구원·성균관대 주관 자율주행 경진대회. 경기도 소재 대학 학부생 1~5인 팀 20팀, 2/23 차세대융합기술연구원(수원)에서 대회. 올콘 공고 기준", fields: [Field.AI, Field.DEVELOPER] },
+    GG_AUTONOMOUS_DRIVING_2027: { name: "2027 경기도 대학생 자율주행 경진대회", link: "https://ggzerocity.or.kr/?p=38&page=1&viewMode=view&reqIdx=202609211320453864", dots: "🌕", icon: "🚗", themeColor: "slate-500", recruitStart: "9월 21일 2026", recruitEnd: "10월 5일 2026 17:00", activity: ["10월", "11월", "12월", "1월", "2월"], eligibility: [Eligibility.UNIVERSITY], prize: [HackathonPrize.PRIZE], prizeAmount: "", description: "경기도 주최, 차세대융합기술연구원·성균관대 주관 자율주행 경진대회. 경기도 소재 대학 학부생 1~5인 팀 20팀, 2/23 차세대융합기술연구원(수원)에서 대회", fields: [Field.AI, Field.DEVELOPER] },
 };
 
 // ── 리뷰 데이터 ──
@@ -578,34 +578,36 @@ function renderDeadlines() {
     today.setHours(0, 0, 0, 0);
 
     const currentMonth = today.getMonth();
-
-    // Calculate next month handling year wrap
-    let nextMonth = currentMonth + 1;
-    if (nextMonth > 11) {
-        nextMonth = 0;
-    }
-
     const currentYear = today.getFullYear();
-    const lastYear = currentYear - 1;
+
+    // 다음 달 (12월이면 다음 해 1월)
+    const nextMonth = (currentMonth + 1) % 12;
+    const nextMonthYear = currentMonth === 11 ? currentYear + 1 : currentYear;
+
+    const isThisOrNextMonth = (date, yearOffset = 0) =>
+        (date.getFullYear() === currentYear + yearOffset && date.getMonth() === currentMonth) ||
+        (date.getFullYear() === nextMonthYear + yearOffset && date.getMonth() === nextMonth);
 
     const allClubs = getAllClubs();
 
-    // 2026년: 아직 마감 안 된 이번 달/다음 달 항목
+    // 지금 모집 중이거나, 이번 달·다음 달(연도 넘김 포함)에 마감되는 항목
     const currentYearItems = allClubs.filter(club => {
         const recruitEnd = parseDate(club.recruitEnd);
         if (!recruitEnd) return false;
         if (recruitEnd < today) return false;
-        const endMonth = recruitEnd.getMonth();
-        return recruitEnd.getFullYear() === currentYear && (endMonth === currentMonth || endMonth === nextMonth);
+        const recruitStart = parseDate(club.recruitStart);
+        const recruitingNow = recruitStart && recruitStart <= today;
+        return recruitingNow || isThisOrNextMonth(recruitEnd);
     }).map(club => ({ ...club, endDate: parseDate(club.recruitEnd) }))
         .sort((a, b) => a.endDate - b.endDate);
 
-    // 2025년: 같은 달 기준 작년 항목 (아직 업데이트 안 된 곳)
+    // 작년 같은 시기 항목 (아직 올해 일정으로 업데이트 안 된 곳)
+    const currentNames = new Set(currentYearItems.map(c => c.name));
     const lastYearItems = allClubs.filter(club => {
+        if (currentNames.has(club.name)) return false;
         const recruitEnd = parseDate(club.recruitEnd);
         if (!recruitEnd) return false;
-        const endMonth = recruitEnd.getMonth();
-        return recruitEnd.getFullYear() === lastYear && (endMonth === currentMonth || endMonth === nextMonth);
+        return isThisOrNextMonth(recruitEnd, -1);
     }).map(club => ({ ...club, endDate: parseDate(club.recruitEnd) }))
         .sort((a, b) => a.endDate - b.endDate);
 
@@ -613,7 +615,7 @@ function renderDeadlines() {
 
     if (upcoming.length === 0) {
         const label = window.isHackathonPage ? 'IT 대회' : '동아리';
-        container.innerHTML = `<div class="text-slate-500 text-sm p-4">이번 달과 다음 달에 마감되는 ${label}가 없습니다.</div>`;
+        container.innerHTML = `<div class="text-slate-500 text-sm p-4">지금 모집 중이거나 이번 달·다음 달에 마감되는 ${label}가 없습니다.</div>`;
         return;
     }
 
