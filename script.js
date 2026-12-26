@@ -755,6 +755,7 @@ function renderHackathonTable(clubs) {
             <td class="px-3 py-3.5 align-top"><div class="flex flex-wrap gap-1">${getFieldTags(club)}</div></td>
         </tr>`;
     }).join('');
+    decoratePastWinners(tbody, 'desktop');
 }
 
 function renderHackathonMobile(clubs) {
@@ -786,6 +787,7 @@ function renderHackathonMobile(clubs) {
             </span>
         </${Tag}>`;
     }).join('');
+    decoratePastWinners(container, 'mobile');
 }
 
 function renderHackathonSidebar() {
@@ -825,6 +827,323 @@ function renderHackathonSidebar() {
             ? ranked.map(x => linkItem(x.club, x.club.prizeAmount, 'text-slate-900 dark:text-slate-100')).join('')
             : `<li class="text-slate-500 dark:text-slate-400">상금이 공개된 접수 중 대회가 없어요.</li>`;
     }
+}
+
+// ── 지난 수상작 ──
+// 대회별 지난 회차 수상작 링크. 키는 Hackathon의 키와 같아야 합니다.
+// type: PastWinnerType 중 하나. 공식 발표(주최 측 페이지)를 먼저 넣고, 인터뷰·블로그는 보조 자료로 붙입니다.
+// 링커리어 같은 공모전 모음 사이트 링크는 넣지 않습니다.
+const PastWinnerType = {
+    OFFICIAL: "공식 발표",
+    INTERVIEW: "기사·인터뷰",
+    BLOG: "블로그",
+};
+
+const HackathonPastWinners = {
+    SWIFT_CHALLENGE: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "2026 수상자 4명 소개 (Apple 뉴스룸)", url: "https://www.apple.com/kr/newsroom/2026/05/ai-meets-accessibility-in-this-years-swift-student-challenge/" },
+        { edition: "2025", type: PastWinnerType.OFFICIAL, title: "2025 수상자 4명 소개 (Apple 뉴스룸)", url: "https://www.apple.com/kr/newsroom/2025/05/meet-four-of-this-years-swift-student-challenge-winners/" },
+        { edition: "2024", type: PastWinnerType.OFFICIAL, title: "2024 수상자 3명 소개 (Apple 뉴스룸)", url: "https://www.apple.com/kr/newsroom/2024/05/meet-three-swift-student-challenge-winners-changing-the-future-through-coding/" },
+        { edition: "2025", type: PastWinnerType.OFFICIAL, title: "역대 Distinguished Winners 소개", url: "https://developer.apple.com/swift-student-challenge/distinguished-winners" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "정윤재 LeViola 수상 (KAIST 뉴스)", url: "https://news.kaist.ac.kr/news/html/news/?mode=V&mng_no=61490" },
+        { edition: "2025", type: PastWinnerType.INTERVIEW, title: "한국인 우수 수상자 5명 (지디넷)", url: "https://zdnet.co.kr/view/?no=20250618140419" },
+        { edition: "2024", type: PastWinnerType.INTERVIEW, title: "한국인 우수 수상자 2명 (이데일리)", url: "https://www.edaily.co.kr/News/Read?newsId=01413686638924016&mediaCodeNo=257" },
+        { edition: "2024", type: PastWinnerType.BLOG, title: "한국인 역대 수상작 모음 (GitHub)", url: "https://github.com/wwdc-kr/Submissions" },
+    ],
+    SCPC: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "제12회 수상자 발표 (삼성 뉴스룸)", url: "https://news.samsung.com/kr/%eb%af%b8%eb%9e%98-ai%c2%b7sw-%ec%9d%b8%ec%9e%ac%eb%a5%bc-%eb%b0%9c%ea%b5%b4%ed%95%98%eb%8a%94-%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-%ec%a0%9c12%ed%9a%8c-%eb%8c%80%ed%95%99%ec%83%9d-%ed%94%84" },
+        { edition: "2025", type: PastWinnerType.OFFICIAL, title: "제11회 수상자 발표 (삼성 뉴스룸)", url: "https://news.samsung.com/kr/ai-%EC%9D%B8%EC%9E%AC-%EB%B0%9C%EA%B5%B4%EC%97%90-%EB%82%98%EC%84%A0-%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EC%A0%9C11%ED%9A%8C-%EB%8C%80%ED%95%99%EC%83%9D-%ED%94%84%EB%A1%9C%EA%B7%B8" },
+        { edition: "2024", type: PastWinnerType.OFFICIAL, title: "제10회 수상자 발표 (삼성 뉴스룸)", url: "https://news.samsung.com/kr/%EC%98%AC%ED%95%B4-%EC%B5%9C%EA%B3%A0%EC%9D%98-%EB%8C%80%ED%95%99%EC%83%9D-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EB%8A%94-%EB%88%84%EA%B5%AC-%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EC%A0%9C10" },
+        { edition: "2023", type: PastWinnerType.OFFICIAL, title: "제9회 수상자 발표 (삼성 뉴스룸)", url: "https://news.samsung.com/kr/%EB%AF%B8%EB%9E%98-%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4-%EC%9D%B8%EC%9E%AC%EB%93%A4%EC%9D%B4-%EB%AA%A8%EC%98%80%EB%8B%A4-%EC%A0%9C9%ED%9A%8C-scpc-%EB%8C%80%ED%95%99%EC%83%9D-%ED%94%84" },
+        { edition: "2025", type: PastWinnerType.OFFICIAL, title: "역대 수상자 명예의 전당 (공식)", url: "https://research.samsung.com/scpc" },
+        { edition: "2016", type: PastWinnerType.INTERVIEW, title: "2016 1~3위 수상자 인터뷰 (삼성 뉴스룸)", url: "https://news.samsung.com/kr/%EC%83%81-%EB%B0%9B%EC%9D%80-%EA%B2%83%EB%8F%84-%EC%A2%8B%EC%A7%80%EB%A7%8C-%EC%A2%8B%EC%95%84%ED%95%98%EB%8A%94-%EB%AC%B8%EC%A0%9C-%EC%9B%90-%EC%97%86%EC%9D%B4-%ED%92%80%EC%96%B4%EB%B4%90" },
+        { edition: "2020", type: PastWinnerType.BLOG, title: "2020 본선 수상 후기", url: "https://cyberflower.github.io/2020/11/19/scpc_final.html" },
+        { edition: "2018", type: PastWinnerType.BLOG, title: "2018 본선 5등상 후기", url: "https://blog.encrypted.gg/203" },
+    ],
+    SKT_FELLOWSHIP: [
+        { edition: "2025", type: PastWinnerType.OFFICIAL, title: "7기 수료식·최우수연구상 3팀", url: "https://news.sktelecom.com/216961" },
+        { edition: "2024", type: PastWinnerType.OFFICIAL, title: "6기 성료·우수연구팀 4팀", url: "https://news.sktelecom.com/208536" },
+        { edition: "2023", type: PastWinnerType.OFFICIAL, title: "5기 성료·대상/우수/장려 팀", url: "https://news.sktelecom.com/199818" },
+        { edition: "2022", type: PastWinnerType.OFFICIAL, title: "4기 성료·대상/최우수/우수 팀", url: "https://news.sktelecom.com/183323" },
+        { edition: "2021", type: PastWinnerType.OFFICIAL, title: "3기 우수연구팀 4팀 발표", url: "https://news.sktelecom.com/172888" },
+        { edition: "2024", type: PastWinnerType.INTERVIEW, title: "6기 우수상 성신여대팀 (학교 소식)", url: "https://www.sungshin.ac.kr/main_kor/10941/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGbWFpbl9rb3IlMkYzMTkyJTJGMTM4MjYyJTJGYXJ0Y2xWaWV3LmRvJTNG" },
+        { edition: "2020", type: PastWinnerType.INTERVIEW, title: "2기 최우수팀 서울대 (SNU NOW)", url: "https://now.snu.ac.kr/past/73/4/2047" },
+        { edition: "2022", type: PastWinnerType.INTERVIEW, title: "4기 3위팀 등 수료생 인터뷰 (SK커리어스)", url: "https://www.skcareersjournal.com/3236" },
+    ],
+    SHAKE: [
+        { edition: "2025", type: PastWinnerType.OFFICIAL, title: "shake! 2025 최종 순위 (공식)", url: "https://shake.codes/results/2025" },
+        { edition: "2024", type: PastWinnerType.OFFICIAL, title: "shake! 2024 최종 순위 (공식)", url: "https://shake.codes/results/2024" },
+        { edition: "2023", type: PastWinnerType.OFFICIAL, title: "shake! 2023 최종 순위 (공식)", url: "https://shake.codes/results/2023" },
+        { edition: "2022", type: PastWinnerType.OFFICIAL, title: "shake! 2022 최종 순위 (공식)", url: "https://shake.codes/results/2022" },
+        { edition: "2021", type: PastWinnerType.OFFICIAL, title: "shake! 2021 최종 순위 (공식)", url: "https://shake.codes/results/2021" },
+        { edition: "2020", type: PastWinnerType.OFFICIAL, title: "shake! 2020 최종 순위 (공식)", url: "https://shake.codes/results/2020" },
+        { edition: "2019", type: PastWinnerType.OFFICIAL, title: "shake! 2019 최종 순위 (공식)", url: "https://shake.codes/results/2019" },
+        { edition: "2021", type: PastWinnerType.BLOG, title: "2021 대상(1위) 수상 이력", url: "https://blog.cube219.me/about/award/" },
+    ],
+    ASCII_THON: [
+        { edition: "2026", type: PastWinnerType.BLOG, title: "서비스 트랙 1등 Linkcare (GitHub)", url: "https://github.com/garden0324/garden0324" },
+    ],
+    GOORMTHON_SPRING: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "구름톤 전시관 (역대 출품작)", url: "https://9oormthon.goorm.io/collection" },
+        { edition: "2026 봄", type: PastWinnerType.BLOG, title: "17기 최우수상 후기", url: "https://velog.io/@happynj2697/%EC%9D%B4%EB%A0%87%EA%B2%8C-%ED%96%89%EB%B3%B5%ED%95%9C-%ED%95%B4%EC%BB%A4%ED%86%A4%EC%9D%B4-%EC%9E%88%EC%97%88%EB%82%98-%EA%B5%AC%EB%A6%84%ED%86%A4-17%EA%B8%B0" },
+        { edition: "2023 봄", type: PastWinnerType.BLOG, title: "5기 최우수상 똑닮안 후기", url: "https://velog.io/@dev_jiminn/Kakao-X-Goorm-%EA%B5%AC%EB%A6%84%ED%86%A4-5%EA%B8%B0-%EC%96%B4%EB%95%A0%EB%83%90%EB%A9%B4%EC%9A%94-3%EB%B0%95-4%EC%9D%BC%EA%B0%84%EC%9D%98-%EC%97%AC%EC%A0%95" },
+    ],
+    GOORMTHON_SUMMER: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "구름톤 전시관 (역대 출품작)", url: "https://9oormthon.goorm.io/collection" },
+        { edition: "2024 여름", type: PastWinnerType.BLOG, title: "10기 대상 뿌리 후기", url: "https://joy.pe.kr/9oormthon-10th-review/" },
+        { edition: "2023 여름", type: PastWinnerType.BLOG, title: "6기 1등 수상작 수눌수눌 (GitHub)", url: "https://github.com/9oormthon-6th" },
+        { edition: "2023 여름", type: PastWinnerType.OFFICIAL, title: "6기 1등작 수눌수눌 전시 페이지 (공식)", url: "https://9oormthon.goorm.io/8cc5cd2c-2069-406f-8ae4-6d86bc1c8146" },
+    ],
+    GOORMTHON_FALL: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "구름톤 전시관 (역대 출품작)", url: "https://9oormthon.goorm.io/collection" },
+        { edition: "2025 가을", type: PastWinnerType.BLOG, title: "15기 대상 호롱 후기", url: "https://velog.io/@seul9085/%EA%B5%AC%EB%A6%84%ED%86%A4-in-JEJU-15%EA%B8%B0-%EC%88%98%EC%83%81-%ED%9B%84%EA%B8%B0-%EB%8C%80%EC%83%81-%EC%84%9C%EB%A5%98%ED%95%A9%EA%B2%A9-%ED%8C%81" },
+        { edition: "2025 가을", type: PastWinnerType.BLOG, title: "15기 최우수상 포트홀맵 제주 후기", url: "https://velog.io/@elaus00/%EA%B5%AC%EB%A6%84%ED%86%A4-15%EA%B8%B0-%ED%9B%84%EA%B8%B0-2" },
+        { edition: "2023 가을", type: PastWinnerType.BLOG, title: "8기 최우수상 로그하맨 후기", url: "https://velog.io/@ptq124/%EA%B5%AC%EB%A6%84%ED%86%A49oormthon-8%EA%B8%B0-%ED%9B%84%EA%B8%B0" },
+        { edition: "2023 가을", type: PastWinnerType.BLOG, title: "7기 최우수상 일있수꽝? (GitHub)", url: "https://github.com/goormthon/frontend" },
+    ],
+    GOORMTHON_WINTER: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "구름톤 전시관 (역대 출품작)", url: "https://9oormthon.goorm.io/collection" },
+        { edition: "2024 겨울", type: PastWinnerType.OFFICIAL, title: "12기 최우수상 쉬이맨들 (공식 전시관)", url: "https://9oormthon.goorm.io/1754e699-7fb0-80ed-a242-da2065ec24b3" },
+        { edition: "2025 겨울", type: PastWinnerType.BLOG, title: "16기 대상 삼춘한수 후기", url: "https://www.doyoon.fyi/blog/goormthon-16-retrospective" },
+        { edition: "2024 겨울", type: PastWinnerType.BLOG, title: "12기 최우수상 후기", url: "https://velog.io/@horang12/%EA%B5%AC%EB%A6%84%ED%86%A4-%EC%B5%9C%EC%9A%B0%EC%88%98%EC%83%81-%ED%9B%84%EA%B8%B0" },
+        { edition: "2024 겨울", type: PastWinnerType.BLOG, title: "9기 대상 스와이프 제주 후기", url: "https://velog.io/@seochan99/%EA%B5%AC%EB%A6%84%ED%86%A4-%EC%A0%9C%EC%A3%BC-9%EA%B8%B0-%ED%9B%84%EA%B8%B0%EC%8A%A4%EC%99%80%EC%9D%B4%ED%94%84-%EC%A0%9C%EC%A3%BC-%EA%B5%AC%EB%A6%84x%EC%B9%B4%EC%B9%B4%EC%98%A4-%EB%8C%80%EC%83%81" },
+        { edition: "2022 겨울", type: PastWinnerType.BLOG, title: "4기 대상 바로해루 후기", url: "https://velog.io/@eamon3481/%EA%B5%AC%EB%A6%84%ED%86%A4kakao-x-goorm-in-Jeju-4%EA%B8%B0-%ED%9B%84%EA%B8%B0-%EB%B0%94%EB%A1%9C%ED%95%B4%EB%A3%A8" },
+        { edition: "2022 겨울", type: PastWinnerType.BLOG, title: "4기 최우수상 나의 탐라 회고", url: "https://velog.io/@jmjmjmz732002/%EA%B5%AC%EB%A6%84%ED%86%A4-4%EA%B8%B0-%EC%B5%9C%EC%9A%B0%EC%88%98%EC%83%81-%EB%82%98%EC%9D%98-%ED%83%90%EB%9D%BC-%ED%9A%8C%EA%B3%A0" },
+    ],
+    ZERO100_BUILDERTHON: [
+        { edition: "2025", type: PastWinnerType.INTERVIEW, title: "2025 AI 빌더톤 수상팀 소개 (전자신문)", url: "https://www.etnews.com/20251217000434" },
+    ],
+    DDALKKAKTON: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "딸깍톤 2026 순위·출품작 갤러리", url: "https://ttalkkakthon.vibecodingclub.kr/gallery" },
+        { edition: "2026", type: PastWinnerType.BLOG, title: "3위 팀 'AI야 해줘' 후기", url: "https://velog.io/@d159123/%EB%82%98%EC%9D%98-%EC%B2%AB-%ED%95%B4%EC%BB%A4%ED%86%A4-%EB%94%B8%EA%B9%8D%ED%86%A4" },
+    ],
+    RALPHTHON: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "서울 2회 안내 속 1회 1·2위 팀", url: "https://luma.com/v68q8un9" },
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "GS 랄프톤 외부부문 1위 소개", url: "https://ralphthon.org/stories/gs-2026-agents-at-work/" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "SF 우승팀 Orchid 소개 (EO)", url: "https://www.eomag.io/article/ralphthon" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "서울 1회 1위팀 가사봇 (서울경제)", url: "https://www.sedaily.com/article/20015256" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "카카오 AI 돛 랄프톤 1위 (국제뉴스)", url: "https://www.gukjenews.com/news/articleView.html?idxno=3711370" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "ICML 랄프톤 트랙별 우승 (벤처스퀘어)", url: "https://www.venturesquare.net/1099291" },
+        { edition: "2026", type: PastWinnerType.BLOG, title: "서울 1회 심사위원 후기(1·3위 소개)", url: "https://briandwjang.substack.com/p/8d3" },
+    ],
+    SNOWFLAKE_HACKATHON: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "2026 해커톤 트랙별 우승 발표", url: "https://www.snowflake.com/ko/news/press-releases/hackathon-2026-results/" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "2026 트랙별 1위 소개 (벤처스퀘어)", url: "https://www.venturesquare.net/1079505/" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "2026 우승팀 상권·정정당당 (디지털투데이)", url: "https://www.digitaltoday.co.kr/news/articleView.html?idxno=662058" },
+        { edition: "2025", type: PastWinnerType.INTERVIEW, title: "2025 스트림릿 해커톤 1~4위 (바이라인)", url: "https://byline.network/2025/05/16-496/" },
+        { edition: "2025", type: PastWinnerType.INTERVIEW, title: "2025 스트림릿 해커톤 결과 (벤처스퀘어)", url: "https://www.venturesquare.net/969168" },
+    ],
+    LABOR_DATA_AI_CONTEST: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "제5회 시상식 보도자료 (고용노동부)", url: "https://eiec.kdi.re.kr/policy/materialView.do?num=284507" },
+        { edition: "2025", type: PastWinnerType.OFFICIAL, title: "역대 수상작 모음집 공지", url: "https://www.2026datacontest.co.kr/filaboard/detail.php?c=n&v=v&s=128" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "제5회 수상작 14개 소개 (파이낸셜뉴스)", url: "https://www.fnnews.com/news/202607211359556967" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "제5회 우수작 14개 선정 (뉴시스)", url: "https://www.newsis.com/view/NISX20260721_0003716925" },
+        { edition: "2025", type: PastWinnerType.INTERVIEW, title: "제4회 수상작 소개 (헤럴드경제)", url: "https://biz.heraldcorp.com/article/10526839" },
+        { edition: "2023", type: PastWinnerType.BLOG, title: "제2회 우수상 BalanceUp 소개", url: "https://www.datasciencelabs.org/blog/%EA%B3%A0%EC%9A%A9%EB%85%B8%EB%8F%99%EB%B6%80-%EA%B3%B5%EB%AA%A8%EC%A0%84/" },
+    ],
+    CLAUDE_CODE_HACKATHON: [
+        { edition: "2026 4월", type: PastWinnerType.OFFICIAL, title: "Opus 4.7 해커톤 수상자 발표", url: "https://claude.com/blog/meet-the-winners-of-built-with-opus-4-7-claude-code-hackathon" },
+        { edition: "2026 2월", type: PastWinnerType.OFFICIAL, title: "Opus 4.6 해커톤 수상자 발표", url: "https://claude.com/blog/meet-the-winners-of-our-built-with-opus-4-6-claude-code-hackathon" },
+        { edition: "2026 4월", type: PastWinnerType.INTERVIEW, title: "4.7 수상자 6팀 소개 (EdTech Innovation Hub)", url: "https://www.edtechinnovationhub.com/news/a-doctor-a-carpenter-and-a-teacher-win-anthropics-global-opus-47-hackathon" },
+        { edition: "2026 2월", type: PastWinnerType.INTERVIEW, title: "4.6 1위 CrossBeam 창업자 발표 세션", url: "https://claude.com/code-with-claude/session/sf-ext-listen-first-then-keep-thinking" },
+        { edition: "2026 2월", type: PastWinnerType.INTERVIEW, title: "4.6 비개발자 수상자들 (GIGAZINE)", url: "https://gigazine.net/gsc_news/en/20260425-anthropic-hackathon" },
+        { edition: "2026 2월", type: PastWinnerType.INTERVIEW, title: "4.6 변호사·의사 수상 (서울경제 영문)", url: "https://en.sedaily.com/news/2026/02/25/lawyers-doctors-sweep-ai-hackathon-as-builder-era-dawns" },
+        { edition: "2026 2월", type: PastWinnerType.INTERVIEW, title: "4.6 3위 심장내과 의사 기사 (iMagazine)", url: "https://imagazine.pl/?p=256286" },
+        { edition: "2026 4월", type: PastWinnerType.BLOG, title: "4.7 2위 Wrench Board 저장소", url: "https://github.com/Junkz3/wrench-board" },
+    ],
+    AI_EDUTHON: [
+        { edition: "2022", type: PastWinnerType.INTERVIEW, title: "2022 SW·AI 에듀톤 교대 예선 1위 (전북일보)", url: "https://jjan.kr/article/20220614580219" },
+    ],
+    TOUR_DATA_CONTEST: [
+        { edition: "2022", type: PastWinnerType.INTERVIEW, title: "2022 수상작 발표 기사 (스타뉴스)", url: "https://www.starnewskorea.com/business-life/2022/10/11/2022101110434988199" },
+        { edition: "2021", type: PastWinnerType.INTERVIEW, title: "2021 대상 인디웨이·슈잉 (쿠키뉴스)", url: "https://www.kukinews.com/article/view/kuk202111180041" },
+        { edition: "2025", type: PastWinnerType.BLOG, title: "2025 우수상 여기유 수상 소식", url: "https://xn--ok0b236bp0a.com/notice/3" },
+        { edition: "2023", type: PastWinnerType.BLOG, title: "2023 우수상 DIB 개발 회고", url: "https://velog.io/@jmjmjmz732002/%ED%9A%8C%EA%B3%A0-2023-%EA%B4%80%EA%B4%91-%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%99%9C%EC%9A%A9-%EA%B3%B5%EB%AA%A8%EC%A0%84-%EC%9A%B0%EC%88%98%EC%83%81-DIB-%EB%B0%B1%EC%97%94%EB%93%9C-%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%9E%85%EB%8B%88%EB%8B%A4" },
+    ],
+    ICT_WOMEN_LEADER: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "2026 협업프로젝트 최우수상 보도자료", url: "https://www.newswire.co.kr/newsRead.php?no=1048179" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "2026 최우수상 에버트레져 (바이라인)", url: "https://byline.network/2026/12/8394082094820438203482430/" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "한국IT여성의 날 시상 기사 (지디넷)", url: "https://zdnet.co.kr/view?no=20261126224734" },
+    ],
+    NEXON_MECATHON: [
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "메커톤 2026 수상팀 발표 (디스이즈게임)", url: "https://www.thisisgame.com/articles/427760" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "대상 해냈씌스·세컨드빅뱅 (디지털데일리)", url: "https://www.ddaily.co.kr/page/view/2026071316540699196" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "메커톤 2026 수상작 소개 (게임톡)", url: "https://www.gametoc.co.kr/news/articleView.html?idxno=109940" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "메커톤 2026 성료·수상작 (경향게임스)", url: "https://www.khgames.co.kr/news/articleView.html?idxno=306321" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "차수별 수상작 정리 (청년일보)", url: "https://www.youthdaily.co.kr/news/article.html?no=222909" },
+    ],
+    PIWUDA_PROJECT: [
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "2026 왕중왕전 수상팀 (전자신문)", url: "https://m.etnews.com/20260903000062" },
+        { edition: "2025", type: PastWinnerType.OFFICIAL, title: "제15회 수상팀 (공식)", url: "https://ictcocpiuda.imweb.me/29" },
+        { edition: "2025", type: PastWinnerType.OFFICIAL, title: "제14회 수상팀 (공식)", url: "https://ictcocpiuda.imweb.me/28" },
+        { edition: "2024", type: PastWinnerType.OFFICIAL, title: "제13회 수상팀 (공식)", url: "https://ictcocpiuda.imweb.me/19" },
+        { edition: "2024", type: PastWinnerType.OFFICIAL, title: "제12회 수상팀 (공식)", url: "https://ictcocpiuda.imweb.me/21" },
+        { edition: "2023", type: PastWinnerType.OFFICIAL, title: "제11회 수상팀 (공식)", url: "https://ictcocpiuda.imweb.me/22" },
+        { edition: "2023", type: PastWinnerType.OFFICIAL, title: "제10회 수상팀 (공식)", url: "https://ictcocpiuda.imweb.me/23" },
+        { edition: "2022", type: PastWinnerType.OFFICIAL, title: "제9회 수상팀 (공식)", url: "https://ictcocpiuda.imweb.me/24" },
+    ],
+    GOV_AI_INNOVATION: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "성과대회 결과·대상 (과기정통부 보도자료)", url: "https://eiec.kdi.re.kr/policy/materialView.do?num=288672" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "인천공항 대상 수상 (아시아경제)", url: "https://view.asiae.co.kr/article/2026102814365400989" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "도로공사 2개 부문 수상 (일간투데이)", url: "https://www.dtoday.co.kr/news/articleView.html?idxno=800375" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "해양환경공단 최우수상 (에너지신문)", url: "https://www.energy-news.co.kr/news/articleView.html?idxno=229348" },
+    ],
+    BLOCKCHAIN_AI_HACKATHON: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "2026 수상팀 발표 (공식)", url: "https://opendid.org/hackathon/2026/results" },
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "2026 해커톤 성료·수상팀 (라온 뉴스룸)", url: "https://www.raongroup.com/ko/about/news_list/view/518" },
+        { edition: "2025", type: PastWinnerType.OFFICIAL, title: "2025 수상팀 발표 (공식)", url: "https://opendid.org/hackathon/2025/results?view_mode=hkt_results" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "대상 파스칼팀 인터뷰 (지디넷)", url: "https://zdnet.co.kr/view?no=20261101144548" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "최우수상 B301팀 인터뷰 (지디넷)", url: "https://zdnet.co.kr/view?no=20261101153035" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "우수상 모비스코어 인터뷰 (지디넷)", url: "https://zdnet.co.kr/view?no=20261110210629" },
+        { edition: "2025", type: PastWinnerType.INTERVIEW, title: "2025 대상 위임팀 등 결과 (보안뉴스)", url: "http://www.boannews.com/news/articleView.html?idxno=139471" },
+        { edition: "2025", type: PastWinnerType.INTERVIEW, title: "우수상 투데이알피지 인터뷰 (지디넷)", url: "https://zdnet.co.kr/view/?no=20251022215854" },
+    ],
+    NAMUHX_HACKATHON: [
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "제2회 대상 '가드' 등 결과 (머니투데이)", url: "https://www.mt.co.kr/living/2026/07/06/2026070610364417628" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "제2회 수상팀 발표 (아이뉴스24)", url: "http://inews24.com/view/1982708" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "제2회 결선·수상팀 (인사이트코리아)", url: "https://www.insightkorea.co.kr/news/articleView.html?idxno=249616" },
+        { edition: "2025", type: PastWinnerType.INTERVIEW, title: "제1회 대상 '이음' 등 결과 (아시아경제 영문)", url: "https://view.asiae.co.kr/en/article/2025120809113903102" },
+    ],
+    NL_DATA_CONTEST: [
+        { edition: "2025", type: PastWinnerType.OFFICIAL, title: "2025 최종 결과 발표 (국립중앙도서관)", url: "https://www.nl.go.kr/NL/contents/N50601000000.do?schM=view&id=53422&schBcid=normal0202" },
+        { edition: "2024", type: PastWinnerType.OFFICIAL, title: "2024 최종 심사결과 (도서관 정보나루)", url: "https://www.data4library.kr/noticeV?cn=207" },
+        { edition: "2021", type: PastWinnerType.OFFICIAL, title: "제6회 빅데이터 공모전 결과 (전신)", url: "https://www.nl.go.kr/NL/contents/N50603000000.do?schM=view&id=40024&schBcid=normal0302" },
+    ],
+    JST_DODREAM: [
+        { edition: "2025", type: PastWinnerType.INTERVIEW, title: "2025 대상 군산대 plowdata팀 (대학저널)", url: "https://dhnews.co.kr/news/view/1065573925886605" },
+        { edition: "2025", type: PastWinnerType.INTERVIEW, title: "2025 대상 수상 소식 (중앙이코노미뉴스)", url: "https://www.joongangenews.com/news/articleView.html?idxno=433567" },
+    ],
+    MIRAE_ASSET_AI: [
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "제10회 대상 '다햄' 팀 공시 에이전트 (스마트투데이)", url: "https://www.smarttoday.co.kr/ko-kr/articles/113131" },
+        { edition: "2025", type: PastWinnerType.INTERVIEW, title: "제9회 대상 수상팀 소개 (스마트투데이)", url: "https://www.smarttoday.co.kr/ko-kr/articles/93789" },
+        { edition: "2024", type: PastWinnerType.INTERVIEW, title: "2024 AI·DATA 페스티벌 대상 (스마트투데이)", url: "https://www.smarttoday.co.kr/ko-kr/articles/62106" },
+        { edition: "2023", type: PastWinnerType.INTERVIEW, title: "2023 빅데이터 페스티벌 대상 (스마트투데이)", url: "https://www.smarttoday.co.kr/ko-kr/articles/36093" },
+        { edition: "2024", type: PastWinnerType.INTERVIEW, title: "2024 대상 '퍼스널LLM' 조선대팀 (학교 소식)", url: "https://www4.chosun.ac.kr/sw/12333/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc3clMkYxMTI5JTJGMjE2NzY1JTJGYXJ0Y2xWaWV3LmRvJTNG" },
+        { edition: "2022", type: PastWinnerType.INTERVIEW, title: "2022 빅데이터 페스티벌 수상팀 (전자신문)", url: "https://m.etnews.com/20221125000202" },
+        { edition: "2022", type: PastWinnerType.BLOG, title: "ESG 부문 최우수상 수상 코드 (GitHub)", url: "https://github.com/ghghgj/2022-mirae-asset-bigdata-festival" },
+    ],
+    YOGIYO_HACKATHON: [
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "요기요×오라클 해커톤 수상팀 (인사이트)", url: "https://www.insight.co.kr/news/572521" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "수상 3팀·프로젝트 소개 (로이슈)", url: "https://www.lawissue.co.kr/view.php?ud=202609081947403123204ead0791_12" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "대상 '먹크크' 등 결과 보도 (스페셜타임스)", url: "https://www.specialtimes.co.kr/news/articleView.html?idxno=460257" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "AI 해커톤 성료 보도 (인더뉴스)", url: "https://www.inthenews.co.kr/news/article.html?no=91578" },
+    ],
+    BDAI_SUPERBAI_HACKATHON: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "제1회 1등 'SEEN' 수상자 소개 (슈퍼브에이아이)", url: "https://blog-ko.superb-ai.com/vision-ai-hackathon-industrial-safety/" },
+    ],
+    ASK_2027: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "ASK 2026 시상식 보도자료 (과기정통부)", url: "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156757738" },
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "트랙별 수상팀 전체 명단 (한국연구재단 웹진)", url: "https://webzine.nrf.re.kr/magazine/2605/sub9.php" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "트랙별 대상·최우수 수상팀 (NK경제)", url: "http://www.nkeconomy.com/news/articleView.html?idxno=16459" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "트랙1 최우수상 아주대팀 (학교 뉴스)", url: "https://www.ajou.ac.kr/kr/ajou/studentNews.do?mode=view&articleNo=367873" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "트랙1 최우수상 Turb Surfers (베리타스알파)", url: "https://www.veritas-a.com/news/articleView.html?idxno=611254" },
+        { edition: "2026", type: PastWinnerType.BLOG, title: "트랙1 대상 DIL 연구실 소식", url: "https://sites.google.com/view/kanggroup/news" },
+        { edition: "2026", type: PastWinnerType.BLOG, title: "트랙1 우수상 수상 (서울대 BI연구실)", url: "https://snu-bi.github.io/awards/" },
+    ],
+    SEOUL_TOUR_PROMPTHON: [
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "수상 6팀·프로젝트 소개 (숙박매거진)", url: "https://www.sukbakmagazine.com/news/articleView.html?idxno=70308" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "트랙별 수상팀 정리 (디스커버리뉴스)", url: "https://www.discoverynews.kr/news/articleView.html?idxno=1109607" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "프롬프톤 성료·최우수 'Seoul Ready' (서울시티)", url: "https://www.seoulcity.co.kr/news/articleView.html?idxno=553204" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "수상팀 결과 보도 (이뉴스투데이)", url: "http://www.enewstoday.co.kr/news/articleView.html?idxno=2503865" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "프롬프톤 성료·수상 6팀 (천지일보)", url: "https://www.newscj.com/news/articleView.html?idxno=3457237" },
+    ],
+    COM2US_COMON_3: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "제2회 수상작 발표 (컴투스온)", url: "https://on.com2us.com/content/2nd-comon-contest-winners-announcement/" },
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "제2회 수상작 보도자료", url: "https://on.com2us.com/press/%EC%A0%9C2%ED%9A%8C-%EC%BB%B4%ED%88%AC%EC%8A%A4-%EA%B8%80%EB%A1%9C%EB%B2%8C-%EA%B2%8C%EC%9E%84%EA%B0%9C%EB%B0%9C-%EA%B3%B5%EB%AA%A8%EC%A0%84-%EC%BB%B4%EC%98%A8-%EC%88%98%EC%83%81/" },
+        { edition: "2025", type: PastWinnerType.OFFICIAL, title: "제2회 개막 글 (1회 대상작 소개)", url: "https://on.com2us.com/content/comon2025/" },
+        { edition: "2025", type: PastWinnerType.INTERVIEW, title: "제1회 수상작 4편 기사 (엑스포츠뉴스)", url: "https://www.xportsnews.com/article/1984347" },
+        { edition: "2025", type: PastWinnerType.INTERVIEW, title: "제1회 수상작 기사 (지디넷)", url: "https://zdnet.co.kr/view/?no=20250409151111" },
+        { edition: "2025", type: PastWinnerType.INTERVIEW, title: "제1회 수상작 기사 (쿠키뉴스)", url: "https://www.kukinews.com/article/view/kuk202504090074" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "제2회 대상 '소울 블레이드' (게임메카)", url: "https://www.gamemeca.com/view.php?gid=1773790" },
+    ],
+    SPEED_DEMON_2: [
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "Speed Demon 2026 결과·수상팀", url: "https://www.raptors.dev/project/speed-demon-2026-every-millisecond-is-a-soul" },
+        { edition: "2026", type: PastWinnerType.OFFICIAL, title: "Speed Demon 2026 수상자 페이지", url: "https://speeddemon.dev/winners" },
+        { edition: "2026", type: PastWinnerType.BLOG, title: "글쓰기상 수상 후기 (Cache Me)", url: "https://dev.to/manusingh/i-misread-my-profiler-my-rewrite-made-it-slower-and-two-lines-cut-memory-by-60-ja3" },
+        { edition: "2026", type: PastWinnerType.BLOG, title: "글쓰기상 수상 후기 (deez attacher)", url: "https://dev.to/realist/my-ab-rig-had-95-confidence-intervals-and-was-wrong-in-both-directions-14l6" },
+        { edition: "2026", type: PastWinnerType.BLOG, title: "4위 팀 후기 (상위권 결과 언급)", url: "https://dev.to/nikhil_09/the-run-that-counted-faster-than-third-place-on-two-tracks-and-still-fourth-489g" },
+    ],
+    GG_AUTONOMOUS_DRIVING_2027: [
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "2026 대회 대상 '오토갱' (경인일보)", url: "https://www.kyeongin.com/article/1759025" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "2026 본선 결과 기사 (아시아투데이)", url: "https://www.asiatoday.co.kr/kn/view.php?key=20260212010004392" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "2026 본선·시상 기사 (이데일리)", url: "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02004086645349864" },
+        { edition: "2026", type: PastWinnerType.INTERVIEW, title: "수상팀 멘토링 기사 (경기일보)", url: "https://www.kyeonggi.com/article/20260708580389" },
+    ],
+};
+
+const PAST_WINNER_TYPE_ORDER = [PastWinnerType.OFFICIAL, PastWinnerType.INTERVIEW, PastWinnerType.BLOG];
+const PAST_WINNER_TYPE_CLASS = {
+    [PastWinnerType.OFFICIAL]: 'bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300',
+    [PastWinnerType.INTERVIEW]: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
+    [PastWinnerType.BLOG]: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
+};
+
+function escapeHtml(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+let pastWinnersByName = null;
+function getPastWinnersByName(name) {
+    if (!pastWinnersByName) {
+        pastWinnersByName = {};
+        Object.entries(HackathonPastWinners).forEach(([key, items]) => {
+            if (Hackathon[key] && items.length) {
+                pastWinnersByName[Hackathon[key].name] = [...items].sort((a, b) =>
+                    String(b.edition).localeCompare(String(a.edition)) ||
+                    PAST_WINNER_TYPE_ORDER.indexOf(a.type) - PAST_WINNER_TYPE_ORDER.indexOf(b.type));
+            }
+        });
+    }
+    return pastWinnersByName[name] || [];
+}
+
+function getPastWinnersHtml(name, extraClass = '') {
+    const items = getPastWinnersByName(name);
+    if (!items.length) return '';
+    const list = items.map(item => `
+        <li><a href="${escapeAttr(item.url)}" target="_blank" rel="noopener nofollow" class="group/pw flex items-start gap-1.5 py-0.5" data-past-winner="${escapeAttr(item.type)}">
+            <span class="shrink-0 min-w-10 whitespace-nowrap tabular-nums text-slate-400 dark:text-slate-500">${escapeHtml(item.edition)}</span>
+            <span class="shrink-0 px-1.5 rounded text-[11px] leading-5 font-medium ${PAST_WINNER_TYPE_CLASS[item.type] || PAST_WINNER_TYPE_CLASS[PastWinnerType.BLOG]}">${escapeHtml(item.type)}</span>
+            <span class="min-w-0 text-slate-700 dark:text-slate-300 group-hover/pw:underline underline-offset-4">${escapeHtml(item.title)}</span>
+        </a></li>`).join('');
+    return `
+    <details class="relative z-10 text-[13px] ${extraClass}" data-past-winners="${escapeAttr(name)}">
+        <summary class="inline-flex items-center gap-1 cursor-pointer select-none font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 [&::-webkit-details-marker]:hidden list-none">🏆 지난 수상작 <span class="tabular-nums">${items.length}</span><span class="text-[10px] text-slate-400">▾</span></summary>
+        <ul class="mt-1.5 mb-1 pl-3 border-l-2 border-slate-200 dark:border-slate-700">${list}</ul>
+    </details>`;
+}
+
+function bindPastWinnerClicks(root, view) {
+    root.querySelectorAll('details[data-past-winners]').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const link = e.target.closest('a[data-past-winner]');
+            if (link) trackEvent('past_winner_click', { club_name: el.dataset.pastWinners, link_type: link.dataset.pastWinner, link_url: link.href, view, page: getPageName() });
+        });
+        el.addEventListener('toggle', () => {
+            if (el.open) trackEvent('past_winner_open', { club_name: el.dataset.pastWinners, view, page: getPageName() });
+        });
+    });
+}
+
+// 해커톤 표/카드가 그려진 뒤 "지난 수상작" 목록을 붙입니다.
+function decoratePastWinners(container, view) {
+    if (!container) return;
+    if (view === 'desktop') {
+        container.querySelectorAll('tr[data-club-name]').forEach(row => {
+            const html = getPastWinnersHtml(row.dataset.clubName, 'mt-1.5');
+            if (html && row.cells[1]) row.cells[1].insertAdjacentHTML('beforeend', html);
+        });
+    } else {
+        container.querySelectorAll('[data-club-name]').forEach(card => {
+            const html = getPastWinnersHtml(card.dataset.clubName, 'pl-[68px] pb-3 border-b border-slate-200 dark:border-slate-800');
+            if (!html) return;
+            card.classList.remove('border-b', 'py-4');
+            card.classList.add('pt-4', 'pb-2');
+            card.insertAdjacentHTML('afterend', html);
+        });
+    }
+    bindPastWinnerClicks(container, view);
 }
 
 function getYearBadge(dateStr) {
