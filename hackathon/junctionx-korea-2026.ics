@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-junctionx-korea-2026-deadline@teca-official.co.kr
+DTSTAMP:20260726T145500Z
+DTSTART:20260726T142500Z
+DTEND:20260726T145500Z
+SUMMARY:[마감] JunctionX Korea 2026 (정션 해커톤) 접수 마감
+DESCRIPTION:접수 기간: 2026년 7월 9일 (목) ~ 2026년 7월 26일 (
+ 일) 23:55\n상세 정보: https://teca-official.co.kr/hackathon/junctionx
+ -korea-2026\n공식 홈페이지: https://hackjunction.app/hackathons/junc
+ tionx-korea-2026
+URL:https://teca-official.co.kr/hackathon/junctionx-korea-2026
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: JunctionX Korea 2026 (정션 해커톤)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
