@@ -657,11 +657,9 @@ function renderDeadlines() {
 
         return `
         <${Tag} ${hrefAttr} class="block flex-shrink-0 w-72 p-5 rounded-2xl border border-slate-200 dark:border-border-dark ${accentBg} dark:bg-slate-900/40 dark:hover:bg-slate-800/60 transition-all cursor-pointer no-underline hover:no-underline">
-            <div class="flex justify-between items-start mb-4">
-                <span class="text-2xl">${club.icon}</span>
-            </div>
             <h4 class="text-lg font-bold mb-1 text-slate-900 dark:text-slate-100">${(window.isBootcampPage || window.isHackathonPage) ? club.name : club.name.split(' ')[0]}</h4>
             <p class="text-sm font-bold text-slate-500">${club.recruitStart} ~ ${club.recruitEnd}</p>
+            ${window.isHackathonPage ? '' : `<div class="flex flex-wrap gap-1.5 mt-3">${club.fields.map(f => `<span class="px-2 py-0.5 rounded ${f.class} text-xs font-medium">${f.name}</span>`).join('')}</div>`}
         </${Tag}>`;
     }).join('');
 }
