@@ -32,6 +32,12 @@
   ],
   "routes": [
     {
+      "src": "^/hackathon(?:\\.html)?/?$",
+      "has": [{ "type": "host", "value": "page.teca-official.co.kr" }],
+      "status": 301,
+      "headers": { "Location": "https://teca-official.co.kr/hackathon" }
+    },
+    {
       "src": "/marketing",
       "dest": "/marketing.html"
     },
