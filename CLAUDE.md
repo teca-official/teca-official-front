@@ -9,6 +9,7 @@
 
 - 새로운 동아리/부트캠프/대회를 추가하거나 일정을 수정할 때는 `script.js`의 데이터만 수정할 것
 - HTML 파일이나 CSS 파일은 수정하지 말 것
+- 대회(`Hackathon`) 데이터를 수정한 뒤에는 `node scripts/build-hackathon-seo.js`를 실행해 `hackathon.html`의 정적 대회 목록과 구조화 데이터(JSON-LD)를 갱신할 것 (스크립트가 마커 사이만 바꾸므로 예외로 허용)
 
 ## 로직 수정 금지
 
