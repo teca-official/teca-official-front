@@ -1,0 +1,55 @@
+name: 지난 모집 일정 감지
+
+on:
+  schedule:
+    - cron: "0 0 * * 1" # 매주 월요일 09:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: stale-schedule-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 갱신 필요 일정 검사
+        id: check
+        run: node scripts/check-stale-schedules.js --out report.md
+
+      - name: 리포트 이슈 생성 또는 갱신
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COUNT: ${{ steps.check.outputs.count }}
+        run: |
+          LABEL="stale-schedule"
+          TITLE="[chore] 모집 일정 갱신 필요 항목 (${COUNT}건)"
+
+          gh label create "$LABEL" --color FBCA04 --description "자동 감지된 갱신 필요 모집 일정" 2>/dev/null || true
+
+          ISSUE=$(gh issue list --label "$LABEL" --state open --limit 1 --json number --jq '.[0].number // empty')
+
+          if [ "$COUNT" = "0" ]; then
+            if [ -n "$ISSUE" ]; then
+              gh issue edit "$ISSUE" --title "[chore] 모집 일정 갱신 필요 항목 (0건)" --body-file report.md
+              gh issue close "$ISSUE" --comment "✅ 갱신이 필요한 항목이 모두 처리되어 자동으로 닫습니다."
+            fi
+            exit 0
+          fi
+
+          if [ -n "$ISSUE" ]; then
+            gh issue edit "$ISSUE" --title "$TITLE" --body-file report.md
+            echo "이슈 #$ISSUE 갱신"
+          else
+            gh issue create --title "$TITLE" --body-file report.md --label "$LABEL"
+          fi
