@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-sk-skala-deadline@teca-official.co.kr
+DTSTAMP:20260513T000000Z
+DTSTART;VALUE=DATE:20260513
+DTEND;VALUE=DATE:20260514
+SUMMARY:[마감] SK SKALA 모집 마감
+DESCRIPTION:모집 기간: 2026년 4월 20일 (월) ~ 2026년 5월 13일 (
+ 수)\n상세 정보: https://teca-official.co.kr/bootcamp/sk-skala\n공식
+  홈페이지: http://2026skala.co.kr/
+URL:https://teca-official.co.kr/bootcamp/sk-skala
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: SK SKALA
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

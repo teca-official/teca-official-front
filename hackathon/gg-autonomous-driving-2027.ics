@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-gg-autonomous-driving-2027-deadline@teca-official.co.kr
+DTSTAMP:20261005T080000Z
+DTSTART:20261005T073000Z
+DTEND:20261005T080000Z
+SUMMARY:[마감] 2027 경기도 대학생 자율주행 경진대회 접수 
+ 마감
+DESCRIPTION:접수 기간: 2026년 9월 21일 (월) ~ 2026년 10월 5일 (
+ 월) 17:00\n상세 정보: https://teca-official.co.kr/hackathon/gg-autono
+ mous-driving-2027\n공식 홈페이지: https://ggzerocity.or.kr/?p=38&pag
+ e=1&viewMode=view&reqIdx=202609211320453864
+URL:https://teca-official.co.kr/hackathon/gg-autonomous-driving-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 2027 경기도 대학생 자율주행 경진대
+ 회
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

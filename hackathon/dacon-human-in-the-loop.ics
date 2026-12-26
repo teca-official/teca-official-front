@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-dacon-human-in-the-loop-deadline@teca-official.co.kr
+DTSTAMP:20270104T010000Z
+DTSTART:20270104T003000Z
+DTEND:20270104T010000Z
+SUMMARY:[마감] 데이콘 월간 해커톤: HUMAN IN THE LOOP 접수 마
+ 감
+DESCRIPTION:접수 기간: 2026년 12월 2일 (수) ~ 2027년 1월 4일 (
+ 월) 10:00\n상세 정보: https://teca-official.co.kr/hackathon/dacon-hum
+ an-in-the-loop\n공식 홈페이지: https://teaser.daker.ai/dacon-human-i
+ n-the-loop
+URL:https://teca-official.co.kr/hackathon/dacon-human-in-the-loop
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 데이콘 월간 해커톤: HUMAN IN THE LOOP
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

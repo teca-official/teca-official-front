@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-aiffel-ai-agent-deadline@teca-official.co.kr
+DTSTAMP:20270210T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:[마감] 아이펠 AI 에이전트 모집 마감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2027년 2월 10일 (수)\n상세
+  정보: https://teca-official.co.kr/bootcamp/aiffel-ai-agent\n공식 홈
+ 페이지: https://aiffel.io/ai-agent
+URL:https://teca-official.co.kr/bootcamp/aiffel-ai-agent
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 아이펠 AI 에이전트
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

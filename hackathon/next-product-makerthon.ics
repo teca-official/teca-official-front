@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-next-product-makerthon-deadline@teca-official.co.kr
+DTSTAMP:20270110T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:[마감] NEXT PRODUCT : 피지컬 AI 메이커톤 접수 마감
+DESCRIPTION:접수 기간: 2026년 12월 22일 (화) ~ 2027년 1월 10일 (
+ 일)\n상세 정보: https://teca-official.co.kr/hackathon/next-product-ma
+ kerthon\n공식 홈페이지: https://event-us.kr/m/141765/66839
+URL:https://teca-official.co.kr/hackathon/next-product-makerthon
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: NEXT PRODUCT : 피지컬 AI 메이커톤
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-ggj27-hackon-online-deadline@teca-official.co.kr
+DTSTAMP:20270129T100000Z
+DTSTART:20270129T093000Z
+DTEND:20270129T100000Z
+SUMMARY:[마감] GGJ27 HACK:ON Online (글로벌 게임잼 2027) 접수 마
+ 감
+DESCRIPTION:접수 기간: 2026년 12월 1일 (화) ~ 2027년 1월 29일 (
+ 금) 19:00\n상세 정보: https://teca-official.co.kr/hackathon/ggj27-hac
+ kon-online\n공식 홈페이지: https://hackon.kr/e/a197e855
+URL:https://teca-official.co.kr/hackathon/ggj27-hackon-online
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: GGJ27 HACK:ON Online (글로벌 게임잼 2027)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

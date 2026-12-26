@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-ai-eduthon-deadline@teca-official.co.kr
+DTSTAMP:20260430T000000Z
+DTSTART;VALUE=DATE:20260430
+DTEND;VALUE=DATE:20260501
+SUMMARY:[마감] 전국민 AI 경진대회 - AI 에듀톤 접수 마감
+DESCRIPTION:접수 기간: 2026년 3월 28일 (토) ~ 2026년 4월 30일 (
+ 목)\n상세 정보: https://teca-official.co.kr/hackathon/ai-eduthon\n공
+ 식 홈페이지: https://aichallenge4all.or.kr/competitions/ai-education
+URL:https://teca-official.co.kr/hackathon/ai-eduthon
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 전국민 AI 경진대회 - AI 에듀톤
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

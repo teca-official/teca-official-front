@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-snu-kdt-fintech-deadline@teca-official.co.kr
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:[마감] 서울대 빅데이터 핀테크 AI 고급 전문가 모
+ 집 마감
+DESCRIPTION:모집 기간: 2026년 11월 23일 (월) ~ 2026년 12월 16일 
+ (수)\n상세 정보: https://teca-official.co.kr/bootcamp/snu-kdt-fintech
+ \n공식 홈페이지: https://www.snukdt.com/abs/notice/notice.php?ptype=
+ view&idx=324&page=&code=notice
+URL:https://teca-official.co.kr/bootcamp/snu-kdt-fintech
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 서울대 빅데이터 핀테크 AI 고급 전
+ 문가
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

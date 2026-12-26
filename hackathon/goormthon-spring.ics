@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-goormthon-spring-deadline@teca-official.co.kr
+DTSTAMP:20250205T000000Z
+DTSTART;VALUE=DATE:20250205
+DTEND;VALUE=DATE:20250206
+SUMMARY:[마감] 9oormthon in JEJU (spring) 접수 마감
+DESCRIPTION:접수 기간: 2025년 1월 24일 (금) ~ 2025년 2월 5일 (
+ 수)\n상세 정보: https://teca-official.co.kr/hackathon/goormthon-sprin
+ g\n공식 홈페이지: https://9oormthon.goorm.io/
+URL:https://teca-official.co.kr/hackathon/goormthon-spring
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 9oormthon in JEJU (spring)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

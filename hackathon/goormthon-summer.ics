@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-goormthon-summer-deadline@teca-official.co.kr
+DTSTAMP:20250622T000000Z
+DTSTART;VALUE=DATE:20250622
+DTEND;VALUE=DATE:20250623
+SUMMARY:[마감] 9oormthon in JEJU (summer) 접수 마감
+DESCRIPTION:접수 기간: 2025년 6월 9일 (월) ~ 2025년 6월 22일 (
+ 일)\n상세 정보: https://teca-official.co.kr/hackathon/goormthon-summe
+ r\n공식 홈페이지: https://9oormthon.goorm.io/
+URL:https://teca-official.co.kr/hackathon/goormthon-summer
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 9oormthon in JEJU (summer)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

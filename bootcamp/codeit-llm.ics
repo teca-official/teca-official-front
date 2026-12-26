@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-codeit-llm-deadline@teca-official.co.kr
+DTSTAMP:20270121T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:[마감] 코드잇 스프린트 LLM 엔지니어 모집 마감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2027년 1월 21일 (목)\n상세
+  정보: https://teca-official.co.kr/bootcamp/codeit-llm\n공식 홈페이
+ 지: https://sprint.codeit.kr/admissions/826
+URL:https://teca-official.co.kr/bootcamp/codeit-llm
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 코드잇 스프린트 LLM 엔지니어
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

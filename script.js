@@ -727,9 +727,7 @@ function renderHackathonTable(clubs) {
     tbody.innerHTML = clubs.map(club => {
         const info = getDdayInfo(club, now);
         const closed = info.status === 'closed';
-        const name = club.link
-            ? `<a href="${club.link}" target="_blank" rel="noopener" class="font-semibold text-[15px] leading-snug hover:underline underline-offset-4 after:absolute after:inset-0">${club.name}</a>`
-            : `<span class="font-semibold text-[15px] leading-snug">${club.name}</span>`;
+        const name = `<a ${getItemLinkAttrs(club)} class="font-semibold text-[15px] leading-snug hover:underline underline-offset-4 after:absolute after:inset-0">${club.name}</a>`;
         return `
         <tr class="relative group hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors ${closed ? 'opacity-60' : ''}" data-club-name="${escapeAttr(club.name)}">
             <td class="px-3 py-3.5 align-top"><span class="font-semibold tabular-nums whitespace-nowrap ${getDdayClass(info)}">${info.label}</span></td>
@@ -752,8 +750,8 @@ function renderHackathonMobile(clubs) {
     const now = new Date();
     container.innerHTML = clubs.map(club => {
         const info = getDdayInfo(club, now);
-        const Tag = club.link ? 'a' : 'div';
-        const hrefAttr = club.link ? `href="${club.link}" target="_blank" rel="noopener"` : '';
+        const Tag = 'a';
+        const hrefAttr = getItemLinkAttrs(club);
         const prize = club.prizeAmount ? `<span class="font-semibold tabular-nums">${club.prizeAmount}</span>` : '';
         return `
         <${Tag} ${hrefAttr} class="flex gap-3 py-4 border-b border-slate-200 dark:border-slate-800 ${info.status === 'closed' ? 'opacity-60' : ''}" data-club-name="${escapeAttr(club.name)}">
@@ -785,7 +783,7 @@ function renderHackathonSidebar() {
     if (summary) summary.textContent = `접수 중 ${open.length} · 접수 예정 ${upcoming.length} · ${now.getMonth() + 1}월 ${now.getDate()}일 기준`;
 
     const linkItem = (club, right, rightClass) => {
-        const name = club.link ? `<a href="${club.link}" target="_blank" rel="noopener" class="hover:underline underline-offset-4" data-club-name="${escapeAttr(club.name)}">${club.name}</a>` : club.name;
+        const name = `<a ${getItemLinkAttrs(club)} class="hover:underline underline-offset-4" data-club-name="${escapeAttr(club.name)}">${club.name}</a>`;
         return `<li class="flex gap-3 justify-between"><span class="min-w-0">${name}</span><span class="shrink-0 tabular-nums font-semibold ${rightClass}">${right}</span></li>`;
     };
 
@@ -897,9 +895,7 @@ function renderBootcampTable(clubs) {
     tbody.innerHTML = clubs.map(club => {
         const info = getBootcampDdayInfo(club, now);
         const closed = info.status === 'closed';
-        const name = club.link
-            ? `<a href="${club.link}" target="_blank" rel="noopener" class="font-semibold text-[15px] leading-snug hover:underline underline-offset-4 after:absolute after:inset-0">${club.name}</a>`
-            : `<span class="font-semibold text-[15px] leading-snug">${club.name}</span>`;
+        const name = `<a ${getItemLinkAttrs(club)} class="font-semibold text-[15px] leading-snug hover:underline underline-offset-4 after:absolute after:inset-0">${club.name}</a>`;
         return `
         <tr class="relative group hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors ${closed ? 'opacity-60' : ''}" data-club-name="${escapeAttr(club.name)}">
             <td class="px-3 py-3.5 align-top"><span class="font-semibold tabular-nums whitespace-nowrap ${getBootcampDdayClass(info)}">${info.label}</span></td>
@@ -921,8 +917,8 @@ function renderBootcampMobile(clubs) {
     const now = new Date();
     container.innerHTML = clubs.map(club => {
         const info = getBootcampDdayInfo(club, now);
-        const Tag = club.link ? 'a' : 'div';
-        const hrefAttr = club.link ? `href="${club.link}" target="_blank" rel="noopener"` : '';
+        const Tag = 'a';
+        const hrefAttr = getItemLinkAttrs(club);
         const endText = getBootcampEndText(club, now);
         const hasEndDate = !!parseDate(club.recruitEnd || '');
         return `
@@ -951,7 +947,7 @@ function renderBootcampSidebar() {
     if (summary) summary.textContent = `모집 중 ${open.length} · 모집 예정 ${upcoming.length} · ${now.getMonth() + 1}월 ${now.getDate()}일 기준`;
 
     const linkItem = (club, right, rightClass) => {
-        const name = club.link ? `<a href="${club.link}" target="_blank" rel="noopener" class="hover:underline underline-offset-4" data-club-name="${escapeAttr(club.name)}">${club.name}</a>` : club.name;
+        const name = `<a ${getItemLinkAttrs(club)} class="hover:underline underline-offset-4" data-club-name="${escapeAttr(club.name)}">${club.name}</a>`;
         return `<li class="flex gap-3 justify-between"><span class="min-w-0">${name}</span><span class="shrink-0 tabular-nums font-semibold ${rightClass}">${right}</span></li>`;
     };
 
@@ -1410,6 +1406,459 @@ function decoratePastWinners(container, view) {
     bindPastWinnerClicks(container, view);
 }
 
+// ── 해커톤·대회 / 부트캠프 상세 패널 ──
+// 목록에서 항목을 누르면 오른쪽에서 상세 패널이 열리고 주소가 /hackathon/키 또는 /bootcamp/키 로 바뀝니다.
+// 그 주소로 바로 들어오면(검색 등) 목록 위에 패널이 열린 채로 보입니다.
+// 항목별 페이지(hackathon/*.html, bootcamp/*.html)는 scripts/build-detail-pages.js 가 script.js 데이터로 만듭니다.
+// 키 → 주소: SWIFT_CHALLENGE → /hackathon/swift-challenge (데이터의 키를 바꾸면 주소도 바뀌니 키는 되도록 그대로 두세요)
+// 사진(선택): 항목에 images: ["공식 이미지 주소", ...] 를 넣으면 패널에 차례로 보입니다. banner.image 가 있으면 함께 씁니다.
+//   공식 페이지에 있는 공식 이미지 주소만 넣습니다 (링커리어 같은 모음 사이트 이미지 금지).
+// 통계: 패널을 열면 detail_open, '홈페이지로 가기'를 누르면 link_click(section: 'detail_panel'), 캘린더 추가는 calendar_add(calendar: ics|google)
+const DETAIL_PAGES = {
+    hackathon: { base: '/hackathon', label: '해커톤·대회', listTitle: '2027 해커톤·대회 일정 모음 | TECA', unit: '대회' },
+    bootcamp: { base: '/bootcamp', label: '부트캠프', listTitle: '2026 부트캠프 추천 순위 비교 | TECA', unit: '부트캠프' },
+};
+
+function getDetailSource(page) {
+    return page === 'hackathon' ? Hackathon : Bootcamp;
+}
+
+function getItemSlug(key) {
+    return String(key).toLowerCase().replace(/_/g, '-');
+}
+
+function getItemPath(page, key) {
+    return `${DETAIL_PAGES[page].base}/${getItemSlug(key)}`;
+}
+
+let detailKeyByItem = null;
+// 데이터 객체 → { page, key }
+function getItemRef(club) {
+    if (!detailKeyByItem) {
+        detailKeyByItem = new Map();
+        Object.keys(DETAIL_PAGES).forEach(page => {
+            Object.entries(getDetailSource(page)).forEach(([key, item]) => detailKeyByItem.set(item, { page, key }));
+        });
+    }
+    return detailKeyByItem.get(club) || null;
+}
+
+function findItemKeyBySlug(page, slug) {
+    return Object.keys(getDetailSource(page)).find(key => getItemSlug(key) === slug) || null;
+}
+
+// 목록·사이드바 링크: 상세 주소로 (패널이 가로채서 열고, 새 탭으로 열면 상세 페이지)
+function getItemLinkAttrs(club) {
+    const ref = getItemRef(club);
+    if (ref) return `href="${getItemPath(ref.page, ref.key)}" data-item-key="${escapeAttr(ref.key)}" data-item-page="${ref.page}"`;
+    return club.link ? `href="${club.link}" target="_blank" rel="noopener"` : '';
+}
+
+// 마감일 캘린더 파일(.ics, 애플·아웃룩 캘린더) 주소. 마감일이 날짜로 있는 항목만 scripts/build-detail-pages.js 가 만듭니다.
+function getItemIcsPath(page, key) {
+    return `${getItemPath(page, key)}.ics`;
+}
+
+// 마감 일정의 날짜 값. 마감 시각이 있으면(23:59 제외) 한국 시간 그 시각에 30분짜리 일정, 없으면 마감일 하루 종일 일정
+// { allDay, start, end } — allDay 면 "YYYYMMDD", 아니면 UTC "YYYYMMDDTHHMMSSZ"
+function getItemDeadlineRange(club) {
+    const d = parseDate(club.recruitEnd || '');
+    if (!d) return null;
+    const pad = n => String(n).padStart(2, '0');
+    const t = (club.recruitEnd.match(/(\d{1,2}):(\d{2})\s*$/) || []);
+    if (t[0] && !(t[1] === '23' && t[2] === '59')) {
+        const utc = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), parseInt(t[1], 10) - 9, parseInt(t[2], 10));
+        const f = ms => { const x = new Date(ms); return `${x.getUTCFullYear()}${pad(x.getUTCMonth() + 1)}${pad(x.getUTCDate())}T${pad(x.getUTCHours())}${pad(x.getUTCMinutes())}00Z`; };
+        return { allDay: false, start: f(utc - 30 * 60000), end: f(utc) };
+    }
+    const next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+    const ymd = x => `${x.getFullYear()}${pad(x.getMonth() + 1)}${pad(x.getDate())}`;
+    return { allDay: true, start: ymd(d), end: ymd(next) };
+}
+
+// 구글 캘린더 '일정 추가' 주소
+function getGoogleCalendarUrl(page, key) {
+    const club = getDetailSource(page)[key];
+    const range = getItemDeadlineRange(club);
+    if (!range) return '';
+    const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: getItemCalendarTitle(page, club),
+        dates: `${range.start}/${range.end}`,
+        details: getItemCalendarDetails(page, key),
+    });
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+function getItemCalendarTitle(page, club) {
+    return `[마감] ${club.name} ${page === 'hackathon' ? '접수' : '모집'} 마감`;
+}
+
+function getItemCalendarDetails(page, key) {
+    const club = getDetailSource(page)[key];
+    return [
+        `${page === 'hackathon' ? '접수' : '모집'} 기간: ${getRecruitPeriodText(club)}`,
+        `상세 정보: https://teca-official.co.kr${getItemPath(page, key)}`,
+        club.link ? `공식 홈페이지: ${club.link}` : '',
+    ].filter(Boolean).join('\n');
+}
+
+// "1월 17일 2027 18:00" → "2027년 1월 17일 (일) 18:00". 날짜가 아니면 원문 그대로
+function formatFullDate(str) {
+    const d = parseDate(str || '');
+    if (!d) return str || '';
+    const t = (str.match(/(\d{1,2}:\d{2})\s*$/) || [])[1];
+    const time = t && t !== '23:59' ? ` ${t}` : '';
+    return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${WEEKDAYS_KO[d.getDay()]})${time}`;
+}
+
+function getRecruitPeriodText(club) {
+    const s = club.recruitStart, e = club.recruitEnd;
+    const hasS = !!parseDate(s || ''), hasE = !!parseDate(e || '');
+    if (!hasS && !hasE) return s === e ? (s || '') : [s, e].filter(Boolean).join(' · ');
+    return `${formatFullDate(s)} ~ ${formatFullDate(e)}`;
+}
+
+function getItemImages(club) {
+    const list = [...(club.images || [])];
+    if (club.banner && club.banner.image) list.push(club.banner.image);
+    return [...new Set(list.filter(Boolean))];
+}
+
+function getItemStatusInfo(page, club, now) {
+    return page === 'hackathon' ? getDdayInfo(club, now) : getBootcampDdayInfo(club, now);
+}
+
+const DETAIL_STATUS_TEXT = {
+    hackathon: { open: '접수 중', upcoming: '접수 예정', closed: '접수 마감', tbd: '일정 미정' },
+    bootcamp: { open: '모집 중', upcoming: '모집 예정', closed: '모집 마감', tbd: '일정 미정' },
+};
+
+// 같은 분야의 접수 중·예정 항목 (최대 4개)
+function getRelatedItems(page, key, now) {
+    const source = getDetailSource(page);
+    const club = source[key];
+    const names = new Set((club.fields || []).map(f => f.name));
+    return Object.entries(source)
+        .filter(([k, c]) => k !== key && (c.fields || []).some(f => names.has(f.name)))
+        .map(([k, c]) => ({ key: k, club: c, info: getItemStatusInfo(page, c, now) }))
+        .filter(x => x.info.status === 'open' || x.info.status === 'upcoming')
+        .sort((a, b) => {
+            const ra = a.info.status === 'open' ? 0 : 1, rb = b.info.status === 'open' ? 0 : 1;
+            return (ra - rb) || ((a.info.days ?? 999) - (b.info.days ?? 999));
+        })
+        .slice(0, 4);
+}
+
+// 패널 안쪽 HTML. now 가 없으면(빌드할 때) 날짜에 따라 바뀌는 D-day·상태는 빼고 그립니다.
+function renderItemDetailInner(page, key, now = null) {
+    const conf = DETAIL_PAGES[page];
+    const club = getDetailSource(page)[key];
+    if (!club) return { body: '', footer: '' };
+    const info = now ? getItemStatusInfo(page, club, now) : null;
+    const statusText = info ? DETAIL_STATUS_TEXT[page][info.status] : '';
+    const dday = info && info.label !== statusText && info.status !== 'tbd' && info.status !== 'closed' ? info.label : '';
+    const statusClass = info ? (page === 'hackathon' ? getDdayClass(info) : getBootcampDdayClass(info)) : '';
+
+    const row = (label, value) => value ? `
+        <div class="grid grid-cols-[88px_1fr] gap-3 py-3 border-b border-slate-100 dark:border-border-dark">
+            <dt class="text-[13px] text-slate-500 dark:text-slate-400">${label}</dt>
+            <dd class="text-sm text-slate-900 dark:text-slate-100 min-w-0">${value}</dd>
+        </div>` : '';
+
+    const eligibility = (club.eligibility || []).map(e => getEligibilityBadge(e)).filter(Boolean).join('');
+    const months = (club.activity || []).filter(m => /^\d+월$/.test(m));
+    const activity = months.length ? (months.length === 1 ? months[0] : `${months[0]} ~ ${months[months.length - 1]}`) : '';
+    const fields = (club.fields || []).length ? `<div class="flex flex-wrap gap-1">${getFieldTags(club)}</div>` : '';
+
+    let rows = row(page === 'hackathon' ? '접수 기간' : '모집 기간', escapeHtml(getRecruitPeriodText(club)));
+    if (page === 'hackathon') {
+        rows += row('진행 방식', club.mode ? escapeHtml(club.mode) : '');
+        const prizeBadges = (club.prize || []).map(p => getPrizeBadge(p)).join('');
+        rows += row('상금·혜택', (club.prizeAmount || prizeBadges) ? `${club.prizeAmount ? `<span class="font-semibold tabular-nums">${escapeHtml(club.prizeAmount)}</span>` : ''}<div class="flex flex-wrap gap-1 ${club.prizeAmount ? 'mt-1' : ''}">${prizeBadges}</div>` : '');
+        rows += row('대회 기간', activity);
+    } else {
+        rows += row('비용', (club.cost || []).length ? `<div class="flex flex-wrap gap-1">${club.cost.map(c => getCostBadge(c)).join('')}</div>` : '');
+        rows += row('교육 기간', activity);
+    }
+    rows += row('대상', eligibility ? `<div class="flex flex-wrap gap-1">${eligibility}</div>` : '');
+    rows += row('분야', fields);
+
+    // 마감일 캘린더에 추가 (마감일이 날짜로 있고 아직 마감 전인 항목)
+    const hasEndDate = !!parseDate(club.recruitEnd || '');
+    const calendarHtml = hasEndDate && (!info || info.status !== 'closed') ? `
+        <div class="mt-4 flex items-center gap-2">
+            <a href="${getItemIcsPath(page, key)}" download="${getItemSlug(key)}.ics" data-calendar-add="ics" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_add_on</span>
+                마감일 캘린더에 추가
+            </a>
+            <a href="${escapeAttr(getGoogleCalendarUrl(page, key))}" target="_blank" rel="noopener nofollow" data-calendar-add="google" class="px-3 py-2 text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline-offset-4 hover:underline">구글 캘린더</a>
+        </div>` : '';
+
+    const images = getItemImages(club);
+    const imagesHtml = images.length ? `
+        <section class="mt-6">
+            <h3 class="text-[13px] font-semibold text-slate-500 dark:text-slate-400 mb-2">공식 이미지</h3>
+            <div class="space-y-2">${images.map((src, i) => `<img src="${escapeAttr(src)}" alt="${escapeAttr(club.name)} 공식 이미지${images.length > 1 ? ` ${i + 1}` : ''}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="w-full h-auto rounded border border-slate-200 dark:border-border-dark bg-slate-50 dark:bg-slate-900">`).join('')}</div>
+        </section>` : '';
+
+    let winnersHtml = '';
+    if (page === 'hackathon') {
+        const winners = getPastWinnersByName(club.name);
+        if (winners.length) {
+            winnersHtml = `
+        <section class="mt-6" data-past-winners="${escapeAttr(club.name)}">
+            <h3 class="text-[13px] font-semibold text-slate-500 dark:text-slate-400 mb-1">지난 수상작 <span class="tabular-nums">${winners.length}</span></h3>
+            <ul class="text-[13px]">${winners.map(item => `
+                <li><a href="${escapeAttr(item.url)}" target="_blank" rel="noopener nofollow" class="group/pw flex items-start gap-1.5 py-1" data-past-winner="${escapeAttr(item.type)}">
+                    <span class="shrink-0 min-w-10 whitespace-nowrap tabular-nums text-slate-400 dark:text-slate-500">${escapeHtml(item.edition)}</span>
+                    <span class="shrink-0 px-1.5 rounded text-[11px] leading-5 font-medium ${PAST_WINNER_TYPE_CLASS[item.type] || PAST_WINNER_TYPE_CLASS[PastWinnerType.BLOG]}">${escapeHtml(item.type)}</span>
+                    <span class="min-w-0 text-slate-700 dark:text-slate-300 group-hover/pw:underline underline-offset-4">${escapeHtml(item.title)}</span>
+                </a></li>`).join('')}
+            </ul>
+        </section>`;
+        }
+    }
+
+    let relatedHtml = '';
+    if (now) {
+        const related = getRelatedItems(page, key, now);
+        if (related.length) {
+            relatedHtml = `
+        <section class="mt-6">
+            <h3 class="text-[13px] font-semibold text-slate-500 dark:text-slate-400 mb-1">비슷한 ${conf.unit}</h3>
+            <ul class="text-sm divide-y divide-slate-100 dark:divide-border-dark">${related.map(x => `
+                <li><a ${getItemLinkAttrs(x.club)} data-detail-source="related" class="flex gap-3 justify-between py-2 hover:underline underline-offset-4"><span class="min-w-0">${escapeHtml(x.club.name)}</span><span class="shrink-0 tabular-nums font-semibold ${page === 'hackathon' ? getDdayClass(x.info) : getBootcampDdayClass(x.info)}">${x.info.label}</span></a></li>`).join('')}
+            </ul>
+        </section>`;
+        }
+    }
+
+    const statusLine = info ? `<p class="flex items-center gap-2 text-[13px] font-semibold ${statusClass}"><span>${statusText}</span>${dday ? `<span class="tabular-nums">${dday}</span>` : ''}</p>` : '';
+
+    const body = `
+        <div class="px-5 sm:px-6 py-5">
+            <div id="item-panel-status" class="min-h-[20px]">${statusLine}</div>
+            <h1 id="item-panel-title" class="mt-1 text-xl font-bold leading-snug text-slate-900 dark:text-slate-100">${escapeHtml(club.name)}</h1>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">${escapeHtml(club.description || '')}</p>
+            <dl class="mt-4 border-t border-slate-200 dark:border-border-dark">${rows}</dl>
+            ${calendarHtml}
+            ${imagesHtml}
+            ${winnersHtml}
+            ${relatedHtml}
+            <p class="mt-6 text-xs leading-relaxed text-slate-400 dark:text-slate-500">일정과 조건은 바뀔 수 있어요. 지원 전에 공식 홈페이지 공지를 꼭 확인하세요.</p>
+        </div>`;
+
+    const footer = club.link ? `
+        <a href="${escapeAttr(club.link)}" target="_blank" rel="noopener" data-detail-official class="flex items-center justify-center gap-1.5 w-full py-3 rounded bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[15px] font-semibold hover:bg-slate-700 dark:hover:bg-slate-200 transition-colors">
+            홈페이지로 가기
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+        </a>` : '';
+
+    return { body, footer };
+}
+
+// 패널 틀. open 이면 열린 상태로 그립니다(상세 페이지를 미리 만들 때).
+function renderItemPanelShell(page, inner = { body: '', footer: '' }, open = false) {
+    const conf = DETAIL_PAGES[page];
+    return `
+<div id="item-overlay" class="fixed inset-0 bg-black/40 z-40 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}"></div>
+<aside id="item-panel" role="dialog" aria-modal="true" aria-labelledby="item-panel-title" data-page="${page}" class="fixed top-0 right-0 h-full w-full sm:w-[480px] flex flex-col bg-white dark:bg-card-dark border-l border-slate-200 dark:border-border-dark z-50 transition-transform duration-300 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}">
+    <div class="shrink-0 flex items-center justify-between gap-3 px-5 sm:px-6 h-14 border-b border-slate-200 dark:border-border-dark">
+        <a href="${conf.base}" id="item-panel-back" class="text-[13px] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">${conf.label} 목록</a>
+        <button type="button" id="item-panel-close" aria-label="닫기" class="p-1.5 -mr-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-slate-500" aria-hidden="true">close</span>
+        </button>
+    </div>
+    <div id="item-panel-body" class="flex-1 overflow-y-auto overscroll-contain">${inner.body}</div>
+    <div id="item-panel-footer" class="shrink-0 px-5 sm:px-6 py-3 border-t border-slate-200 dark:border-border-dark ${inner.footer ? '' : 'hidden'}">${inner.footer}</div>
+</aside>`;
+}
+
+function setupItemDetailPanel(page) {
+    const conf = DETAIL_PAGES[page];
+    if (!document.getElementById('item-panel')) {
+        document.body.insertAdjacentHTML('beforeend', renderItemPanelShell(page));
+    }
+    const panel = document.getElementById('item-panel');
+    const overlay = document.getElementById('item-overlay');
+    const body = document.getElementById('item-panel-body');
+    const footer = document.getElementById('item-panel-footer');
+    const listTitle = conf.listTitle;
+    let currentKey = null;
+    let pushedFromList = false; // 목록에서 열어 history 를 한 칸 쌓았는지
+    let lastFocus = null;
+
+    // 미리보기(샌드박스) 등에서 주소 바꾸기가 막혀도 패널은 열리도록
+    const setUrl = (method, state, url) => {
+        try { history[method](state, '', url); } catch (e) { /* 주소만 못 바꿈 */ }
+    };
+
+    const lockScroll = () => {
+        if (document.body.dataset.itemPanelLock) return;
+        const scrollY = window.scrollY;
+        document.body.dataset.itemPanelLock = String(scrollY);
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${scrollY}px`;
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+    };
+    const unlockScroll = () => {
+        if (document.body.dataset.itemPanelLock === undefined) return;
+        const scrollY = parseInt(document.body.dataset.itemPanelLock || '0', 10);
+        delete document.body.dataset.itemPanelLock;
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        window.scrollTo(0, scrollY);
+    };
+
+    function show(key, source) {
+        const club = getDetailSource(page)[key];
+        if (!club) return false;
+        const inner = renderItemDetailInner(page, key, new Date());
+        body.innerHTML = inner.body;
+        footer.innerHTML = inner.footer;
+        footer.classList.toggle('hidden', !inner.footer);
+        body.scrollTop = 0;
+        if (!currentKey) lastFocus = document.activeElement;
+        currentKey = key;
+        panel.classList.remove('translate-x-full');
+        panel.classList.add('translate-x-0');
+        overlay.classList.remove('opacity-0', 'pointer-events-none');
+        overlay.classList.add('opacity-100');
+        lockScroll();
+        document.title = getItemPageTitle(page, club);
+        const closeBtn = document.getElementById('item-panel-close');
+        if (closeBtn) closeBtn.focus({ preventScroll: true });
+        trackEvent('detail_open', { club_name: club.name, item_key: key, source, page: getPageName() });
+        return true;
+    }
+
+    function hide() {
+        if (!currentKey) return;
+        currentKey = null;
+        panel.classList.remove('translate-x-0');
+        panel.classList.add('translate-x-full');
+        overlay.classList.remove('opacity-100');
+        overlay.classList.add('opacity-0', 'pointer-events-none');
+        unlockScroll();
+        document.title = listTitle;
+        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+    }
+
+    function open(key, source) {
+        const path = getItemPath(page, key);
+        if (currentKey) {
+            // 패널 안에서 다른 항목으로: 기록을 늘리지 않고 주소만 바꿈
+            setUrl('replaceState', { tecaDetail: key }, path);
+        } else {
+            setUrl('pushState', { tecaDetail: key }, path);
+            pushedFromList = true;
+        }
+        show(key, source);
+    }
+
+    function close() {
+        if (!currentKey) return;
+        if (pushedFromList && history.state && history.state.tecaDetail) {
+            pushedFromList = false;
+            history.back(); // popstate 에서 닫힘
+            return;
+        }
+        pushedFromList = false;
+        setUrl('replaceState', null, conf.base);
+        hide();
+    }
+
+    // 목록·사이드바·비슷한 항목 링크 가로채기 (새 탭·가운데 클릭은 그대로 상세 페이지로)
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[data-item-key]');
+        if (!link || link.dataset.itemPage !== page) return;
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        let source = link.dataset.detailSource;
+        if (!source) {
+            if (link.closest('#club-list')) source = 'table';
+            else if (link.closest('#club-list-mobile')) source = 'card';
+            else if (link.closest(`#${page}-sidebar`)) source = 'sidebar';
+            else source = 'link';
+        }
+        open(link.dataset.itemKey, source);
+    });
+
+    overlay.addEventListener('click', close);
+    panel.addEventListener('click', (e) => {
+        if (e.target.closest('#item-panel-close')) { e.preventDefault(); close(); return; }
+        if (e.target.closest('#item-panel-back') && e.button === 0 && !e.metaKey && !e.ctrlKey) { e.preventDefault(); close(); return; }
+        const official = e.target.closest('a[data-detail-official]');
+        if (official && currentKey) {
+            const club = getDetailSource(page)[currentKey];
+            trackEvent('link_click', { club_name: club.name, link_url: official.href, section: 'detail_panel', item_key: currentKey, page: getPageName() });
+        }
+        const cal = e.target.closest('a[data-calendar-add]');
+        if (cal && currentKey) {
+            trackEvent('calendar_add', { club_name: getDetailSource(page)[currentKey].name, item_key: currentKey, calendar: cal.dataset.calendarAdd, page: getPageName() });
+        }
+        const winner = e.target.closest('a[data-past-winner]');
+        if (winner && currentKey) {
+            trackEvent('past_winner_click', { club_name: getDetailSource(page)[currentKey].name, link_type: winner.dataset.pastWinner, link_url: winner.href, view: 'panel', page: getPageName() });
+        }
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && currentKey) close();
+    });
+
+    // 뒤로·앞으로 가기
+    window.addEventListener('popstate', () => {
+        const key = getKeyFromLocation();
+        if (key) {
+            if (key !== currentKey) show(key, 'history');
+        } else {
+            pushedFromList = false;
+            hide();
+        }
+    });
+
+    function getKeyFromLocation() {
+        const m = location.pathname.replace(/\/+$/, '').match(new RegExp(`^${conf.base}/([a-z0-9-]+)$`));
+        return m ? findItemKeyBySlug(page, m[1]) : null;
+    }
+
+    // 상세 주소로 바로 들어온 경우: 목록 위에 패널을 열어 둠
+    const initial = (window.__TECA_DETAIL__ && window.__TECA_DETAIL__.page === page && window.__TECA_DETAIL__.key) || getKeyFromLocation();
+    if (initial && getDetailSource(page)[initial]) {
+        setUrl('replaceState', { tecaDetail: initial, direct: true }, getItemPath(page, initial));
+        show(initial, 'direct');
+    } else if (panel.classList.contains('translate-x-0')) {
+        hide();
+    }
+}
+
+// 상세 페이지 <title>: 이름 + 마감일
+function getItemPageTitle(page, club) {
+    const end = parseDate(club.recruitEnd || '');
+    const conf = DETAIL_PAGES[page];
+    const deadline = end ? ` ${end.getFullYear()}년 ${end.getMonth() + 1}월 ${end.getDate()}일 마감` : (page === 'hackathon' ? ' 접수 일정' : ' 모집 일정');
+    return `${club.name}${deadline} | ${conf.label} 일정 TECA`;
+}
+
+// 상세 페이지 meta description
+function getItemPageDescription(page, club) {
+    const s = parseDate(club.recruitStart || ''), e = parseDate(club.recruitEnd || '');
+    const ymd = (d, withYear) => `${withYear ? `${d.getFullYear()}년 ` : ''}${d.getMonth() + 1}월 ${d.getDate()}일`;
+    const period = s && e ? `${ymd(s, true)}~${ymd(e, e.getFullYear() !== s.getFullYear())}`
+        : e ? `~${ymd(e, true)}` : getRecruitPeriodText(club);
+    const head = `${club.name} ${page === 'hackathon' ? '접수' : '모집'} ${period}.`;
+    const extra = page === 'hackathon'
+        ? [club.prizeAmount ? `총상금 ${club.prizeAmount}` : '', club.mode || ''].filter(Boolean).join(' · ')
+        : (club.cost || []).join('·');
+    let text = `${head} ${club.description || ''}${extra ? ` (${extra})` : ''}`.replace(/\s+/g, ' ').trim();
+    if (text.length > 160) text = text.slice(0, 157).replace(/\s+\S*$/, '') + '…';
+    return text;
+}
+
 function getYearBadge(dateStr) {
     const match = dateStr.match(/(\d{4})$/);
     if (!match) return '';
@@ -1802,11 +2251,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.isHackathonPage) renderHackathonSidebar();
         else renderBootcampSidebar();
         renderSidebarBanners(window.isHackathonPage ? 'hackathon' : 'bootcamp');
+        setupItemDetailPanel(window.isHackathonPage ? 'hackathon' : 'bootcamp');
         const sidebar = document.getElementById(window.isHackathonPage ? 'hackathon-sidebar' : 'bootcamp-sidebar');
         if (sidebar) {
             sidebar.addEventListener('click', (e) => {
                 const link = e.target.closest('a[data-club-name]');
-                if (link) {
+                if (link && !link.dataset.itemKey) {
                     trackEvent('link_click', { club_name: link.dataset.clubName, link_url: link.href, section: 'sidebar', page: getPageName() });
                 }
             });
@@ -1826,7 +2276,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (clubList) {
         clubList.addEventListener('click', (e) => {
             const link = e.target.closest('a');
-            if (link) {
+            if (link && !link.dataset.itemKey) {
                 const row = link.closest('tr');
                 const clubName = row ? (row.dataset.clubName || row.querySelector('.font-bold')?.textContent) : link.textContent;
                 trackEvent('link_click', {
@@ -1845,7 +2295,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (clubListMobile) {
         clubListMobile.addEventListener('click', (e) => {
             const card = e.target.closest('a');
-            if (card) {
+            if (card && !card.dataset.itemKey) {
                 const clubName = card.dataset.clubName || card.querySelector('.font-bold')?.textContent || '';
                 trackEvent('link_click', {
                     club_name: clubName.trim(),

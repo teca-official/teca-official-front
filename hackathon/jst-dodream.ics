@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-jst-dodream-deadline@teca-official.co.kr
+DTSTAMP:20260711T000000Z
+DTSTART;VALUE=DATE:20260711
+DTEND;VALUE=DATE:20260712
+SUMMARY:[마감] 2026 JST공유대학 두드림 챌린지 접수 마감
+DESCRIPTION:접수 기간: 2026년 7월 1일 (수) ~ 2026년 7월 11일 (
+ 토)\n상세 정보: https://teca-official.co.kr/hackathon/jst-dodream\n
+ 공식 홈페이지: https://ainnov.co.kr/jst
+URL:https://teca-official.co.kr/hackathon/jst-dodream
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 2026 JST공유대학 두드림 챌린지
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

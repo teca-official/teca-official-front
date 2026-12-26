@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-open-agentic-web-deadline@teca-official.co.kr
+DTSTAMP:20270111T160000Z
+DTSTART:20270111T153000Z
+DTEND:20270111T160000Z
+SUMMARY:[마감] Open Agentic Web Challenge 접수 마감
+DESCRIPTION:접수 기간: 2026년 11월 11일 (수) ~ 2027년 1월 12일 (
+ 화) 01:00\n상세 정보: https://teca-official.co.kr/hackathon/open-agen
+ tic-web\n공식 홈페이지: https://cognizant-agenticweb.devpost.com/
+URL:https://teca-official.co.kr/hackathon/open-agentic-web
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: Open Agentic Web Challenge
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

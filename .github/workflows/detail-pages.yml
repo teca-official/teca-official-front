@@ -1,0 +1,59 @@
+name: 상세 페이지 자동 생성
+
+# 대회·부트캠프 데이터(script.js)가 바뀌면 항목별 상세 페이지(hackathon/*.html, bootcamp/*.html)와 sitemap.xml 을 다시 만듭니다.
+# - PR: 최신인지 검사만 (다르면 실패 → node scripts/build-detail-pages.js 실행 후 커밋)
+# - main: 다르면 자동으로 만들어서 커밋
+
+on:
+  pull_request:
+    paths:
+      - "script.js"
+      - "hackathon.html"
+      - "bootcamp.html"
+      - "sitemap.xml"
+      - "hackathon/**"
+      - "bootcamp/**"
+      - "scripts/build-detail-pages.js"
+      - ".github/workflows/detail-pages.yml"
+  push:
+    branches: [main]
+    paths:
+      - "script.js"
+      - "hackathon.html"
+      - "bootcamp.html"
+      - "sitemap.xml"
+      - "hackathon/**"
+      - "bootcamp/**"
+      - "scripts/build-detail-pages.js"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 상세 페이지가 최신인지 검사 (PR)
+        if: github.event_name == 'pull_request'
+        run: node scripts/build-detail-pages.js --check
+
+      - name: 상세 페이지 만들고 커밋 (main)
+        if: github.event_name != 'pull_request'
+        run: |
+          node scripts/build-detail-pages.js
+          if [ -n "$(git status --porcelain -- hackathon bootcamp sitemap.xml)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A hackathon bootcamp sitemap.xml
+            git commit -m "[chore] 상세 페이지 자동 갱신"
+            git push
+          else
+            echo "바뀐 상세 페이지 없음"
+          fi

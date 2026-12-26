@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-ssafy-2-deadline@teca-official.co.kr
+DTSTAMP:20261109T000000Z
+DTSTART;VALUE=DATE:20261109
+DTEND;VALUE=DATE:20261110
+SUMMARY:[마감] SSAFY (하반기) 모집 마감
+DESCRIPTION:모집 기간: 2026년 10월 26일 (월) ~ 2026년 11월 9일 (
+ 월)\n상세 정보: https://teca-official.co.kr/bootcamp/ssafy-2\n공식 
+ 홈페이지: https://www.ssafy.com/
+URL:https://teca-official.co.kr/bootcamp/ssafy-2
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: SSAFY (하반기)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

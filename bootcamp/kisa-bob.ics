@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-kisa-bob-deadline@teca-official.co.kr
+DTSTAMP:20260528T000000Z
+DTSTART;VALUE=DATE:20260528
+DTEND;VALUE=DATE:20260529
+SUMMARY:[마감] BoB 차세대 보안리더 양성 모집 마감
+DESCRIPTION:모집 기간: 2026년 4월 30일 (목) ~ 2026년 5월 28일 (
+ 목)\n상세 정보: https://teca-official.co.kr/bootcamp/kisa-bob\n공식
+  홈페이지: https://bobedu.kr
+URL:https://teca-official.co.kr/bootcamp/kisa-bob
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: BoB 차세대 보안리더 양성
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

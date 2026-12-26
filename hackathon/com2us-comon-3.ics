@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-com2us-comon-3-deadline@teca-official.co.kr
+DTSTAMP:20270225T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:[마감] 제3회 컴투스 글로벌 게임개발 공모전 '컴:
+ 온' 접수 마감
+DESCRIPTION:접수 기간: 2026년 12월 23일 (수) ~ 2027년 2월 25일 (
+ 목)\n상세 정보: https://teca-official.co.kr/hackathon/com2us-comon-3\
+ n공식 홈페이지: https://contest.com2us.com/
+URL:https://teca-official.co.kr/hackathon/com2us-comon-3
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 제3회 컴투스 글로벌 게임개발 공모
+ 전 '컴:온'
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-bdai-superbai-vision-2027-deadline@teca-official.co.kr
+DTSTAMP:20261224T090000Z
+DTSTART:20261224T083000Z
+DTEND:20261224T090000Z
+SUMMARY:[마감] 제2회 Superb AI × BDAI Vision AI Hackathon 접수 마
+ 감
+DESCRIPTION:접수 기간: 2026년 11월 16일 (월) ~ 2026년 12월 24일 
+ (목) 18:00\n상세 정보: https://teca-official.co.kr/hackathon/bdai-sup
+ erbai-vision-2027\n공식 홈페이지: https://bdai.co.kr/lectures/contes
+ t/18/
+URL:https://teca-official.co.kr/hackathon/bdai-superbai-vision-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 제2회 Superb AI × BDAI Vision AI Hackathon
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

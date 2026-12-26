@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-agent-hackathon-deadline@teca-official.co.kr
+DTSTAMP:20260326T000000Z
+DTSTART;VALUE=DATE:20260326
+DTEND;VALUE=DATE:20260327
+SUMMARY:[마감] 비즈니스 리더를 위한 Agent Hackathon 접수 마
+ 감
+DESCRIPTION:접수 기간: 2026년 3월 19일 (목) ~ 2026년 3월 26일 (
+ 목)\n상세 정보: https://teca-official.co.kr/hackathon/agent-hackathon
+ \n공식 홈페이지: https://events.teams.microsoft.com/event/b1532464-6
+ 8b5-4997-825d-bc3430d621a3@97f42f55-f1db-4804-b1eb-08db083efd4f
+URL:https://teca-official.co.kr/hackathon/agent-hackathon
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 비즈니스 리더를 위한 Agent Hackathon
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

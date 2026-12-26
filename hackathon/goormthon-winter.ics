@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-goormthon-winter-deadline@teca-official.co.kr
+DTSTAMP:20251117T000000Z
+DTSTART;VALUE=DATE:20251117
+DTEND;VALUE=DATE:20251118
+SUMMARY:[마감] 9oormthon in JEJU (winter) 접수 마감
+DESCRIPTION:접수 기간: 2025년 11월 4일 (화) ~ 2025년 11월 17일 (
+ 월)\n상세 정보: https://teca-official.co.kr/hackathon/goormthon-winte
+ r\n공식 홈페이지: https://9oormthon.goorm.io/
+URL:https://teca-official.co.kr/hackathon/goormthon-winter
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 9oormthon in JEJU (winter)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

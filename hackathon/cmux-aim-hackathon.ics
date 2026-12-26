@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-cmux-aim-hackathon-deadline@teca-official.co.kr
+DTSTAMP:20260426T000000Z
+DTSTART;VALUE=DATE:20260426
+DTEND;VALUE=DATE:20260427
+SUMMARY:[마감] CMUX x AIM 해커톤 접수 마감
+DESCRIPTION:접수 기간: 2026년 4월 14일 (화) ~ 2026년 4월 26일 (
+ 일)\n상세 정보: https://teca-official.co.kr/hackathon/cmux-aim-hackat
+ hon\n공식 홈페이지: https://luma.com/zun4wf73
+URL:https://teca-official.co.kr/hackathon/cmux-aim-hackathon
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: CMUX x AIM 해커톤
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

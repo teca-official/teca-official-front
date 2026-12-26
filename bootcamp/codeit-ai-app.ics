@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-codeit-ai-app-deadline@teca-official.co.kr
+DTSTAMP:20270120T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:[마감] 코드잇 스프린트 AI 서비스 개발자 모집 마
+ 감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2027년 1월 20일 (수)\n상세
+  정보: https://teca-official.co.kr/bootcamp/codeit-ai-app\n공식 홈페
+ 이지: https://sprint.codeit.kr/admissions/793
+URL:https://teca-official.co.kr/bootcamp/codeit-ai-app
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 코드잇 스프린트 AI 서비스 개발자
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

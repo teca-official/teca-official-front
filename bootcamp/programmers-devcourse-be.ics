@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-programmers-devcourse-be-deadline@teca-official.co.kr
+DTSTAMP:20261118T000000Z
+DTSTART;VALUE=DATE:20261118
+DTEND;VALUE=DATE:20261119
+SUMMARY:[마감] 프로그래머스 데브코스 백엔드 모집 마감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2026년 11월 18일 (수)\n상
+ 세 정보: https://teca-official.co.kr/bootcamp/programmers-devcourse-be\
+ n공식 홈페이지: https://school.programmers.co.kr/learn/courses/26360
+URL:https://teca-official.co.kr/bootcamp/programmers-devcourse-be
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 프로그래머스 데브코스 백엔드
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

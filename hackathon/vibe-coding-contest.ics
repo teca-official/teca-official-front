@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-vibe-coding-contest-deadline@teca-official.co.kr
+DTSTAMP:20260403T000000Z
+DTSTART;VALUE=DATE:20260403
+DTEND;VALUE=DATE:20260404
+SUMMARY:[마감] 바이브코딩 공모전 접수 마감
+DESCRIPTION:접수 기간: 2026년 3월 16일 (월) ~ 2026년 4월 3일 (
+ 금)\n상세 정보: https://teca-official.co.kr/hackathon/vibe-coding-con
+ test\n공식 홈페이지: http://koreaitac.com/2025/landing/vibe_coding.a
+ sp
+URL:https://teca-official.co.kr/hackathon/vibe-coding-contest
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 바이브코딩 공모전
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

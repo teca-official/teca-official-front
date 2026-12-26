@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-ddalkkakton-deadline@teca-official.co.kr
+DTSTAMP:20260320T000000Z
+DTSTART;VALUE=DATE:20260320
+DTEND;VALUE=DATE:20260321
+SUMMARY:[마감] 딸깍톤 접수 마감
+DESCRIPTION:접수 기간: 2026년 3월 14일 (토) ~ 2026년 3월 20일 (
+ 금)\n상세 정보: https://teca-official.co.kr/hackathon/ddalkkakton\n
+ 공식 홈페이지: https://ttalkkakthon.vibecodingclub.kr/
+URL:https://teca-official.co.kr/hackathon/ddalkkakton
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 딸깍톤
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

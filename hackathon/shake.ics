@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-shake-deadline@teca-official.co.kr
+DTSTAMP:20261115T000000Z
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+SUMMARY:[마감] shake! 접수 마감
+DESCRIPTION:접수 기간: 2026년 5월 23일 (토) ~ 2026년 11월 15일 (
+ 일)\n상세 정보: https://teca-official.co.kr/hackathon/shake\n공식 
+ 홈페이지: https://shake.codes/
+URL:https://teca-official.co.kr/hackathon/shake
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: shake!
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

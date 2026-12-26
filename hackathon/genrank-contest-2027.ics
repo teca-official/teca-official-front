@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-genrank-contest-2027-deadline@teca-official.co.kr
+DTSTAMP:20270111T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:[마감] GenRank.com 개발·영상 공모전 2027 접수 마감
+DESCRIPTION:접수 기간: 2026년 12월 21일 (월) ~ 2027년 1월 11일 (
+ 월)\n상세 정보: https://teca-official.co.kr/hackathon/genrank-contest
+ -2027\n공식 홈페이지: https://www.genrank.com/ko-kr/contest
+URL:https://teca-official.co.kr/hackathon/genrank-contest-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: GenRank.com 개발·영상 공모전 2027
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

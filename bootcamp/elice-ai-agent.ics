@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-elice-ai-agent-deadline@teca-official.co.kr
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:[마감] 엘리스트랙 AI 비즈니스 에이전트 모집 마감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2026년 12월 28일 (월)\n상
+ 세 정보: https://teca-official.co.kr/bootcamp/elice-ai-agent\n공식 
+ 홈페이지: https://ai-campus.elice.page/home/ai-business-agent-track
+URL:https://teca-official.co.kr/bootcamp/elice-ai-agent
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 엘리스트랙 AI 비즈니스 에이전트
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-ask-2027-deadline@teca-official.co.kr
+DTSTAMP:20270107T090000Z
+DTSTART:20270107T083000Z
+DTEND:20270107T090000Z
+SUMMARY:[마감] AI Co-Scientist Challenge Korea 2027 (ASK 2027\, Track 1·
+ 2) 접수 마감
+DESCRIPTION:접수 기간: 2026년 12월 11일 (금) ~ 2027년 1월 7일 (
+ 목) 18:00\n상세 정보: https://teca-official.co.kr/hackathon/ask-2027\
+ n공식 홈페이지: https://aifactory.space/en/competitions/9332
+URL:https://teca-official.co.kr/hackathon/ask-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: AI Co-Scientist Challenge Korea 2027 (ASK 2027\,
+  Track 1·2)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

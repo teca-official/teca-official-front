@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-aicd-global-hackathon-deadline@teca-official.co.kr
+DTSTAMP:20270105T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:[마감] AICD Global Hackathon 2027: App + Agent (한국 예선) 
+ 접수 마감
+DESCRIPTION:접수 기간: 2026년 12월 1일 (화) ~ 2027년 1월 5일 (
+ 화)\n상세 정보: https://teca-official.co.kr/hackathon/aicd-global-hac
+ kathon\n공식 홈페이지: https://aicommunitydays.ai/hackathon/south-ko
+ rea
+URL:https://teca-official.co.kr/hackathon/aicd-global-hackathon
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: AICD Global Hackathon 2027: App + Agent (한국 
+ 예선)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

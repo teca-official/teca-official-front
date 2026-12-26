@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-codeit-data-scientist-deadline@teca-official.co.kr
+DTSTAMP:20270127T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:[마감] 코드잇 스프린트 데이터 과학자 모집 마감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2027년 1월 27일 (수)\n상세
+  정보: https://teca-official.co.kr/bootcamp/codeit-data-scientist\n공
+ 식 홈페이지: https://sprint.codeit.kr/admissions/859
+URL:https://teca-official.co.kr/bootcamp/codeit-data-scientist
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 코드잇 스프린트 데이터 과학자
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
