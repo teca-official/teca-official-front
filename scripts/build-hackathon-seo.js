@@ -91,7 +91,7 @@ function renderItem(item) {
     const meta = [`접수 ${period}`, item.prizeAmount && `총상금 ${item.prizeAmount}`, prize && `혜택 ${prize}`, fields && `분야 ${fields}`].filter(Boolean).join(" · ");
     return [
         `<li class="py-3">`,
-        `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener" class="font-semibold text-slate-900 dark:text-slate-100 hover:text-violet-500">${escapeHtml(item.name)}</a>`,
+        `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener" class="font-semibold text-slate-900 dark:text-slate-100 hover:underline underline-offset-4">${escapeHtml(item.name)}</a>`,
         `<p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(meta)}</p>`,
         `<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(item.description)}</p>`,
         `</li>`,
@@ -102,10 +102,10 @@ function renderStaticList({ open, past }, today) {
     const list = (items) => `<ul class="divide-y divide-slate-200 dark:divide-border-dark">${items.map(renderItem).join("\n")}</ul>`;
     const parts = [
         `<section class="mt-8 md:mt-10 max-w-7xl mx-auto" id="hackathon-schedule-text" aria-label="해커톤·대회 접수 일정">`,
-        `<div class="p-4 sm:p-6 bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark rounded-2xl">`,
+        `<div class="pt-4 border-t-2 border-slate-900 dark:border-slate-300">`,
     ];
     if (open.length) {
-        parts.push(`<h3 class="text-sm font-semibold text-violet-500 mt-2">접수 중이거나 접수 예정인 대회 (${open.length})</h3>`, list(open));
+        parts.push(`<h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 mt-2">접수 중이거나 접수 예정인 대회 (${open.length})</h3>`, list(open));
     } else {
         parts.push(`<p class="text-sm text-slate-500">목록 갱신일 기준으로 접수 중이거나 예정된 대회가 없습니다.</p>`);
     }
