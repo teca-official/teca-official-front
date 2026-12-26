@@ -101,10 +101,8 @@ function renderItem(item) {
 function renderStaticList({ open, past }, today) {
     const list = (items) => `<ul class="divide-y divide-slate-200 dark:divide-border-dark">${items.map(renderItem).join("\n")}</ul>`;
     const parts = [
-        `<section class="mt-8 md:mt-10 max-w-7xl mx-auto" id="hackathon-schedule-text" aria-labelledby="hackathon-schedule-text-title">`,
+        `<section class="mt-8 md:mt-10 max-w-7xl mx-auto" id="hackathon-schedule-text" aria-label="해커톤·대회 접수 일정">`,
         `<div class="p-4 sm:p-6 bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark rounded-2xl">`,
-        `<h2 class="text-lg sm:text-xl font-bold mb-1" id="hackathon-schedule-text-title">해커톤·대회 접수 일정 (마감일 순)</h2>`,
-        `<p class="text-xs sm:text-sm text-slate-400 mb-3">목록 갱신일 ${fmt(today)} · 마감일이 가까운 대회부터 정리했습니다.</p>`,
     ];
     if (open.length) {
         parts.push(`<h3 class="text-sm font-semibold text-violet-500 mt-2">접수 중이거나 접수 예정인 대회 (${open.length})</h3>`, list(open));
