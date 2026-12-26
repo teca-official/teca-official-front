@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-hyundai-autoever-deadline@teca-official.co.kr
+DTSTAMP:20270103T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:[마감] 현대오토에버 모빌리티 SW 스쿨 모집 마감
+DESCRIPTION:모집 기간: 2026년 10월 2일 (금) ~ 2027년 1월 3일 (
+ 일)\n상세 정보: https://teca-official.co.kr/bootcamp/hyundai-autoever
+ \n공식 홈페이지: https://edu.rapa.or.kr/recruitment/428
+URL:https://teca-official.co.kr/bootcamp/hyundai-autoever
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 현대오토에버 모빌리티 SW 스쿨
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

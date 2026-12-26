@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-piwuda-project-deadline@teca-official.co.kr
+DTSTAMP:20260517T000000Z
+DTSTART;VALUE=DATE:20260517
+DTEND;VALUE=DATE:20260518
+SUMMARY:[마감] 제16회 글로벌 피우다프로젝트 접수 마감
+DESCRIPTION:접수 기간: 2026년 4월 1일 (수) ~ 2026년 5월 17일 (
+ 일)\n상세 정보: https://teca-official.co.kr/hackathon/piwuda-project\
+ n공식 홈페이지: https://ictcocpiuda.imweb.me/
+URL:https://teca-official.co.kr/hackathon/piwuda-project
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 제16회 글로벌 피우다프로젝트
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

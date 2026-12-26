@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-ict-women-leader-deadline@teca-official.co.kr
+DTSTAMP:20260506T000000Z
+DTSTART;VALUE=DATE:20260506
+DTEND;VALUE=DATE:20260507
+SUMMARY:[마감] 2026 차세대 ICT여성리더 육성 협업 프로젝트 
+ 접수 마감
+DESCRIPTION:접수 기간: 2026년 4월 8일 (수) ~ 2026년 5월 6일 (수
+ )\n상세 정보: https://teca-official.co.kr/hackathon/ict-women-leader\n
+ 공식 홈페이지: http://www.kibwa.org/board/board_view?code=notice&no=
+ 1194
+URL:https://teca-official.co.kr/hackathon/ict-women-leader
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 2026 차세대 ICT여성리더 육성 협업 프
+ 로젝트
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-kiwoom-ai-trading-deadline@teca-official.co.kr
+DTSTAMP:20270122T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:[마감] 제1회 키움증권 AI 트레이딩 에이전트 해커
+ 톤 접수 마감
+DESCRIPTION:접수 기간: 2026년 12월 17일 (목) ~ 2027년 1월 22일 (
+ 금)\n상세 정보: https://teca-official.co.kr/hackathon/kiwoom-ai-tradi
+ ng\n공식 홈페이지: https://openapi.kiwoom.com/m/hackathon/hackathonI
+ ntro?dummyVal=0
+URL:https://teca-official.co.kr/hackathon/kiwoom-ai-trading
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 제1회 키움증권 AI 트레이딩 에이전
+ 트 해커톤
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

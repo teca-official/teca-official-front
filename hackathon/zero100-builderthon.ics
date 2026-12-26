@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-zero100-builderthon-deadline@teca-official.co.kr
+DTSTAMP:20260319T000000Z
+DTSTART;VALUE=DATE:20260319
+DTEND;VALUE=DATE:20260320
+SUMMARY:[마감] Zero100 글로벌 바이브코딩 빌더톤 in 서울 접
+ 수 마감
+DESCRIPTION:접수 기간: 2026년 3월 7일 (토) ~ 2026년 3월 19일 (
+ 목)\n상세 정보: https://teca-official.co.kr/hackathon/zero100-builder
+ thon\n공식 홈페이지: https://luma.com/pb000fua
+URL:https://teca-official.co.kr/hackathon/zero100-builderthon
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: Zero100 글로벌 바이브코딩 빌더톤 in 
+ 서울
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

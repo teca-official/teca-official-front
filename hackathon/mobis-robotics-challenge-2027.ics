@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-mobis-robotics-challenge-2027-deadline@teca-official.co.kr
+DTSTAMP:20261204T080000Z
+DTSTART:20261204T073000Z
+DTEND:20261204T080000Z
+SUMMARY:[마감] 2027 MOBIS Robotics Challenge (현대모비스 로보틱
+ 스 경진대회) 접수 마감
+DESCRIPTION:접수 기간: 2026년 11월 9일 (월) ~ 2026년 12월 4일 (
+ 금) 17:00\n상세 정보: https://teca-official.co.kr/hackathon/mobis-rob
+ otics-challenge-2027\n공식 홈페이지: https://mobis-robotics-challeng
+ e.com/
+URL:https://teca-official.co.kr/hackathon/mobis-robotics-challenge-2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 2027 MOBIS Robotics Challenge (현대모비스 
+ 로보틱스 경진대회)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

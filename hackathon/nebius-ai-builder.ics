@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-nebius-ai-builder-deadline@teca-official.co.kr
+DTSTAMP:20270311T200000Z
+DTSTART:20270311T193000Z
+DTEND:20270311T200000Z
+SUMMARY:[마감] Nebius AI Builder Hackathon 접수 마감
+DESCRIPTION:접수 기간: 2026년 12월 18일 (금) ~ 2027년 3월 12일 (
+ 금) 05:00\n상세 정보: https://teca-official.co.kr/hackathon/nebius-ai
+ -builder\n공식 홈페이지: https://nebiusaibuilderhackathon.devpost.co
+ m/
+URL:https://teca-official.co.kr/hackathon/nebius-ai-builder
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: Nebius AI Builder Hackathon
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-codeit-fullstack-deadline@teca-official.co.kr
+DTSTAMP:20270103T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:[마감] 코드잇 스프린트 풀스택 모집 마감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2027년 1월 3일 (일)\n상세 
+ 정보: https://teca-official.co.kr/bootcamp/codeit-fullstack\n공식 홈
+ 페이지: https://sprint.codeit.kr/track/fullstack
+URL:https://teca-official.co.kr/bootcamp/codeit-fullstack
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 코드잇 스프린트 풀스택
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

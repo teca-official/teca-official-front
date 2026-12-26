@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-krafton-jungle-deadline@teca-official.co.kr
+DTSTAMP:20270117T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:[마감] 크래프톤 정글 (SW-AI 랩) 모집 마감
+DESCRIPTION:모집 기간: 2026년 12월 28일 (월) ~ 2027년 1월 17일 (
+ 일)\n상세 정보: https://teca-official.co.kr/bootcamp/krafton-jungle\n
+ 공식 홈페이지: https://jungle.krafton.com/
+URL:https://teca-official.co.kr/bootcamp/krafton-jungle
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 크래프톤 정글 (SW-AI 랩)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

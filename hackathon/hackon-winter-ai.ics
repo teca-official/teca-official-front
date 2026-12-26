@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-hackon-winter-ai-deadline@teca-official.co.kr
+DTSTAMP:20270104T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:[마감] HACK:ON 겨울 AI 해커톤 접수 마감
+DESCRIPTION:접수 기간: 2026년 12월 6일 (일) ~ 2027년 1월 4일 (
+ 월)\n상세 정보: https://teca-official.co.kr/hackathon/hackon-winter-a
+ i\n공식 홈페이지: https://hackon.kr/e/629ff289
+URL:https://teca-official.co.kr/hackathon/hackon-winter-ai
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: HACK:ON 겨울 AI 해커톤
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

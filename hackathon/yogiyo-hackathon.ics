@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-yogiyo-hackathon-deadline@teca-official.co.kr
+DTSTAMP:20260712T000000Z
+DTSTART;VALUE=DATE:20260712
+DTEND;VALUE=DATE:20260713
+SUMMARY:[마감] 요기요 해커톤 접수 마감
+DESCRIPTION:접수 기간: 2026년 6월 22일 (월) ~ 2026년 7월 12일 (
+ 일)\n상세 정보: https://teca-official.co.kr/hackathon/yogiyo-hackatho
+ n\n공식 홈페이지: https://wesangcareer.ninehire.site/yogiyo_hackatho
+ n
+URL:https://teca-official.co.kr/hackathon/yogiyo-hackathon
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 요기요 해커톤
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

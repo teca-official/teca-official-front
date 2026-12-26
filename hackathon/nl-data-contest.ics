@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-nl-data-contest-deadline@teca-official.co.kr
+DTSTAMP:20260807T000000Z
+DTSTART;VALUE=DATE:20260807
+DTEND;VALUE=DATE:20260808
+SUMMARY:[마감] 2026 도서관 데이터 활용 공모전 접수 마감
+DESCRIPTION:접수 기간: 2026년 6월 1일 (월) ~ 2026년 8월 7일 (금
+ )\n상세 정보: https://teca-official.co.kr/hackathon/nl-data-contest\n
+ 공식 홈페이지: https://www.data4library.kr/noticeV?cn=239
+URL:https://teca-official.co.kr/hackathon/nl-data-contest
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 2026 도서관 데이터 활용 공모전
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

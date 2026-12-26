@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-cheonan-ai-idea-contest-deadline@teca-official.co.kr
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:[마감] 2026 천안시 AI 기본사회를 위한 아이디어 경
+ 진대회 접수 마감
+DESCRIPTION:접수 기간: 2026년 12월 8일 (화) ~ 2027년 1월 2일 (
+ 토)\n상세 정보: https://teca-official.co.kr/hackathon/cheonan-ai-idea
+ -contest\n공식 홈페이지: https://walla.my/v/tl4z1eDix3EfJ11qyOrR
+URL:https://teca-official.co.kr/hackathon/cheonan-ai-idea-contest
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 2026 천안시 AI 기본사회를 위한 아이
+ 디어 경진대회
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

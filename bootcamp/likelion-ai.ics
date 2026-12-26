@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-likelion-ai-deadline@teca-official.co.kr
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:[마감] 멋사 AI 엔지니어 (NLP) 모집 마감
+DESCRIPTION:모집 기간: 2026년 11월 11일 (수) ~ 2026년 12월 21일 
+ (월)\n상세 정보: https://teca-official.co.kr/bootcamp/likelion-ai\n
+ 공식 홈페이지: https://bootcamp.likelion.net/school/kdt-aiplus_nlp-7
+ th
+URL:https://teca-official.co.kr/bootcamp/likelion-ai
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 멋사 AI 엔지니어 (NLP)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

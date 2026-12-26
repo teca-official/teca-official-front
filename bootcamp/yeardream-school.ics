@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-yeardream-school-deadline@teca-official.co.kr
+DTSTAMP:20260510T000000Z
+DTSTART;VALUE=DATE:20260510
+DTEND;VALUE=DATE:20260511
+SUMMARY:[마감] 이어드림스쿨 모집 마감
+DESCRIPTION:모집 기간: 2026년 4월 6일 (월) ~ 2026년 5월 10일 (
+ 일)\n상세 정보: https://teca-official.co.kr/bootcamp/yeardream-school
+ \n공식 홈페이지: https://yeardream2026.elice.page/home/main
+URL:https://teca-official.co.kr/bootcamp/yeardream-school
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 이어드림스쿨
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

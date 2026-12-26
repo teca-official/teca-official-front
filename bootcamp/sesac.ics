@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-sesac-deadline@teca-official.co.kr
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:[마감] 서울시 청년취업사관학교 SeSAC 모집 마감
+DESCRIPTION:모집 기간: 2026년 11월 2일 (월) ~ 2026년 12월 22일 (
+ 화)\n상세 정보: https://teca-official.co.kr/bootcamp/sesac\n공식 
+ 홈페이지: https://sesac.seoul.kr/sesac/course/offline/courseList.do
+URL:https://teca-official.co.kr/bootcamp/sesac
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 서울시 청년취업사관학교 SeSAC
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -6,6 +6,22 @@
       "use": "@vercel/static"
     },
     {
+      "src": "hackathon/*.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "bootcamp/*.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "hackathon/*.ics",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "bootcamp/*.ics",
+      "use": "@vercel/static"
+    },
+    {
       "src": "*.css",
       "use": "@vercel/static"
     },
@@ -40,8 +56,16 @@
       "dest": "/bootcamp.html"
     },
     {
+      "src": "/bootcamp/([a-z0-9-]+)/?",
+      "dest": "/bootcamp/$1.html"
+    },
+    {
       "src": "/hackathon",
       "dest": "/hackathon.html"
+    },
+    {
+      "src": "/hackathon/([a-z0-9-]+)/?",
+      "dest": "/hackathon/$1.html"
     },
     {
       "src": "/recommend",

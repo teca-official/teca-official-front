@@ -64,7 +64,8 @@ function loadHackathons() {
     const end = source.indexOf("\n};", start);
     const dataSource = source.slice(0, end + 3) + "\n({ Hackathon });";
     const { Hackathon } = vm.runInNewContext(dataSource, {}, { filename: "script.js" });
-    return Object.values(Hackathon);
+    // 상세 페이지 주소(/hackathon/키)를 쓰기 위해 키를 같이 넘김 (scripts/build-detail-pages.js 와 같은 규칙)
+    return Object.entries(Hackathon).map(([key, item]) => ({ ...item, key }));
 }
 
 function splitByDeadline(items, today) {
@@ -101,7 +102,7 @@ function renderJsonLd({ open, past }, today) {
                 "@type": "ListItem",
                 position: i + 1,
                 name: item.name,
-                url: item.link,
+                url: `https://teca-official.co.kr/hackathon/${item.key.toLowerCase().replace(/_/g, "-")}`,
                 description: `접수 ${fmt(item.start)} ~ ${fmt(item.end)}. ${item.description}`,
             })),
         },

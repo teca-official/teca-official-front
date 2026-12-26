@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-codeit-spring-deadline@teca-official.co.kr
+DTSTAMP:20270103T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:[마감] 코드잇 스프린트 Spring 백엔드 모집 마감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2027년 1월 3일 (일)\n상세 
+ 정보: https://teca-official.co.kr/bootcamp/codeit-spring\n공식 홈페
+ 이지: https://sprint.codeit.kr/track/backend-spring
+URL:https://teca-official.co.kr/bootcamp/codeit-spring
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 코드잇 스프린트 Spring 백엔드
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

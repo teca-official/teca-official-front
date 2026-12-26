@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-twilio-voice-ai-deadline@teca-official.co.kr
+DTSTAMP:20270126T010000Z
+DTSTART:20270126T003000Z
+DTEND:20270126T010000Z
+SUMMARY:[마감] Twilio Voice AI Hackathon 접수 마감
+DESCRIPTION:접수 기간: 2026년 12월 2일 (수) ~ 2027년 1월 26일 (
+ 화) 10:00\n상세 정보: https://teca-official.co.kr/hackathon/twilio-vo
+ ice-ai\n공식 홈페이지: https://twilio.devpost.com/
+URL:https://teca-official.co.kr/hackathon/twilio-voice-ai
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: Twilio Voice AI Hackathon
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

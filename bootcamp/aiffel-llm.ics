@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-aiffel-llm-deadline@teca-official.co.kr
+DTSTAMP:20270310T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:[마감] 아이펠 LLM 엔지니어 모집 마감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2027년 3월 10일 (수)\n상세
+  정보: https://teca-official.co.kr/bootcamp/aiffel-llm\n공식 홈페이
+ 지: https://aiffel.io/llm-engr
+URL:https://teca-official.co.kr/bootcamp/aiffel-llm
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 아이펠 LLM 엔지니어
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

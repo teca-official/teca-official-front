@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-codeit-it-founder-deadline@teca-official.co.kr
+DTSTAMP:20270204T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:[마감] 코드잇 스프린트 IT 서비스 창업 모집 마감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2027년 2월 4일 (목)\n상세 
+ 정보: https://teca-official.co.kr/bootcamp/codeit-it-founder\n공식 홈
+ 페이지: https://sprint.codeit.kr/track/it-founder
+URL:https://teca-official.co.kr/bootcamp/codeit-it-founder
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 코드잇 스프린트 IT 서비스 창업
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

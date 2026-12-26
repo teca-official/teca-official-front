@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-likelion-be-java-deadline@teca-official.co.kr
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:[마감] 멋사 백엔드 (Java) 모집 마감
+DESCRIPTION:모집 기간: 2026년 10월 22일 (목) ~ 2026년 12월 20일 
+ (일)\n상세 정보: https://teca-official.co.kr/bootcamp/likelion-be-jav
+ a\n공식 홈페이지: https://bootcamp.likelion.net/school/kdt-backendj-
+ 29th
+URL:https://teca-official.co.kr/bootcamp/likelion-be-java
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 멋사 백엔드 (Java)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

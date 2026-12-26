@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-mirae-asset-ai-deadline@teca-official.co.kr
+DTSTAMP:20260720T000000Z
+DTSTART;VALUE=DATE:20260720
+DTEND;VALUE=DATE:20260721
+SUMMARY:[마감] 미래에셋증권 제10회 AI페스티벌 접수 마감
+DESCRIPTION:접수 기간: 2026년 7월 6일 (월) ~ 2026년 7월 20일 (
+ 월)\n상세 정보: https://teca-official.co.kr/hackathon/mirae-asset-ai\
+ n공식 홈페이지: https://miraeassetfesta.com/
+URL:https://teca-official.co.kr/hackathon/mirae-asset-ai
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 미래에셋증권 제10회 AI페스티벌
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

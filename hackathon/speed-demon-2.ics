@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-speed-demon-2-deadline@teca-official.co.kr
+DTSTAMP:20270129T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:[마감] Speed Demon II: Golden Gate Grand Prix 접수 마감
+DESCRIPTION:접수 기간: 2026년 12월 14일 (월) ~ 2027년 1월 29일 (
+ 금)\n상세 정보: https://teca-official.co.kr/hackathon/speed-demon-2\n
+ 공식 홈페이지: https://speeddemon.dev/2027/kr/
+URL:https://teca-official.co.kr/hackathon/speed-demon-2
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: Speed Demon II: Golden Gate Grand Prix
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

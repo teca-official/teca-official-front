@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-swift-challenge-deadline@teca-official.co.kr
+DTSTAMP:20270228T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:[마감] Apple Swift Student Challenge 접수 마감
+DESCRIPTION:접수 기간: 2027년 2월 8일 (월) ~ 2027년 2월 28일 (
+ 일)\n상세 정보: https://teca-official.co.kr/hackathon/swift-challenge
+ \n공식 홈페이지: https://developer.apple.com/swift-student-challenge
+ /
+URL:https://teca-official.co.kr/hackathon/swift-challenge
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: Apple Swift Student Challenge
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

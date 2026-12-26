@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-likelion-cloud-deadline@teca-official.co.kr
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:[마감] 멋사 클라우드 모집 마감
+DESCRIPTION:모집 기간: 2026년 11월 17일 (화) ~ 2026년 12월 27일 
+ (일)\n상세 정보: https://teca-official.co.kr/bootcamp/likelion-cloud\
+ n공식 홈페이지: https://bootcamp.likelion.net/school/kdt-cld-10th
+URL:https://teca-official.co.kr/bootcamp/likelion-cloud
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 멋사 클라우드
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

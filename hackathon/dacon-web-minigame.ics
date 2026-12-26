@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-dacon-web-minigame-deadline@teca-official.co.kr
+DTSTAMP:20260526T000000Z
+DTSTART;VALUE=DATE:20260526
+DTEND;VALUE=DATE:20260527
+SUMMARY:[마감] DACON 웹 미니게임 해커톤 접수 마감
+DESCRIPTION:접수 기간: 2026년 5월 4일 (월) ~ 2026년 5월 26일 (
+ 화)\n상세 정보: https://teca-official.co.kr/hackathon/dacon-web-minig
+ ame\n공식 홈페이지: https://daker.ai/public/hackathons/monthly-hacka
+ thon-web-minigame-challenge
+URL:https://teca-official.co.kr/hackathon/dacon-web-minigame
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: DACON 웹 미니게임 해커톤
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

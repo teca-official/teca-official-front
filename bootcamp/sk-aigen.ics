@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-sk-aigen-deadline@teca-official.co.kr
+DTSTAMP:20261115T000000Z
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+SUMMARY:[마감] SK AIGEN 모집 마감
+DESCRIPTION:모집 기간: 2026년 11월 1일 (일) ~ 2026년 11월 15일 (
+ 일)\n상세 정보: https://teca-official.co.kr/bootcamp/sk-aigen\n공식
+  홈페이지: http://aigen.sk.com
+URL:https://teca-official.co.kr/bootcamp/sk-aigen
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: SK AIGEN
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

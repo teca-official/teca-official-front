@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-scpc-deadline@teca-official.co.kr
+DTSTAMP:20260705T000000Z
+DTSTART;VALUE=DATE:20260705
+DTEND;VALUE=DATE:20260706
+SUMMARY:[마감] Samsung SCPC 접수 마감
+DESCRIPTION:접수 기간: 2026년 6월 11일 (목) ~ 2026년 7월 5일 (
+ 일)\n상세 정보: https://teca-official.co.kr/hackathon/scpc\n공식 
+ 홈페이지: https://research.samsung.com/scpc
+URL:https://teca-official.co.kr/hackathon/scpc
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: Samsung SCPC
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

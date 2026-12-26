@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-softeer-deadline@teca-official.co.kr
+DTSTAMP:20261103T000000Z
+DTSTART;VALUE=DATE:20261103
+DTEND;VALUE=DATE:20261104
+SUMMARY:[마감] 현대차그룹 소프티어 부트캠프 모집 마감
+DESCRIPTION:모집 기간: 2026년 10월 19일 (월) ~ 2026년 11월 3일 (
+ 화)\n상세 정보: https://teca-official.co.kr/bootcamp/softeer\n공식 
+ 홈페이지: https://softeerbootcamp.com/
+URL:https://teca-official.co.kr/bootcamp/softeer
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 현대차그룹 소프티어 부트캠프
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

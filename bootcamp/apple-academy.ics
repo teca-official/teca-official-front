@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-apple-academy-deadline@teca-official.co.kr
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:[마감] Apple Developer Academy 모집 마감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2026년 12월 9일 (수)\n상세
+  정보: https://teca-official.co.kr/bootcamp/apple-academy\n공식 홈페
+ 이지: https://developeracademy.postech.ac.kr/
+URL:https://teca-official.co.kr/bootcamp/apple-academy
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: Apple Developer Academy
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
