@@ -44,7 +44,7 @@ function loadSite() {
     const context = vm.createContext({ window: {}, document: fakeDocument, console, Date, Intl, URLSearchParams });
     vm.runInContext(source, context, { filename: "script.js" });
     return vm.runInContext(
-        "({ Hackathon, Bootcamp, getItemSlug, getItemPath, getItemCalendarTitle, getItemCalendarDetails, getItemDeadlineRange, getOutlookWebCalendarUrl, renderItemDetailInner, renderItemPanelShell, getItemPageTitle, getItemPageDescription, getItemImages, getRecruitPeriodText, parseDate })",
+        "({ Hackathon, Bootcamp, ItemDetails, getItemSlug, getItemPath, getItemCalendarTitle, getItemCalendarDetails, getItemDeadlineRange, getOutlookWebCalendarUrl, renderItemDetailInner, renderItemPanelShell, getItemPageTitle, getItemPageDescription, getItemImages, getRecruitPeriodText, parseDate })",
         context
     );
 }
@@ -80,8 +80,12 @@ const ATTENDANCE_MODE = {
     "오프라인": "https://schema.org/OfflineEventAttendanceMode",
     "온·오프라인": "https://schema.org/MixedEventAttendanceMode",
 };
-function renderEvent(site, page, club, url, description) {
-    const startDate = getActivityStartMonth(site, club);
+function renderEvent(site, page, club, url, description, key) {
+    // 공식 페이지에서 확인한 정확한 대회·교육 날짜(ItemDetails)가 있으면 그걸, 없으면 연-월
+    const det = (site.ItemDetails[page] || {})[key] || {};
+    const isoDay = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || "") ? v : null);
+    const startDate = isoDay(det.eventStart) || getActivityStartMonth(site, club);
+    const endDate = isoDay(det.eventStart) ? isoDay(det.eventEnd) : null;
     const validFrom = toIsoDate(site, club.recruitStart);
     const validThrough = toIsoDate(site, club.recruitEnd);
     if (!startDate && !validFrom && !validThrough) return null; // 날짜가 하나도 없으면 행사 정보는 넣지 않음
@@ -94,6 +98,9 @@ function renderEvent(site, page, club, url, description) {
         eventStatus: "https://schema.org/EventScheduled",
     };
     if (startDate) event.startDate = startDate;
+    if (endDate) event.endDate = endDate;
+    if (det.organizer) event.organizer = { "@type": "Organization", name: det.organizer };
+    if (det.location && club.mode !== "온라인") event.location = { "@type": "Place", name: det.location };
     if (club.mode && ATTENDANCE_MODE[club.mode]) event.eventAttendanceMode = ATTENDANCE_MODE[club.mode];
     if (club.mode === "온라인" && club.link) event.location = { "@type": "VirtualLocation", url: club.link };
     const images = site.getItemImages(club);
@@ -108,7 +115,7 @@ function renderEvent(site, page, club, url, description) {
 
 function renderJsonLd(site, page, key, club, url, title, description) {
     const conf = PAGES[page];
-    const event = renderEvent(site, page, club, url, description);
+    const event = renderEvent(site, page, club, url, description, key);
     const data = {
         "@context": "https://schema.org",
         "@graph": [
