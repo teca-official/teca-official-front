@@ -86,38 +86,29 @@
 </div>
 </div>
 </header>
-<div class="px-4 sm:px-6 max-w-7xl mx-auto w-full pt-8 pb-5 flex flex-wrap items-end gap-x-4 gap-y-2">
-<div>
+<main class="flex-1 px-4 sm:px-6 pb-8 md:pb-12">
+<div class="max-w-7xl mx-auto w-full pt-8 lg:flex lg:items-start lg:gap-10">
+<div class="min-w-0 lg:flex-1">
+<div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-5">
 <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">부트캠프 모음</h1>
-<p class="mt-1 text-slate-500 dark:text-slate-400 text-sm sm:text-base">국내 주요 부트캠프의 모집 기간, 비용, 분야를 비교해 보세요.</p>
+<p class="text-sm text-slate-500 dark:text-slate-400 tabular-nums" id="bootcamp-summary">모집 일정을 불러오는 중</p>
 </div>
-
+<div class="flex flex-col md:flex-row gap-2 md:items-center mb-3">
+<div class="flex gap-1.5 overflow-x-auto" role="group" aria-label="모집 상태">
+<button type="button" data-status-tab="all" aria-pressed="true" class="shrink-0 px-3.5 py-2 rounded border text-sm font-semibold border-slate-900 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">전체</button>
+<button type="button" data-status-tab="open" aria-pressed="false" class="shrink-0 px-3.5 py-2 rounded border text-sm font-semibold border-slate-300 dark:border-slate-700">모집 중</button>
+<button type="button" data-status-tab="upcoming" aria-pressed="false" class="shrink-0 px-3.5 py-2 rounded border text-sm font-semibold border-slate-300 dark:border-slate-700">모집 예정</button>
+<button type="button" data-status-tab="tbd" aria-pressed="false" class="shrink-0 px-3.5 py-2 rounded border text-sm font-semibold border-slate-300 dark:border-slate-700">일정 미정</button>
+<button type="button" data-status-tab="closed" aria-pressed="false" class="shrink-0 px-3.5 py-2 rounded border text-sm font-semibold border-slate-300 dark:border-slate-700">마감</button>
 </div>
-<section class="px-4 sm:px-6 max-w-7xl mx-auto w-full mb-6">
-<h2 class="text-lg font-bold mb-3 flex items-baseline gap-x-3 gap-y-1 flex-wrap border-b border-slate-900 dark:border-slate-300 pb-2" id="upcoming-deadlines-title">
-다가오는 부트캠프 일정
-                <span class="text-sm font-normal text-slate-400">아직 업데이트가 안 된 곳은 작년으로 남아있습니다</span>
-            </h2>
-<div class="flex gap-4 overflow-x-auto pb-4 notion-scroll" id="upcoming-deadlines">
-</div>
-<script>
-(function(){
-var d='<div class="flex-shrink-0 w-72 p-5 rounded-md border border-slate-200 dark:border-border-dark bg-emerald-50 dark:bg-slate-900/40 animate-pulse"><div class="flex justify-between items-start mb-4"><div class="w-8 h-8 bg-slate-200 dark:bg-slate-700 rounded"></div></div><div class="w-32 h-5 bg-slate-200 dark:bg-slate-700 rounded mb-1"></div><div class="w-40 h-4 bg-slate-200 dark:bg-slate-700 rounded"></div></div>';
-document.getElementById('upcoming-deadlines').innerHTML=d.repeat(5);
-})();
-</script>
-</section>
-<div class="px-4 sm:px-6 max-w-7xl mx-auto w-full mb-4">
-<div class="flex flex-col md:flex-row gap-3 md:gap-4 items-stretch md:items-center">
-<div class="relative w-full md:flex-1">
-<input class="w-full px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-100 focus:border-transparent outline-none text-sm sm:text-base" placeholder="부트캠프명, 기술 스택, 또는 분야 검색..." type="text" />
-</div>
-<div class="flex items-center gap-2 w-full md:w-auto">
-<div class="relative flex-1 md:flex-none">
-<button class="flex items-center justify-center gap-2 px-4 py-2.5 w-full md:w-auto bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-800 text-sm sm:text-base" id="filter-button">
-<span>필터링</span>
-</button>
-<div class="hidden absolute left-0 md:left-auto md:right-0 mt-2 w-full sm:w-80 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded shadow-md z-50 p-4 max-h-96 overflow-y-auto notion-scroll" id="filter-dropdown">
+<div class="flex gap-2 md:ml-auto">
+<label class="relative flex-1 md:w-64">
+<span class="sr-only">부트캠프 검색</span>
+<input class="w-full px-3.5 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-100 focus:border-transparent outline-none text-sm" placeholder="부트캠프명, 기술 스택, 분야 검색" type="text" />
+</label>
+<div class="relative">
+<button class="px-3.5 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-800 text-sm whitespace-nowrap" id="filter-button">필터</button>
+<div class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded shadow-md z-50 p-4 max-h-96 overflow-y-auto notion-scroll" id="filter-dropdown">
 <div class="flex justify-between items-center mb-4">
 <h3 class="font-bold">필터</h3>
 <button class="text-sm text-primary hover:underline" id="reset-filters">초기화</button>
@@ -125,34 +116,28 @@ document.getElementById('upcoming-deadlines').innerHTML=d.repeat(5);
 <div class="space-y-4">
 <div>
 <h4 class="font-semibold text-sm mb-2 text-slate-600 dark:text-slate-400">비용</h4>
-<div class="space-y-1" id="filter-eligibility">
-</div>
+<div class="space-y-1" id="filter-eligibility"></div>
 </div>
 <div>
 <h4 class="font-semibold text-sm mb-2 text-slate-600 dark:text-slate-400">교육 분야</h4>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-sm" id="filter-fields">
-</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-sm" id="filter-fields"></div>
 </div>
 <div>
 <h4 class="font-semibold text-sm mb-2 text-slate-600 dark:text-slate-400">티어</h4>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-1 text-sm" id="filter-tiers">
-</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-1 text-sm" id="filter-tiers"></div>
 </div>
 <div>
 <h4 class="font-semibold text-sm mb-2 text-slate-600 dark:text-slate-400">모집 시기</h4>
-<div class="grid grid-cols-2 gap-x-4 gap-y-1 text-sm" id="filter-months">
+<div class="grid grid-cols-2 gap-x-4 gap-y-1 text-sm" id="filter-months"></div>
 </div>
 </div>
 </div>
 </div>
-</div>
-<div class="relative flex-1 md:flex-none">
-<button class="flex items-center justify-center gap-2 px-4 py-2.5 w-full md:w-auto bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-800 text-sm sm:text-base" id="sort-button">
-<span>정렬</span>
-</button>
-<div class="hidden absolute left-0 md:left-auto md:right-0 mt-2 w-full sm:w-48 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded shadow-md z-50 p-2" id="sort-dropdown">
+<div class="relative">
+<button class="px-3.5 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-800 text-sm whitespace-nowrap" id="sort-button">정렬</button>
+<div class="hidden absolute right-0 mt-2 w-44 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded shadow-md z-50 p-2" id="sort-dropdown">
 <div class="space-y-1">
-<label class="flex items-center gap-2 px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded cursor-pointer"><input checked="" class="form-radio text-primary focus:ring-primary/50" name="sort" type="radio" value="default"/><span class="text-sm">기본 정렬</span></label>
+<label class="flex items-center gap-2 px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded cursor-pointer"><input checked="" class="form-radio text-primary focus:ring-primary/50" name="sort" type="radio" value="default"/><span class="text-sm">마감 빠른 순</span></label>
 <label class="flex items-center gap-2 px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded cursor-pointer"><input class="form-radio text-primary focus:ring-primary/50" name="sort" type="radio" value="desc"/><span class="text-sm">티어 높은순</span></label>
 <label class="flex items-center gap-2 px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded cursor-pointer"><input class="form-radio text-primary focus:ring-primary/50" name="sort" type="radio" value="asc"/><span class="text-sm">티어 낮은순</span></label>
 </div>
@@ -160,56 +145,60 @@ document.getElementById('upcoming-deadlines').innerHTML=d.repeat(5);
 </div>
 </div>
 </div>
-</div>
-<main class="flex-1 px-4 sm:px-6 pb-8 md:pb-12">
 <!-- Desktop/Tablet Table View -->
-<div class="hidden md:block max-w-7xl mx-auto overflow-x-auto notion-scroll">
-<div class="min-w-[1000px]">
-<div class="border-t-2 border-slate-900 dark:border-slate-300">
-<table class="w-full text-left border-collapse">
+<div class="hidden md:block overflow-x-auto notion-scroll">
+<table class="w-full min-w-[720px] text-left border-collapse border-t-2 border-slate-900 dark:border-slate-300">
 <thead>
 <tr class="border-b border-slate-300 dark:border-slate-700">
-<th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-48">이름</th>
-<th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-44">모집 기간</th>
-<th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-32">교육 기간</th>
-<th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-32">비용</th>
-<th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm">교육 분야</th>
-<th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-24 text-center">티어</th>
-<th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm">한 줄 설명</th>
+<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-24">마감</th>
+<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs">부트캠프</th>
+<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-32">마감일</th>
+<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-28 text-right">비용</th>
+<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-40">분야</th>
 </tr>
 </thead>
-<tbody class="divide-y divide-slate-200 dark:divide-border-dark" id="club-list"></tbody>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800" id="club-list"></tbody>
 </table>
 </div>
-</div>
-</div>
-<!-- Mobile Card View -->
-<div class="md:hidden max-w-7xl mx-auto">
-<div class="border-t-2 border-slate-900 dark:border-slate-300" id="club-list-mobile"></div>
-</div>
+<!-- Mobile List View -->
+<div class="md:hidden border-t-2 border-slate-900 dark:border-slate-300" id="club-list-mobile"></div>
 <script>
 (function(){
-var r='<tr class="animate-pulse"><td class="px-4 py-5"><div class="flex items-center gap-2"><div class="w-6 h-6 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="w-24 h-4 bg-slate-200 dark:bg-slate-700 rounded"></div></div></td><td class="px-4 py-5"><div class="w-20 h-4 bg-slate-200 dark:bg-slate-700 rounded mb-1"></div><div class="w-16 h-3 bg-slate-100 dark:bg-slate-800 rounded"></div></td><td class="px-4 py-5"><div class="flex gap-1"><div class="w-10 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="w-10 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div></div></td><td class="px-4 py-5"><div class="w-16 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div></td><td class="px-4 py-5"><div class="flex gap-1.5"><div class="w-14 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="w-12 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div></div></td><td class="px-4 py-5 text-center"><div class="flex justify-center gap-0.5"><div class="w-4 h-4 bg-slate-200 dark:bg-slate-700 rounded-full"></div><div class="w-4 h-4 bg-slate-200 dark:bg-slate-700 rounded-full"></div></div></td><td class="px-4 py-5"><div class="w-48 h-4 bg-slate-200 dark:bg-slate-700 rounded"></div></td></tr>';
-var c='<div class="block p-4 bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark rounded-md animate-pulse"><div class="flex items-start justify-between mb-3"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="w-28 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div></div><div class="flex gap-0.5"><div class="w-4 h-4 bg-slate-200 dark:bg-slate-700 rounded-full"></div><div class="w-4 h-4 bg-slate-200 dark:bg-slate-700 rounded-full"></div></div></div><div class="w-full h-4 bg-slate-200 dark:bg-slate-700 rounded mb-1"></div><div class="w-3/4 h-4 bg-slate-200 dark:bg-slate-700 rounded mb-3"></div><div class="space-y-2"><div class="flex items-center gap-2"><div class="w-16 h-3 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="w-32 h-3 bg-slate-200 dark:bg-slate-700 rounded"></div></div><div class="flex items-center gap-2"><div class="w-16 h-3 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="w-24 h-3 bg-slate-200 dark:bg-slate-700 rounded"></div></div><div class="flex items-center gap-2"><div class="w-16 h-3 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="w-20 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div></div><div class="flex items-center gap-2"><div class="w-16 h-3 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="flex gap-1"><div class="w-14 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="w-12 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div></div></div></div></div>';
-document.getElementById('club-list').innerHTML=r.repeat(20);
-document.getElementById('club-list-mobile').innerHTML=c.repeat(20);
+var r='<tr class="animate-pulse"><td class="px-3 py-4"><div class="w-10 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div></td><td class="px-3 py-4"><div class="w-64 h-4 bg-slate-200 dark:bg-slate-800 rounded mb-2"></div><div class="w-80 h-3 bg-slate-100 dark:bg-slate-900 rounded"></div></td><td class="px-3 py-4"><div class="w-16 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div></td><td class="px-3 py-4"><div class="w-16 h-4 bg-slate-200 dark:bg-slate-800 rounded ml-auto"></div></td><td class="px-3 py-4"><div class="w-20 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div></td></tr>';
+var c='<div class="flex gap-3 py-4 border-b border-slate-200 dark:border-slate-800 animate-pulse"><div class="w-14 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div><div class="flex-1"><div class="w-48 h-4 bg-slate-200 dark:bg-slate-800 rounded mb-2"></div><div class="w-full h-3 bg-slate-100 dark:bg-slate-900 rounded"></div></div></div>';
+document.getElementById('club-list').innerHTML=r.repeat(15);
+document.getElementById('club-list-mobile').innerHTML=c.repeat(15);
 })();
 </script>
+</div>
+<aside id="bootcamp-sidebar" class="mt-10 lg:mt-0 lg:w-72 lg:shrink-0 lg:sticky lg:top-6 space-y-8 text-sm">
+<section>
+<h2 class="font-bold pb-2 mb-3 border-b border-slate-900 dark:border-slate-300">이번 주 마감</h2>
+<ol class="space-y-2.5" id="bootcamp-this-week"></ol>
+</section>
+<section>
+<h2 class="font-bold pb-2 mb-3 border-b border-slate-900 dark:border-slate-300">곧 모집 시작</h2>
+<ol class="space-y-2.5" id="bootcamp-upcoming"></ol>
+</section>
+<p class="text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">부트캠프를 운영하는 곳이라면 <a href="/partnership" class="text-slate-900 dark:text-slate-100 underline underline-offset-4">teca 제휴 안내</a>를 봐 주세요.</p>
+</aside>
+</div>
+<div class="max-w-7xl mx-auto">
 <!-- Notice -->
 <div class="mt-6 md:mt-8 max-w-7xl mx-auto">
-<div class="p-4 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/50 rounded">
+<div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded">
 <div class="flex items-start gap-2">
-<p class="text-xs sm:text-sm text-emerald-700 dark:text-emerald-300">
-<span class="font-semibold">"상시모집"</span> 부트캠프는 수시로 기수를 모집합니다. 정확한 모집 일정은 각 부트캠프 공식 사이트에서 확인하세요.
+<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+<span class="font-semibold">"공고 확인"</span>은 아직 다음 기수 일정이 나오지 않았거나 과정마다 일정이 달라서 날짜를 적지 않은 곳입니다. <span class="font-semibold">"상시"</span>는 수시로 지원을 받는 곳입니다. 정확한 모집 일정은 각 부트캠프 공식 사이트에서 확인하세요.
 </p>
 </div>
 </div>
 </div>
 <!-- Tier Guide -->
 <div class="mt-4 max-w-7xl mx-auto">
-<div class="p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded">
+<div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded">
 <h3 class="font-semibold text-sm mb-3 flex items-center gap-2 text-slate-700 dark:text-slate-300">
-티어 선정 기준
+티어 선정 기준 (필터·정렬에 쓰여요)
 </h3>
 <div class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
 <p><span class="font-medium">🌕</span> : 입문자 접근 가능, 국비지원 부트캠프</p>
@@ -221,6 +210,7 @@ document.getElementById('club-list-mobile').innerHTML=c.repeat(20);
 <div class="mt-6 md:mt-8 flex flex-col justify-center items-center text-slate-500 dark:text-slate-500 text-xs sm:text-sm max-w-7xl mx-auto gap-1">
 <p>© Bootcamp DB. All information updated daily.</p>
 <a href="https://dazzling-myth-cd2.notion.site/3097c67ff1e68022a012f2c5e0389e9b" target="_blank" class="hover:text-slate-700 dark:hover:text-slate-300 underline transition-colors">개인정보 처리방침</a>
+</div>
 </div>
 </main>
 </div>
