@@ -44,7 +44,7 @@ function loadSite() {
     const context = vm.createContext({ window: {}, document: fakeDocument, console, Date, Intl, URLSearchParams });
     vm.runInContext(source, context, { filename: "script.js" });
     return vm.runInContext(
-        "({ Hackathon, Bootcamp, getItemSlug, getItemPath, getItemCalendarTitle, getItemCalendarDetails, getItemDeadlineRange, renderItemDetailInner, renderItemPanelShell, getItemPageTitle, getItemPageDescription, getItemImages, getRecruitPeriodText, parseDate })",
+        "({ Hackathon, Bootcamp, getItemSlug, getItemPath, getItemCalendarTitle, getItemCalendarDetails, getItemDeadlineRange, getOutlookWebCalendarUrl, renderItemDetailInner, renderItemPanelShell, getItemPageTitle, getItemPageDescription, getItemImages, getRecruitPeriodText, parseDate })",
         context
     );
 }

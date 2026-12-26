@@ -1413,7 +1413,7 @@ function decoratePastWinners(container, view) {
 // 키 → 주소: SWIFT_CHALLENGE → /hackathon/swift-challenge (데이터의 키를 바꾸면 주소도 바뀌니 키는 되도록 그대로 두세요)
 // 사진(선택): 항목에 images: ["공식 이미지 주소", ...] 를 넣으면 패널에 차례로 보입니다. banner.image 가 있으면 함께 씁니다.
 //   공식 페이지에 있는 공식 이미지 주소만 넣습니다 (링커리어 같은 모음 사이트 이미지 금지).
-// 통계: 패널을 열면 detail_open, '홈페이지로 가기'를 누르면 link_click(section: 'detail_panel'), 캘린더 추가는 calendar_add(calendar: ics|google)
+// 통계: 패널을 열면 detail_open, '홈페이지로 가기'를 누르면 link_click(section: 'detail_panel'), 캘린더 추가는 calendar_add(calendar: google|apple|outlook_web|outlook_app)
 const DETAIL_PAGES = {
     hackathon: { base: '/hackathon', label: '해커톤·대회', listTitle: '2027 해커톤·대회 일정 모음 | TECA', unit: '대회' },
     bootcamp: { base: '/bootcamp', label: '부트캠프', listTitle: '2026 부트캠프 추천 순위 비교 | TECA', unit: '부트캠프' },
@@ -1488,6 +1488,26 @@ function getGoogleCalendarUrl(page, key) {
         details: getItemCalendarDetails(page, key),
     });
     return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+// Outlook.com(웹) '일정 추가' 주소
+function getOutlookWebCalendarUrl(page, key) {
+    const club = getDetailSource(page)[key];
+    const range = getItemDeadlineRange(club);
+    if (!range) return '';
+    const iso = v => range.allDay
+        ? `${v.slice(0, 4)}-${v.slice(4, 6)}-${v.slice(6, 8)}`
+        : `${v.slice(0, 4)}-${v.slice(4, 6)}-${v.slice(6, 8)}T${v.slice(9, 11)}:${v.slice(11, 13)}:00Z`;
+    const params = new URLSearchParams({
+        path: '/calendar/action/compose',
+        rru: 'addevent',
+        subject: getItemCalendarTitle(page, club),
+        startdt: iso(range.start),
+        enddt: iso(range.end),
+        body: getItemCalendarDetails(page, key),
+    });
+    if (range.allDay) params.set('allday', 'true');
+    return `https://outlook.live.com/calendar/0/deeplink/compose?${params.toString()}`;
 }
 
 function getItemCalendarTitle(page, club) {
@@ -1586,14 +1606,24 @@ function renderItemDetailInner(page, key, now = null) {
 
     // 마감일 캘린더에 추가 (마감일이 날짜로 있고 아직 마감 전인 항목)
     const hasEndDate = !!parseDate(club.recruitEnd || '');
+    const calOpt = 'flex items-center justify-between gap-3 px-3 py-2.5 text-sm text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800';
+    const calOptions = [
+        { id: 'google', label: '구글 캘린더', href: getGoogleCalendarUrl(page, key), note: '' },
+        { id: 'apple', label: '애플 캘린더 (iCal)', href: getItemIcsPath(page, key), note: '파일', download: true },
+        { id: 'outlook_web', label: 'Outlook.com', href: getOutlookWebCalendarUrl(page, key), note: '' },
+        { id: 'outlook_app', label: 'Outlook 앱', href: getItemIcsPath(page, key), note: '파일', download: true },
+    ];
     const calendarHtml = hasEndDate && (!info || info.status !== 'closed') ? `
-        <div class="mt-4 flex items-center gap-2">
-            <a href="${getItemIcsPath(page, key)}" download="${getItemSlug(key)}.ics" data-calendar-add="ics" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800">
+        <details class="relative mt-5" data-calendar-menu>
+            <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none flex items-center justify-center gap-1.5 w-full py-2.5 rounded border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800">
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_add_on</span>
                 마감일 캘린더에 추가
-            </a>
-            <a href="${escapeAttr(getGoogleCalendarUrl(page, key))}" target="_blank" rel="noopener nofollow" data-calendar-add="google" class="px-3 py-2 text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline-offset-4 hover:underline">구글 캘린더</a>
-        </div>` : '';
+            </summary>
+            <div class="absolute left-0 right-0 mt-1 z-20 rounded border border-slate-200 dark:border-border-dark bg-white dark:bg-card-dark shadow-lg divide-y divide-slate-100 dark:divide-border-dark overflow-hidden">
+                ${calOptions.map(o => `<a href="${escapeAttr(o.href)}" ${o.download ? `download="${getItemSlug(key)}.ics"` : 'target="_blank" rel="noopener nofollow"'} data-calendar-add="${o.id}" class="${calOpt}"><span>${o.label}</span>${o.note ? `<span class="text-xs text-slate-400 dark:text-slate-500">${o.note}</span>` : ''}</a>`).join('')}
+                <p class="px-3 py-2 text-xs text-slate-400 dark:text-slate-500">'파일'은 일정 파일을 받아요. 아이폰 사파리에서는 바로 추가 창이 열려요.</p>
+            </div>
+        </details>` : '';
 
     const images = getItemImages(club);
     const imagesHtml = images.length ? `
@@ -1798,6 +1828,10 @@ function setupItemDetailPanel(page) {
             trackEvent('link_click', { club_name: club.name, link_url: official.href, section: 'detail_panel', item_key: currentKey, page: getPageName() });
         }
         const cal = e.target.closest('a[data-calendar-add]');
+        if (cal) {
+            const menu = cal.closest('details[data-calendar-menu]');
+            if (menu) setTimeout(() => { menu.open = false; }, 0);
+        }
         if (cal && currentKey) {
             trackEvent('calendar_add', { club_name: getDetailSource(page)[currentKey].name, item_key: currentKey, calendar: cal.dataset.calendarAdd, page: getPageName() });
         }
