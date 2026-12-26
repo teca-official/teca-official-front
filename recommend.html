@@ -3,15 +3,15 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>나에게 맞는 동아리 찾기 | IT 연합동아리 추천</title>
-<meta name="description" content="3가지 질문으로 나에게 맞는 IT 동아리를 추천받으세요. AI 기반 맞춤 추천."/>
+<meta name="description" content="4가지 질문으로 나에게 맞는 IT 동아리를 추천받으세요. AI 기반 맞춤 추천."/>
 <link rel="canonical" href="https://teca-official.co.kr/recommend"/>
 <meta property="og:title" content="나에게 맞는 동아리 찾기 | IT 연합동아리 추천"/>
-<meta property="og:description" content="3가지 질문으로 나에게 맞는 IT 동아리를 추천받으세요."/>
+<meta property="og:description" content="4가지 질문으로 나에게 맞는 IT 동아리를 추천받으세요."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://teca-official.co.kr/recommend"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="나에게 맞는 동아리 찾기 | IT 연합동아리 추천"/>
-<meta name="twitter:description" content="3가지 질문으로 나에게 맞는 IT 동아리를 추천받으세요."/>
+<meta name="twitter:description" content="4가지 질문으로 나에게 맞는 IT 동아리를 추천받으세요."/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
@@ -379,9 +379,13 @@
     };
 
     // --- Tier Parsing ---
+    // 🌕 = 1, 🌗 = 0.5 (예: 🌕🌕🌗 = 2.5)
     function parseTier(dots) {
-        return (dots.match(/🌕/g) || []).length;
+        return (dots.match(/🌕/g) || []).length + (dots.match(/🌗/g) || []).length * 0.5;
     }
+
+    // 경험 수준이 이만큼 이상 차이 나면 '추천 동아리'에는 넣지 않음 (예: 초보 ↔ 🌕🌕🌗·🌕🌕🌕)
+    const TIER_GAP_FOR_BEST = 1.5;
 
     // --- Date Parsing ---
     function parseKoreanDate(str) {
@@ -408,27 +412,27 @@
         if (!eligible) return -1;
 
         let score = 0;
+        let tierTooFar = false;
 
         // 2. Field hard filter + scoring (40 points)
         if (answers.fields.includes("상관없어요") || answers.fields.length === 0) {
             score += 40;
         } else {
             const clubFieldNames = club.fields.map(f => f.name);
-            const userFieldNames = [];
-            answers.fields.forEach(cat => {
-                if (FIELD_MAP[cat]) userFieldNames.push(...FIELD_MAP[cat]);
-            });
+            const selectedCats = answers.fields.filter(cat => FIELD_MAP[cat]);
 
             const specificFields = clubFieldNames.filter(f => f !== "무관");
             if (specificFields.length === 0) {
                 // 분야가 "무관"만 있는 동아리 (예: sipe) → 절반 점수
                 score += 20;
             } else {
-                const matchCount = userFieldNames.filter(f => specificFields.includes(f)).length;
-                if (matchCount === 0) return -1; // 매칭 분야 없으면 제외
-                if (userFieldNames.length > 0) {
-                    score += Math.round((matchCount / userFieldNames.length) * 40);
-                }
+                // 선택한 분야(카테고리) 중 동아리가 모집하는 분야의 비율로 점수 계산
+                // (세부 태그 개수로 나누면 AI·백엔드처럼 태그가 많은 분야가 불리해짐)
+                const matchedCats = selectedCats.filter(cat =>
+                    FIELD_MAP[cat].some(f => specificFields.includes(f))
+                );
+                if (matchedCats.length === 0) return -1; // 매칭 분야 없으면 제외
+                score += Math.round((matchedCats.length / selectedCats.length) * 40);
             }
         }
 
@@ -440,8 +444,10 @@
             const clubTier = parseTier(club.dots);
             const diff = Math.abs(userTier - clubTier);
             if (diff === 0) score += 30;
-            else if (diff === 1) score += 20;
-            else score += 5;
+            else if (diff <= 0.5) score += 25;
+            else if (diff <= 1) score += 20;
+            else if (diff <= 1.5) score += 5;
+            if (diff >= TIER_GAP_FOR_BEST) tierTooFar = true;
         }
 
         // 4. Timing matching (30 points)
@@ -463,6 +469,9 @@
                 if (hasAdj) score += 15;
             }
         }
+
+        // 경험 수준 차이가 크면 '이런 동아리도 있어요'로만 보여줌
+        if (tierTooFar) score = Math.min(score, 69);
 
         return score;
     }
@@ -542,7 +551,12 @@
             }
         });
 
-        allResults.sort((a, b) => b.score - a.score);
+        // 점수 순, 같은 점수면 접수중 → 접수예정 → 마감 순
+        const STATUS_RANK = { open: 0, upcoming: 1, closed: 2 };
+        allResults.sort((a, b) =>
+            (b.score - a.score) ||
+            (STATUS_RANK[getRecruitStatus(a.club)] - STATUS_RANK[getRecruitStatus(b.club)])
+        );
 
         // 같은 동아리 중복 제거 (점수 높은 것만 남김)
         const seen = new Set();
@@ -710,6 +724,13 @@
             </a>`;
     }
 
+    // 모집 기간 문구: 마감된 동아리는 지난 일정임을 밝히고 다음 일정은 미정으로 표시
+    function recruitText(club) {
+        const period = `${club.recruitStart} ~ ${club.recruitEnd}`;
+        if (getRecruitStatus(club) === 'closed') return `지난 모집 ${period} · 다음 일정 미정`;
+        return `모집 ${period}`;
+    }
+
     function renderCard(result) {
         const { club, score } = result;
         const pct = score;
@@ -742,7 +763,7 @@
                 </div>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mb-2 line-clamp-3">${club.description}</p>
                 <div class="flex flex-wrap gap-1 mb-2">${fieldTags}</div>
-                <p class="text-xs text-slate-400 dark:text-slate-500">모집: ${club.recruitStart} ~ ${club.recruitEnd}</p>
+                <div class="flex items-start gap-1.5 text-xs text-slate-400 dark:text-slate-500">${getRecruitStatusBadge(club)}<span>${recruitText(club)}</span></div>
             </${tag}>
         `;
     }
