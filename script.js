@@ -272,7 +272,7 @@ const Bootcamp = {
     KAKAO_TECH_AI: { name: "카카오 테크 부트캠프 (AI 실무)", link: "https://kakaotechbootcamp.com/", dots: "🌕🌕🌕", icon: "💛", themeColor: "slate-500", recruitStart: "2월 26일 2026", recruitEnd: "3월 22일 2026", activity: ["미정"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], cost: [BootcampCost.GOV_FUNDED], description: "AI 이론과 LLM 기반 서비스 개발을 배우고, 서비스 구현·기술 통합 역량을 키우는 실무 개발자 과정입니다. (DeepLearning, NLP, FastAPI, Transformer)", fields: [Field.AI, Field.DL] },
     KAKAO_TECH_CLOUD: { name: "카카오 테크 부트캠프 (클라우드 네이티브)", link: "https://kakaotechbootcamp.com/", dots: "🌕🌕🌕", icon: "💛", themeColor: "slate-500", recruitStart: "2월 26일 2026", recruitEnd: "3월 22일 2026", activity: ["미정"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], cost: [BootcampCost.GOV_FUNDED], description: "클라우드 네이티브 환경에서 백엔드 개발과 서비스 운영 전 과정을 경험하며 실전 역량을 키우는 과정입니다. (Java, SpringBoot, Docker, Kubernetes)", fields: [Field.CLOUD, Field.BACKEND] },
     APPLE_ACADEMY: { name: "Apple Developer Academy", link: "https://developeracademy.postech.ac.kr/", dots: "🌕🌕🌕", icon: "🍎", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "12월 9일 2026", activity: ["3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], cost: [BootcampCost.FREE], description: "Apple과 POSTECH이 운영하는 9개월 iOS 개발 교육 (2027 기수). 장비 무상대여 + 월 110만원 장학금", fields: [Field.IOS, Field.DESIGN] },
-    KRAFTON_JUNGLE: { name: "크래프톤 정글 (SW-AI 랩)", link: "https://jungle.krafton.com/", dots: "🌕🌕🌗", icon: "🌿", themeColor: "slate-500", recruitStart: "12월 28일 2026", recruitEnd: "1월 17일 2027", activity: ["2월", "3월", "4월", "5월", "6월", "7월", "8월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], cost: [BootcampCost.GOV_FUNDED], description: "크래프톤에서 운영하는 약 22주 AI-Native 개발자 몰입 교육 SW-AI 랩 14기 (27.2.22~8.6). 국비지원(내일배움카드) 또는 자비 참여 가능", fields: [Field.BACKEND, Field.AI] },
+    KRAFTON_JUNGLE: { name: "크래프톤 정글 (SW-AI 랩)", link: "https://jungle.krafton.com/", dots: "🌕🌕🌗", icon: "🌿", themeColor: "slate-500", recruitStart: "12월 28일 2026", recruitEnd: "1월 17일 2027", activity: ["2월", "3월", "4월", "5월", "6월", "7월", "8월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], cost: [BootcampCost.GOV_FUNDED], description: "크래프톤에서 운영하는 약 22주 AI-Native 개발자 몰입 교육 SW-AI 랩 14기 (27.2.22~8.6). 국비지원(내일배움카드) 또는 자비 참여 가능", fields: [Field.BACKEND, Field.AI], banner: { image: "https://jungle.krafton.com/images/courses/hero/art-sw-ai-lab.webp" } },
     KRAFTON_JUNGLE_GAME: { name: "크래프톤 정글 (게임랩·게임테크랩)", link: "https://jungle.krafton.com/", dots: "🌕🌕🌗", icon: "🌿", themeColor: "slate-500", recruitStart: "12월 28일 2026", recruitEnd: "1월 17일 2027", activity: ["3월", "4월", "5월", "6월", "7월", "8월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], cost: [BootcampCost.GOV_FUNDED], description: "크래프톤에서 운영하는 약 24주 게임 개발 몰입 교육. 게임랩 7기(예비 게임 제작자)·게임테크랩 5기(예비 게임 프로그래머), 27.3.2~8.18", fields: [Field.DEVELOPER] },
     SOFTEER: { name: "현대차그룹 소프티어 부트캠프", link: "https://softeerbootcamp.com/", dots: "🌕🌕🌕", icon: "🚗", themeColor: "slate-500", recruitStart: "10월 19일 2026", recruitEnd: "11월 3일 2026", activity: ["12월", "1월", "2월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.FREE], description: "현대자동차·기아가 운영하는 8주 채용연계형 부트캠프 9기. 웹 백엔드·데이터 엔지니어링·서비스 기획 (26.12.28~27.2.26)", fields: [Field.BACKEND, Field.DATA_ENGINEERING, Field.PM] },
     SK_AIGEN: { name: "SK AIGEN", link: "http://aigen.sk.com", dots: "🌕🌕🌕", icon: "🔺", themeColor: "slate-500", recruitStart: "11월 1일 2026", recruitEnd: "11월 15일 2026", activity: ["3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.FREE], description: "SK가 신설한 약 22개월 풀타임 비학위 AI 인재 과정 1기 (27.3~28.12). 만 19~34세, 전공 무관, 월 300만원 상당 성장지원금", fields: [Field.AI] },
@@ -324,7 +324,7 @@ const Bootcamp = {
     // 코드잇 스프린트
     CODEIT_SPRING: { name: "코드잇 스프린트 Spring 백엔드", link: "https://sprint.codeit.kr/track/backend-spring", dots: "🌕", icon: "🟣", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "1월 3일 2027", activity: ["12월", "1월", "2월", "3월", "4월", "5월", "6월", "7월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "코드잇 스프린트 Spring 백엔드 부트캠프. AWS 활용 약 7개월 실시간 온라인 과정 (26.12.29~27.7.27), 자부담 60만원, 선착순 마감", fields: [Field.BACKEND, Field.CLOUD] },
     CODEIT_FULLSTACK: { name: "코드잇 스프린트 풀스택", link: "https://sprint.codeit.kr/track/fullstack", dots: "🌕", icon: "🟣", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "1월 3일 2027", activity: ["12월", "1월", "2월", "3월", "4월", "5월", "6월", "7월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "코드잇 스프린트 풀스택 엔지니어 부트캠프. 클라우드 기반 풀스택 약 7개월 실시간 온라인 과정 (26.12.29~27.7.28)", fields: [Field.WEB, Field.BACKEND, Field.CLOUD] },
-    CODEIT_AI: { name: "코드잇 스프린트 AI 엔지니어", link: "https://sprint.codeit.kr/track/ai", dots: "🌕", icon: "🟣", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "1월 3일 2027", activity: ["12월", "1월", "2월", "3월", "4월", "5월", "6월", "7월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "코드잇 스프린트 AI 엔지니어 부트캠프. 자연어처리·컴퓨터비전 딥러닝 약 7개월 온라인 과정 (26.12.29~27.7.27)", fields: [Field.AI, Field.DL] },
+    CODEIT_AI: { name: "코드잇 스프린트 AI 엔지니어", link: "https://sprint.codeit.kr/track/ai", dots: "🌕", icon: "🟣", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "1월 3일 2027", activity: ["12월", "1월", "2월", "3월", "4월", "5월", "6월", "7월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "코드잇 스프린트 AI 엔지니어 부트캠프. 자연어처리·컴퓨터비전 딥러닝 약 7개월 온라인 과정 (26.12.29~27.7.27)", fields: [Field.AI, Field.DL], banner: { image: "https://codeit-assets.codeit.com/admin/production/65e80af5ea17f569453d32a9/image/1715158863335/sp-main-image.png" } },
     CODEIT_PRODUCT_DESIGN: { name: "코드잇 스프린트 프로덕트 디자인", link: "https://sprint.codeit.kr/track/product-design", dots: "🌕", icon: "🟣", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "1월 3일 2027", activity: ["12월", "1월", "2월", "3월", "4월", "5월", "6월", "7월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "코드잇 스프린트 프로덕트 디자인 부트캠프. 생성형 AI·데이터 활용 디자인/기획 약 7개월 과정 (26.12.29~27.7.26)", fields: [Field.DESIGN, Field.PM] },
     CODEIT_AI_APP: { name: "코드잇 스프린트 AI 서비스 개발자", link: "https://sprint.codeit.kr/admissions/793", dots: "🌕", icon: "🟣", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "1월 20일 2027", activity: ["1월", "2월", "3월", "4월", "5월", "6월", "7월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "코드잇 스프린트 AI 서비스 개발자 부트캠프. Next.js·LLM·RAG 강남 온·오프라인 혼합 약 6개월 과정 (27.1.27~7.28)", fields: [Field.LLM, Field.WEB, Field.BACKEND] },
     CODEIT_LLM: { name: "코드잇 스프린트 LLM 엔지니어", link: "https://sprint.codeit.kr/admissions/826", dots: "🌕", icon: "🟣", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "1월 21일 2027", activity: ["1월", "2월", "3월", "4월", "5월", "6월", "7월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "코드잇 스프린트 LLM 응용 엔지니어 부트캠프. 온·오프라인 혼합 약 6개월 과정 (27.1.28~7.29)", fields: [Field.LLM, Field.AI] },
@@ -333,8 +333,8 @@ const Bootcamp = {
 
     // 기타 사설 부트캠프
     ELICE_AI_AGENT: { name: "엘리스트랙 AI 비즈니스 에이전트", link: "https://ai-campus.elice.page/home/ai-business-agent-track", dots: "🌕", icon: "🐰", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "12월 28일 2026", activity: ["12월", "1월", "2월", "3월", "4월", "5월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "엘리스트랙 AI 비즈니스 에이전트 트랙(서울 8기·부산 9기·춘천 10기). 약 4개월 반 오프라인 과정 (26.12.30~27.5.14), 자부담 0원", fields: [Field.AI, Field.LLM] },
-    AIFFEL_AI_AGENT: { name: "아이펠 AI 에이전트", link: "https://aiffel.io/ai-agent", dots: "🌕", icon: "🧪", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "2월 10일 2027", activity: ["2월", "3월", "4월", "5월", "6월", "7월", "8월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "모두의연구소 아이펠 AI 에이전트 5기. 가산 온·오프라인 병행 6개월 과정 (27.2.11~8.13), 자부담 0원", fields: [Field.AI, Field.LLM] },
-    AIFFEL_LLM: { name: "아이펠 LLM 엔지니어", link: "https://aiffel.io/llm-engr", dots: "🌕", icon: "🧪", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "3월 10일 2027", activity: ["3월", "4월", "5월", "6월", "7월", "8월", "9월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "모두의연구소 아이펠 LLM 엔지니어 과정. LLM 서비스 개발 약 6개월 혼합 과정 (27.3.11~9.3), 자부담 0원", fields: [Field.LLM] },
+    AIFFEL_AI_AGENT: { name: "아이펠 AI 에이전트", link: "https://aiffel.io/ai-agent", dots: "🌕", icon: "🧪", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "2월 10일 2027", activity: ["2월", "3월", "4월", "5월", "6월", "7월", "8월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "모두의연구소 아이펠 AI 에이전트 5기. 가산 온·오프라인 병행 6개월 과정 (27.2.11~8.13), 자부담 0원", fields: [Field.AI, Field.LLM], banner: { image: "https://framerusercontent.com/assets/5dJFhTsNbElObs1MObhvFGz6Dc.png", position: "left center" } },
+    AIFFEL_LLM: { name: "아이펠 LLM 엔지니어", link: "https://aiffel.io/llm-engr", dots: "🌕", icon: "🧪", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "3월 10일 2027", activity: ["3월", "4월", "5월", "6월", "7월", "8월", "9월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "모두의연구소 아이펠 LLM 엔지니어 과정. LLM 서비스 개발 약 6개월 혼합 과정 (27.3.11~9.3), 자부담 0원", fields: [Field.LLM], banner: { image: "https://framerusercontent.com/assets/OIjs5WF1ICscFpuWWNE7MJOidhA.png", position: "right center" } },
     PROGRAMMERS_DEVCOURSE_BE: { name: "프로그래머스 데브코스 백엔드", link: "https://school.programmers.co.kr/learn/courses/26360", dots: "🌕", icon: "💻", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "11월 18일 2026", activity: ["11월", "12월", "1월", "2월", "3월", "4월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "그렙 프로그래머스 데브코스 클라우드 기반 백엔드 15기. 온라인 약 5개월 과정 (26.11.20~27.4.30)", fields: [Field.BACKEND, Field.CLOUD] },
 };
 
@@ -388,17 +388,17 @@ const Hackathon = {
     MIRAE_ASSET_AI: { name: "미래에셋증권 제10회 AI페스티벌", link: "https://miraeassetfesta.com/", dots: "🌕🌕🌕", icon: "💰", themeColor: "slate-500", recruitStart: "7월 6일 2026", recruitEnd: "7월 20일 2026", activity: ["7월"], eligibility: [Eligibility.UNIVERSITY], prize: [HackathonPrize.PRIZE], prizeAmount: "5,500만원", description: "미래에셋증권 주관 AI 페스티벌. 총 시상규모 5,500만원", fields: [Field.AI] },
     YOGIYO_HACKATHON: { name: "요기요 해커톤", link: "https://wesangcareer.ninehire.site/yogiyo_hackathon", dots: "🌕🌕", icon: "🍽️", themeColor: "slate-500", recruitStart: "6월 22일 2026", recruitEnd: "7월 12일 2026", activity: ["7월", "8월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE, HackathonPrize.RECRUITMENT], prizeAmount: "", description: "요기요 주관 해커톤. 최우수상 200만원, 우수상 100만원, 장려상 50만원. 최우수팀 인턴 2개월 기회, 수상팀 서류/과제 전형 면제", fields: [Field.DEVELOPER] },
     BDAI_SUPERBAI_HACKATHON: { name: "제1회 B.D.A.I × Superb AI 해커톤", link: "https://bdai-superbai-hackathon-landingpage.figma.site", dots: "🌕", icon: "🧠", themeColor: "slate-500", recruitStart: "7월 4일 2026", recruitEnd: "7월 7일 2026", activity: ["7월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE, HackathonPrize.RECRUITMENT], prizeAmount: "100만원", description: "B.D.A.I × Superb AI 주관 실무형 AI 해커톤. 총상금 100만원, 1등 팀 인턴십 우대, 현직자 멘토링", fields: [Field.AI] },
-    ASK_2027: { name: "AI Co-Scientist Challenge Korea 2027 (ASK 2027, Track 1·2)", link: "https://aifactory.space/en/competitions/9332", dots: "🌕🌕", icon: "🔬", themeColor: "slate-500", recruitStart: "12월 11일 2026", recruitEnd: "1월 7일 2027 18:00", activity: ["2월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE], prizeAmount: "2,000만원 + $1,000", mode: HackathonMode.ONLINE, description: "과학기술정보통신부 주최, NST·KIST 주관 온라인 AI 연구동료 경진대회. Track 1·2 같은 기간 접수, 두 트랙 합산 총상금 2,000만원 + $1,000", fields: [Field.AI] },
+    ASK_2027: { name: "AI Co-Scientist Challenge Korea 2027 (ASK 2027, Track 1·2)", link: "https://aifactory.space/en/competitions/9332", dots: "🌕🌕", icon: "🔬", themeColor: "slate-500", recruitStart: "12월 11일 2026", recruitEnd: "1월 7일 2027 18:00", activity: ["2월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE], prizeAmount: "2,000만원 + $1,000", mode: HackathonMode.ONLINE, description: "과학기술정보통신부 주최, NST·KIST 주관 온라인 AI 연구동료 경진대회. Track 1·2 같은 기간 접수, 두 트랙 합산 총상금 2,000만원 + $1,000", fields: [Field.AI], banner: { image: "https://cdn.aifactory.space/images/20261211052025_5Aws2aypp1JD6PPmieauMW.png", fit: "contain" } },
     KIWOOM_AI_TRADING: { name: "제1회 키움증권 AI 트레이딩 에이전트 해커톤", link: "https://openapi.kiwoom.com/m/hackathon/hackathonIntro?dummyVal=0", dots: "🌕🌕", icon: "📈", themeColor: "slate-500", recruitStart: "12월 17일 2026", recruitEnd: "1월 22일 2027", activity: ["2월"], eligibility: [Eligibility.UNIVERSITY], prize: [HackathonPrize.PRIZE, HackathonPrize.RECRUITMENT], prizeAmount: "1,000만원", description: "키움증권 주관 AI 트레이딩 에이전트 해커톤. 본선 24시간(2/13~14), 총상금 1,000만원, 우수자 체험형 인턴 기회", fields: [Field.AI] },
-    DEEPX_NPU_CHALLENGE: { name: "DEEPX NPU Physical AI Challenge 2027", link: "https://challenge.deepx.ai/2027/", dots: "🌕🌕", icon: "🧠", themeColor: "slate-500", recruitStart: "12월 28일 2026", recruitEnd: "1월 8일 2027 18:00", activity: ["1월", "2월", "3월"], eligibility: [Eligibility.UNIVERSITY], prize: [HackathonPrize.PRIZE], prizeAmount: "4,000만원", mode: HackathonMode.HYBRID, description: "딥엑스·한국AI반도체팹리스산업협회·서울대 AI반도체대학원사업단 주최 NPU 피지컬 AI 챌린지. 본선 50팀 개발키트 지원, 총상금 4,000만원", fields: [Field.AI] },
-    AICD_GLOBAL_HACKATHON: { name: "AICD Global Hackathon 2027: App + Agent (한국 예선)", link: "https://aicommunitydays.ai/hackathon/south-korea", dots: "🌕", icon: "🌐", themeColor: "slate-500", recruitStart: "12월 1일 2026", recruitEnd: "1월 5일 2027", activity: ["1월", "2월", "3월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.CERTIFICATE], prizeAmount: "", mode: HackathonMode.ONLINE, description: "AI Community Days 주최 온라인 글로벌 해커톤. 앱과 AI 에이전트를 만들어 영어로 데모, 한국 데모데이 2/8~2/21, 무료 참가", fields: [Field.AI, Field.APP] },
+    DEEPX_NPU_CHALLENGE: { name: "DEEPX NPU Physical AI Challenge 2027", link: "https://challenge.deepx.ai/2027/", dots: "🌕🌕", icon: "🧠", themeColor: "slate-500", recruitStart: "12월 28일 2026", recruitEnd: "1월 8일 2027 18:00", activity: ["1월", "2월", "3월"], eligibility: [Eligibility.UNIVERSITY], prize: [HackathonPrize.PRIZE], prizeAmount: "4,000만원", mode: HackathonMode.HYBRID, description: "딥엑스·한국AI반도체팹리스산업협회·서울대 AI반도체대학원사업단 주최 NPU 피지컬 AI 챌린지. 본선 50팀 개발키트 지원, 총상금 4,000만원", fields: [Field.AI], banner: { image: "https://challenge.deepx.ai/media/key-visual.jpg" } },
+    AICD_GLOBAL_HACKATHON: { name: "AICD Global Hackathon 2027: App + Agent (한국 예선)", link: "https://aicommunitydays.ai/hackathon/south-korea", dots: "🌕", icon: "🌐", themeColor: "slate-500", recruitStart: "12월 1일 2026", recruitEnd: "1월 5일 2027", activity: ["1월", "2월", "3월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.CERTIFICATE], prizeAmount: "", mode: HackathonMode.ONLINE, description: "AI Community Days 주최 온라인 글로벌 해커톤. 앱과 AI 에이전트를 만들어 영어로 데모, 한국 데모데이 2/8~2/21, 무료 참가", fields: [Field.AI, Field.APP], banner: { image: "https://aicommunitydays.ai/images/aicd-share.jpg" } },
     NEXT_PRODUCT_MAKERTHON: { name: "NEXT PRODUCT : 피지컬 AI 메이커톤", link: "https://event-us.kr/m/141765/66839", dots: "🌕", icon: "🦾", themeColor: "slate-500", recruitStart: "12월 22일 2026", recruitEnd: "1월 10일 2027", activity: ["1월"], eligibility: [Eligibility.UNIVERSITY], prize: [HackathonPrize.PRIZE], prizeAmount: "", mode: HackathonMode.OFFLINE, description: "성균관대 앵커사업단 주관 오프라인 피지컬 AI 메이커톤. 성균관대·동국대·서울과기대·숙명여대·홍익대 재학생 4인 1팀", fields: [Field.AI, Field.DEVELOPER] },
     SEOUL_TOUR_PROMPTHON: { name: "2026 서울관광 프롬프톤", link: "https://prompt2026.sto.or.kr/", dots: "🌕", icon: "🗼", themeColor: "slate-500", recruitStart: "11월 9일 2026", recruitEnd: "11월 29일 2026", activity: ["12월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE], prizeAmount: "1,400만원", mode: HackathonMode.OFFLINE, description: "서울관광재단 주최 생성형 AI·바이브 코딩 서울관광 서비스 해커톤. 서울관광플라자 24시간(12/11~12), 프로젝트 인수 총 1,400만원", fields: [Field.AI] },
-    DACON_HUMAN_IN_THE_LOOP: { name: "데이콘 월간 해커톤: HUMAN IN THE LOOP", link: "https://teaser.daker.ai/dacon-human-in-the-loop", dots: "🌕", icon: "🔁", themeColor: "slate-500", recruitStart: "12월 2일 2026", recruitEnd: "1월 4일 2027 10:00", activity: ["1월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE], prizeAmount: "100만원", mode: HackathonMode.HYBRID, description: "데이콘 주관 1인 바이브코딩 해커톤. AI로 대회 플랫폼 서비스 개선안을 기획·구현, 최종 발표 1/29 오프라인, 총상금 100만원", fields: [Field.AI, Field.WEB, Field.PM] },
+    DACON_HUMAN_IN_THE_LOOP: { name: "데이콘 월간 해커톤: HUMAN IN THE LOOP", link: "https://teaser.daker.ai/dacon-human-in-the-loop", dots: "🌕", icon: "🔁", themeColor: "slate-500", recruitStart: "12월 2일 2026", recruitEnd: "1월 4일 2027 10:00", activity: ["1월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE], prizeAmount: "100만원", mode: HackathonMode.HYBRID, description: "데이콘 주관 1인 바이브코딩 해커톤. AI로 대회 플랫폼 서비스 개선안을 기획·구현, 최종 발표 1/29 오프라인, 총상금 100만원", fields: [Field.AI, Field.WEB, Field.PM], banner: { image: "https://teaser.daker.ai/dacon-human-in-the-loop/share-image?v=u3hm4h", fit: "contain" } },
     TWILIO_VOICE_AI: { name: "Twilio Voice AI Hackathon", link: "https://twilio.devpost.com/", dots: "🌕🌕", icon: "📞", themeColor: "slate-500", recruitStart: "12월 2일 2026", recruitEnd: "1월 26일 2027 10:00", activity: ["12월", "1월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE], prizeAmount: "$30,000", mode: HackathonMode.ONLINE, description: "Twilio 주최 온라인 글로벌 음성 AI 해커톤(Devpost, 영어). 한국 시각 1/26 10:00 마감, 총상금 3만 달러", fields: [Field.AI, Field.BACKEND] },
     GENRANK_CONTEST_2027: { name: "GenRank.com 개발·영상 공모전 2027", link: "https://www.genrank.com/ko-kr/contest", dots: "🌕", icon: "🏅", themeColor: "slate-500", recruitStart: "12월 21일 2026", recruitEnd: "1월 11일 2027 23:59", activity: ["1월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE], prizeAmount: "1,000만원", mode: HackathonMode.ONLINE, description: "어크로스(GenRank.com) 주최 온라인 개발·영상 공모전. 만 14세 이상 국내 거주자 참가, 총상금 1,000만원", fields: [Field.AI, Field.DEVELOPER] },
     COM2US_COMON_3: { name: "제3회 컴투스 글로벌 게임개발 공모전 '컴:온'", link: "https://contest.com2us.com/", dots: "🌕🌕", icon: "🎮", themeColor: "slate-500", recruitStart: "12월 23일 2026", recruitEnd: "2월 25일 2027 23:59", activity: ["12월", "1월", "2월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE], prizeAmount: "4,000만원", mode: HackathonMode.ONLINE, description: "컴투스·컴투스홀딩스·게임문화재단 주최 게임개발 공모전. 만 14세 이상 개인 또는 10인 이내 팀, 대상 2,000만원, 총상금 4,000만원", fields: [Field.DEVELOPER] },
-    HACKON_WINTER_AI: { name: "HACK:ON 겨울 AI 해커톤", link: "https://hackon.kr/e/629ff289", dots: "🌕", icon: "⛄", themeColor: "slate-500", recruitStart: "12월 6일 2026", recruitEnd: "1월 4일 2027 23:59", activity: ["1월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE], prizeAmount: "", mode: HackathonMode.OFFLINE, description: "HACK:ON 주관 오프라인(디캠프 마포) 하루 AI 해커톤(1/9). 주제 자유, 상품·ElevenLabs 크레딧. 접수 기간은 Dev-Event 기준", fields: [Field.AI, Field.WEB] },
+    HACKON_WINTER_AI: { name: "HACK:ON 겨울 AI 해커톤", link: "https://hackon.kr/e/629ff289", dots: "🌕", icon: "⛄", themeColor: "slate-500", recruitStart: "12월 6일 2026", recruitEnd: "1월 4일 2027 23:59", activity: ["1월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE], prizeAmount: "", mode: HackathonMode.OFFLINE, description: "HACK:ON 주관 오프라인(디캠프 마포) 하루 AI 해커톤(1/9). 주제 자유, 상품·ElevenLabs 크레딧. 접수 기간은 Dev-Event 기준", fields: [Field.AI, Field.WEB], banner: { image: "https://hackon.kr/og.png?v=1112", position: "left center" } },
     GGJ27_HACKON_ONLINE: { name: "GGJ27 HACK:ON Online (글로벌 게임잼 2027)", link: "https://hackon.kr/e/a197e855", dots: "🌕", icon: "🕹️", themeColor: "slate-500", recruitStart: "12월 1일 2026", recruitEnd: "1월 29일 2027 19:00", activity: ["1월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.CERTIFICATE], prizeAmount: "", mode: HackathonMode.ONLINE, description: "글로벌 게임잼 공식 온라인 장소. 1/29 19:00~1/31 17:00 게임 제작, 참가비 없음, 1~4인. 접수 시작일은 글로벌 게임잼 등록 시작일 기준", fields: [Field.DEVELOPER] },
     SPEED_DEMON_2: { name: "Speed Demon II: Golden Gate Grand Prix", link: "https://speeddemon.dev/2027/kr/", dots: "🌕", icon: "🏎️", themeColor: "slate-500", recruitStart: "12월 14일 2026", recruitEnd: "1월 29일 2027 23:59", activity: ["12월", "1월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.PRIZE], prizeAmount: "", mode: HackathonMode.ONLINE, description: "Hackathon Raptors 주최 온라인 해커톤. 느린 언어로 짠 코드를 최적화하는 대회, 한국 시각 1/29 23:59 마감", fields: [Field.BACKEND, Field.DEVELOPER] },
     CAU_AI_STARTUP_HACKATHON: { name: "CAU AI 창업 해커톤", link: "https://forms.gle/1FFpjPvKxya1V4q1A", dots: "🌕", icon: "🦉", themeColor: "slate-500", recruitStart: "12월 22일 2026", recruitEnd: "1월 3일 2027", activity: ["1월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], prize: [HackathonPrize.CERTIFICATE], prizeAmount: "", description: "(주)스타트런·중앙대 캠퍼스타운 AI 창업 해커톤. AI 전공 대학(원)생·예비 창업자·AI 기업 재직자 대상, 대상·최우수상·우수상 상장", fields: [Field.AI, Field.PM] },
@@ -981,45 +981,58 @@ function renderBootcampSidebar() {
 }
 
 // ── 사이드바 사진 배너 (부트캠프·해커톤/대회 페이지, '이번 주 마감' 위) ──
-// 정사각형(1:1) 사진 타일. 페이지마다 위에서부터 최대 4개를 보여 주고, 마감된 항목은 자동으로 빠집니다.
-// key: Hackathon 또는 Bootcamp의 키. 링크는 그 항목의 공식 link를 씁니다.
-// image: 그 항목 공식 페이지에 있는 공식 이미지 주소만 넣습니다 (링커리어 같은 모음 사이트 이미지 금지).
-// fit(선택): 'cover'(기본, 정사각형으로 잘라 꽉 채움) | 'contain'(글자가 많은 가로형 포스터: 다 보이게 넣고 빈 곳은 같은 사진을 흐리게 깔기)
-// position(선택): cover로 자를 때 기준 위치 (CSS object-position, 기본 'center'. 예: 'left center')
-// sponsored(선택): 제휴(광고) 배너면 true → 사진 위에 'AD' 표시
-// start / end(선택): 배너를 띄울 기간. 예: "12월 27일 2026"
+// 정사각형(1:1) 사진 타일. 페이지마다 최대 4개, 마감된 항목은 자동으로 빠집니다.
+// 1) 사진: Hackathon·Bootcamp 데이터의 각 항목에 banner: { image, fit, position } 를 넣습니다.
+//    image: 그 항목 공식 페이지에 있는 공식 이미지 주소만 (링커리어 같은 모음 사이트 이미지 금지). 링크는 항목의 공식 link.
+//    fit(선택): 'cover'(기본, 정사각형으로 잘라 꽉 채움) | 'contain'(글자가 많은 가로형 포스터: 다 보이게 넣고 빈 곳은 같은 사진을 흐리게 깔기)
+//    position(선택): cover로 자를 때 기준 위치 (CSS object-position, 기본 'center'. 예: 'left center')
+// 2) 고정 배너(제휴 등): SidebarBanners에 넣은 항목이 먼저 나옵니다.
+//    { key, sponsored, start, end, image, fit, position } — key만 필수. sponsored: true면 'AD' 표시,
+//    start/end: 배너를 띄울 기간 (예: "12월 27일 2026"), image 등을 넣으면 항목의 banner 대신 씁니다.
+// 3) 자동 채우기: 남은 칸은 banner 사진이 있는 항목 중 마감이 가까운 순(접수 중 → 상시 → 접수 예정은 시작이 빠른 순)으로 채웁니다.
 // 통계: 화면에 절반 이상 보이면 banner_impression, 누르면 banner_click (banner_id = "페이지:키")
 const SIDEBAR_BANNER_MAX = 4;
 const SidebarBanners = {
-    hackathon: [
-        { key: "DACON_HUMAN_IN_THE_LOOP", image: "https://teaser.daker.ai/dacon-human-in-the-loop/share-image?v=u3hm4h", fit: "contain" },
-        { key: "HACKON_WINTER_AI", image: "https://hackon.kr/og.png?v=1112", position: "left center" },
-        { key: "AICD_GLOBAL_HACKATHON", image: "https://aicommunitydays.ai/images/aicd-share.jpg" },
-        { key: "ASK_2027", image: "https://cdn.aifactory.space/images/20261211052025_5Aws2aypp1JD6PPmieauMW.png", fit: "contain" },
-        { key: "DEEPX_NPU_CHALLENGE", image: "https://challenge.deepx.ai/media/key-visual.jpg" },
-    ],
-    bootcamp: [
-        { key: "KRAFTON_JUNGLE", image: "https://jungle.krafton.com/images/courses/hero/art-sw-ai-lab.webp" },
-        { key: "CODEIT_AI", image: "https://codeit-assets.codeit.com/admin/production/65e80af5ea17f569453d32a9/image/1715158863335/sp-main-image.png" },
-        { key: "AIFFEL_AI_AGENT", image: "https://framerusercontent.com/assets/5dJFhTsNbElObs1MObhvFGz6Dc.png", position: "left center" },
-        { key: "AIFFEL_LLM", image: "https://framerusercontent.com/assets/OIjs5WF1ICscFpuWWNE7MJOidhA.png", position: "right center" },
-    ],
+    hackathon: [],
+    bootcamp: [],
 };
 
 function getSidebarBanners(page, now = new Date()) {
     const source = page === 'hackathon' ? Hackathon : Bootcamp;
     const ddayOf = page === 'hackathon' ? getDdayInfo : getBootcampDdayInfo;
-    return (SidebarBanners[page] || [])
-        .map(b => ({ ...b, club: source[b.key] }))
-        .filter(b => b.club && b.club.link && b.image)
-        .filter(b => {
-            const start = b.start ? parseRecruitDateTime(b.start, false) : null;
-            const end = b.end ? parseRecruitDateTime(b.end, true) : null;
+    const toBanner = (key, extra = {}) => {
+        const club = source[key];
+        if (!club || !club.link) return null;
+        const b = { ...(club.banner || {}), ...extra, key, club, info: ddayOf(club, now) };
+        if (!b.image || b.info.status === 'closed' || b.info.status === 'tbd') return null;
+        return b;
+    };
+
+    const pinned = (SidebarBanners[page] || [])
+        .filter(p => {
+            const start = p.start ? parseRecruitDateTime(p.start, false) : null;
+            const end = p.end ? parseRecruitDateTime(p.end, true) : null;
             return (!start || now >= start) && (!end || now <= end);
         })
-        .map(b => ({ ...b, info: ddayOf(b.club, now) }))
-        .filter(b => b.info.status !== 'closed')
-        .slice(0, SIDEBAR_BANNER_MAX);
+        .map(p => toBanner(p.key, Object.fromEntries(Object.entries(p).filter(([k, v]) => k !== 'key' && v !== undefined))))
+        .filter(Boolean);
+
+    const used = new Set(pinned.map(b => b.key));
+    const rank = b => {
+        if (b.info.status === 'open') return b.info.days !== null ? [0, b.info.days] : [1, 0];
+        const start = parseRecruitDateTime(b.club.recruitStart, false);
+        return [2, start ? start.getTime() : Infinity];
+    };
+    const auto = Object.keys(source)
+        .filter(key => !used.has(key))
+        .map(key => toBanner(key))
+        .filter(Boolean)
+        .sort((a, b) => {
+            const ra = rank(a), rb = rank(b);
+            return (ra[0] - rb[0]) || (ra[1] - rb[1]);
+        });
+
+    return [...pinned, ...auto].slice(0, SIDEBAR_BANNER_MAX);
 }
 
 function renderSidebarBanners(page) {
