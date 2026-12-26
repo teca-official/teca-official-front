@@ -5,14 +5,14 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:bootcamp-kakao-tech-cloud-deadline@teca-official.co.kr
-DTSTAMP:20260322T000000Z
-DTSTART;VALUE=DATE:20260322
-DTEND;VALUE=DATE:20260323
+DTSTAMP:20261115T000000Z
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
 SUMMARY:[마감] 카카오 테크 부트캠프 (클라우드 네이티브) 
  모집 마감
-DESCRIPTION:모집 기간: 2026년 2월 26일 (목) ~ 2026년 3월 22일 (
- 일)\n상세 정보: https://teca-official.co.kr/bootcamp/kakao-tech-cloud
- \n공식 홈페이지: https://kakaotechbootcamp.com/
+DESCRIPTION:모집 기간: 2026년 10월 19일 (월) ~ 2026년 11월 15일 
+ (일)\n상세 정보: https://teca-official.co.kr/bootcamp/kakao-tech-clou
+ d\n공식 홈페이지: https://kakaotechbootcamp.com/
 URL:https://teca-official.co.kr/bootcamp/kakao-tech-cloud
 TRANSP:TRANSPARENT
 BEGIN:VALARM
