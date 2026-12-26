@@ -5,14 +5,14 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:hackathon-namuhx-hackathon-deadline@teca-official.co.kr
-DTSTAMP:20260617T000000Z
-DTSTART;VALUE=DATE:20260617
-DTEND;VALUE=DATE:20260618
+DTSTAMP:20260624T000000Z
+DTSTART;VALUE=DATE:20260624
+DTEND;VALUE=DATE:20260625
 SUMMARY:[마감] 2nd 나무엑스 Hackathon 접수 마감
-DESCRIPTION:접수 기간: 2026년 6월 4일 (목) ~ 2026년 6월 17일 (
- 수)\n상세 정보: https://teca-official.co.kr/hackathon/namuhx-hackatho
- n\n공식 홈페이지: https://event-us.kr/skintellixhackathon/event/1251
- 94
+DESCRIPTION:접수 기간: 2026년 5월 26일 (화) 15:00 ~ 2026년 6월 24
+ 일 (수)\n상세 정보: https://teca-official.co.kr/hackathon/namuhx-hac
+ kathon\n공식 홈페이지: https://event-us.kr/skintellixhackathon/event
+ /125194
 URL:https://teca-official.co.kr/hackathon/namuhx-hackathon
 TRANSP:TRANSPARENT
 BEGIN:VALARM

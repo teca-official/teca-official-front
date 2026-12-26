@@ -5,20 +5,20 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:hackathon-gov-ai-innovation-deadline@teca-official.co.kr
-DTSTAMP:20260831T000000Z
-DTSTART;VALUE=DATE:20260831
-DTEND;VALUE=DATE:20260901
+DTSTAMP:20260828T090000Z
+DTSTART:20260828T083000Z
+DTEND:20260828T090000Z
 SUMMARY:[마감] 2026 공공기관 AI 혁신 챌린지 접수 마감
-DESCRIPTION:접수 기간: 2026년 5월 11일 (월) ~ 2026년 8월 31일 (
- 월)\n상세 정보: https://teca-official.co.kr/hackathon/gov-ai-innovati
- on\n공식 홈페이지: https://aichallenge4all.or.kr/competitions/public
- -ai
+DESCRIPTION:접수 기간: 2026년 6월 1일 (월) ~ 2026년 8월 28일 (
+ 금) 18:00\n상세 정보: https://teca-official.co.kr/hackathon/gov-ai-in
+ novation\n공식 홈페이지: https://aichallenge4all.or.kr/competitions/
+ public-ai
 URL:https://teca-official.co.kr/hackathon/gov-ai-innovation
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:내일 마감: 2026 공공기관 AI 혁신 챌린지
-TRIGGER:-PT15H
+TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 END:VCALENDAR

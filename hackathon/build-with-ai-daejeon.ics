@@ -9,9 +9,9 @@ DTSTAMP:20260508T000000Z
 DTSTART;VALUE=DATE:20260508
 DTEND;VALUE=DATE:20260509
 SUMMARY:[마감] Build with AI Hackathon 2026 in Daejeon 접수 마감
-DESCRIPTION:접수 기간: 2026년 4월 11일 (토) ~ 2026년 5월 8일 (
- 금)\n상세 정보: https://teca-official.co.kr/hackathon/build-with-ai-d
- aejeon\n공식 홈페이지: https://ticketa.co/event/rshxbzui
+DESCRIPTION:접수 기간: 2026년 4월 1일 (수) ~ 2026년 5월 8일 (금
+ )\n상세 정보: https://teca-official.co.kr/hackathon/build-with-ai-daej
+ eon\n공식 홈페이지: https://ticketa.co/event/rshxbzui
 URL:https://teca-official.co.kr/hackathon/build-with-ai-daejeon
 TRANSP:TRANSPARENT
 BEGIN:VALARM

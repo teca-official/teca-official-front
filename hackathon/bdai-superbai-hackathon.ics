@@ -5,14 +5,14 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:hackathon-bdai-superbai-hackathon-deadline@teca-official.co.kr
-DTSTAMP:20260707T000000Z
-DTSTART;VALUE=DATE:20260707
-DTEND;VALUE=DATE:20260708
+DTSTAMP:20260703T000000Z
+DTSTART;VALUE=DATE:20260703
+DTEND;VALUE=DATE:20260704
 SUMMARY:[마감] 제1회 B.D.A.I × Superb AI 해커톤 접수 마감
-DESCRIPTION:접수 기간: 2026년 7월 4일 (토) ~ 2026년 7월 7일 (화
- )\n상세 정보: https://teca-official.co.kr/hackathon/bdai-superbai-hack
- athon\n공식 홈페이지: https://bdai-superbai-hackathon-landingpage.fi
- gma.site
+DESCRIPTION:접수 기간: 2026년 6월 22일 (월) ~ 2026년 7월 3일 (
+ 금)\n상세 정보: https://teca-official.co.kr/hackathon/bdai-superbai-h
+ ackathon\n공식 홈페이지: https://bdai-superbai-hackathon-landingpage
+ .figma.site
 URL:https://teca-official.co.kr/hackathon/bdai-superbai-hackathon
 TRANSP:TRANSPARENT
 BEGIN:VALARM
