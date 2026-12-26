@@ -635,6 +635,155 @@ function renderDeadlines() {
     }).join('');
 }
 
+// ── 해커톤 목록형 화면 ──
+const WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+
+function startOfDay(d) {
+    const x = new Date(d);
+    x.setHours(0, 0, 0, 0);
+    return x;
+}
+
+// 접수 마감까지 남은 날짜. 접수 예정이면 시작일, 마감이면 '마감'
+function getDdayInfo(club, now = new Date()) {
+    const status = getRecruitStatus(club, now);
+    if (status === 'upcoming') {
+        const start = parseRecruitDateTime(club.recruitStart, false);
+        return { status, label: start ? `${start.getMonth() + 1}.${String(start.getDate()).padStart(2, '0')} 시작` : '접수 예정', days: null };
+    }
+    if (status === 'closed') return { status, label: '마감', days: null };
+    const end = parseRecruitDateTime(club.recruitEnd, true);
+    if (!end) return { status, label: '접수 중', days: null };
+    const days = Math.round((startOfDay(end) - startOfDay(now)) / 86400000);
+    return { status, label: days <= 0 ? 'D-day' : `D-${days}`, days };
+}
+
+// "1월 4일 2027 10:00" → "1.04 (월) 10:00". 올해가 아닌 지난 날짜는 연도를 붙입니다.
+function formatShortDate(str, now = new Date()) {
+    const d = parseDate(str || '');
+    if (!d) return str || '';
+    const t = (str.match(/(\d{1,2}:\d{2})\s*$/) || [])[1];
+    const isPast = d < startOfDay(now);
+    const year = isPast && d.getFullYear() !== now.getFullYear() ? `${d.getFullYear()}.` : '';
+    const time = t && t !== '23:59' ? ` ${t}` : '';
+    return `${year}${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')} (${WEEKDAYS_KO[d.getDay()]})${time}`;
+}
+
+function getDdayClass(info) {
+    if (info.status === 'upcoming') return 'text-blue-700 dark:text-blue-400';
+    if (info.status === 'closed') return 'text-slate-400 dark:text-slate-500';
+    if (info.days !== null && info.days <= 7) return 'text-orange-700 dark:text-orange-400';
+    return 'text-slate-900 dark:text-slate-100';
+}
+
+function escapeAttr(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+}
+
+function getFieldTags(club) {
+    return club.fields.map(f => `<span class="px-1.5 py-0.5 rounded ${f.class} text-xs font-medium whitespace-nowrap">${f.name}</span>`).join('');
+}
+
+function getHackathonPrizeHtml(club) {
+    const amount = club.prizeAmount ? `<span class="font-semibold tabular-nums whitespace-nowrap">${club.prizeAmount}</span>` : '';
+    const badges = club.prize.map(p => getPrizeBadge(p)).join('');
+    return `${amount}<div class="flex flex-wrap gap-1 ${amount ? 'mt-1' : ''}">${badges}</div>`;
+}
+
+function renderHackathonTable(clubs) {
+    const tbody = document.getElementById('club-list');
+    if (!tbody) return;
+    if (clubs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-12 text-slate-500">조건에 맞는 대회가 없습니다.</td></tr>`;
+        return;
+    }
+    const now = new Date();
+    tbody.innerHTML = clubs.map(club => {
+        const info = getDdayInfo(club, now);
+        const closed = info.status === 'closed';
+        const name = club.link
+            ? `<a href="${club.link}" target="_blank" rel="noopener" class="font-semibold text-[15px] leading-snug hover:underline underline-offset-4 after:absolute after:inset-0">${club.name}</a>`
+            : `<span class="font-semibold text-[15px] leading-snug">${club.name}</span>`;
+        return `
+        <tr class="relative group hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors ${closed ? 'opacity-60' : ''}" data-club-name="${escapeAttr(club.name)}">
+            <td class="px-3 py-3.5 align-top"><span class="font-semibold tabular-nums whitespace-nowrap ${getDdayClass(info)}">${info.label}</span></td>
+            <td class="px-3 py-3.5 align-top"><div>${name}</div><p class="mt-0.5 text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1">${club.description}</p></td>
+            <td class="px-3 py-3.5 align-top text-sm tabular-nums whitespace-nowrap">${formatShortDate(club.recruitEnd, now)}</td>
+            <td class="px-3 py-3.5 align-top text-sm text-right"><div class="flex flex-col items-end">${getHackathonPrizeHtml(club)}</div></td>
+            <td class="px-3 py-3.5 align-top"><div class="flex flex-wrap gap-1">${getFieldTags(club)}</div></td>
+        </tr>`;
+    }).join('');
+}
+
+function renderHackathonMobile(clubs) {
+    const container = document.getElementById('club-list-mobile');
+    if (!container) return;
+    if (clubs.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 text-slate-500">조건에 맞는 대회가 없습니다.</div>`;
+        return;
+    }
+    const now = new Date();
+    container.innerHTML = clubs.map(club => {
+        const info = getDdayInfo(club, now);
+        const Tag = club.link ? 'a' : 'div';
+        const hrefAttr = club.link ? `href="${club.link}" target="_blank" rel="noopener"` : '';
+        const prize = club.prizeAmount ? `<span class="font-semibold tabular-nums">${club.prizeAmount}</span>` : '';
+        return `
+        <${Tag} ${hrefAttr} class="flex gap-3 py-4 border-b border-slate-200 dark:border-slate-800 ${info.status === 'closed' ? 'opacity-60' : ''}" data-club-name="${escapeAttr(club.name)}">
+            <span class="w-14 shrink-0 font-semibold tabular-nums text-sm pt-0.5 ${getDdayClass(info)}">${info.label}</span>
+            <span class="min-w-0 flex-1">
+                <span class="block font-semibold leading-snug">${club.name}</span>
+                <span class="block mt-0.5 text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1">${club.description}</span>
+                <span class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-[13px]">
+                    <span class="tabular-nums text-slate-600 dark:text-slate-300">마감 ${formatShortDate(club.recruitEnd, now)}</span>
+                    ${prize}
+                    ${club.prize.map(p => getPrizeBadge(p)).join('')}
+                    ${getFieldTags(club)}
+                </span>
+            </span>
+        </${Tag}>`;
+    }).join('');
+}
+
+function renderHackathonSidebar() {
+    const now = new Date();
+    const all = Object.values(Hackathon);
+    const withInfo = all.map(club => ({ club, info: getDdayInfo(club, now) }));
+    const open = withInfo.filter(x => x.info.status === 'open');
+    const upcoming = withInfo.filter(x => x.info.status === 'upcoming');
+
+    const summary = document.getElementById('hackathon-summary');
+    if (summary) summary.textContent = `접수 중 ${open.length} · 접수 예정 ${upcoming.length} · ${now.getMonth() + 1}월 ${now.getDate()}일 기준`;
+
+    const linkItem = (club, right, rightClass) => {
+        const name = club.link ? `<a href="${club.link}" target="_blank" rel="noopener" class="hover:underline underline-offset-4" data-club-name="${escapeAttr(club.name)}">${club.name}</a>` : club.name;
+        return `<li class="flex gap-3 justify-between"><span class="min-w-0">${name}</span><span class="shrink-0 tabular-nums font-semibold ${rightClass}">${right}</span></li>`;
+    };
+
+    const week = document.getElementById('hackathon-this-week');
+    if (week) {
+        let soon = open.filter(x => x.info.days !== null && x.info.days <= 7).sort((a, b) => a.info.days - b.info.days);
+        let note = '';
+        if (soon.length === 0) {
+            note = `<li class="text-slate-500 dark:text-slate-400">이번 주에 마감되는 대회가 없어요. 가장 가까운 마감은 아래와 같아요.</li>`;
+            soon = open.filter(x => x.info.days !== null).sort((a, b) => a.info.days - b.info.days).slice(0, 3);
+        }
+        week.innerHTML = note + soon.slice(0, 6).map(x => linkItem(x.club, x.info.label, getDdayClass(x.info))).join('');
+    }
+
+    const top = document.getElementById('hackathon-top-prize');
+    if (top) {
+        const ranked = [...open, ...upcoming]
+            .map(x => ({ ...x, v: prizeToManwon(x.club.prizeAmount) }))
+            .filter(x => x.v > 0)
+            .sort((a, b) => b.v - a.v)
+            .slice(0, 5);
+        top.innerHTML = ranked.length
+            ? ranked.map(x => linkItem(x.club, x.club.prizeAmount, 'text-slate-900 dark:text-slate-100')).join('')
+            : `<li class="text-slate-500 dark:text-slate-400">상금이 공개된 접수 중 대회가 없어요.</li>`;
+    }
+}
+
 function getYearBadge(dateStr) {
     const match = dateStr.match(/(\d{4})$/);
     if (!match) return '';
@@ -644,6 +793,7 @@ function getYearBadge(dateStr) {
 }
 
 function renderTable(clubs = getAllClubs()) {
+    if (window.isHackathonPage) return renderHackathonTable(clubs);
     const tbody = document.getElementById('club-list');
     if (!tbody) return;
 
@@ -656,10 +806,10 @@ function renderTable(clubs = getAllClubs()) {
 
     const hasPanel = !window.isHackathonPage && !window.isBootcampPage;
     tbody.innerHTML = clubs.map((club, index) => {
-        const nameContent = club.link ? `<a href="${club.link}" target="_blank" class="hover:text-primary hover:underline decoration-2 underline-offset-4">${club.name}</a>` : club.name;
+        const nameContent = club.link ? `<a href="${club.link}" target="_blank" class="hover:underline decoration-2 underline-offset-4">${club.name}</a>` : club.name;
         const row = `
-        <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors group ${hasPanel ? 'cursor-pointer' : ''}" data-club-name="${club.name.replace(/"/g, '&quot;')}">
-            <td class="px-4 py-5"><div class="flex items-center gap-2"><span class="text-xl">${club.icon}</span><span class="font-bold">${nameContent}</span></div></td>
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors group ${hasPanel ? 'cursor-pointer' : ''}" data-club-name="${club.name.replace(/"/g, '&quot;')}">
+            <td class="px-4 py-4"><span class="font-bold">${nameContent}</span></td>
             <td class="px-4 py-5 text-sm font-bold"><div class="flex items-center gap-1.5 mb-0.5">${window.isHackathonPage ? getRecruitStatusBadge(club) : ''}<span class="whitespace-nowrap">${club.recruitStart}</span></div><span class="text-slate-400">→ ${club.recruitEnd}</span></td>
             <td class="px-4 py-5"><div class="flex gap-1 flex-wrap">${club.activity.map(m => `<span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">${m}</span>`).join('')}</div></td>
             <td class="px-4 py-5"><div class="flex flex-col gap-1">${window.isHackathonPage ? getPrizeAmountHtml(club, 'lg') + club.prize.map(p => getPrizeBadge(p)).join('') : window.isBootcampPage ? club.cost.map(c => getCostBadge(c)).join('') : club.eligibility.map(e => getEligibilityBadge(e)).join('')}</div></td>
@@ -672,6 +822,7 @@ function renderTable(clubs = getAllClubs()) {
 }
 
 function renderMobileCards(clubs = getAllClubs()) {
+    if (window.isHackathonPage) return renderHackathonMobile(clubs);
     const container = document.getElementById('club-list-mobile');
     if (!container) return;
 
@@ -686,10 +837,9 @@ function renderMobileCards(clubs = getAllClubs()) {
         const Tag = club.link ? 'a' : 'div';
         const hrefAttr = club.link ? `href="${club.link}" target="_blank"` : '';
         return `
-        <${Tag} ${hrefAttr} class="block p-4 bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark rounded-2xl backdrop-blur-xl bg-opacity-70 shadow-lg" data-club-name="${club.name.replace(/"/g, '&quot;')}">
+        <${Tag} ${hrefAttr} class="block py-4 border-b border-slate-200 dark:border-slate-800" data-club-name="${club.name.replace(/"/g, '&quot;')}">
             <div class="flex items-start justify-between mb-3">
-                <div class="flex items-center gap-2 min-w-0">
-                    <span class="text-2xl shrink-0">${club.icon}</span>
+                <div class="min-w-0">
                     <span class="font-bold text-lg">${club.name}</span>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -729,6 +879,7 @@ document.addEventListener('DOMContentLoaded', () => {
         months: new Set()
     };
     let currentSortOrder = 'default';
+    let hackathonStatus = 'all';
 
     function populateFilters() {
         // 비용 필터 (부트캠프 전용) / 상금 필터 (해커톤 전용) / 신청 자격 필터 (동아리)
@@ -789,6 +940,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
 
         let filteredClubs = getAllClubs().filter(club => {
+            // 해커톤 접수 상태 탭
+            if (window.isHackathonPage && hackathonStatus !== 'all' && getRecruitStatus(club) !== hackathonStatus) return false;
+
             // 0. Search Filter
             if (searchTerm) {
                 const searchableText = [
@@ -955,10 +1109,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
     populateFilters();
 
+    // 해커톤 접수 상태 탭
+    document.querySelectorAll('[data-status-tab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+            hackathonStatus = tab.dataset.statusTab;
+            document.querySelectorAll('[data-status-tab]').forEach(t => {
+                const active = t === tab;
+                t.setAttribute('aria-pressed', active ? 'true' : 'false');
+                t.classList.toggle('bg-slate-900', active);
+                t.classList.toggle('text-white', active);
+                t.classList.toggle('border-slate-900', active);
+                t.classList.toggle('dark:bg-slate-100', active);
+                t.classList.toggle('dark:text-slate-900', active);
+                t.classList.toggle('border-slate-300', !active);
+                t.classList.toggle('dark:border-slate-700', !active);
+            });
+            applyFilters();
+            trackEvent('filter_apply', { filter_type: 'status', filter_value: hackathonStatus, action: 'add', page: getPageName() });
+        });
+    });
+
     // Initial render
     renderTable();
     renderMobileCards();
     renderDeadlines();
+    if (window.isHackathonPage) {
+        renderHackathonSidebar();
+        const sidebar = document.getElementById('hackathon-sidebar');
+        if (sidebar) {
+            sidebar.addEventListener('click', (e) => {
+                const link = e.target.closest('a[data-club-name]');
+                if (link) {
+                    trackEvent('link_click', { club_name: link.dataset.clubName, link_url: link.href, section: 'sidebar', page: getPageName() });
+                }
+            });
+        }
+    }
 
     // Analytics: page_view
     const pageName = getPageName();
@@ -975,7 +1161,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const link = e.target.closest('a');
             if (link) {
                 const row = link.closest('tr');
-                const clubName = row ? row.querySelector('.font-bold')?.textContent : link.textContent;
+                const clubName = row ? (row.dataset.clubName || row.querySelector('.font-bold')?.textContent) : link.textContent;
                 trackEvent('link_click', {
                     club_name: (clubName || '').trim(),
                     link_url: link.href,
@@ -993,7 +1179,7 @@ document.addEventListener('DOMContentLoaded', () => {
         clubListMobile.addEventListener('click', (e) => {
             const card = e.target.closest('a');
             if (card) {
-                const clubName = card.querySelector('.font-bold')?.textContent || '';
+                const clubName = card.dataset.clubName || card.querySelector('.font-bold')?.textContent || '';
                 trackEvent('link_click', {
                     club_name: clubName.trim(),
                     link_url: card.href,
