@@ -88,7 +88,7 @@ function renderItem(item) {
     const period = `${fmt(item.start, ".")} ~ ${fmt(item.end, ".")}`;
     const fields = (item.fields || []).map((f) => f.name).join(", ");
     const prize = (item.prize || []).join(", ");
-    const meta = [`접수 ${period}`, prize && `혜택 ${prize}`, fields && `분야 ${fields}`].filter(Boolean).join(" · ");
+    const meta = [`접수 ${period}`, item.prizeAmount && `총상금 ${item.prizeAmount}`, prize && `혜택 ${prize}`, fields && `분야 ${fields}`].filter(Boolean).join(" · ");
     return [
         `<li class="py-3">`,
         `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener" class="font-semibold text-slate-900 dark:text-slate-100 hover:text-violet-500">${escapeHtml(item.name)}</a>`,
