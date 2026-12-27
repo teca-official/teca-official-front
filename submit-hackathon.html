@@ -85,15 +85,29 @@
 </div>
 </header>
 <main class="flex-1 px-4 sm:px-6 pb-12">
-<div class="max-w-5xl mx-auto w-full pt-8">
+<div class="max-w-6xl mx-auto w-full pt-8">
 <nav class="text-[13px] text-slate-500 dark:text-slate-400 mb-3"><a href="/hackathon" class="hover:text-slate-900 dark:hover:text-white">해커톤·대회</a> <span aria-hidden="true">/</span> 대회 등록</nav>
 <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">대회 직접 등록하기</h1>
 <p class="mt-2 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">해커톤·대회를 여는 곳에서 정보를 직접 보내 주세요. teca가 공식 페이지와 맞는지 확인한 뒤 목록과 대회별 상세 페이지에 올려요. 등록은 무료예요.</p>
-<ol class="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-[13px] text-slate-500 dark:text-slate-400">
-<li><span class="font-semibold text-slate-900 dark:text-slate-100 tabular-nums">1</span> 정보 입력</li>
-<li><span class="font-semibold text-slate-900 dark:text-slate-100 tabular-nums">2</span> teca 검토 (공식 페이지 대조)</li>
-<li><span class="font-semibold text-slate-900 dark:text-slate-100 tabular-nums">3</span> 목록·상세 페이지에 게시</li>
-</ol>
+<section class="mt-6" aria-labelledby="pv-list-title">
+<p id="pv-list-title" class="text-[13px] font-semibold text-slate-500 dark:text-slate-400 mb-2">해커톤·대회 목록에는 이렇게 보여요</p>
+<div class="pv-inert hidden md:block overflow-x-auto notion-scroll">
+<table class="w-full min-w-[720px] text-left border-collapse border-t-2 border-slate-900 dark:border-slate-300">
+<thead>
+<tr class="border-b border-slate-300 dark:border-slate-700">
+<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-24">마감</th>
+<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs">대회</th>
+<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-32">마감일</th>
+<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-32 text-right">총상금·혜택</th>
+<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-40">분야</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 border-b border-slate-200 dark:border-slate-800" id="club-list"></tbody>
+</table>
+</div>
+<div class="pv-inert md:hidden border-t-2 border-slate-900 dark:border-slate-300" id="club-list-mobile"></div>
+<p class="mt-2 text-[13px] text-slate-500 dark:text-slate-400">적는 대로 바로 바뀌어요. 홍보 옵션은 <a href="/partnership" class="underline underline-offset-4 text-slate-900 dark:text-slate-100">teca 제휴 안내</a>에 있어요.</p>
+</section>
 
 <div class="mt-8 lg:flex lg:items-start lg:gap-10">
 <form id="submit-form" class="min-w-0 lg:flex-1 space-y-10" novalidate>
@@ -189,17 +203,18 @@
 </div>
 </div>
 
-<aside class="hidden lg:block lg:w-80 shrink-0 lg:sticky lg:top-6 mt-10 lg:mt-0">
-<p class="text-[13px] font-semibold text-slate-500 dark:text-slate-400 mb-2">목록에는 이렇게 보여요</p>
-<div class="p-4 rounded border border-slate-200 dark:border-border-dark">
-<div class="flex items-start justify-between gap-3"><p class="font-semibold leading-snug" id="pv-name">대회 이름</p><span class="shrink-0 px-1.5 rounded text-[12px] leading-5 font-semibold bg-slate-100 dark:bg-slate-800 tabular-nums" id="pv-dday">D-?</span></div>
-<p class="mt-1 text-[13px] text-slate-500 dark:text-slate-400 tabular-nums" id="pv-period">접수 기간</p>
-<p class="mt-2 text-sm text-slate-700 dark:text-slate-200 leading-relaxed" id="pv-desc">한 줄 소개가 여기에 보여요.</p>
-<div class="mt-2 flex flex-wrap gap-1" id="pv-tags"></div>
-<p class="mt-2 text-sm font-semibold tabular-nums" id="pv-prize"></p>
+<aside id="pv-detail" class="lg:w-[420px] shrink-0 mt-10 lg:mt-0" aria-label="상세 화면 미리보기">
+<p class="pv-cap text-[13px] font-semibold text-slate-500 dark:text-slate-400 mb-2">상세 화면에는 이렇게 보여요</p>
+<div class="pv-shell flex flex-col bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark rounded overflow-hidden">
+<div class="shrink-0 flex items-center justify-between gap-3 px-5 sm:px-6 h-14 border-b border-slate-200 dark:border-border-dark">
+<span class="text-[13px] text-slate-500 dark:text-slate-400">해커톤·대회 목록 <span class="pv-mobile-only">· 미리보기</span></span>
+<button type="button" id="pv-detail-close" aria-label="미리보기 닫기" class="p-1.5 -mr-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800"><span class="material-symbols-outlined text-slate-500" aria-hidden="true">close</span></button>
 </div>
-<p class="mt-3 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">상세 페이지에는 주제, 단계별 일정, 등수별 시상, 혜택, 공식 이미지, 지난 수상작이 같이 보여요. 홍보 옵션은 <a href="/partnership" class="underline underline-offset-4 text-slate-900 dark:text-slate-100">teca 제휴 안내</a>에 있어요.</p>
+<div id="pv-detail-body" class="pv-inert flex-1 overflow-y-auto overscroll-contain"></div>
+<div id="pv-detail-footer" class="pv-inert shrink-0 px-5 sm:px-6 py-3 border-t border-slate-200 dark:border-border-dark"></div>
+</div>
 </aside>
+<button type="button" id="pv-detail-open" class="lg:hidden fixed bottom-4 right-4 z-30 inline-flex items-center gap-1.5 px-4 py-3 rounded-full bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-sm font-semibold shadow-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>상세 화면 미리보기</button>
 </div>
 </div>
 </main>
@@ -253,7 +268,26 @@
 .dark .addrow{color:rgb(203 213 225)}
 .rowdel{flex-shrink:0;width:36px;border:1px solid rgb(203 213 225);border-radius:.375rem;color:rgb(100 116 139)}
 .dark .rowdel{border-color:rgb(51 65 85)}
+/* 미리보기: 링크·버튼은 눌러도 이동하지 않음 */
+.pv-inert a,.pv-inert summary{cursor:default}
+/* 스크롤해도 미리보기가 따라오게: style.css 의 overflow-x:hidden 이 sticky 를 막아서 이 페이지만 clip 으로 */
+html,body{overflow-x:clip}
+@media (min-width:1024px){
+#pv-detail{position:sticky;top:1.5rem}
+.pv-shell{max-height:calc(100vh - 4.5rem)}
+}
+#pv-detail-close,.pv-mobile-only{display:none}
+@media (max-width:1023.98px){
+#pv-detail{display:none}
+#pv-detail.pv-open{display:block;position:fixed;inset:0;z-index:50;margin:0}
+#pv-detail.pv-open .pv-cap{display:none}
+#pv-detail.pv-open .pv-shell{height:100%;max-height:none;border:0;border-radius:0}
+#pv-detail.pv-open #pv-detail-close{display:inline-flex}
+#pv-detail.pv-open .pv-mobile-only{display:inline}
+}
 </style>
+<script>window.isSubmitPage = true;</script>
+<script src="/script.js"></script>
 <script>
 (function () {
     // 서버 검사(scripts/lib/hackathon-submission.js)와 같은 선택지
@@ -331,24 +365,62 @@
         for (const name of Object.keys(ROWS)) (d[name] || []).forEach(v => addRow(name, v));
     }
 
-    // 미리보기
-    const ymd = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? `${+m[1]}.${+m[2]}.${+m[3]}` : ""; };
-    function preview(d) {
-        $("#pv-name").textContent = d.name || "대회 이름";
-        $("#pv-desc").textContent = d.description || "한 줄 소개가 여기에 보여요.";
-        $("#pv-period").textContent = d.recruitStart || d.recruitEnd ? `접수 ${ymd(d.recruitStart) || "?"} ~ ${ymd(d.recruitEnd) || "?"}${d.recruitEndTime ? " " + d.recruitEndTime : ""}` : "접수 기간";
-        let dday = "D-?";
-        if (d.recruitEnd) {
-            const end = new Date(d.recruitEnd + "T00:00:00"), now = new Date(); now.setHours(0, 0, 0, 0);
-            const diff = Math.round((end - now) / 86400000);
-            dday = diff > 0 ? `D-${diff}` : diff === 0 ? "D-day" : "마감";
-        }
-        $("#pv-dday").textContent = dday;
-        const labels = Object.fromEntries(OPTIONS.fields);
-        $("#pv-tags").innerHTML = [...(d.mode ? [d.mode] : []), ...d.fields.map(f => labels[f] || f)].map(t => `<span class="px-1.5 rounded text-[11px] leading-5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(t)}</span>`).join("");
-        $("#pv-prize").textContent = d.prizeAmount ? `총상금 ${d.prizeAmount}` : "";
-        document.querySelectorAll("[data-count]").forEach(el => { const k = el.dataset.count; el.textContent = `${(d[k] || "").length}/${k === "theme" ? 800 : 150}`; });
+    // 미리보기: 해커톤 목록·상세 패널과 같은 함수(script.js)로 그립니다
+    const PV_KEY = "__SUBMIT_PREVIEW__";
+    const siteDate = (iso, time) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? `${+m[2]}월 ${+m[3]}일 ${m[1]}${time ? " " + time : ""}` : ""; };
+    function months(d) {
+        const from = d.eventStart || d.recruitEnd, to = d.eventEnd || from;
+        if (!/^\d{4}-\d{2}/.test(from || "") || !/^\d{4}-\d{2}/.test(to || "")) return [];
+        let [y, m] = from.split("-").map(Number); const [ty, tm] = to.split("-").map(Number); const out = [];
+        while ((y < ty || (y === ty && m <= tm)) && out.length < 12) { out.push(`${m}월`); m++; if (m > 12) { m = 1; y++; } }
+        return out;
     }
+    function toPreview(d) {
+        const club = {
+            name: d.name || "대회 이름", link: /^https?:\/\//.test(d.link) ? d.link : "",
+            dots: "🌕", icon: "🏆", themeColor: "slate-500",
+            recruitStart: siteDate(d.recruitStart), recruitEnd: siteDate(d.recruitEnd, d.recruitEndTime),
+            activity: months(d), eligibility: d.eligibility, prize: d.prize, prizeAmount: d.prizeAmount,
+            mode: d.mode || undefined, description: d.description || "한 줄 소개가 여기에 보여요.",
+            fields: d.fields.map(k => Field[k]).filter(Boolean),
+        };
+        const det = { organizer: d.organizer, eligibility: d.eligibilityText, team: d.team, location: d.location, howToApply: d.howToApply, selection: d.selection, theme: d.theme, prizeNote: d.prizeNote,
+            schedule: d.schedule.filter(r => r.label && r.date), prizes: d.prizes.filter(r => r.rank && r.amount), benefits: d.benefits, images: d.images.filter(u => /^https:\/\//.test(u)),
+            sources: club.link ? [club.link] : [] };
+        const winners = d.pastWinners.filter(w => w.title && /^https?:\/\//.test(w.url || "")).map(w => ({ edition: w.edition || "", type: w.type || "공식 발표", title: w.title, url: w.url }));
+        return { club, det, winners };
+    }
+    // 목록 함수는 이름·소개를 그대로 넣으므로 미리보기용으로 글자를 바꿔 넘깁니다
+    const listCopy = club => ({ ...club, name: esc(club.name), description: esc(club.description), prizeAmount: esc(club.prizeAmount || ""), mode: club.mode && esc(club.mode), link: "" });
+    let detailTimer = null;
+    function renderPreview(d) {
+        const { club, det, winners } = toPreview(d);
+        const cleanup = () => { delete Hackathon[PV_KEY]; delete ItemDetails.hackathon[PV_KEY]; delete HackathonPastWinners[PV_KEY]; pastWinnersByName = null; detailKeyByItem = null; };
+        Hackathon[PV_KEY] = club; ItemDetails.hackathon[PV_KEY] = det; HackathonPastWinners[PV_KEY] = winners;
+        pastWinnersByName = null; detailKeyByItem = null;
+        try {
+            const copy = listCopy(club);
+            renderHackathonTable([copy]);
+            renderHackathonMobile([copy]);
+            // 지난 수상작 펼침은 이름으로 찾으므로 원래 이름으로 한 번 더 붙입니다
+            if (copy.name !== club.name) { document.querySelectorAll("#club-list [data-club-name], #club-list-mobile [data-club-name]").forEach(el => { el.dataset.clubName = club.name; }); }
+            const inner = renderItemDetailInner("hackathon", PV_KEY, new Date());
+            $("#pv-detail-body").innerHTML = inner.body;
+            $("#pv-detail-footer").innerHTML = inner.footer || `<span class="flex items-center justify-center w-full py-3 rounded bg-slate-200 dark:bg-slate-800 text-slate-500 text-[15px] font-semibold">홈페이지로 가기 (공식 페이지를 넣으면 생겨요)</span>`;
+        } finally { cleanup(); }
+    }
+    function preview(d) {
+        document.querySelectorAll("[data-count]").forEach(el => { const k = el.dataset.count; el.textContent = `${(d[k] || "").length}/${k === "theme" ? 800 : 150}`; });
+        clearTimeout(detailTimer);
+        detailTimer = setTimeout(() => renderPreview(d), 120);
+    }
+    // 미리보기 안 링크는 눌러도 이동하지 않게
+    document.querySelectorAll(".pv-inert").forEach(el => el.addEventListener("click", e => { const a = e.target.closest("a"); if (a) e.preventDefault(); }));
+    // 좁은 화면: 버튼으로 상세 미리보기 열고 닫기
+    const pvDetail = $("#pv-detail");
+    $("#pv-detail-open").addEventListener("click", () => { renderPreview(collect()); pvDetail.classList.add("pv-open"); document.body.style.overflow = "hidden"; });
+    $("#pv-detail-close").addEventListener("click", () => { pvDetail.classList.remove("pv-open"); document.body.style.overflow = ""; });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && pvDetail.classList.contains("pv-open")) $("#pv-detail-close").click(); });
 
     let saveTimer = null;
     function onChange() {
@@ -431,6 +503,7 @@
             $("#done-path").textContent = `teca-official.co.kr/hackathon/${res.slug}`;
             if (res.url) $("#done-link").href = res.url; else $("#done-link").parentElement.remove();
             $("#submit-done").classList.remove("hidden");
+            $("#pv-detail-open").classList.add("hidden");
             window.scrollTo({ top: 0, behavior: "smooth" });
             if (window._firebaseLogEvent) window._firebaseLogEvent("hackathon_submit", { slug: res.slug });
         } catch (err) {
