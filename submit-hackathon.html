@@ -400,22 +400,8 @@ html,body{overflow-x:clip}
         pastWinnersByName = null; detailKeyByItem = null;
         try {
             const copy = listCopy(club);
-            // 접수 예정이면 '접수가 열리면' 모습(D-day)도 같이 보여 줌. 시작일만 비워 접수 중으로 그림
-            const upcoming = getRecruitStatus(club) === "upcoming";
-            const openCopy = upcoming ? { ...copy, recruitStart: "" } : null;
-            const list = openCopy ? [copy, openCopy] : [copy];
-            renderHackathonTable(list);
-            renderHackathonMobile(list);
-            if (openCopy) {
-                const cap = text => `<p class="text-[12px] font-medium text-slate-400 dark:text-slate-500">${text}</p>`;
-                const tb = $("#club-list");
-                tb.insertAdjacentHTML("afterbegin", `<tr><td colspan="5" class="px-3 pt-2.5 pb-0">${cap("지금 (접수 시작 전)")}</td></tr>`);
-                tb.rows[1].insertAdjacentHTML("afterend", `<tr><td colspan="5" class="px-3 pt-2.5 pb-0">${cap("접수가 열리면 (오늘 기준 D-day)")}</td></tr>`);
-                const mb = $("#club-list-mobile");
-                const cards = mb.querySelectorAll(":scope > [data-club-name]");
-                if (cards[0]) cards[0].insertAdjacentHTML("beforebegin", `<div class="pt-3">${cap("지금 (접수 시작 전)")}</div>`);
-                if (cards[1]) cards[1].insertAdjacentHTML("beforebegin", `<div class="pt-3">${cap("접수가 열리면 (오늘 기준 D-day)")}</div>`);
-            }
+            renderHackathonTable([copy]);
+            renderHackathonMobile([copy]);
             // 지난 수상작 펼침은 이름으로 찾으므로 원래 이름으로 한 번 더 붙입니다
             if (copy.name !== club.name) { document.querySelectorAll("#club-list [data-club-name], #club-list-mobile [data-club-name]").forEach(el => { el.dataset.clubName = club.name; }); }
             const inner = renderItemDetailInner("hackathon", PV_KEY, new Date());
