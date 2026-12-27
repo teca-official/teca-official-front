@@ -16,7 +16,7 @@ const REPO = process.env.GITHUB_REPO || "teca-official/teca-official-front";
 const MAX_BODY = 40 * 1024;
 const MIN_FILL_MS = 8000; // 너무 빨리 낸 제출은 자동 입력으로 봄
 const RATE = { windowMs: 10 * 60 * 1000, max: 3 };
-const ALLOWED_ORIGINS = ["https://teca-official.co.kr", "https://www.teca-official.co.kr"];
+const ALLOWED_ORIGINS = ["https://teca-official.co.kr", "https://www.teca-official.co.kr", "https://page.teca-official.co.kr"];
 const hits = new Map(); // 함수 인스턴스가 살아 있는 동안만 쓰는 간단한 IP 제한
 
 function send(res, status, data) {
@@ -43,8 +43,6 @@ function originAllowed(req) {
     const origin = req.headers.origin;
     if (!origin) return true; // 일부 브라우저는 같은 출처 요청에 Origin 을 안 붙임
     if (ALLOWED_ORIGINS.includes(origin)) return true;
-    // teca-official.co.kr 하위 주소 (page. 등)
-    if (/^https:\/\/([a-z0-9-]+\.)?teca-official\.co\.kr$/.test(origin)) return true;
     // Vercel 미리보기·배포 주소 (teca-official-front-*.vercel.app)
     return /^https:\/\/teca-official-front[a-z0-9-]*\.vercel\.app$/.test(origin);
 }
