@@ -2,7 +2,8 @@ name: 대회 등록 요청 → PR
 
 # 주최 측이 /hackathon/submit 폼으로 보낸 등록 요청(이슈)을 script.js 에 넣고 PR 을 엽니다.
 # 머지는 사람이 검토한 뒤에만 합니다. (자동 머지 없음)
-# 이슈는 등록 폼(Vercel 함수)이 저장소 관리자 토큰으로 만들기 때문에, 관리자·멤버가 만든 이슈만 처리합니다.
+# 이슈는 등록 폼(Vercel 함수)이 만들면서 '대회 등록 폼' 라벨을 붙입니다. 라벨은 쓰기 권한이 있는 사람·토큰만 붙일 수 있어서,
+# 외부 사람이 직접 연 이슈는 실행되지 않습니다. (조직 멤버십이 비공개면 author_association 이 MEMBER 로 잡히지 않아 라벨로 확인)
 
 on:
   issues:
@@ -27,7 +28,7 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (startsWith(github.event.issue.title, '[대회 등록 요청] ') &&
-       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
+       contains(github.event.issue.labels.*.name, '대회 등록 폼'))
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
