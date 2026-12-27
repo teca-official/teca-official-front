@@ -5,6 +5,8 @@
  * 두 곳이 같은 규칙을 쓰도록 여기 한 곳에만 둡니다.
  */
 
+const crypto = require("crypto");
+
 // 화면 선택지 → script.js enum 이름 (허용 목록. 여기 없는 값은 버림)
 const ELIGIBILITY = { "대학생": "Eligibility.UNIVERSITY", "현직자": "Eligibility.WORKER" };
 const PRIZE = { "상금": "HackathonPrize.PRIZE", "채용우대": "HackathonPrize.RECRUITMENT", "연구지원": "HackathonPrize.RESEARCH", "수료증": "HackathonPrize.CERTIFICATE" };
@@ -341,9 +343,57 @@ function issueBody(sub) {
     ].join("\n");
 }
 
+// ── 연락 이메일 (등록 완료 안내용) ──
+// 이슈는 공개라 이메일은 암호화한 값만 이슈 본문 주석에 넣습니다. 키는 SUBMISSION_EMAIL_KEY (Vercel·GitHub Actions 비밀값).
+const CONTACT_START = "<!-- teca-contact:v1:";
+const CONTACT_END = ":teca-contact -->";
+const EMAIL_RE = /^[^\s@＜＞(),;:"]+@[^\s@＜＞(),;:"]+\.[A-Za-z]{2,}$/;
+
+function cleanEmail(v) {
+    const s = cleanField({ v }, "v", 120, { label: "연락 이메일" });
+    if (!s) return "";
+    if (!EMAIL_RE.test(s)) throw new SubmissionError("contactEmail", "연락 이메일 형식이 맞지 않아요.");
+    return s;
+}
+
+function contactKey(secret) {
+    return secret ? crypto.createHash("sha256").update(String(secret)).digest() : null;
+}
+
+// 이메일 → 이슈 본문에 넣을 암호화 표시. 키가 없으면 빈 문자열 (이메일을 남기지 않음)
+function encryptContact(email, secret) {
+    const key = contactKey(secret);
+    if (!key || !email) return "";
+    const iv = crypto.randomBytes(12);
+    const c = crypto.createCipheriv("aes-256-gcm", key, iv);
+    const ct = Buffer.concat([c.update(String(email), "utf8"), c.final()]);
+    return CONTACT_START + Buffer.concat([iv, c.getAuthTag(), ct]).toString("base64") + CONTACT_END;
+}
+
+// 이슈 본문 → 이메일. 표시가 없거나 키가 틀리면 빈 문자열
+function decryptContact(body, secret) {
+    const key = contactKey(secret);
+    const s = String(body || "");
+    const a = s.indexOf(CONTACT_START);
+    const b = s.indexOf(CONTACT_END, a);
+    if (!key || a < 0 || b < 0) return "";
+    const b64 = s.slice(a + CONTACT_START.length, b);
+    if (!/^[A-Za-z0-9+/=]+$/.test(b64)) return "";
+    try {
+        const buf = Buffer.from(b64, "base64");
+        const d = crypto.createDecipheriv("aes-256-gcm", key, buf.subarray(0, 12));
+        d.setAuthTag(buf.subarray(12, 28));
+        const email = Buffer.concat([d.update(buf.subarray(28)), d.final()]).toString("utf8");
+        return EMAIL_RE.test(email) ? email : "";
+    } catch {
+        return "";
+    }
+}
+
 module.exports = {
     SubmissionError, normalizeSubmission, applyToScript, buildHackathonLine, buildDetailLine,
     encodeForIssue, decodeFromIssue, toFormShape, issueTitle, issueBody, summaryText, isAggregator, slugToKey,
+    cleanEmail, encryptContact, decryptContact,
     ISSUE_TITLE_PREFIX: "[대회 등록 요청] ",
     OPTIONS: { ELIGIBILITY, PRIZE, MODE, FIELDS, PAST_WINNER_TYPE },
 };

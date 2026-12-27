@@ -1,0 +1,40 @@
+name: 대회 등록 완료 메일
+
+# 등록 폼으로 만든 PR(feat/#이슈번호-script, github-actions 가 연 PR)이 머지되면
+# 주최 측 연락 이메일로 등록 완료 안내를 보냅니다 (Resend).
+# 필요한 저장소 비밀값: RESEND_API_KEY, SUBMISSION_EMAIL_KEY (Vercel 의 같은 이름 값과 같게)
+# 선택 변수(Variables): SUBMISSION_MAIL_FROM, SUBMISSION_MAIL_REPLY_TO, SITE_URL
+# 비밀값이 없으면 메일 없이 끝납니다.
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  notify:
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.user.login == 'github-actions[bot]' &&
+      startsWith(github.event.pull_request.head.ref, 'feat/#') &&
+      endsWith(github.event.pull_request.head.ref, '-script')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 등록 완료 안내 메일 보내기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SUBMISSION_EMAIL_KEY: ${{ secrets.SUBMISSION_EMAIL_KEY }}
+          MAIL_FROM: ${{ vars.SUBMISSION_MAIL_FROM }}
+          MAIL_REPLY_TO: ${{ vars.SUBMISSION_MAIL_REPLY_TO }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node scripts/send-submission-mail.js "$GITHUB_EVENT_PATH"
