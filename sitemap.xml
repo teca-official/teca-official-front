@@ -307,6 +307,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://teca-official.co.kr/hackathon/hello</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://teca-official.co.kr/bootcamp/ssafy-1</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
