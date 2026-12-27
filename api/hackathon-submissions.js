@@ -8,6 +8,7 @@
  *   GITHUB_SUBMIT_TOKEN   이 저장소 Issues 읽기·쓰기만 있는 fine-grained 토큰 (필수)
  *   GITHUB_REPO           기본값 teca-official/teca-official-front
  *   TURNSTILE_SECRET_KEY  Cloudflare Turnstile 비밀 키 (있으면 사람 확인을 검사)
+ *   SUBMISSION_EMAIL_KEY  연락 이메일 암호화 키 (GitHub Actions 비밀값과 같은 값). 없으면 이메일을 저장하지 않음
  */
 
 const sub = require("../scripts/lib/hackathon-submission.js");
@@ -142,9 +143,10 @@ async function handler(req, res) {
         return send(res, 502, { ok: false, message: "사람 확인을 하지 못했어요. 다시 시도해 주세요." });
     }
 
-    let submission;
+    let submission, contactEmail;
     try {
         submission = sub.normalizeSubmission(input);
+        contactEmail = sub.cleanEmail(input.contactEmail);
         if (await slugTaken(submission.key)) throw new sub.SubmissionError("slug", `페이지 주소 '${submission.slug}' 는 이미 쓰고 있어요. 다른 주소를 적어 주세요.`);
     } catch (e) {
         if (e instanceof sub.SubmissionError) return send(res, 400, { ok: false, field: e.field, message: e.message });
@@ -152,9 +154,12 @@ async function handler(req, res) {
     }
 
     try {
+        // 연락 이메일은 암호화한 값만 (이슈는 공개). 키가 없으면 남기지 않음
+        const contact = contactEmail ? sub.encryptContact(contactEmail, process.env.SUBMISSION_EMAIL_KEY) : "";
+        if (contactEmail && !contact) console.warn("SUBMISSION_EMAIL_KEY missing; contact email not stored");
         const issue = await gh(`/repos/${REPO}/issues`, {
             method: "POST",
-            body: JSON.stringify({ title: sub.issueTitle(submission), body: sub.issueBody(submission), labels: [SUBMISSION_LABEL] }),
+            body: JSON.stringify({ title: sub.issueTitle(submission), body: sub.issueBody(submission) + (contact ? "\n" + contact : ""), labels: [SUBMISSION_LABEL] }),
         });
         if (!(issue.labels || []).some(l => l && l.name === SUBMISSION_LABEL)) console.warn("submission label missing; run the Actions workflow by hand", issue.number);
         return send(res, 201, { ok: true, number: issue.number, url: issue.html_url, slug: submission.slug });
