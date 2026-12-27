@@ -18,6 +18,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "monthly/*.html",
+      "use": "@vercel/static"
+    },
+    {
       "src": "hackathon/*.ics",
       "use": "@vercel/static"
     },
@@ -118,6 +122,14 @@
     {
       "src": "/partnership",
       "dest": "/partnership.html"
+    },
+    {
+      "src": "/monthly/?",
+      "dest": "/monthly/index.html"
+    },
+    {
+      "src": "/monthly/([a-z0-9-]+)/?",
+      "dest": "/monthly/$1.html"
     },
     {
       "src": "/tournament",
