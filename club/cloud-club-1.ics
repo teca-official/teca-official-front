@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:club-cloud-club-1-deadline@teca-official.co.kr
+DTSTAMP:20260125T000000Z
+DTSTART;VALUE=DATE:20260125
+DTEND;VALUE=DATE:20260126
+SUMMARY:[마감] 클라우드 클럽 (상반기) 모집 마감
+DESCRIPTION:모집 기간: 2026년 1월 12일 (월) ~ 2026년 1월 25일 (
+ 일)\n상세 정보: https://teca-official.co.kr/club/cloud-club-1\n공식
+  홈페이지: https://www.cloudclub.kr/
+URL:https://teca-official.co.kr/club/cloud-club-1
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 클라우드 클럽 (상반기)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

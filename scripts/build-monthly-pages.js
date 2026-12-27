@@ -7,7 +7,7 @@
  *   monthly/club-01.html         → https://teca-official.co.kr/monthly/club-01      (1월 IT 동아리)
  * "1월 해커톤", "2월 IT 동아리 모집"처럼 월로 검색하는 사람이 들어오는 입구 페이지입니다.
  * 연도와 상관없이 그 달에 접수(모집)하는 곳을 모읍니다. 해커톤은 그 달에 열리는 대회, 부트캠프는 그 달에 개강하는 과정도 함께 보여 줍니다.
- * 각 항목은 우리 상세 페이지(/hackathon/<키>, /bootcamp/<키>)로, 동아리는 공식 사이트로 연결합니다.
+ * 각 항목은 우리 상세 페이지(/hackathon/<키>, /bootcamp/<키>, /club/<키>)로 연결합니다.
  * sitemap.xml 의 MONTHLY_PAGES 마커 사이도 같이 갱신합니다. 항목이 없는 달의 페이지는 지웁니다.
  * 날짜에 따라 바뀌는 접수 상태(접수 중·마감 등)는 화면에서 그립니다 (빌드 결과는 날짜와 상관없이 같음).
  *
@@ -138,7 +138,7 @@ function loadSite() {
     };
     const context = vm.createContext({ window: {}, document: fakeDocument, console, Date, Intl, URLSearchParams });
     vm.runInContext(source, context, { filename: "script.js" });
-    return vm.runInContext("({ Hackathon, Bootcamp, Club, ItemDetails, getItemPath, hasDevPosition, parseDate })", context);
+    return vm.runInContext("({ Hackathon, Bootcamp, Club, ItemDetails, getDetailSource, getItemPath, parseDate })", context);
 }
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -203,10 +203,9 @@ function collect(site) {
         const sm = startMonth(item);
         entries.bootcamp.push({ key, item, href: site.getItemPath("bootcamp", key), internal: true, recruit: recruitMonths(site, item), second: sm ? [sm] : [] });
     }
-    // IT 동아리 목록(/)과 같은 기준: 개발 직군이 있는 동아리
-    for (const [key, item] of Object.entries(site.Club)) {
-        if (!site.hasDevPosition(item) || !item.link) continue;
-        entries.club.push({ key, item, href: item.link, internal: false, recruit: recruitMonths(site, item), second: [] });
+    // IT 동아리 목록(/)·상세 페이지(/club/<키>)와 같은 기준: 개발 직군이 있는 동아리
+    for (const [key, item] of Object.entries(site.getDetailSource("club"))) {
+        entries.club.push({ key, item, href: site.getItemPath("club", key), internal: true, recruit: recruitMonths(site, item), second: [] });
     }
     return entries;
 }

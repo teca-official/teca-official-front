@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:club-sipe-1-deadline@teca-official.co.kr
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:[마감] sipe (1학기) 모집 마감
+DESCRIPTION:모집 기간: 2026년 11월 2일 (월) ~ 2026년 11월 16일 (
+ 월)\n상세 정보: https://teca-official.co.kr/club/sipe-1\n공식 홈
+ 페이지: https://sipe.team/
+URL:https://teca-official.co.kr/club/sipe-1
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: sipe (1학기)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

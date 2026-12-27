@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:club-itta-2-deadline@teca-official.co.kr
+DTSTAMP:20250824T000000Z
+DTSTART;VALUE=DATE:20250824
+DTEND;VALUE=DATE:20250825
+SUMMARY:[마감] 잇타 (2학기) 모집 마감
+DESCRIPTION:모집 기간: 2025년 8월 15일 (금) ~ 2025년 8월 24일 (
+ 일)\n상세 정보: https://teca-official.co.kr/club/itta-2\n공식 홈
+ 페이지: https://www.instagram.com/its_stime_
+URL:https://teca-official.co.kr/club/itta-2
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 잇타 (2학기)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
