@@ -2131,7 +2131,8 @@ function renderMobileCards(clubs = getAllClubs()) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    if (window.isRecommendPage) return;
+    // 추천 페이지·대회 등록 폼(미리보기에 함수만 씀)에서는 목록 초기화를 하지 않음
+    if (window.isRecommendPage || window.isSubmitPage) return;
     // --- Filter Logic ---
     const activeFilters = {
         eligibility: new Set(),
@@ -2694,7 +2695,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // 🦕 Easter Egg (IT 연합동아리 메인 페이지에서만 동작, 추천 페이지 제외)
 (function () {
     if (getPageName() !== 'it') return;
-    if (window.isRecommendPage) return;
+    if (window.isRecommendPage || window.isSubmitPage) return;
 
     const logo = document.querySelector('header img[alt="Logo"]');
     if (!logo) return;
