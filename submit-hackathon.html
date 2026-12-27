@@ -495,7 +495,7 @@ html,body{overflow-x:clip}
             const res = await r.json().catch(() => ({}));
             if (!r.ok || !res.ok) {
                 if (res.field && form.querySelector(`[data-f="${res.field}"]`)) showErrors({ [res.field]: res.message });
-                else { errBox.textContent = res.message || "보내지 못했어요. 잠시 뒤 다시 시도해 주세요."; errBox.classList.remove("hidden"); }
+                else { errBox.textContent = res.message || `보내지 못했어요. 잠시 뒤 다시 시도해 주세요. (오류 ${r.status})`; errBox.classList.remove("hidden"); }
                 return;
             }
             try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}

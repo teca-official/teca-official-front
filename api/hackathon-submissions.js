@@ -96,7 +96,17 @@ async function slugTaken(key) {
     return new RegExp(`\\n\\s+${key}:\\s`).test(text.slice(a, b));
 }
 
-module.exports = async function handler(req, res) {
+// 예상 못 한 오류도 폼이 읽을 수 있는 JSON 으로 돌려줌 (Vercel 로그에는 남김)
+module.exports = async function handlerSafe(req, res) {
+    try {
+        return await handler(req, res);
+    } catch (e) {
+        console.error("hackathon submission failed", e && e.stack || e);
+        if (!res.headersSent) return send(res, 500, { ok: false, message: "등록 요청을 처리하다 문제가 생겼어요. 잠시 뒤 다시 시도해 주세요. (서버 오류)" });
+    }
+};
+
+async function handler(req, res) {
     if (req.method !== "POST") {
         res.setHeader("Allow", "POST");
         return send(res, 405, { ok: false, message: "POST 로 보내 주세요." });
@@ -145,6 +155,6 @@ module.exports = async function handler(req, res) {
         console.error("issue create failed", e.status, e.data && e.data.message);
         return send(res, 502, { ok: false, message: "등록 요청을 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요." });
     }
-};
+}
 
 module.exports._test = { rateLimited, originAllowed, hits };

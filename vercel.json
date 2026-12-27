@@ -52,6 +52,10 @@
   ],
   "routes": [
     {
+      "src": "/api/([a-z0-9-]+)/?",
+      "dest": "/api/$1.js"
+    },
+    {
       "src": "/marketing",
       "dest": "/marketing.html"
     },
