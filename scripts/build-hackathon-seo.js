@@ -92,7 +92,7 @@ function renderJsonLd({ open, past }, today) {
         url: PAGE_URL,
         inLanguage: "ko-KR",
         dateModified: fmt(today),
-        isPartOf: { "@type": "WebSite", name: "TECA", url: "https://teca-official.co.kr/" },
+        isPartOf: { "@type": "WebSite", name: "teca", url: "https://teca-official.co.kr/" },
         mainEntity: {
             "@type": "ItemList",
             name: "해커톤·대회 접수 일정",
