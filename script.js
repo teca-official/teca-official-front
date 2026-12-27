@@ -2290,7 +2290,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const monthsContainer = document.getElementById('filter-months');
-        const quarters = ['1~3월', '4~6월', '7~9월', '10~12월'];
+        // 해커톤·부트캠프는 1월~12월 하나씩, 동아리는 분기별
+        const quarters = (window.isHackathonPage || window.isBootcampPage)
+            ? Array.from({ length: 12 }, (_, i) => `${i + 1}월`)
+            : ['1~3월', '4~6월', '7~9월', '10~12월'];
         monthsContainer.innerHTML = quarters.map(quarter => `
             <label class="flex items-center gap-2 cursor-pointer whitespace-nowrap">
                 <input type="checkbox" value="${quarter}" data-filter-key="months" class="form-checkbox rounded text-primary focus:ring-primary/50">
@@ -2370,7 +2373,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!ok) return false;
             }
 
-            if (activeFilters.months.size > 0) {
+            if (activeFilters.months.size > 0 && (window.isHackathonPage || window.isBootcampPage)) {
+                // 해커톤·부트캠프: 고른 달에 접수(모집)할 수 있는 것만. 이미 마감한 건 빼고, 접수 중·예정인 것의 기간이 걸친 달로 봅니다.
+                // 상시 모집은 어느 달에나 지원할 수 있어서 포함, 날짜가 없는 곳(공고 확인·일정 미정)은 뺍니다.
+                if (window.isBootcampPage && isAlwaysOpen(club)) return true;
+                const status = window.isHackathonPage ? getRecruitStatus(club) : getBootcampStatus(club);
+                if (status === 'closed' || status === 'tbd') return false;
+                const start = parseDate(club.recruitStart || ''), end = parseDate(club.recruitEnd || '');
+                const from = start || end, to = end || start;
+                if (!from) return false;
+                const spanned = new Set();
+                for (let k = from.getFullYear() * 12 + from.getMonth(); k <= to.getFullYear() * 12 + to.getMonth() && spanned.size < 12; k++) spanned.add(`${(k % 12) + 1}월`);
+                if (![...activeFilters.months].some(m => spanned.has(m))) return false;
+            } else if (activeFilters.months.size > 0) {
                 // recruitStart에서 월 추출 (예: "1월 20일 2025" -> 1)
                 const monthMatch = club.recruitStart.match(/(\d+)월/);
                 if (!monthMatch) return false;

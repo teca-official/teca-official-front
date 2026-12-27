@@ -25,8 +25,8 @@ const ROOT = path.join(__dirname, "..");
 const SITE = "https://teca-official.co.kr";
 const SITEMAP_PATH = path.join(ROOT, "sitemap.xml");
 const PAGES = {
-    hackathon: { template: "hackathon.html", dir: "hackathon", label: "해커톤·대회", jsonldMarker: "HACKATHON_JSONLD", listOnlyMarkers: ["LIST_FAQ_JSONLD", "LIST_INTRO", "LIST_FAQ"] },
-    bootcamp: { template: "bootcamp.html", dir: "bootcamp", label: "부트캠프", listOnlyMarkers: ["LIST_FAQ_JSONLD", "LIST_INTRO", "LIST_FAQ"] },
+    hackathon: { template: "hackathon.html", dir: "hackathon", label: "해커톤·대회", jsonldMarker: "HACKATHON_JSONLD", listOnlyMarkers: ["LIST_INTRO"] },
+    bootcamp: { template: "bootcamp.html", dir: "bootcamp", label: "부트캠프", listOnlyMarkers: ["LIST_INTRO"] },
     club: { template: "index.html", dir: "club", label: "IT 동아리", listUrl: `${SITE}/` },
 };
 const GENERATED_MARK = "<!-- 자동 생성 파일: scripts/build-detail-pages.js 가 만듭니다. 직접 고치지 말고 script.js 데이터를 고친 뒤 다시 실행하세요. -->";
@@ -203,7 +203,7 @@ function buildPage(site, template, page, key) {
         if (start < 0 || end < 0) throw new Error(`${conf.template} 에서 ${conf.jsonldMarker} 마커를 찾지 못했습니다.`);
         html = html.slice(0, start) + html.slice(end + endMarker.length);
     }
-    // 목록 페이지에만 두는 소개·자주 묻는 질문(scripts/build-list-faq.js)은 상세 페이지에서 뺌 (같은 글이 페이지마다 겹치지 않게)
+    // 목록 페이지에만 두는 소개(LIST_INTRO 마커)는 상세 페이지에서 뺌 (같은 글이 페이지마다 겹치지 않게)
     for (const marker of conf.listOnlyMarkers || []) {
         const start = html.indexOf(`<!-- ${marker}:START -->`);
         const endMarker = `<!-- ${marker}:END -->`;
