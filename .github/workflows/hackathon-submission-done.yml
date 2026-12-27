@@ -1,7 +1,7 @@
-name: 대회 등록 완료 메일
+name: 등록 완료 메일 (대회·부트캠프·동아리)
 
 # 등록 폼으로 만든 PR(feat/#이슈번호-script, github-actions 가 연 PR)이 머지되면
-# 주최 측 연락 이메일로 등록 완료 안내를 보냅니다 (Resend).
+# 등록한 쪽 연락 이메일로 등록 완료 안내를 보냅니다 (Resend). 대회·부트캠프·동아리 등록 폼 모두.
 # 필요한 저장소 비밀값: RESEND_API_KEY, SUBMISSION_EMAIL_KEY (Vercel 의 같은 이름 값과 같게)
 # 선택 변수(Variables): SUBMISSION_MAIL_FROM, SUBMISSION_MAIL_REPLY_TO, SITE_URL
 # 비밀값이 없으면 메일 없이 끝납니다.

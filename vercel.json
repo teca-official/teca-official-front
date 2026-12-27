@@ -64,6 +64,14 @@
       "dest": "/bootcamp.html"
     },
     {
+      "src": "/bootcamp/submit/?",
+      "dest": "/submit-bootcamp.html"
+    },
+    {
+      "src": "/club/submit/?",
+      "dest": "/submit-club.html"
+    },
+    {
       "src": "/bootcamp/([a-z0-9-]+)/?",
       "dest": "/bootcamp/$1.html"
     },
