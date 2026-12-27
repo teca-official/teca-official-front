@@ -865,6 +865,8 @@ function getBootcampDdayInfo(club, now = new Date()) {
 
 function getBootcampDdayClass(info) {
     if (info.status === 'tbd') return 'text-slate-500 dark:text-slate-400';
+    // 부트캠프는 테마 녹색으로 마감 임박을 강조 (해커톤은 주황)
+    if (info.status === 'open' && info.days !== null && info.days <= 7) return 'text-emerald-700 dark:text-emerald-400';
     return getDdayClass(info);
 }
 
@@ -963,7 +965,7 @@ function renderBootcampSidebar() {
             note = `<li class="text-slate-500 dark:text-slate-400">이번 주에 마감되는 부트캠프가 없어요. 가장 가까운 마감은 아래와 같아요.</li>`;
             soon = dated.slice(0, 3);
         }
-        week.innerHTML = note + soon.slice(0, 6).map(x => linkItem(x.club, x.info.label, getDdayClass(x.info))).join('');
+        week.innerHTML = note + soon.slice(0, 6).map(x => linkItem(x.club, x.info.label, getBootcampDdayClass(x.info))).join('');
     }
 
     const next = document.getElementById('bootcamp-upcoming');
