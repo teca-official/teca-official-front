@@ -226,6 +226,7 @@ function buildHackathonLine(sub, today) {
     if (sub.mode) parts.push(`mode: ${MODE[sub.mode]}`);
     parts.push(`description: ${js(sub.description)}`);
     parts.push(`fields: [${sub.fields.map(f => `Field.${f}`).join(", ")}]`);
+    if (today) parts.push(`addedAt: ${js(today)}`);
     return `    ${sub.key}: { ${parts.join(", ")} },`;
 }
 
