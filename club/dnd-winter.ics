@@ -5,12 +5,12 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:club-dnd-winter-deadline@teca-official.co.kr
-DTSTAMP:20261207T000000Z
-DTSTART;VALUE=DATE:20261207
-DTEND;VALUE=DATE:20261208
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
 SUMMARY:[마감] DnD (겨울방학) 모집 마감
-DESCRIPTION:모집 기간: 2026년 11월 16일 (월) ~ 2026년 12월 7일 (
- 월)\n상세 정보: https://teca-official.co.kr/club/dnd-winter\n공식 
+DESCRIPTION:모집 기간: 2026년 11월 16일 (월) ~ 2026년 12월 6일 (
+ 일)\n상세 정보: https://teca-official.co.kr/club/dnd-winter\n공식 
  홈페이지: https://dnd.ac/
 URL:https://teca-official.co.kr/club/dnd-winter
 TRANSP:TRANSPARENT

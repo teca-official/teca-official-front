@@ -5,13 +5,13 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:club-pirogramming-winter-deadline@teca-official.co.kr
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
 SUMMARY:[마감] 피로그래밍 (겨울방학) 모집 마감
-DESCRIPTION:모집 기간: 2026년 11월 20일 (금) ~ 2026년 12월 1일 (
- 화)\n상세 정보: https://teca-official.co.kr/club/pirogramming-winter\
- n공식 홈페이지: https://pirogramming.com/
+DESCRIPTION:모집 기간: 2026년 11월 20일 (금) ~ 2026년 11월 29일 
+ (일)\n상세 정보: https://teca-official.co.kr/club/pirogramming-winter
+ \n공식 홈페이지: https://pirogramming.com/
 URL:https://teca-official.co.kr/club/pirogramming-winter
 TRANSP:TRANSPARENT
 BEGIN:VALARM
