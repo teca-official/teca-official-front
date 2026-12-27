@@ -80,6 +80,10 @@ const ATTENDANCE_MODE = {
     "오프라인": "https://schema.org/OfflineEventAttendanceMode",
     "온·오프라인": "https://schema.org/MixedEventAttendanceMode",
 };
+function isFree(page, club, det) {
+    if (page === "bootcamp") return (club.cost || []).length === 1 && club.cost[0] === "무료";
+    return /^참가비\s*무료$|^무료$/.test((det.cost || "").trim());
+}
 function renderEvent(site, page, club, url, description, key) {
     // 공식 페이지에서 확인한 정확한 대회·교육 날짜(ItemDetails)가 있으면 그걸, 없으면 연-월
     const det = (site.ItemDetails[page] || {})[key] || {};
@@ -100,13 +104,20 @@ function renderEvent(site, page, club, url, description, key) {
     if (startDate) event.startDate = startDate;
     if (endDate) event.endDate = endDate;
     if (det.organizer) event.organizer = { "@type": "Organization", name: det.organizer };
-    if (det.location && club.mode !== "온라인") event.location = { "@type": "Place", name: det.location };
+    // 구글은 Place 에 address 를 꼭 요구합니다. 데이터의 장소 문구를 그대로 주소로 씁니다.
+    const place = det.location && club.mode !== "온라인" && !/미기재|미정|추후/.test(det.location)
+        ? { "@type": "Place", name: det.location, address: { "@type": "PostalAddress", streetAddress: det.location } }
+        : null;
+    const virtual = (club.mode === "온라인" || club.mode === "온·오프라인") && club.link ? { "@type": "VirtualLocation", url: club.link } : null;
+    const locations = [place, virtual].filter(Boolean);
+    if (locations.length) event.location = locations.length === 1 ? locations[0] : locations;
     if (club.mode && ATTENDANCE_MODE[club.mode]) event.eventAttendanceMode = ATTENDANCE_MODE[club.mode];
-    if (club.mode === "온라인" && club.link) event.location = { "@type": "VirtualLocation", url: club.link };
     const images = site.getItemImages(club);
     if (images.length) event.image = images;
     if (club.link && (validFrom || validThrough)) {
         event.offers = { "@type": "Offer", url: club.link };
+        // 무료라고 적힌 것만 0원으로 (국비지원·유료 금액은 데이터에 정확한 값이 없어 넣지 않음)
+        if (isFree(page, club, det)) Object.assign(event.offers, { price: 0, priceCurrency: "KRW" });
         if (validFrom) event.offers.validFrom = validFrom;
         if (validThrough) event.offers.validThrough = validThrough;
     }

@@ -2022,26 +2022,55 @@ function setupItemDetailPanel(page) {
     }
 }
 
-// 상세 페이지 <title>: 이름 + 마감일
+// 상세 페이지 <title>: 이름 + 연도 + 마감일 + 상금(대회) / 비용(부트캠프). 데이터에 없는 값은 뺍니다.
+// 검색 결과에서 잘리지 않도록 60자를 넘으면 뒤의 사이트 이름부터 줄입니다.
+const DETAIL_TITLE_MAX = 60;
+
+// 제목에 붙이는 연도: 대회·교육이 열리는 해 (정확한 시작일 → 활동 첫 달 → 마감일 순)
+function getItemPageYear(club) {
+    if (/20\d{2}/.test(club.name)) return '';
+    const start = /^(\d{4})-\d{2}-\d{2}$/.exec(getItemDetails(club).eventStart || '');
+    if (start) return start[1];
+    const base = parseDate(club.recruitStart || '') || parseDate(club.recruitEnd || '');
+    const first = (club.activity || []).find((m) => /^\d+월$/.test(m));
+    if (base && first) {
+        const m = parseInt(first, 10);
+        return String(m >= base.getMonth() + 1 ? base.getFullYear() : base.getFullYear() + 1);
+    }
+    const end = parseDate(club.recruitEnd || '') || base;
+    return end ? String(end.getFullYear()) : '';
+}
+
 function getItemPageTitle(page, club) {
     const end = parseDate(club.recruitEnd || '');
     const conf = DETAIL_PAGES[page];
-    const deadline = end ? ` ${end.getFullYear()}년 ${end.getMonth() + 1}월 ${end.getDate()}일 마감` : (page === 'hackathon' ? ' 접수 일정' : ' 모집 일정');
-    return `${club.name}${deadline} | ${conf.label} 일정 TECA`;
+    const year = getItemPageYear(club);
+    const head = page === 'hackathon'
+        ? `${club.name}${year ? ` ${year}` : ''}`
+        : `${club.name}${year ? ` ${year}` : ''} 모집`;
+    // 붙인 연도와 마감 연도가 다르면 마감일에 연도를 같이 적음 (예: 2027 대회, 2026년 12월 24일 마감)
+    const endYear = end && year && String(end.getFullYear()) !== year ? `${end.getFullYear()}년 ` : '';
+    const parts = [head, end ? `${endYear}${end.getMonth() + 1}월 ${end.getDate()}일 마감` : (page === 'hackathon' ? '접수 일정' : '모집 일정')];
+    if (page === 'hackathon' && club.prizeAmount) parts.push(`총상금 ${club.prizeAmount}`);
+    if (page === 'bootcamp' && (club.cost || []).length) parts.push(club.cost.join('·'));
+    const body = parts.join(' · ');
+    const suffix = [` | ${conf.label} 일정 TECA`, ' | TECA'].find((sfx) => body.length + sfx.length <= DETAIL_TITLE_MAX);
+    return `${body}${suffix || ''}`;
 }
 
-// 상세 페이지 meta description
+// 상세 페이지 meta description: 기간·상금(비용)을 앞에, 소개는 뒤에. 155자를 넘으면 자릅니다.
 function getItemPageDescription(page, club) {
     const s = parseDate(club.recruitStart || ''), e = parseDate(club.recruitEnd || '');
     const ymd = (d, withYear) => `${withYear ? `${d.getFullYear()}년 ` : ''}${d.getMonth() + 1}월 ${d.getDate()}일`;
     const period = s && e ? `${ymd(s, true)}~${ymd(e, e.getFullYear() !== s.getFullYear())}`
         : e ? `~${ymd(e, true)}` : getRecruitPeriodText(club);
-    const head = `${club.name} ${page === 'hackathon' ? '접수' : '모집'} ${period}.`;
     const extra = page === 'hackathon'
-        ? [club.prizeAmount ? `총상금 ${club.prizeAmount}` : '', club.mode || ''].filter(Boolean).join(' · ')
+        ? (club.prizeAmount ? `총상금 ${club.prizeAmount}` : '')
         : (club.cost || []).join('·');
-    let text = `${head} ${club.description || ''}${extra ? ` (${extra})` : ''}`.replace(/\s+/g, ' ').trim();
-    if (text.length > 160) text = text.slice(0, 157).replace(/\s+\S*$/, '') + '…';
+    const head = `${club.name} ${page === 'hackathon' ? '접수' : '모집'} ${period}${extra ? `, ${extra}` : ''}.`;
+    const tail = page === 'hackathon' && club.mode ? ` (${club.mode})` : '';
+    let text = `${head} ${club.description || ''}${tail}`.replace(/\s+/g, ' ').trim();
+    if (text.length > 155) text = text.slice(0, 152).replace(/\s+\S*$/, '') + '…';
     return text;
 }
 
