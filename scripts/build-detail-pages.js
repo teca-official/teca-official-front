@@ -46,7 +46,7 @@ function loadSite() {
     const context = vm.createContext({ window: {}, document: fakeDocument, console, Date, Intl, URLSearchParams });
     vm.runInContext(source, context, { filename: "script.js" });
     return vm.runInContext(
-        "({ Hackathon, Bootcamp, Club, getDetailSource, ItemDetails, getItemSlug, getItemPath, getItemCalendarTitle, getItemCalendarDetails, getItemDeadlineRange, getOutlookWebCalendarUrl, renderItemDetailInner, renderItemPanelShell, getItemPageTitle, getItemPageDescription, getItemImages, getRecruitPeriodText, parseDate })",
+        "({ Hackathon, Bootcamp, Club, getDetailSource, ItemDetails, getItemSlug, getItemPath, getItemCalendarTitle, getItemCalendarDetails, getItemDeadlineRange, getOutlookWebCalendarUrl, renderItemDetailInner, renderItemPanelShell, getItemPageTitle, getItemPageDescription, getItemImages, getRecruitPeriodText, parseDate, getClubLinks })",
         context
     );
 }
@@ -127,23 +127,27 @@ function renderEvent(site, page, club, url, description, key) {
 }
 
 // 동아리는 행사가 아니라 단체(Organization)로. 이름의 "(1학기)" 같은 기수 표시는 빼고, 공식 링크만 넣습니다.
-function renderOrganization(club, url, description) {
+function renderOrganization(site, key, club, url, description) {
     const org = {
         "@type": "Organization",
         "@id": `${url}#organization`,
         name: club.name.replace(/\s*\([^)]*\)\s*$/, ""),
         description: club.description || description,
     };
+    const sameAs = [];
     if (club.link) {
-        if (/instagram\.com\//.test(club.link)) org.sameAs = [club.link];
+        if (/instagram\.com\//.test(club.link)) sameAs.push(club.link);
         else org.url = club.link;
     }
+    // 공식 홈페이지에 걸린 SNS 채널 (ClubLinks)
+    site.getClubLinks(key).channels.forEach((c) => { if (!sameAs.includes(c.url)) sameAs.push(c.url); });
+    if (sameAs.length) org.sameAs = sameAs;
     return org;
 }
 
 function renderJsonLd(site, page, key, club, url, title, description) {
     const conf = PAGES[page];
-    const event = page === "club" ? renderOrganization(club, url, description) : renderEvent(site, page, club, url, description, key);
+    const event = page === "club" ? renderOrganization(site, key, club, url, description) : renderEvent(site, page, club, url, description, key);
     const data = {
         "@context": "https://schema.org",
         "@graph": [
