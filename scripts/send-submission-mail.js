@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * 등록 PR 이 머지되면 주최 측 연락 이메일로 "등록이 완료됐어요" 안내를 보냅니다 (GitHub Actions 에서 실행).
+ * 등록 PR 이 머지되면 등록한 쪽 연락 이메일로 "등록이 완료됐어요" 안내를 보냅니다 (GitHub Actions 에서 실행).
+ * 대회(/hackathon/submit), 부트캠프(/bootcamp/submit), 동아리(/club/submit) 등록 폼 이슈를 모두 처리합니다.
  *
  * 사용법: node scripts/send-submission-mail.js <pull_request 이벤트 JSON 경로>
  *
@@ -18,8 +19,21 @@
 
 const fs = require("fs");
 const sub = require("./lib/hackathon-submission.js");
+const listing = require("./lib/listing-submission.js");
 
-const LABEL = "대회 등록 폼";
+// 이슈 제목 앞머리 → 종류. 라벨은 등록 폼(Vercel 함수)이 붙인 것이어야 합니다.
+const KINDS = {
+    hackathon: { label: "대회 등록 폼", titlePrefix: sub.ISSUE_TITLE_PREFIX, decode: sub.decodeFromIssue, fallbackName: "대회" },
+    bootcamp: { ...listing.KINDS.bootcamp, decode: listing.decodeFromIssue, fallbackName: "부트캠프" },
+    club: { ...listing.KINDS.club, decode: listing.decodeFromIssue, fallbackName: "동아리" },
+};
+
+function kindOf(issue) {
+    const t = String(issue.title || "");
+    const kind = Object.keys(KINDS).find(k => t.startsWith(KINDS[k].titlePrefix));
+    if (!kind || !(issue.labels || []).some(l => l.name === KINDS[kind].label)) return null;
+    return kind;
+}
 const SENT_MARK = "<!-- teca-mail-sent -->";
 
 async function gh(path, init = {}) {
@@ -38,22 +52,17 @@ async function gh(path, init = {}) {
     return data;
 }
 
-function mailText({ name, slug, site }) {
-    const url = `${site}/hackathon/${slug}`;
-    return {
-        subject: `[teca] ${name} 등록이 완료됐어요`,
-        text: [
-            "안녕하세요, teca입니다.",
-            "",
-            `보내 주신 '${name}' 대회 정보를 확인하고 teca 해커톤·대회 목록에 올렸어요.`,
-            "",
-            `상세 페이지: ${url}`,
-            "",
-            "고칠 내용이 생기면 등록 폼으로 다시 보내 주세요.",
-            "",
-            "teca 드림",
-        ].join("\n"),
-    };
+function mailText({ kind, name, slug, site }) {
+    const lines = ["안녕하세요, teca입니다.", ""];
+    if (kind === "hackathon") {
+        lines.push(`보내 주신 '${name}' 대회 정보를 확인하고 teca 해커톤·대회 목록에 올렸어요.`, "", `상세 페이지: ${site}/hackathon/${slug}`);
+    } else if (kind === "bootcamp") {
+        lines.push(`보내 주신 '${name}' 과정 정보를 확인하고 teca 부트캠프 목록에 올렸어요.`, "", `상세 페이지: ${site}/bootcamp/${slug}`);
+    } else {
+        lines.push(`보내 주신 '${name}' 모집 정보를 확인하고 teca IT 동아리 목록에 올렸어요.`, "", `IT 동아리 목록: ${site}/`);
+    }
+    lines.push("", "고칠 내용이 생기면 등록 폼으로 다시 보내 주세요.", "", "teca 드림");
+    return { subject: `[teca] ${name} 등록이 완료됐어요`, text: lines.join("\n") };
 }
 
 async function main() {
@@ -69,19 +78,18 @@ async function main() {
     }
     const repo = process.env.GITHUB_REPOSITORY;
     const issue = await gh(`/repos/${repo}/issues/${num}`);
-    if (!String(issue.title || "").startsWith(sub.ISSUE_TITLE_PREFIX) || !(issue.labels || []).some(l => l.name === LABEL)) {
-        return console.log(`#${num} 은 등록 폼 이슈가 아니라 건너뜁니다.`);
-    }
+    const kind = kindOf(issue);
+    if (!kind) return console.log(`#${num} 은 등록 폼 이슈가 아니라 건너뜁니다.`);
     const comments = await gh(`/repos/${repo}/issues/${num}/comments?per_page=100`);
     if (comments.some(c => String(c.body || "").includes(SENT_MARK))) return console.log("이미 안내 메일을 보냈습니다.");
 
     const email = sub.decryptContact(issue.body, process.env.SUBMISSION_EMAIL_KEY);
     if (!email) return console.log("연락 이메일이 없어 건너뜁니다.");
-    const raw = sub.decodeFromIssue(issue.body) || {};
-    const name = String(raw.name || "대회").slice(0, 80);
+    const raw = KINDS[kind].decode(issue.body) || {};
+    const name = String(raw.name || KINDS[kind].fallbackName).slice(0, 80);
     const slug = /^[a-z0-9-]{1,40}$/.test(raw.slug || "") ? raw.slug : "";
     const site = (process.env.SITE_URL || "https://teca-official.co.kr").replace(/\/+$/, "");
-    const { subject, text } = mailText({ name, slug, site });
+    const { subject, text } = mailText({ kind, name, slug, site });
 
     const payload = { from: process.env.MAIL_FROM || "teca <noreply@teca-official.co.kr>", to: [email], subject, text };
     if (process.env.MAIL_REPLY_TO) payload.reply_to = process.env.MAIL_REPLY_TO;
