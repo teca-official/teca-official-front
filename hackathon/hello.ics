@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-hello-deadline@teca-official.co.kr
+DTSTAMP:20270201T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:[마감] 길치 앚기 접수 마감
+DESCRIPTION:접수 기간: 2027년 1월 2일 (토) ~ 2027년 2월 1일 (월
+ )\n상세 정보: https://teca-official.co.kr/hackathon/hello\n공식 홈
+ 페이지: https://youtube.com/
+URL:https://teca-official.co.kr/hackathon/hello
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 길치 앚기
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
