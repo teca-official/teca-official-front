@@ -88,7 +88,7 @@ function hackathonContent(site) {
 
     return {
         file: "hackathon.html",
-        intro: `대학생·개발자가 나갈 수 있는 국내외 해커톤, AI 대회, 공모전의 접수 일정을 마감 빠른 순으로 모았어요. 지난 대회까지 ${n}개가 있고, 상금·채용우대, 온라인·오프라인, 분야, 모집 시기로 골라 볼 수 있어요. 달별로 보려면 ${a("/monthly", "월별 해커톤 일정")}을 확인하세요.`,
+        intro: `매주 새로 열리는 해커톤, AI 대회, 공모전의 접수 일정과 상금·채용우대 정보를 빠르게 확인하세요. 상금, 온라인·오프라인, 분야, 모집 시기로 골라 볼 수 있고, 달별로 보려면 ${a("/monthly", "월별 해커톤 일정")}을 확인하세요.`,
         monthsTitle: "월별 해커톤 일정",
         monthCat: "hackathon",
         monthLabel: "해커톤",
@@ -148,7 +148,7 @@ function bootcampContent(site) {
 
     return {
         file: "bootcamp.html",
-        intro: `${costWords && !paid ? `${costWords}로 들을 수 있는 ` : ""}국내 개발자·IT 부트캠프 ${n}곳의 모집 일정을 티어와 함께 비교해 보세요. ${fieldNames} 같은 교육 분야와 비용, 모집 시기로 골라 볼 수 있어요. 달별로 보려면 ${a("/monthly", "월별 부트캠프 모집 일정")}을 확인하세요.`,
+        intro: `매주 새로 모집하는 ${costWords && !paid ? `${costWords} ` : ""}부트캠프의 모집 일정과 티어, 비용, 교육 기간을 한곳에서 빠르게 비교해 보세요. ${fieldNames} 같은 교육 분야와 비용, 모집 시기로 골라 볼 수 있고, 달별로 보려면 ${a("/monthly", "월별 부트캠프 모집 일정")}을 확인하세요.`,
         monthsTitle: "월별 부트캠프 모집 일정",
         monthCat: "bootcamp",
         monthLabel: "부트캠프",
