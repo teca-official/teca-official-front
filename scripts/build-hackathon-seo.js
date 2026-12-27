@@ -24,8 +24,8 @@ const ROOT = path.join(__dirname, "..");
 const SCRIPT_PATH = path.join(ROOT, "script.js");
 const HTML_PATH = path.join(ROOT, "hackathon.html");
 const PAGE_URL = "https://teca-official.co.kr/hackathon";
-const PAGE_NAME = "해커톤·대회 일정 모음 | TECA";
-const PAGE_DESCRIPTION = "해커톤, AI 대회, 공모전 등 대학생·직장인이 참가할 수 있는 국내외 IT 대회 접수 일정을 한눈에 비교하세요.";
+const PAGE_NAME = "해커톤·프로그래밍 대회 추천·일정·상금·수상작 실시간 총정리 | TECA";
+const PAGE_DESCRIPTION = "해커톤·프로그래밍 대회의 접수 일정과 상금, 지난 수상작을 한곳에 모았어요. 대학생·개발자 해커톤, AI 대회, IT 공모전을 마감 빠른 순으로 비교하고 온라인·오프라인, 분야, 모집 월별로 골라 보세요.";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 function parseArgs(argv) {

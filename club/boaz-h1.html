@@ -130,7 +130,7 @@
 <div id="item-overlay" class="fixed inset-0 bg-black/40 z-40 transition-opacity duration-300 opacity-100"></div>
 <aside id="item-panel" role="dialog" aria-modal="true" aria-labelledby="item-panel-title" data-page="club" class="fixed top-0 right-0 h-full w-full sm:w-[480px] flex flex-col bg-white dark:bg-card-dark border-l border-slate-200 dark:border-border-dark z-50 transition-transform duration-300 ease-out translate-x-0">
     <div class="shrink-0 flex items-center justify-between gap-3 px-5 sm:px-6 h-14 border-b border-slate-200 dark:border-border-dark">
-        <a href="/" id="item-panel-back" class="text-[13px] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">IT 동아리 목록</a>
+        <a href="/" id="item-panel-back" class="text-[13px] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">IT 연합동아리 전체 보기</a>
         <button type="button" id="item-panel-close" aria-label="닫기" class="p-1.5 -mr-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800">
             <span class="material-symbols-outlined text-slate-500" aria-hidden="true">close</span>
         </button>
@@ -198,6 +198,16 @@
             <p class="mt-1 text-xs text-slate-400 dark:text-slate-500">참가자가 직접 쓴 글이에요. 최신순으로 보여 드려요.</p>
         </section>
             
+            
+        <nav class="mt-6" aria-label="더 둘러보기">
+            <h3 class="text-[13px] font-semibold text-slate-500 dark:text-slate-400 mb-1">더 둘러보기</h3>
+            <ul class="text-sm divide-y divide-slate-100 dark:divide-border-dark">
+                <li><a href="/" class="flex justify-between gap-3 py-2 hover:underline underline-offset-4"><span>IT 연합동아리 전체 보기</span><span class="material-symbols-outlined text-[18px] text-slate-400" aria-hidden="true">chevron_right</span></a></li>
+                <li><a href="/monthly/club-12" class="flex justify-between gap-3 py-2 hover:underline underline-offset-4"><span>12월 IT 동아리 모아보기</span><span class="material-symbols-outlined text-[18px] text-slate-400" aria-hidden="true">chevron_right</span></a></li>
+                <li><a href="/hackathon" class="flex justify-between gap-3 py-2 hover:underline underline-offset-4"><span>해커톤·대회 일정</span><span class="material-symbols-outlined text-[18px] text-slate-400" aria-hidden="true">chevron_right</span></a></li>
+                <li><a href="/bootcamp" class="flex justify-between gap-3 py-2 hover:underline underline-offset-4"><span>부트캠프 추천·비교</span><span class="material-symbols-outlined text-[18px] text-slate-400" aria-hidden="true">chevron_right</span></a></li>
+            </ul>
+        </nav>
             
             <p class="mt-6 text-xs leading-relaxed text-slate-400 dark:text-slate-500">일정과 조건은 바뀔 수 있어요. 지원 전에 공식 홈페이지 공지를 꼭 확인하세요.</p>
         </div></div>

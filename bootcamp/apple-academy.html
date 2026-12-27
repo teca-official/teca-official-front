@@ -157,7 +157,7 @@
 <div id="item-overlay" class="fixed inset-0 bg-black/40 z-40 transition-opacity duration-300 opacity-100"></div>
 <aside id="item-panel" role="dialog" aria-modal="true" aria-labelledby="item-panel-title" data-page="bootcamp" class="fixed top-0 right-0 h-full w-full sm:w-[480px] flex flex-col bg-white dark:bg-card-dark border-l border-slate-200 dark:border-border-dark z-50 transition-transform duration-300 ease-out translate-x-0">
     <div class="shrink-0 flex items-center justify-between gap-3 px-5 sm:px-6 h-14 border-b border-slate-200 dark:border-border-dark">
-        <a href="/bootcamp" id="item-panel-back" class="text-[13px] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">부트캠프 목록</a>
+        <a href="/bootcamp" id="item-panel-back" class="text-[13px] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">부트캠프 추천·비교 전체 보기</a>
         <button type="button" id="item-panel-close" aria-label="닫기" class="p-1.5 -mr-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800">
             <span class="material-symbols-outlined text-slate-500" aria-hidden="true">close</span>
         </button>
@@ -252,6 +252,16 @@
             
             
             
+        <nav class="mt-6" aria-label="더 둘러보기">
+            <h3 class="text-[13px] font-semibold text-slate-500 dark:text-slate-400 mb-1">더 둘러보기</h3>
+            <ul class="text-sm divide-y divide-slate-100 dark:divide-border-dark">
+                <li><a href="/bootcamp" class="flex justify-between gap-3 py-2 hover:underline underline-offset-4"><span>부트캠프 추천·비교 전체 보기</span><span class="material-symbols-outlined text-[18px] text-slate-400" aria-hidden="true">chevron_right</span></a></li>
+                <li><a href="/monthly/bootcamp-12" class="flex justify-between gap-3 py-2 hover:underline underline-offset-4"><span>12월 부트캠프 모아보기</span><span class="material-symbols-outlined text-[18px] text-slate-400" aria-hidden="true">chevron_right</span></a></li>
+                <li><a href="/hackathon" class="flex justify-between gap-3 py-2 hover:underline underline-offset-4"><span>해커톤·대회 일정</span><span class="material-symbols-outlined text-[18px] text-slate-400" aria-hidden="true">chevron_right</span></a></li>
+                <li><a href="/" class="flex justify-between gap-3 py-2 hover:underline underline-offset-4"><span>IT 연합동아리</span><span class="material-symbols-outlined text-[18px] text-slate-400" aria-hidden="true">chevron_right</span></a></li>
+            </ul>
+        </nav>
+            
             <p class="mt-6 text-xs leading-relaxed text-slate-400 dark:text-slate-500">확인한 공식 페이지: <a href="https://developeracademy.postech.ac.kr/" target="_blank" rel="noopener nofollow" class="underline underline-offset-2 hover:text-slate-700 dark:hover:text-slate-300">1</a> · <a href="https://developeracademy.postech.ac.kr/apply/cohort2027-pb" target="_blank" rel="noopener nofollow" class="underline underline-offset-2 hover:text-slate-700 dark:hover:text-slate-300">2</a> · <a href="https://developeracademy.postech.ac.kr/faq" target="_blank" rel="noopener nofollow" class="underline underline-offset-2 hover:text-slate-700 dark:hover:text-slate-300">3</a> · <a href="https://developeracademy.postech.ac.kr/apply" target="_blank" rel="noopener nofollow" class="underline underline-offset-2 hover:text-slate-700 dark:hover:text-slate-300">4</a></p>
             <p class="mt-1 text-xs leading-relaxed text-slate-400 dark:text-slate-500">일정과 조건은 바뀔 수 있어요. 지원 전에 공식 홈페이지 공지를 꼭 확인하세요.</p>
         </div></div>
@@ -284,9 +294,10 @@
 <div class="max-w-7xl mx-auto w-full pt-8 lg:flex lg:items-start lg:gap-10">
 <div class="min-w-0 lg:flex-1">
 <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-5">
-<h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">부트캠프 모음</h1>
+<h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">부트캠프 추천·비교</h1>
 <p class="text-sm text-slate-500 dark:text-slate-400 tabular-nums" id="bootcamp-summary">모집 일정을 불러오는 중</p>
 </div>
+
 <div class="flex flex-col md:flex-row gap-2 md:items-center mb-3">
 <div class="flex gap-1.5 overflow-x-auto" role="group" aria-label="모집 상태">
 <button type="button" data-status-tab="all" aria-pressed="true" class="shrink-0 px-3.5 py-2 rounded border text-sm font-semibold border-slate-900 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">전체</button>
@@ -322,7 +333,7 @@
 </div>
 <div>
 <h4 class="font-semibold text-sm mb-2 text-slate-600 dark:text-slate-400">모집 시기</h4>
-<div class="grid grid-cols-2 gap-x-4 gap-y-1 text-sm" id="filter-months"></div>
+<div class="grid grid-cols-4 gap-x-3 gap-y-1 text-sm" id="filter-months"></div>
 </div>
 </div>
 </div>
