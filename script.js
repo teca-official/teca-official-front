@@ -1536,7 +1536,7 @@ const ItemDetails = {
 //   공식 페이지에 있는 공식 이미지 주소만 넣습니다 (링커리어 같은 모음 사이트 이미지 금지).
 // 통계: 패널을 열면 detail_open, '홈페이지로 가기'를 누르면 link_click(section: 'detail_panel'), 캘린더 추가는 calendar_add(calendar: google|apple|outlook_web|outlook_app)
 const DETAIL_PAGES = {
-    hackathon: { base: '/hackathon', label: '해커톤·대회', listTitle: '해커톤 일정 2027 · 대학생·AI 해커톤 대회 모음 | TECA', unit: '대회', listAnchor: '해커톤·대회 일정 전체 보기' },
+    hackathon: { base: '/hackathon', label: '해커톤·대회', listTitle: '해커톤·프로그래밍 대회 추천·일정·상금·수상작 실시간 총정리 | TECA', unit: '대회', listAnchor: '해커톤·대회 일정 전체 보기' },
     bootcamp: { base: '/bootcamp', label: '부트캠프', listTitle: '부트캠프 추천 순위 2027 · 국비지원·무료 비교 | TECA', unit: '부트캠프', listAnchor: '부트캠프 추천·비교 전체 보기' },
     // IT 동아리 목록은 / 에 있어서 목록 주소(listPath)를 따로 둡니다. 개발 직군이 있는 동아리만 (마케팅·경영 동아리 제외)
     club: { base: '/club', listPath: '/', label: 'IT 동아리', listTitle: 'IT 연합동아리 모음 추천 순위 | TECA', unit: '동아리', listAnchor: 'IT 연합동아리 전체 보기' },
