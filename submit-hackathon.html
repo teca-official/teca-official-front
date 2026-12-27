@@ -203,7 +203,7 @@
 </div>
 </div>
 
-<aside id="pv-detail" class="lg:w-[420px] shrink-0 lg:sticky lg:top-6 mt-10 lg:mt-0" aria-label="상세 화면 미리보기">
+<aside id="pv-detail" class="lg:w-[420px] shrink-0 mt-10 lg:mt-0" aria-label="상세 화면 미리보기">
 <p class="pv-cap text-[13px] font-semibold text-slate-500 dark:text-slate-400 mb-2">상세 화면에는 이렇게 보여요</p>
 <div class="pv-shell flex flex-col bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark rounded overflow-hidden">
 <div class="shrink-0 flex items-center justify-between gap-3 px-5 sm:px-6 h-14 border-b border-slate-200 dark:border-border-dark">
@@ -270,7 +270,12 @@
 .dark .rowdel{border-color:rgb(51 65 85)}
 /* 미리보기: 링크·버튼은 눌러도 이동하지 않음 */
 .pv-inert a,.pv-inert summary{cursor:default}
-.pv-shell{max-height:calc(100vh - 5rem)}
+/* 스크롤해도 미리보기가 따라오게: style.css 의 overflow-x:hidden 이 sticky 를 막아서 이 페이지만 clip 으로 */
+html,body{overflow-x:clip}
+@media (min-width:1024px){
+#pv-detail{position:sticky;top:1.5rem}
+.pv-shell{max-height:calc(100vh - 4.5rem)}
+}
 #pv-detail-close,.pv-mobile-only{display:none}
 @media (max-width:1023.98px){
 #pv-detail{display:none}
