@@ -43,7 +43,9 @@ function originAllowed(req) {
     const origin = req.headers.origin;
     if (!origin) return true; // 일부 브라우저는 같은 출처 요청에 Origin 을 안 붙임
     if (ALLOWED_ORIGINS.includes(origin)) return true;
-    // Vercel 미리보기 주소 (teca-official-front-*.vercel.app)
+    // teca-official.co.kr 하위 주소 (page. 등)
+    if (/^https:\/\/([a-z0-9-]+\.)?teca-official\.co\.kr$/.test(origin)) return true;
+    // Vercel 미리보기·배포 주소 (teca-official-front-*.vercel.app)
     return /^https:\/\/teca-official-front[a-z0-9-]*\.vercel\.app$/.test(origin);
 }
 
@@ -111,7 +113,11 @@ async function handler(req, res) {
         res.setHeader("Allow", "POST");
         return send(res, 405, { ok: false, message: "POST 로 보내 주세요." });
     }
-    if (!originAllowed(req)) return send(res, 403, { ok: false, message: "teca 사이트에서만 보낼 수 있어요." });
+    if (!originAllowed(req)) {
+        const origin = String(req.headers.origin || "").slice(0, 200);
+        console.warn("hackathon submission rejected origin", origin);
+        return send(res, 403, { ok: false, message: `teca 사이트에서만 보낼 수 있어요. (보낸 곳: ${origin || "알 수 없음"})` });
+    }
     if (!process.env.GITHUB_SUBMIT_TOKEN) return send(res, 503, { ok: false, message: "지금은 등록을 받을 수 없어요. 잠시 뒤 다시 시도해 주세요." });
 
     const ip = clientIp(req);
