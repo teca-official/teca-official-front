@@ -92,6 +92,18 @@
       "dest": "/recommend.html"
     },
     {
+      "src": "/partnership/hackathon/?",
+      "dest": "/partnership-hackathon.html"
+    },
+    {
+      "src": "/partnership/bootcamp/?",
+      "dest": "/partnership-bootcamp.html"
+    },
+    {
+      "src": "/partnership/club/?",
+      "dest": "/partnership-club.html"
+    },
+    {
       "src": "/partnership",
       "dest": "/partnership.html"
     },
