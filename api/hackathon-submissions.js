@@ -14,6 +14,8 @@ const sub = require("../scripts/lib/hackathon-submission.js");
 
 const REPO = process.env.GITHUB_REPO || "teca-official/teca-official-front";
 const MAX_BODY = 40 * 1024;
+// 이 라벨이 붙은 이슈만 Actions 가 PR 로 만듭니다 (.github/workflows/hackathon-submission.yml)
+const SUBMISSION_LABEL = "대회 등록 폼";
 const MIN_FILL_MS = 8000; // 너무 빨리 낸 제출은 자동 입력으로 봄
 const RATE = { windowMs: 10 * 60 * 1000, max: 3 };
 const ALLOWED_ORIGINS = ["https://teca-official.co.kr", "https://www.teca-official.co.kr", "https://page.teca-official.co.kr"];
@@ -152,8 +154,9 @@ async function handler(req, res) {
     try {
         const issue = await gh(`/repos/${REPO}/issues`, {
             method: "POST",
-            body: JSON.stringify({ title: sub.issueTitle(submission), body: sub.issueBody(submission) }),
+            body: JSON.stringify({ title: sub.issueTitle(submission), body: sub.issueBody(submission), labels: [SUBMISSION_LABEL] }),
         });
+        if (!(issue.labels || []).some(l => l && l.name === SUBMISSION_LABEL)) console.warn("submission label missing; run the Actions workflow by hand", issue.number);
         return send(res, 201, { ok: true, number: issue.number, url: issue.html_url, slug: submission.slug });
     } catch (e) {
         console.error("issue create failed", e.status, e.data && e.data.message);
