@@ -1536,10 +1536,10 @@ const ItemDetails = {
 //   공식 페이지에 있는 공식 이미지 주소만 넣습니다 (링커리어 같은 모음 사이트 이미지 금지).
 // 통계: 패널을 열면 detail_open, '홈페이지로 가기'를 누르면 link_click(section: 'detail_panel'), 캘린더 추가는 calendar_add(calendar: google|apple|outlook_web|outlook_app)
 const DETAIL_PAGES = {
-    hackathon: { base: '/hackathon', label: '해커톤·대회', listTitle: '2027 해커톤·대회 일정 모음 | TECA', unit: '대회' },
-    bootcamp: { base: '/bootcamp', label: '부트캠프', listTitle: '2026 부트캠프 추천 순위 비교 | TECA', unit: '부트캠프' },
+    hackathon: { base: '/hackathon', label: '해커톤·대회', listTitle: '해커톤 일정 2027 · 대학생·AI 해커톤 대회 모음 | TECA', unit: '대회', listAnchor: '해커톤·대회 일정 전체 보기' },
+    bootcamp: { base: '/bootcamp', label: '부트캠프', listTitle: '부트캠프 추천 순위 2027 · 국비지원·무료 비교 | TECA', unit: '부트캠프', listAnchor: '부트캠프 추천·비교 전체 보기' },
     // IT 동아리 목록은 / 에 있어서 목록 주소(listPath)를 따로 둡니다. 개발 직군이 있는 동아리만 (마케팅·경영 동아리 제외)
-    club: { base: '/club', listPath: '/', label: 'IT 동아리', listTitle: 'IT 연합동아리 모음 추천 순위 | TECA', unit: '동아리' },
+    club: { base: '/club', listPath: '/', label: 'IT 동아리', listTitle: 'IT 연합동아리 모음 추천 순위 | TECA', unit: '동아리', listAnchor: 'IT 연합동아리 전체 보기' },
 };
 
 function getItemListPath(page) {
@@ -1841,6 +1841,21 @@ function renderItemDetailInner(page, key, now = null) {
         }
     }
 
+    // 더 둘러보기: 이 항목의 목록·모집 달 모아보기와 다른 분야 목록 (검색엔진이 목록 페이지를 찾아가도록 글자 링크로)
+    const browseMonth = parseDate(club.recruitEnd || '') || parseDate(club.recruitStart || '');
+    const browseLinks = [
+        { href: getItemListPath(page), text: conf.listAnchor },
+        browseMonth ? { href: `/monthly/${page}-${String(browseMonth.getMonth() + 1).padStart(2, '0')}`, text: `${browseMonth.getMonth() + 1}월 ${page === 'hackathon' ? '해커톤·대회' : page === 'bootcamp' ? '부트캠프' : 'IT 동아리'} 모아보기` } : null,
+        ...Object.keys(DETAIL_PAGES).filter(p => p !== page).map(p => ({ href: getItemListPath(p), text: p === 'hackathon' ? '해커톤·대회 일정' : p === 'bootcamp' ? '부트캠프 추천·비교' : 'IT 연합동아리' })),
+    ].filter(Boolean);
+    const browseHtml = `
+        <nav class="mt-6" aria-label="더 둘러보기">
+            <h3 class="text-[13px] font-semibold text-slate-500 dark:text-slate-400 mb-1">더 둘러보기</h3>
+            <ul class="text-sm divide-y divide-slate-100 dark:divide-border-dark">${browseLinks.map(l => `
+                <li><a href="${l.href}" class="flex justify-between gap-3 py-2 hover:underline underline-offset-4"><span>${l.text}</span><span class="material-symbols-outlined text-[18px] text-slate-400" aria-hidden="true">chevron_right</span></a></li>`).join('')}
+            </ul>
+        </nav>`;
+
     const statusLine = info ? `<p class="flex items-center gap-2 text-[13px] font-semibold ${statusClass}"><span>${statusText}</span>${dday ? `<span class="tabular-nums">${dday}</span>` : ''}</p>` : '';
 
     const body = `
@@ -1854,6 +1869,7 @@ function renderItemDetailInner(page, key, now = null) {
             ${imagesHtml}
             ${winnersHtml}
             ${relatedHtml}
+            ${browseHtml}
             ${sourcesHtml}
             <p class="${sourcesHtml ? 'mt-1' : 'mt-6'} text-xs leading-relaxed text-slate-400 dark:text-slate-500">일정과 조건은 바뀔 수 있어요. 지원 전에 공식 홈페이지 공지를 꼭 확인하세요.</p>
         </div>`;
@@ -1874,7 +1890,7 @@ function renderItemPanelShell(page, inner = { body: '', footer: '' }, open = fal
 <div id="item-overlay" class="fixed inset-0 bg-black/40 z-40 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}"></div>
 <aside id="item-panel" role="dialog" aria-modal="true" aria-labelledby="item-panel-title" data-page="${page}" class="fixed top-0 right-0 h-full w-full sm:w-[480px] flex flex-col bg-white dark:bg-card-dark border-l border-slate-200 dark:border-border-dark z-50 transition-transform duration-300 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}">
     <div class="shrink-0 flex items-center justify-between gap-3 px-5 sm:px-6 h-14 border-b border-slate-200 dark:border-border-dark">
-        <a href="${getItemListPath(page)}" id="item-panel-back" class="text-[13px] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">${conf.label} 목록</a>
+        <a href="${getItemListPath(page)}" id="item-panel-back" class="text-[13px] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">${conf.listAnchor}</a>
         <button type="button" id="item-panel-close" aria-label="닫기" class="p-1.5 -mr-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800">
             <span class="material-symbols-outlined text-slate-500" aria-hidden="true">close</span>
         </button>

@@ -12,6 +12,7 @@
 - 대회(`Hackathon`) 데이터를 수정한 뒤에는 `node scripts/build-hackathon-seo.js`를 실행해 `hackathon.html`의 정적 대회 목록과 구조화 데이터(JSON-LD)를 갱신할 것 (스크립트가 마커 사이만 바꾸므로 예외로 허용)
 - 대회(`Hackathon`)·부트캠프(`Bootcamp`)·동아리(`Club`) 데이터나 `hackathon.html`·`bootcamp.html`·`index.html`을 수정한 뒤에는 `node scripts/build-detail-pages.js`를 실행해 항목별 상세 페이지(`hackathon/*.html`, `bootcamp/*.html`, `club/*.html`)와 `sitemap.xml`을 갱신할 것 (자동 생성 파일이므로 예외로 허용, 직접 고치지 말 것). 항목 키가 곧 주소(`SWIFT_CHALLENGE` → `/hackathon/swift-challenge`, `UMC_1` → `/club/umc-1`)이므로 이미 있는 키는 바꾸지 말 것
 - 대회·부트캠프·동아리 데이터를 수정한 뒤에는 `node scripts/build-monthly-pages.js`도 실행해 월별 모아보기 페이지(`monthly/*.html`)와 `sitemap.xml`을 갱신할 것 (자동 생성 파일이므로 예외로 허용, 직접 고치지 말 것)
+- 대회·부트캠프 데이터를 수정한 뒤에는 `node scripts/build-list-faq.js`도 실행해 `hackathon.html`·`bootcamp.html`의 소개·월별 바로가기·자주 묻는 질문(FAQ 구조화 데이터 포함)을 갱신할 것 (마커 사이만 바꾸므로 예외로 허용). 실행 순서는 `build-monthly-pages.js` → `build-list-faq.js` → `build-detail-pages.js`. 질문 문구를 바꿀 때는 `scripts/build-list-faq.js` 안의 글을 고칠 것
 - 상세 패널 사진은 항목에 `images: ["공식 이미지 주소"]`로 넣을 것 (공식 페이지 이미지만, 모음 사이트 이미지 금지)
 
 ## 로직 수정 금지

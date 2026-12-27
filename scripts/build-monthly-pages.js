@@ -32,6 +32,7 @@ const CATS = {
         label: "해커톤·대회",
         short: "해커톤",
         listPath: "/hackathon",
+        listAnchor: "해커톤·대회 일정 전체 보기",
         navHref: "/hackathon",
         primary: "#c2410c",
         accent: "text-orange-700 dark:text-orange-400",
@@ -48,6 +49,7 @@ const CATS = {
         label: "부트캠프",
         short: "부트캠프",
         listPath: "/bootcamp",
+        listAnchor: "부트캠프 추천·비교 전체 보기",
         navHref: "/bootcamp",
         primary: "#10b981",
         accent: "text-emerald-700 dark:text-emerald-400",
@@ -64,6 +66,7 @@ const CATS = {
         label: "IT 동아리",
         short: "IT 동아리",
         listPath: "/",
+        listAnchor: "IT 연합동아리 전체 보기",
         navHref: "/",
         primary: "#1d4ed8",
         accent: "text-blue-700 dark:text-blue-400",
@@ -417,9 +420,11 @@ function buildMonthPage(site, template, cat, m, recruit, second, monthsByCat) {
                     itemListElement: all.map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.item.name, url: e.internal ? `${SITE}${e.href}` : e.href })),
                 },
             },
+            // 목록 페이지(/hackathon, /bootcamp, /)를 상위로 (동아리 목록은 첫 화면이라 두 단계)
             breadcrumb([
-                { name: "TECA", url: `${SITE}/` },
-                { name: "월별 모아보기", url: `${SITE}/monthly` },
+                ...(conf.listPath === "/"
+                    ? [{ name: "TECA IT 동아리", url: `${SITE}/` }]
+                    : [{ name: "TECA", url: `${SITE}/` }, { name: conf.label, url: `${SITE}${conf.listPath}` }]),
                 { name: conf.h1(m), url },
             ]),
         ],
@@ -434,7 +439,7 @@ function buildMonthPage(site, template, cat, m, recruit, second, monthsByCat) {
     ];
 
     const body = `<div class="px-4 sm:px-6 max-w-4xl mx-auto w-full pt-8 pb-12">
-<p class="text-sm text-slate-500 dark:text-slate-400"><a href="/monthly" class="hover:underline">월별 모아보기</a> · <a href="${conf.listPath}" class="hover:underline">${conf.label} 전체 목록</a></p>
+<nav aria-label="현재 위치" class="text-sm text-slate-500 dark:text-slate-400">${conf.listPath === "/" ? "" : `<a href="/" class="hover:underline">TECA</a> › `}<a href="${conf.listPath}" class="hover:underline">${conf.listPath === "/" ? "TECA IT 동아리" : conf.label}</a> › <a href="/monthly" class="hover:underline">월별 모아보기</a></nav>
 <h1 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">${esc(conf.h1(m))}</h1>
 <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">${esc(intro)}</p>
 <p class="mt-2 text-sm text-slate-400">연도와 상관없이 ${m}월에 ${conf.periodLabel}하는 곳을 모았어요. 아직 올해 공고가 안 나온 곳은 지난 일정으로 남아 있으니 공식 페이지에서 꼭 확인해 주세요.</p>
@@ -445,7 +450,7 @@ ${conf.secondTitle ? renderSection(site, cat, conf.secondTitle(m), second, "seco
 </div>
 <div class="flex justify-between text-sm ${conf.accent}">${prevNext.join("")}</div>
 ${others.length ? `<p class="mt-6 text-sm text-slate-500 dark:text-slate-400">같은 달 다른 일정: ${others.join(" · ")}</p>` : ""}
-<p class="mt-2 text-sm text-slate-500 dark:text-slate-400"><a href="${conf.listPath}" class="underline hover:text-slate-900 dark:hover:text-white">${conf.label} 전체 목록에서 필터로 더 찾아보기</a></p>
+<p class="mt-2 text-sm text-slate-500 dark:text-slate-400"><a href="${conf.listPath}" class="underline hover:text-slate-900 dark:hover:text-white">${conf.listAnchor}</a> (필터·정렬로 더 찾아보기)</p>
 </div>
 ${statusScript(conf)}`;
     return makeShell(template, { title, description, url, primary: conf.primary, activeNav: conf.navHref, jsonLd, body });
@@ -465,7 +470,7 @@ function buildHub(template, counts, monthsByCat) {
         return `<section aria-labelledby="hub-${cat}">
 <h2 id="hub-${cat}" class="text-lg font-bold border-b-2 ${conf.border} pb-2 ${conf.accent}">${conf.label}</h2>
 <ul>${links.join("")}</ul>
-<p class="mt-3 text-sm"><a href="${conf.listPath}" class="underline text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">${conf.label} 전체 목록</a></p>
+<p class="mt-3 text-sm"><a href="${conf.listPath}" class="underline text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">${conf.listAnchor}</a></p>
 </section>`;
     });
     const jsonLd = {
