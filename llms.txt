@@ -14,6 +14,7 @@ TECA provides structured, up-to-date data on:
 - **Club World Cup** (`/tournament`): A bracket-style tournament where visitors vote for their favorite clubs head-to-head.
 - **Top 10 Rankings** (`/tournament/top10`): Aggregated tournament results showing the most popular clubs by community vote.
 - **Partnership** (`/partnership`): Information for organizations interested in listing their program on TECA.
+- **Feedback** (`/feedback`): Report a missing club, an error, or suggest an idea for TECA.
 - **Monthly Roundups** (`/monthly`): Month-by-month pages (January–December) listing hackathons & competitions (`/monthly/hackathon-01` …), IT clubs (`/monthly/club-01` …) and bootcamps (`/monthly/bootcamp-01` …) that recruit, open or start in that month.
 
 ## Data Structure

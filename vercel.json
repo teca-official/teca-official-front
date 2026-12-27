@@ -124,6 +124,10 @@
       "dest": "/partnership.html"
     },
     {
+      "src": "/feedback/?",
+      "dest": "/feedback.html"
+    },
+    {
       "src": "/monthly/?",
       "dest": "/monthly/index.html"
     },
