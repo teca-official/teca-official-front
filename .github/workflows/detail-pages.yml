@@ -1,7 +1,8 @@
 name: 상세 페이지 자동 생성
 
-# 대회·부트캠프 데이터(script.js)가 바뀌면 항목별 상세 페이지(hackathon/*.html, bootcamp/*.html)와 sitemap.xml 을 다시 만듭니다.
-# - PR: 최신인지 검사만 (다르면 실패 → node scripts/build-detail-pages.js 실행 후 커밋)
+# 대회·부트캠프·동아리 데이터(script.js)가 바뀌면 항목별 상세 페이지(hackathon/*.html, bootcamp/*.html),
+# 월별 모아보기 페이지(monthly/*.html)와 sitemap.xml 을 다시 만듭니다.
+# - PR: 최신인지 검사만 (다르면 실패 → node scripts/build-detail-pages.js, node scripts/build-monthly-pages.js 실행 후 커밋)
 # - main: 다르면 자동으로 만들어서 커밋
 
 on:
@@ -13,7 +14,10 @@ on:
       - "sitemap.xml"
       - "hackathon/**"
       - "bootcamp/**"
+      - "monthly/**"
+      - "index.html"
       - "scripts/build-detail-pages.js"
+      - "scripts/build-monthly-pages.js"
       - ".github/workflows/detail-pages.yml"
   push:
     branches: [main]
@@ -24,7 +28,10 @@ on:
       - "sitemap.xml"
       - "hackathon/**"
       - "bootcamp/**"
+      - "monthly/**"
+      - "index.html"
       - "scripts/build-detail-pages.js"
+      - "scripts/build-monthly-pages.js"
   workflow_dispatch:
 
 permissions:
@@ -42,16 +49,19 @@ jobs:
 
       - name: 상세 페이지가 최신인지 검사 (PR)
         if: github.event_name == 'pull_request'
-        run: node scripts/build-detail-pages.js --check
+        run: |
+          node scripts/build-detail-pages.js --check
+          node scripts/build-monthly-pages.js --check
 
       - name: 상세 페이지 만들고 커밋 (main)
         if: github.event_name != 'pull_request'
         run: |
           node scripts/build-detail-pages.js
-          if [ -n "$(git status --porcelain -- hackathon bootcamp sitemap.xml)" ]; then
+          node scripts/build-monthly-pages.js
+          if [ -n "$(git status --porcelain -- hackathon bootcamp monthly sitemap.xml)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A hackathon bootcamp sitemap.xml
+            git add -A hackathon bootcamp monthly sitemap.xml
             git commit -m "[chore] 상세 페이지 자동 갱신"
             git push
           else
