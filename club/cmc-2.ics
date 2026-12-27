@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:club-cmc-2-deadline@teca-official.co.kr
+DTSTAMP:20251105T000000Z
+DTSTART;VALUE=DATE:20251105
+DTEND;VALUE=DATE:20251106
+SUMMARY:[마감] CMC (2학기) 모집 마감
+DESCRIPTION:모집 기간: 2025년 10월 28일 (화) ~ 2025년 11월 5일 (
+ 수)\n상세 정보: https://teca-official.co.kr/club/cmc-2\n공식 홈페
+ 이지: https://cmc.neordinary.com/
+URL:https://teca-official.co.kr/club/cmc-2
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: CMC (2학기)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

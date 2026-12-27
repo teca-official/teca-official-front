@@ -26,6 +26,14 @@
       "use": "@vercel/static"
     },
     {
+      "src": "club/*.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "club/*.ics",
+      "use": "@vercel/static"
+    },
+    {
       "src": "*.css",
       "use": "@vercel/static"
     },
@@ -70,6 +78,10 @@
     {
       "src": "/club/submit/?",
       "dest": "/submit-club.html"
+    },
+    {
+      "src": "/club/([a-z0-9-]+)/?",
+      "dest": "/club/$1.html"
     },
     {
       "src": "/bootcamp/([a-z0-9-]+)/?",

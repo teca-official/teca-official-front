@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:club-ddd-1-deadline@teca-official.co.kr
+DTSTAMP:20260207T000000Z
+DTSTART;VALUE=DATE:20260207
+DTEND;VALUE=DATE:20260208
+SUMMARY:[마감] DDD (1학기) 모집 마감
+DESCRIPTION:모집 기간: 2026년 1월 25일 (일) ~ 2026년 2월 7일 (
+ 토)\n상세 정보: https://teca-official.co.kr/club/ddd-1\n공식 홈페
+ 이지: https://www.instagram.com/dynamic_ddd
+URL:https://teca-official.co.kr/club/ddd-1
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: DDD (1학기)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

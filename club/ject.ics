@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:club-ject-deadline@teca-official.co.kr
+DTSTAMP:20260906T143000Z
+DTSTART:20260906T140000Z
+DTEND:20260906T143000Z
+SUMMARY:[마감] JECT (젝트) 모집 마감
+DESCRIPTION:모집 기간: 2026년 8월 22일 (토) ~ 2026년 9월 6일 (
+ 일) 23:30\n상세 정보: https://teca-official.co.kr/club/ject\n공식 
+ 홈페이지: https://ject.kr/
+URL:https://teca-official.co.kr/club/ject
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: JECT (젝트)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
