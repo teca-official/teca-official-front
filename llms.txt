@@ -6,7 +6,7 @@
 
 TECA provides structured, up-to-date data on:
 
-- **IT Clubs** (`/`): Korean university joint IT clubs that run project-based activities (e.g., PM, design, frontend, backend, iOS, Android, AI roles).
+- **IT Clubs** (`/`): Korean university joint IT clubs that run project-based activities (e.g., PM, design, frontend, backend, iOS, Android, AI roles). Each club has its own detail page at `/club/<key>` (e.g., `/club/umc-1`).
 - **Marketing & Business Clubs** (`/marketing`): University clubs focused on marketing strategy, advertising, branding, and business management.
 - **Bootcamps** (`/bootcamp`): Intensive training programs — government-funded (국비지원) or free — covering web development, AI/ML, data analysis, cloud, design, and more.
 - **Hackathons & Competitions** (`/hackathon`): Domestic and international hackathons, coding contests, and idea competitions open to students or workers.

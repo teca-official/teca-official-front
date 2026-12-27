@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * script.js의 Hackathon·Bootcamp 데이터로 항목마다 상세 페이지를 만드는 스크립트
+ * script.js의 Hackathon·Bootcamp·Club 데이터로 항목마다 상세 페이지를 만드는 스크립트
  *   hackathon/<키>.html → https://teca-official.co.kr/hackathon/<키>
  *   bootcamp/<키>.html  → https://teca-official.co.kr/bootcamp/<키>
- * 각 페이지는 목록 페이지(hackathon.html, bootcamp.html)를 그대로 쓰고,
+ *   club/<키>.html      → https://teca-official.co.kr/club/<키>  (개발 직군이 있는 IT 동아리만)
+ * 각 페이지는 목록 페이지(hackathon.html, bootcamp.html, index.html)를 그대로 쓰고,
  *   제목·설명·canonical·구조화 데이터(JSON-LD)를 그 항목 것으로 바꾸고,
  *   상세 패널을 열린 상태로 미리 그려 넣습니다 (검색엔진이 내용을 바로 읽도록).
  * sitemap.xml 의 DETAIL_PAGES 마커 사이도 같이 갱신합니다.
@@ -13,7 +14,7 @@
  *   node scripts/build-detail-pages.js          # 생성·갱신
  *   node scripts/build-detail-pages.js --check  # 갱신이 필요하면 exit 1 (파일은 바꾸지 않음)
  *
- * 대회·부트캠프 데이터를 바꾼 뒤 실행해 주세요. main 에 올라가면 GitHub Actions 가 자동으로도 실행합니다.
+ * 대회·부트캠프·동아리 데이터를 바꾼 뒤 실행해 주세요. main 에 올라가면 GitHub Actions 가 자동으로도 실행합니다.
  */
 
 const fs = require("fs");
@@ -26,6 +27,7 @@ const SITEMAP_PATH = path.join(ROOT, "sitemap.xml");
 const PAGES = {
     hackathon: { template: "hackathon.html", dir: "hackathon", label: "해커톤·대회", jsonldMarker: "HACKATHON_JSONLD" },
     bootcamp: { template: "bootcamp.html", dir: "bootcamp", label: "부트캠프" },
+    club: { template: "index.html", dir: "club", label: "IT 동아리", listUrl: `${SITE}/` },
 };
 const GENERATED_MARK = "<!-- 자동 생성 파일: scripts/build-detail-pages.js 가 만듭니다. 직접 고치지 말고 script.js 데이터를 고친 뒤 다시 실행하세요. -->";
 
@@ -44,7 +46,7 @@ function loadSite() {
     const context = vm.createContext({ window: {}, document: fakeDocument, console, Date, Intl, URLSearchParams });
     vm.runInContext(source, context, { filename: "script.js" });
     return vm.runInContext(
-        "({ Hackathon, Bootcamp, ItemDetails, getItemSlug, getItemPath, getItemCalendarTitle, getItemCalendarDetails, getItemDeadlineRange, getOutlookWebCalendarUrl, renderItemDetailInner, renderItemPanelShell, getItemPageTitle, getItemPageDescription, getItemImages, getRecruitPeriodText, parseDate })",
+        "({ Hackathon, Bootcamp, Club, getDetailSource, ItemDetails, getItemSlug, getItemPath, getItemCalendarTitle, getItemCalendarDetails, getItemDeadlineRange, getOutlookWebCalendarUrl, renderItemDetailInner, renderItemPanelShell, getItemPageTitle, getItemPageDescription, getItemImages, getRecruitPeriodText, parseDate })",
         context
     );
 }
@@ -124,9 +126,24 @@ function renderEvent(site, page, club, url, description, key) {
     return event;
 }
 
+// 동아리는 행사가 아니라 단체(Organization)로. 이름의 "(1학기)" 같은 기수 표시는 빼고, 공식 링크만 넣습니다.
+function renderOrganization(club, url, description) {
+    const org = {
+        "@type": "Organization",
+        "@id": `${url}#organization`,
+        name: club.name.replace(/\s*\([^)]*\)\s*$/, ""),
+        description: club.description || description,
+    };
+    if (club.link) {
+        if (/instagram\.com\//.test(club.link)) org.sameAs = [club.link];
+        else org.url = club.link;
+    }
+    return org;
+}
+
 function renderJsonLd(site, page, key, club, url, title, description) {
     const conf = PAGES[page];
-    const event = renderEvent(site, page, club, url, description, key);
+    const event = page === "club" ? renderOrganization(club, url, description) : renderEvent(site, page, club, url, description, key);
     const data = {
         "@context": "https://schema.org",
         "@graph": [
@@ -145,11 +162,11 @@ function renderJsonLd(site, page, key, club, url, title, description) {
             {
                 "@type": "BreadcrumbList",
                 "@id": `${url}#breadcrumb`,
-                itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "TECA", item: `${SITE}/` },
-                    { "@type": "ListItem", position: 2, name: conf.label, item: `${SITE}/${conf.dir}` },
-                    { "@type": "ListItem", position: 3, name: club.name, item: url },
-                ],
+                // 목록이 첫 화면(/)인 동아리는 TECA → 동아리 두 단계
+                itemListElement: (conf.listUrl === `${SITE}/`
+                    ? [{ name: "TECA IT 동아리", item: `${SITE}/` }, { name: club.name, item: url }]
+                    : [{ name: "TECA", item: `${SITE}/` }, { name: conf.label, item: `${SITE}/${conf.dir}` }, { name: club.name, item: url }]
+                ).map((x, i) => ({ "@type": "ListItem", position: i + 1, ...x })),
             },
             ...(event ? [event] : []),
         ],
@@ -160,7 +177,7 @@ function renderJsonLd(site, page, key, club, url, title, description) {
 
 function buildPage(site, template, page, key) {
     const conf = PAGES[page];
-    const club = (page === "hackathon" ? site.Hackathon : site.Bootcamp)[key];
+    const club = site.getDetailSource(page)[key];
     const url = `${SITE}${site.getItemPath(page, key)}`;
     const title = site.getItemPageTitle(page, club);
     const description = site.getItemPageDescription(page, club);
@@ -219,7 +236,7 @@ function icsFold(line) {
     return out.join("\r\n ");
 }
 function buildIcs(site, page, key) {
-    const club = (page === "hackathon" ? site.Hackathon : site.Bootcamp)[key];
+    const club = site.getDetailSource(page)[key];
     const range = site.getItemDeadlineRange(club);
     if (!range) return null;
     const url = `${SITE}${site.getItemPath(page, key)}`;
@@ -264,7 +281,7 @@ function main() {
     for (const page of Object.keys(PAGES)) {
         const conf = PAGES[page];
         const template = fs.readFileSync(path.join(ROOT, conf.template), "utf8");
-        const source = page === "hackathon" ? site.Hackathon : site.Bootcamp;
+        const source = site.getDetailSource(page);
         const slugs = new Set();
         for (const key of Object.keys(source)) {
             const slug = site.getItemSlug(key);
@@ -307,7 +324,8 @@ function main() {
     for (const conf of Object.values(PAGES)) fs.mkdirSync(path.join(ROOT, conf.dir), { recursive: true });
     for (const p of changed) fs.writeFileSync(p, outputs.get(p));
     for (const p of stale) fs.unlinkSync(p);
-    console.log(`상세 페이지 ${refs.length}개 (해커톤·대회 ${refs.filter((r) => r.page === "hackathon").length}, 부트캠프 ${refs.filter((r) => r.page === "bootcamp").length}) · 바뀜 ${changed.length} · 지움 ${stale.length}`);
+    const count = (page) => refs.filter((r) => r.page === page).length;
+    console.log(`상세 페이지 ${refs.length}개 (해커톤·대회 ${count("hackathon")}, 부트캠프 ${count("bootcamp")}, IT 동아리 ${count("club")}) · 바뀜 ${changed.length} · 지움 ${stale.length}`);
 }
 
 main();

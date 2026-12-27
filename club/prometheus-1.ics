@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:club-prometheus-1-deadline@teca-official.co.kr
+DTSTAMP:20260214T000000Z
+DTSTART;VALUE=DATE:20260214
+DTEND;VALUE=DATE:20260215
+SUMMARY:[마감] 프로메테우스 (1학기) 모집 마감
+DESCRIPTION:모집 기간: 2026년 2월 1일 (일) ~ 2026년 2월 14일 (
+ 토)\n상세 정보: https://teca-official.co.kr/club/prometheus-1\n공식
+  홈페이지: https://prometheus-ai.net/
+URL:https://teca-official.co.kr/club/prometheus-1
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 프로메테우스 (1학기)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

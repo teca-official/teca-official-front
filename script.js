@@ -1529,7 +1529,8 @@ const ItemDetails = {
 // ── 해커톤·대회 / 부트캠프 상세 패널 ──
 // 목록에서 항목을 누르면 오른쪽에서 상세 패널이 열리고 주소가 /hackathon/키 또는 /bootcamp/키 로 바뀝니다.
 // 그 주소로 바로 들어오면(검색 등) 목록 위에 패널이 열린 채로 보입니다.
-// 항목별 페이지(hackathon/*.html, bootcamp/*.html)는 scripts/build-detail-pages.js 가 script.js 데이터로 만듭니다.
+// 항목별 페이지(hackathon/*.html, bootcamp/*.html, club/*.html)는 scripts/build-detail-pages.js 가 script.js 데이터로 만듭니다.
+// IT 동아리는 /club/키 (목록은 /). 개발 직군이 있는 동아리만 만들고, 마케팅·경영 동아리는 공식 홈페이지로 바로 갑니다.
 // 키 → 주소: SWIFT_CHALLENGE → /hackathon/swift-challenge (데이터의 키를 바꾸면 주소도 바뀌니 키는 되도록 그대로 두세요)
 // 사진(선택): 항목에 images: ["공식 이미지 주소", ...] 를 넣으면 패널에 차례로 보입니다. banner.image 가 있으면 함께 씁니다.
 //   공식 페이지에 있는 공식 이미지 주소만 넣습니다 (링커리어 같은 모음 사이트 이미지 금지).
@@ -1537,9 +1538,20 @@ const ItemDetails = {
 const DETAIL_PAGES = {
     hackathon: { base: '/hackathon', label: '해커톤·대회', listTitle: '2027 해커톤·대회 일정 모음 | TECA', unit: '대회' },
     bootcamp: { base: '/bootcamp', label: '부트캠프', listTitle: '2026 부트캠프 추천 순위 비교 | TECA', unit: '부트캠프' },
+    // IT 동아리 목록은 / 에 있어서 목록 주소(listPath)를 따로 둡니다. 개발 직군이 있는 동아리만 (마케팅·경영 동아리 제외)
+    club: { base: '/club', listPath: '/', label: 'IT 동아리', listTitle: 'IT 연합동아리 모음 추천 순위 | TECA', unit: '동아리' },
 };
 
+function getItemListPath(page) {
+    return DETAIL_PAGES[page].listPath || DETAIL_PAGES[page].base;
+}
+
+let detailClubSource = null;
 function getDetailSource(page) {
+    if (page === 'club') {
+        if (!detailClubSource) detailClubSource = Object.fromEntries(Object.entries(Club).filter(([, c]) => hasDevPosition(c)));
+        return detailClubSource;
+    }
     return page === 'hackathon' ? Hackathon : Bootcamp;
 }
 
@@ -1674,9 +1686,21 @@ function getItemStatusInfo(page, club, now) {
     return page === 'hackathon' ? getDdayInfo(club, now) : getBootcampDdayInfo(club, now);
 }
 
+// 상태·D-day 글자색. 마감 임박 강조는 페이지 테마색 (해커톤 주황, 부트캠프 녹색, 동아리 파랑)
+function getItemStatusClass(page, info) {
+    if (page === 'hackathon') return getDdayClass(info);
+    if (page === 'club') {
+        if (info.status === 'open' && info.days !== null && info.days <= 7) return 'text-blue-700 dark:text-blue-400';
+        if (info.status === 'tbd') return 'text-slate-500 dark:text-slate-400';
+        return getDdayClass(info);
+    }
+    return getBootcampDdayClass(info);
+}
+
 const DETAIL_STATUS_TEXT = {
     hackathon: { open: '접수 중', upcoming: '접수 예정', closed: '접수 마감', tbd: '일정 미정' },
     bootcamp: { open: '모집 중', upcoming: '모집 예정', closed: '모집 마감', tbd: '일정 미정' },
+    club: { open: '모집 중', upcoming: '모집 예정', closed: '모집 마감', tbd: '일정 미정' },
 };
 
 // 같은 분야의 접수 중·예정 항목 (최대 4개)
@@ -1703,7 +1727,7 @@ function renderItemDetailInner(page, key, now = null) {
     const info = now ? getItemStatusInfo(page, club, now) : null;
     const statusText = info ? DETAIL_STATUS_TEXT[page][info.status] : '';
     const dday = info && info.label !== statusText && info.status !== 'tbd' && info.status !== 'closed' ? info.label : '';
-    const statusClass = info ? (page === 'hackathon' ? getDdayClass(info) : getBootcampDdayClass(info)) : '';
+    const statusClass = info ? getItemStatusClass(page, info) : '';
 
     const row = (label, value) => value ? `
         <div class="grid grid-cols-[88px_1fr] gap-3 py-3 border-b border-slate-100 dark:border-border-dark">
@@ -1722,6 +1746,9 @@ function renderItemDetailInner(page, key, now = null) {
         const prizeBadges = (club.prize || []).map(p => getPrizeBadge(p)).join('');
         rows += row('상금·혜택', (club.prizeAmount || prizeBadges) ? `${club.prizeAmount ? `<span class="font-semibold tabular-nums">${escapeHtml(club.prizeAmount)}</span>` : ''}<div class="flex flex-wrap gap-1 ${club.prizeAmount ? 'mt-1' : ''}">${prizeBadges}</div>` : '');
         rows += row('대회 기간', activity);
+    } else if (page === 'club') {
+        rows += row('활동 기간', activity);
+        rows += row('진행 방식', club.mode ? escapeHtml(club.mode) : '');
     } else {
         rows += row('비용', (club.cost || []).length ? `<div class="flex flex-wrap gap-1">${club.cost.map(c => getCostBadge(c)).join('')}</div>` : '');
         rows += row('교육 기간', activity);
@@ -1808,7 +1835,7 @@ function renderItemDetailInner(page, key, now = null) {
         <section class="mt-6">
             <h3 class="text-[13px] font-semibold text-slate-500 dark:text-slate-400 mb-1">비슷한 ${conf.unit}</h3>
             <ul class="text-sm divide-y divide-slate-100 dark:divide-border-dark">${related.map(x => `
-                <li><a ${getItemLinkAttrs(x.club)} data-detail-source="related" class="flex gap-3 justify-between py-2 hover:underline underline-offset-4"><span class="min-w-0">${escapeHtml(x.club.name)}</span><span class="shrink-0 tabular-nums font-semibold ${page === 'hackathon' ? getDdayClass(x.info) : getBootcampDdayClass(x.info)}">${x.info.label}</span></a></li>`).join('')}
+                <li><a ${getItemLinkAttrs(x.club)} data-detail-source="related" class="flex gap-3 justify-between py-2 hover:underline underline-offset-4"><span class="min-w-0">${escapeHtml(x.club.name)}</span><span class="shrink-0 tabular-nums font-semibold ${getItemStatusClass(page, x.info)}">${x.info.label}</span></a></li>`).join('')}
             </ul>
         </section>`;
         }
@@ -1847,7 +1874,7 @@ function renderItemPanelShell(page, inner = { body: '', footer: '' }, open = fal
 <div id="item-overlay" class="fixed inset-0 bg-black/40 z-40 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}"></div>
 <aside id="item-panel" role="dialog" aria-modal="true" aria-labelledby="item-panel-title" data-page="${page}" class="fixed top-0 right-0 h-full w-full sm:w-[480px] flex flex-col bg-white dark:bg-card-dark border-l border-slate-200 dark:border-border-dark z-50 transition-transform duration-300 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}">
     <div class="shrink-0 flex items-center justify-between gap-3 px-5 sm:px-6 h-14 border-b border-slate-200 dark:border-border-dark">
-        <a href="${conf.base}" id="item-panel-back" class="text-[13px] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">${conf.label} 목록</a>
+        <a href="${getItemListPath(page)}" id="item-panel-back" class="text-[13px] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">${conf.label} 목록</a>
         <button type="button" id="item-panel-close" aria-label="닫기" class="p-1.5 -mr-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800">
             <span class="material-symbols-outlined text-slate-500" aria-hidden="true">close</span>
         </button>
@@ -1950,7 +1977,7 @@ function setupItemDetailPanel(page) {
             return;
         }
         pushedFromList = false;
-        setUrl('replaceState', null, conf.base);
+        setUrl('replaceState', null, getItemListPath(page));
         hide();
     }
 
@@ -2066,6 +2093,7 @@ function getItemPageDescription(page, club) {
         : e ? `~${ymd(e, true)}` : getRecruitPeriodText(club);
     const extra = page === 'hackathon'
         ? (club.prizeAmount ? `총상금 ${club.prizeAmount}` : '')
+        : page === 'club' ? (club.eligibility || []).join('·')
         : (club.cost || []).join('·');
     const head = `${club.name} ${page === 'hackathon' ? '접수' : '모집'} ${period}${extra ? `, ${extra}` : ''}.`;
     const tail = page === 'hackathon' && club.mode ? ` (${club.mode})` : '';
@@ -2097,9 +2125,13 @@ function renderTable(clubs = getAllClubs()) {
 
     const hasPanel = !window.isHackathonPage && !window.isBootcampPage;
     tbody.innerHTML = clubs.map((club, index) => {
-        const nameContent = club.link ? `<a href="${club.link}" target="_blank" class="hover:underline decoration-2 underline-offset-4">${club.name}</a>` : club.name;
+        // 상세 페이지가 있는 동아리는 상세(/club/키)로, 없으면 공식 홈페이지로
+        const detail = getItemRef(club);
+        const nameContent = detail
+            ? `<a ${getItemLinkAttrs(club)} class="hover:underline decoration-2 underline-offset-4 after:absolute after:inset-0">${club.name}</a>`
+            : club.link ? `<a href="${club.link}" target="_blank" class="hover:underline decoration-2 underline-offset-4">${club.name}</a>` : club.name;
         const row = `
-        <tr class="hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors group ${hasPanel ? 'cursor-pointer' : ''}" data-club-name="${club.name.replace(/"/g, '&quot;')}">
+        <tr class="${detail ? 'relative ' : ''}hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors group ${hasPanel ? 'cursor-pointer' : ''}" data-club-name="${club.name.replace(/"/g, '&quot;')}">
             <td class="px-4 py-4"><span class="font-bold">${nameContent}</span></td>
             <td class="px-4 py-5 text-sm font-bold"><div class="flex items-center gap-1.5 mb-0.5">${window.isHackathonPage ? getRecruitStatusBadge(club) : ''}<span class="whitespace-nowrap">${club.recruitStart}</span></div><span class="text-slate-400">→ ${club.recruitEnd}</span></td>
             <td class="px-4 py-5"><div class="flex gap-1 flex-wrap">${club.activity.map(m => `<span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">${m}</span>`).join('')}</div></td>
@@ -2126,8 +2158,9 @@ function renderMobileCards(clubs = getAllClubs()) {
 
     const hasPanel = !window.isHackathonPage && !window.isBootcampPage;
     container.innerHTML = clubs.map(club => {
-        const Tag = club.link ? 'a' : 'div';
-        const hrefAttr = club.link ? `href="${club.link}" target="_blank"` : '';
+        const detail = getItemRef(club);
+        const Tag = detail || club.link ? 'a' : 'div';
+        const hrefAttr = detail ? getItemLinkAttrs(club) : club.link ? `href="${club.link}" target="_blank"` : '';
         return `
         <${Tag} ${hrefAttr} class="block py-4 border-b border-slate-200 dark:border-slate-800" data-club-name="${club.name.replace(/"/g, '&quot;')}">
             <div class="flex items-start justify-between mb-3">
@@ -2477,6 +2510,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         }
+    } else if (getPageName() === 'it' && document.getElementById('club-list')) {
+        // IT 동아리 목록: 동아리를 누르면 상세 패널 (주소 /club/키)
+        setupItemDetailPanel('club');
     }
 
     // Analytics: page_view
