@@ -577,6 +577,7 @@ function getAllClubs() {
     if (window.isHackathonPage) return sortHackathonsByStatus(Object.values(Hackathon));
     if (window.isBootcampPage) return sortBootcampsByStatus(Object.values(Bootcamp));
     if (window.isMarketingPage) return getMarketingClubs();
+    if (window.isClubPage) return sortClubsByStatus(Object.values(Club).filter(club => hasDevPosition(club)));
     return Object.values(Club).filter(club => hasDevPosition(club)).sort((a, b) => {
         const dateA = parseMonthDay(a.recruitStart);
         const dateB = parseMonthDay(b.recruitStart);
@@ -978,9 +979,190 @@ function renderBootcampSidebar() {
     }
 }
 
-// ── 사이드바 사진 배너 (부트캠프·해커톤/대회 페이지, '이번 주 마감' 위) ──
+// ── IT 연합동아리 목록형 화면 (부트캠프 페이지와 같은 구성) ──
+// 'open'(모집 중) | 'upcoming'(모집 예정) | 'closed'(지난 모집)
+// 동아리는 해마다 비슷한 때 모집하므로, 지난 모집은 "N월쯤"으로 다음 모집 시기를 짐작할 수 있게 보여 줍니다.
+function getClubStatus(club, now = new Date()) {
+    if (!parseDate(club.recruitEnd || '') && !parseDate(club.recruitStart || '')) return 'closed';
+    return getRecruitStatus(club, now);
+}
+
+// 오늘부터 그 동아리의 다음 모집 시작(월·일)까지 남은 일수. 지난 모집을 다음 모집이 가까운 순으로 늘어놓을 때 씁니다.
+function getDaysUntilNextCycle(club, now = new Date()) {
+    const md = parseMonthDay(club.recruitStart || '') || parseMonthDay(club.recruitEnd || '');
+    if (!md) return Infinity;
+    const today = startOfDay(now);
+    let next = new Date(today.getFullYear(), md.month - 1, md.day);
+    if (next < today) next = new Date(today.getFullYear() + 1, md.month - 1, md.day);
+    return Math.round((next - today) / 86400000);
+}
+
+// 모집 중(마감 임박 순) → 모집 예정(시작 빠른 순) → 지난 모집(다음 모집이 가까운 순)
+function sortClubsByStatus(list, now = new Date()) {
+    const rank = { open: 0, upcoming: 1, closed: 2 };
+    const time = d => (d ? d.getTime() : Infinity);
+    return list.map((club, i) => ({
+        club,
+        i,
+        status: getClubStatus(club, now),
+        start: parseRecruitDateTime(club.recruitStart, false),
+        end: parseRecruitDateTime(club.recruitEnd, true),
+        next: getDaysUntilNextCycle(club, now)
+    })).sort((a, b) => {
+        if (rank[a.status] !== rank[b.status]) return rank[a.status] - rank[b.status];
+        if (a.status === 'open') return (time(a.end) - time(b.end)) || (a.i - b.i);
+        if (a.status === 'upcoming') return (time(a.start) - time(b.start)) || (a.i - b.i);
+        return (a.next - b.next) || (a.i - b.i);
+    }).map(x => x.club);
+}
+
+function getClubDdayInfo(club, now = new Date()) {
+    const status = getClubStatus(club, now);
+    if (status === 'closed') {
+        const md = parseMonthDay(club.recruitStart || '') || parseMonthDay(club.recruitEnd || '');
+        return { status, label: md ? `${md.month}월쯤` : '마감', days: null };
+    }
+    return getDdayInfo(club, now);
+}
+
+function getClubDdayClass(info) {
+    if (info.status === 'closed') return 'text-slate-500 dark:text-slate-400';
+    return getDdayClass(info);
+}
+
+// 서류 마감 칸: 지난 모집은 연도까지 ("2026.2.24"), 그 밖에는 "1.03 (일)"
+function getClubEndText(club, now = new Date()) {
+    const d = parseDate(club.recruitEnd || '');
+    if (!d) return club.recruitEnd || '';
+    if (getClubStatus(club, now) === 'closed') return `${d.getFullYear()}.${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`;
+    return formatShortDate(club.recruitEnd, now);
+}
+
+// 활동 기간: ["3월", ..., "6월"] → "3~6월 활동"
+function getClubActivityTag(club) {
+    const months = (club.activity || []).filter(m => /^\d+월$/.test(m));
+    if (months.length === 0) return '';
+    const text = months.length === 1 ? months[0] : `${months[0].replace('월', '')}~${months[months.length - 1]}`;
+    return `<span class="font-medium text-slate-700 dark:text-slate-300">${text} 활동</span> · `;
+}
+
+function getClubEligibilityHtml(club) {
+    return `<div class="flex flex-wrap gap-1">${(club.eligibility || []).map(e => getEligibilityBadge(e)).join('')}</div>`;
+}
+
+function renderClubTable(clubs) {
+    const tbody = document.getElementById('club-list');
+    if (!tbody) return;
+    if (clubs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-12 text-slate-500">조건에 맞는 동아리가 없습니다.</td></tr>`;
+        return;
+    }
+    const now = new Date();
+    tbody.innerHTML = clubs.map(club => {
+        const info = getClubDdayInfo(club, now);
+        const name = club.link
+            ? `<a ${getItemLinkAttrs(club)} class="font-semibold text-[15px] leading-snug hover:underline underline-offset-4 after:absolute after:inset-0">${club.name}</a>`
+            : `<span class="font-semibold text-[15px] leading-snug">${club.name}</span>`;
+        return `
+        <tr class="relative group hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors" data-club-name="${escapeAttr(club.name)}">
+            <td class="px-3 py-3.5 align-top"><span class="font-semibold tabular-nums whitespace-nowrap ${getClubDdayClass(info)}">${info.label}</span></td>
+            <td class="px-3 py-3.5 align-top"><div>${name}</div><p class="mt-0.5 text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1">${getClubActivityTag(club)}${club.description}</p></td>
+            <td class="px-3 py-3.5 align-top text-sm tabular-nums whitespace-nowrap ${info.status === 'closed' ? 'text-slate-500 dark:text-slate-400' : ''}">${getClubEndText(club, now)}</td>
+            <td class="px-3 py-3.5 align-top text-sm">${getClubEligibilityHtml(club)}</td>
+            <td class="px-3 py-3.5 align-top"><div class="flex flex-wrap gap-1">${getFieldTags(club)}</div></td>
+            <td class="px-3 py-3.5 align-top text-center text-sm whitespace-nowrap">${club.dots}</td>
+        </tr>`;
+    }).join('');
+}
+
+function renderClubMobile(clubs) {
+    const container = document.getElementById('club-list-mobile');
+    if (!container) return;
+    if (clubs.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 text-slate-500">조건에 맞는 동아리가 없습니다.</div>`;
+        return;
+    }
+    const now = new Date();
+    container.innerHTML = clubs.map(club => {
+        const info = getClubDdayInfo(club, now);
+        const Tag = club.link ? 'a' : 'div';
+        const hrefAttr = club.link ? getItemLinkAttrs(club) : '';
+        const endText = getClubEndText(club, now);
+        return `
+        <${Tag} ${hrefAttr} class="flex gap-3 py-4 border-b border-slate-200 dark:border-slate-800" data-club-name="${escapeAttr(club.name)}">
+            <span class="w-14 shrink-0 font-semibold tabular-nums text-sm pt-0.5 ${getClubDdayClass(info)}">${info.label}</span>
+            <span class="min-w-0 flex-1">
+                <span class="flex items-start justify-between gap-2">
+                    <span class="block font-semibold leading-snug">${club.name}</span>
+                    <span class="shrink-0 text-xs">${club.dots}</span>
+                </span>
+                <span class="block mt-0.5 text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1">${club.description}</span>
+                <span class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-[13px]">
+                    ${endText ? `<span class="tabular-nums text-slate-600 dark:text-slate-300">${info.status === 'closed' ? '지난 마감' : '마감'} ${endText}</span>` : ''}
+                    ${(club.eligibility || []).map(e => getEligibilityBadge(e)).join('')}
+                    ${getFieldTags(club)}
+                </span>
+            </span>
+        </${Tag}>`;
+    }).join('');
+}
+
+function renderClubSidebar() {
+    const now = new Date();
+    const all = Object.values(Club).filter(club => hasDevPosition(club));
+    const withInfo = all.map(club => ({ club, info: getClubDdayInfo(club, now) }));
+    const open = withInfo.filter(x => x.info.status === 'open');
+    const upcoming = withInfo.filter(x => x.info.status === 'upcoming');
+
+    const summary = document.getElementById('it-summary');
+    if (summary) summary.textContent = `모집 중 ${open.length} · 모집 예정 ${upcoming.length} · 전체 ${all.length}곳 · ${now.getMonth() + 1}월 ${now.getDate()}일 기준`;
+
+    const linkItem = (club, right, rightClass) => {
+        const name = club.link
+            ? `<a ${getItemLinkAttrs(club)} class="hover:underline underline-offset-4" data-club-name="${escapeAttr(club.name)}">${club.name}</a>`
+            : `<span>${club.name}</span>`;
+        return `<li class="flex gap-3 justify-between"><span class="min-w-0">${name}</span><span class="shrink-0 tabular-nums font-semibold ${rightClass}">${right}</span></li>`;
+    };
+
+    const week = document.getElementById('it-this-week');
+    if (week) {
+        const dated = open.filter(x => x.info.days !== null).sort((a, b) => a.info.days - b.info.days);
+        let soon = dated.filter(x => x.info.days <= 7);
+        let note = '';
+        if (dated.length === 0) {
+            note = `<li class="text-slate-500 dark:text-slate-400">지금 모집 중인 동아리가 없어요.</li>`;
+        } else if (soon.length === 0) {
+            note = `<li class="text-slate-500 dark:text-slate-400">이번 주에 마감되는 동아리가 없어요. 가장 가까운 마감은 아래와 같아요.</li>`;
+            soon = dated.slice(0, 3);
+        }
+        week.innerHTML = note + soon.slice(0, 6).map(x => linkItem(x.club, x.info.label, getDdayClass(x.info))).join('');
+    }
+
+    const next = document.getElementById('it-upcoming');
+    if (next) {
+        const list = upcoming
+            .map(x => ({ ...x, start: parseRecruitDateTime(x.club.recruitStart, false) }))
+            .sort((a, b) => a.start - b.start)
+            .slice(0, 5);
+        if (list.length) {
+            next.innerHTML = list.map(x => linkItem(x.club, x.info.label, 'text-blue-700 dark:text-blue-400')).join('');
+        } else {
+            // 모집 일정이 나온 곳이 없으면, 지난해 이맘때 모집한 동아리를 보여 줍니다.
+            const cycle = withInfo
+                .filter(x => x.info.status === 'closed')
+                .map(x => ({ ...x, next: getDaysUntilNextCycle(x.club, now) }))
+                .filter(x => x.next !== Infinity)
+                .sort((a, b) => a.next - b.next)
+                .slice(0, 5);
+            next.innerHTML = `<li class="text-slate-500 dark:text-slate-400">아직 모집 일정이 나온 동아리가 없어요. 지난 모집 기준으로 곧 모집할 만한 곳이에요.</li>`
+                + cycle.map(x => linkItem(x.club, x.info.label, 'text-slate-500 dark:text-slate-400')).join('');
+        }
+    }
+}
+
+// ── 사이드바 사진 배너 (부트캠프·해커톤/대회·IT 동아리 페이지, '이번 주 마감' 위) ──
 // 정사각형(1:1) 사진 타일. 페이지마다 최대 4개, 마감된 항목은 자동으로 빠집니다.
-// 1) 사진: Hackathon·Bootcamp 데이터의 각 항목에 banner: { image, fit, position } 를 넣습니다.
+// 1) 사진: Hackathon·Bootcamp·Club 데이터의 각 항목에 banner: { image, fit, position } 를 넣습니다.
 //    image: 그 항목 공식 페이지에 있는 공식 이미지 주소만 (링커리어 같은 모음 사이트 이미지 금지). 링크는 항목의 공식 link.
 //    fit(선택): 'cover'(기본, 정사각형으로 잘라 꽉 채움) | 'contain'(글자가 많은 가로형 포스터: 다 보이게 넣고 빈 곳은 같은 사진을 흐리게 깔기)
 //    position(선택): cover로 자를 때 기준 위치 (CSS object-position, 기본 'center'. 예: 'left center')
@@ -993,11 +1175,14 @@ const SIDEBAR_BANNER_MAX = 4;
 const SidebarBanners = {
     hackathon: [],
     bootcamp: [],
+    it: [], // IT 연합동아리 페이지 (Club의 키, 개발 직군이 있는 동아리만 나옵니다)
 };
 
 function getSidebarBanners(page, now = new Date()) {
-    const source = page === 'hackathon' ? Hackathon : Bootcamp;
-    const ddayOf = page === 'hackathon' ? getDdayInfo : getBootcampDdayInfo;
+    const source = page === 'hackathon' ? Hackathon
+        : page === 'it' ? Object.fromEntries(Object.entries(Club).filter(([, club]) => hasDevPosition(club)))
+        : Bootcamp;
+    const ddayOf = page === 'hackathon' ? getDdayInfo : page === 'it' ? getClubDdayInfo : getBootcampDdayInfo;
     const toBanner = (key, extra = {}) => {
         const club = source[key];
         if (!club || !club.link) return null;
@@ -2054,6 +2239,7 @@ function getYearBadge(dateStr) {
 function renderTable(clubs = getAllClubs()) {
     if (window.isHackathonPage) return renderHackathonTable(clubs);
     if (window.isBootcampPage) return renderBootcampTable(clubs);
+    if (window.isClubPage) return renderClubTable(clubs);
     const tbody = document.getElementById('club-list');
     if (!tbody) return;
 
@@ -2084,6 +2270,7 @@ function renderTable(clubs = getAllClubs()) {
 function renderMobileCards(clubs = getAllClubs()) {
     if (window.isHackathonPage) return renderHackathonMobile(clubs);
     if (window.isBootcampPage) return renderBootcampMobile(clubs);
+    if (window.isClubPage) return renderClubMobile(clubs);
     const container = document.getElementById('club-list-mobile');
     if (!container) return;
 
@@ -2227,6 +2414,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // 해커톤 접수 상태 탭
             if (window.isHackathonPage && hackathonStatus !== 'all' && getRecruitStatus(club) !== hackathonStatus) return false;
             if (window.isBootcampPage && hackathonStatus !== 'all' && getBootcampStatus(club) !== hackathonStatus) return false;
+            if (window.isClubPage && hackathonStatus !== 'all' && getClubStatus(club) !== hackathonStatus) return false;
 
             // 0. Search Filter
             if (searchTerm) {
@@ -2442,6 +2630,19 @@ document.addEventListener('DOMContentLoaded', () => {
             sidebar.addEventListener('click', (e) => {
                 const link = e.target.closest('a[data-club-name]');
                 if (link && !link.dataset.itemKey) {
+                    trackEvent('link_click', { club_name: link.dataset.clubName, link_url: link.href, section: 'sidebar', page: getPageName() });
+                }
+            });
+        }
+    }
+    if (window.isClubPage) {
+        renderClubSidebar();
+        renderSidebarBanners('it');
+        const sidebar = document.getElementById('it-sidebar');
+        if (sidebar) {
+            sidebar.addEventListener('click', (e) => {
+                const link = e.target.closest('a[data-club-name]');
+                if (link) {
                     trackEvent('link_click', { club_name: link.dataset.clubName, link_url: link.href, section: 'sidebar', page: getPageName() });
                 }
             });
