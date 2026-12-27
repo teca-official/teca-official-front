@@ -154,7 +154,7 @@ function renderJsonLd(site, page, key, club, url, title, description) {
                 name: title,
                 description,
                 inLanguage: "ko-KR",
-                isPartOf: { "@type": "WebSite", name: "TECA", url: `${SITE}/` },
+                isPartOf: { "@type": "WebSite", name: "teca", url: `${SITE}/` },
                 breadcrumb: { "@id": `${url}#breadcrumb` },
                 ...(event ? { mainEntity: { "@id": event["@id"] } } : {}),
                 ...(site.getItemImages(club)[0] ? { primaryImageOfPage: site.getItemImages(club)[0] } : {}),
@@ -184,6 +184,8 @@ function buildPage(site, template, page, key) {
     const image = site.getItemImages(club)[0];
 
     let html = template;
+    // 사이트 이름(WebSite) JSON-LD 는 홈 페이지에만 둠
+    html = html.replace(/<!-- SITE_JSONLD:START -->[\s\S]*?<!-- SITE_JSONLD:END -->\n?/, "");
     html = setMeta(html, /(<title>)[^<]*(<\/title>)/, esc(title), "title");
     html = setMeta(html, /(<meta name="description" content=")[^"]*("\/>)/, esc(description), "description");
     html = setMeta(html, /(<link rel="canonical" href=")[^"]*("\/>)/, url, "canonical");
