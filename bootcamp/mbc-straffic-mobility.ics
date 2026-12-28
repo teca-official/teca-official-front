@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-mbc-straffic-mobility-deadline@teca-official.co.kr
+DTSTAMP:20270112T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:[마감] 에스트래픽 스마트 모빌리티 DX Academy 모집 
+ 마감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2027년 1월 12일 (화)\n상세
+  정보: https://teca-official.co.kr/bootcamp/mbc-straffic-mobility\n공
+ 식 홈페이지: https://bs.mbccomputer.co.kr/front/education/course/1709
+URL:https://teca-official.co.kr/bootcamp/mbc-straffic-mobility
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 에스트래픽 스마트 모빌리티 DX Academ
+ y
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

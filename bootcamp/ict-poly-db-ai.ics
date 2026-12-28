@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-ict-poly-db-ai-deadline@teca-official.co.kr
+DTSTAMP:20270307T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:[마감] ICT폴리텍 AI 운영 DB 시스템 엔지니어 과정 
+ 모집 마감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2027년 3월 7일 (일)\n상세 
+ 정보: https://teca-official.co.kr/bootcamp/ict-poly-db-ai\n공식 홈페
+ 이지: https://hgft.ict.ac.kr/content/info02
+URL:https://teca-official.co.kr/bootcamp/ict-poly-db-ai
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: ICT폴리텍 AI 운영 DB 시스템 엔지니어
+  과정
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

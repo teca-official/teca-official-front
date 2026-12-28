@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-megazone-ai-security-deadline@teca-official.co.kr
+DTSTAMP:20270110T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:[마감] 메가존클라우드 AI 보안 엔지니어 부트캠프 
+ 모집 마감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2027년 1월 10일 (일)\n상세
+  정보: https://teca-official.co.kr/bootcamp/megazone-ai-security\n공식
+  홈페이지: https://is.mbccomputer.co.kr/front/education/course/2206
+URL:https://teca-official.co.kr/bootcamp/megazone-ai-security
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 메가존클라우드 AI 보안 엔지니어 부
+ 트캠프
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
