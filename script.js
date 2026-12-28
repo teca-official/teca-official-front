@@ -2679,8 +2679,37 @@ document.addEventListener('DOMContentLoaded', () => {
         set('filter-months', bootcampChips('months', Array.from({ length: 12 }, (_, i) => [`${i + 1}월`, `${i + 1}월`])));
     }
 
+    // 해커톤·대회: 칩 필터 (항목은 그대로: 상금/혜택·진행 방식·총상금 규모·분야·모집 시기)
+    function populateHackathonFilters() {
+        const all = getAllClubs();
+        const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+        const count = fn => all.filter(fn).length;
+        set('filter-eligibility', bootcampChips('eligibility', Object.values(HackathonPrize).map(p => [p, p, count(c => (c.prize || []).includes(p))]).filter(x => x[2] > 0)));
+        const modeOf = c => !c.mode ? [] : c.mode === HackathonMode.HYBRID ? [HackathonMode.ONLINE, HackathonMode.OFFLINE] : [c.mode];
+        set('filter-mode', bootcampChips('mode', [HackathonMode.ONLINE, HackathonMode.OFFLINE].map(m => [m, m, count(c => modeOf(c).includes(m))])));
+        set('filter-prize-size', bootcampChips('prizeSize', Object.keys(PRIZE_SIZE_FILTERS).map(l => [l, l, count(c => prizeToManwon(c.prizeAmount) >= PRIZE_SIZE_FILTERS[l])])));
+        const cats = Object.keys(FilterCategory).filter(c => (PAGE_CATEGORIES.hackathon || []).includes(c));
+        set('filter-fields', bootcampChips('fields', cats.map(c => [c, c])));
+        set('filter-months', bootcampChips('months', Array.from({ length: 12 }, (_, i) => [`${i + 1}월`, `${i + 1}월`])));
+    }
+
+    // IT 동아리·마케팅 동아리: 칩 필터 (신청 자격·모집 분야·티어·모집 시기)
+    function populateClubFilters() {
+        const all = getAllClubs();
+        const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+        set('filter-eligibility', bootcampChips('eligibility', [['대학생', '대학생'], ['현직자', '현직자']]));
+        const pageCategories = PAGE_CATEGORIES[getPageName()];
+        const cats = pageCategories ? Object.keys(FilterCategory).filter(c => pageCategories.includes(c)) : Object.keys(FilterCategory);
+        set('filter-fields', bootcampChips('fields', cats.map(c => [c, c])));
+        const tiers = [...new Set(all.map(c => c.dots))].sort((a, b) => calculateScore(b) - calculateScore(a));
+        set('filter-tiers', bootcampChips('tiers', tiers.map(t => [t, t, all.filter(c => c.dots === t).length])));
+        set('filter-months', bootcampChips('months', ['1~3월', '4~6월', '7~9월', '10~12월'].map(q => [q, q])));
+    }
+
     function populateFilters() {
         if (window.isBootcampPage) return populateBootcampFilters();
+        if (window.isHackathonPage) return populateHackathonFilters();
+        if (document.getElementById('filter-result-count')) return populateClubFilters();
         // 비용 필터 (부트캠프 전용) / 상금 필터 (해커톤 전용) / 신청 자격 필터 (동아리)
         const eligibilityContainer = document.getElementById('filter-eligibility');
         if (window.isHackathonPage && eligibilityContainer) {
@@ -2903,19 +2932,19 @@ document.addEventListener('DOMContentLoaded', () => {
         renderTable(filteredClubs);
         renderMobileCards(filteredClubs);
 
-        // 부트캠프: 필터 창 아래에 결과 수
-        if (window.isBootcampPage) {
-            const result = document.getElementById('filter-result-count');
-            if (result) result.textContent = `${filteredClubs.length}곳 보기`;
-        }
-        if (window.isHackathonPage || window.isBootcampPage) updateActiveFilterUI();
+        // 필터 창 아래에 결과 수
+        const result = document.getElementById('filter-result-count');
+        if (result) result.textContent = `${filteredClubs.length}${window.isBootcampPage ? '곳' : '개'} 보기`;
+        updateActiveFilterUI();
     }
 
     // 해커톤: 켜 둔 필터가 보이게 (필터 버튼에 색과 개수, 목록 위에 눌러서 푸는 칩)
     // 해커톤·부트캠프: 켜 둔 필터가 보이게 (부트캠프는 필터 이름만 다름)
     const ACTIVE_FILTER_LABELS = window.isBootcampPage
         ? { bcMode: '방식', bcTags: '혜택', eligibility: '비용', bcRegion: '지역', fields: '분야', months: '모집 시기' }
-        : { eligibility: '상금/혜택', mode: '진행 방식', prizeSize: '총상금', fields: '분야', months: '모집 시기', tiers: '등급' };
+        : window.isHackathonPage
+            ? { eligibility: '상금/혜택', mode: '진행 방식', prizeSize: '총상금', fields: '분야', months: '모집 시기', tiers: '등급' }
+            : { eligibility: '신청 자격', fields: '분야', tiers: '티어', months: '모집 시기' };
     // 글자는 진하게 두고, 주황은 개수 배지에만 씁니다 (읽기 쉽게)
     const FILTER_BUTTON_IDLE = ['border-slate-300', 'dark:border-slate-700'];
     const FILTER_BUTTON_ACTIVE = ['border-slate-900', 'dark:border-slate-100', 'font-semibold', 'text-slate-900', 'dark:text-white'];
@@ -2934,7 +2963,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         let row = document.getElementById('active-filter-chips');
         if (!row) {
-            const controls = document.querySelector('[data-status-tab]')?.closest('.mb-3');
+            // 칩 줄은 검색·필터 줄 바로 아래 (동아리 페이지는 상태 탭이 없어 필터 버튼이 있는 줄 기준)
+            const controls = document.querySelector('[data-status-tab]')?.closest('.mb-3') || document.getElementById('filter-button')?.closest('.md\\:flex-row');
             if (!controls) return;
             controls.insertAdjacentHTML('afterend', '<div id="active-filter-chips" class="flex flex-wrap items-center gap-1.5 mb-3" aria-label="적용된 필터"></div>');
             row = document.getElementById('active-filter-chips');
@@ -3129,6 +3159,8 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         renderTable();
         renderMobileCards();
+        const result = document.getElementById('filter-result-count');
+        if (result) result.textContent = `${getAllClubs().length}${window.isBootcampPage ? '곳' : '개'} 보기`;
     }
     renderDeadlines();
     if (window.isHackathonPage || window.isBootcampPage) {
