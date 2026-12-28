@@ -3106,8 +3106,9 @@ document.addEventListener('DOMContentLoaded', () => {
         tab.classList.toggle('hidden', count === 0 && hackathonStatus !== 'saved');
     }
 
-    // 홈 메뉴의 해커톤·대회 탭 옆에 이번 주 추가된 대회 수 (누르면 해커톤 페이지 전체 목록으로, 새 대회는 NEW 표시)
-    if (!window.isHackathonPage && !window.isBootcampPage && (location.pathname === '/' || location.pathname === '/index.html')) addHackathonNewBadge();
+    // 메뉴의 해커톤·대회 탭 옆에 이번 주 추가된 대회 수 (누르면 해커톤 페이지 전체 목록으로, 새 대회는 NEW 표시)
+    // 모든 페이지(홈·부트캠프·해커톤 포함) 메뉴에 표시
+    addHackathonNewBadge();
 
     function addHackathonNewBadge() {
         const link = document.querySelector('nav[aria-label="카테고리"] a[href="/hackathon"]');
