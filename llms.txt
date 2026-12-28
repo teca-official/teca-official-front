@@ -24,8 +24,8 @@
   과학기술정보통신부 주최, NST·KIST 주관 온라인 AI 연구동료 경진대회. Track 1·2 같은 기간 접수, 두 트랙 합산 총상금 2,000만원 + $1,000
 - [DEEPX NPU Physical AI Challenge 2027](https://teca-official.co.kr/hackathon/deepx-npu-challenge): 접수 마감 2027년 1월 8일 18:00 · 상금 4,000만원 · 대상 국내외 대학생·대학원생 (휴학생·졸업예정자 포함) · 주최 ㈜딥엑스, 한국AI반도체팹리스산업협회, 서울대 AI반도체대학원사업단 (후원 과기정통부 등) · 방식 온·오프라인 · 분야 AI · [공식 페이지](https://challenge.deepx.ai/2027/)
   딥엑스·한국AI반도체팹리스산업협회·서울대 AI반도체대학원사업단 주최 NPU 피지컬 AI 챌린지. 본선 50팀 개발키트 지원, 총상금 4,000만원
-- [NEXT PRODUCT : 피지컬 AI 메이커톤](https://teca-official.co.kr/hackathon/next-product-makerthon): 접수 마감 2027년 1월 10일 · 상금·상품 있음 · 대상 대학생 · 주최 메이킷올 (이벤터스 호스트 채널) · 방식 오프라인 · 분야 AI, Developer · [공식 페이지](https://event-us.kr/m/141765/66839)
-  성균관대 앵커사업단 주관 오프라인 피지컬 AI 메이커톤. 성균관대·동국대·서울과기대·숙명여대·홍익대 재학생 4인 1팀
+- [NEXT PRODUCT : 피지컬 AI 메이커톤](https://teca-official.co.kr/hackathon/next-product-makerthon): 접수 마감 2027년 1월 10일 · 상금·상품 있음 · 대상 참여대학(성균관대 인문사회과학캠퍼스, 동국대, 서울과기대, 숙명여대, 홍익대) 재학생 총 40명. 휴학생 가능, 군 휴학생 불가 · 주최 메이킷올 (이벤터스 호스트 채널) · 방식 오프라인 · 분야 AI, Developer · [공식 페이지](https://event-us.kr/m/141765/66839)
+  성균관대 앵커사업단 주관 오프라인 피지컬 AI 메이커톤. 성균관대·동국대·서울과기대·숙명여대·홍익대 재학생 4인 1팀, 대상 200만원·최우수상 150만원·우수상 100만원
 - [GenRank.com 개발·영상 공모전 2027](https://teca-official.co.kr/hackathon/genrank-contest-2027): 접수 마감 2027년 1월 11일 23:59 · 상금 1,000만원 · 대상 만 14세 이상 국내 거주자 (국적 무관, 운영사 임직원·가족 제외) · 주최 GenRank.com (운영 주식회사 어크로스) · 방식 온라인 · 분야 AI, Developer · [공식 페이지](https://www.genrank.com/ko-kr/contest)
   어크로스(GenRank.com) 주최 온라인 개발·영상 공모전. 만 14세 이상 국내 거주자 참가, 총상금 1,000만원
 - [Open Agentic Web Challenge](https://teca-official.co.kr/hackathon/open-agentic-web): 접수 마감 2027년 1월 12일 01:00 · 상금 $10,000 · 대상 거주국 성년 이상 개인·팀·법인 (브라질·퀘벡·러시아 등 제외) · 주최 Cognizant (기술 협력: Cognizant AI Lab, MIT Media Lab NANDA, Mozilla, AWS) · 방식 온라인 · 분야 AI, WEB · [공식 페이지](https://cognizant-agenticweb.devpost.com/)
