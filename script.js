@@ -2619,6 +2619,50 @@ document.addEventListener('DOMContentLoaded', () => {
 
         renderTable(filteredClubs);
         renderMobileCards(filteredClubs);
+        if (window.isHackathonPage) updateActiveFilterUI();
+    }
+
+    // 해커톤: 켜 둔 필터가 보이게 (필터 버튼에 색과 개수, 목록 위에 눌러서 푸는 칩)
+    const ACTIVE_FILTER_LABELS = { eligibility: '상금/혜택', mode: '진행 방식', prizeSize: '총상금', fields: '분야', months: '모집 시기', tiers: '등급' };
+    const FILTER_BUTTON_IDLE = ['bg-white', 'dark:bg-card-dark', 'border-slate-300', 'dark:border-slate-700', 'hover:bg-slate-50', 'dark:hover:bg-slate-800'];
+    const FILTER_BUTTON_ACTIVE = ['border-primary', 'text-primary', 'bg-primary/10', 'dark:bg-primary/20', 'font-semibold'];
+
+    function updateActiveFilterUI() {
+        const active = Object.keys(ACTIVE_FILTER_LABELS).flatMap(key => [...(activeFilters[key] || [])].map(value => ({ key, value })));
+        const button = document.getElementById('filter-button');
+        if (button) {
+            const on = active.length > 0;
+            FILTER_BUTTON_IDLE.forEach(c => button.classList.toggle(c, !on));
+            FILTER_BUTTON_ACTIVE.forEach(c => button.classList.toggle(c, on));
+            button.innerHTML = on ? `필터 <span class="tabular-nums">${active.length}</span>` : '필터';
+            button.setAttribute('aria-label', on ? `필터 ${active.length}개 적용됨` : '필터');
+        }
+        let row = document.getElementById('active-filter-chips');
+        if (!row) {
+            const controls = document.querySelector('[data-status-tab]')?.closest('.mb-3');
+            if (!controls) return;
+            controls.insertAdjacentHTML('afterend', '<div id="active-filter-chips" class="flex flex-wrap items-center gap-1.5 mb-3" aria-label="적용된 필터"></div>');
+            row = document.getElementById('active-filter-chips');
+            row.addEventListener('click', (e) => {
+                const chip = e.target.closest('[data-remove-filter]');
+                if (!chip) return;
+                const key = chip.dataset.filterKey;
+                const value = chip.dataset.removeFilter;
+                if (!activeFilters[key]) return;
+                activeFilters[key].delete(value);
+                document.querySelectorAll(`#filter-dropdown input[data-filter-key="${key}"]`).forEach(cb => {
+                    if (cb.value === value) cb.checked = false;
+                });
+                applyFilters();
+                trackEvent('filter_apply', { filter_type: key, filter_value: value, action: 'remove', source: 'chip', page: getPageName() });
+            });
+        }
+        row.classList.toggle('hidden', active.length === 0);
+        row.innerHTML = active.map(({ key, value }) => `
+            <button type="button" data-filter-key="${escapeAttr(key)}" data-remove-filter="${escapeAttr(value)}" aria-label="${escapeAttr(value)} 필터 해제" class="inline-flex items-center gap-1 pl-2.5 pr-1.5 py-1 rounded-full border border-primary text-primary bg-primary/10 dark:bg-primary/20 text-xs font-semibold hover:bg-primary/20">
+                <span>${ACTIVE_FILTER_LABELS[key]}: ${escapeAttr(value)}</span>
+                <span class="material-symbols-outlined text-[14px] leading-none" aria-hidden="true">close</span>
+            </button>`).join('');
     }
 
     const filterButton = document.getElementById('filter-button');
