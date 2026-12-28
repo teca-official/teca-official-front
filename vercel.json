@@ -100,6 +100,14 @@
       "dest": "/submit-hackathon.html"
     },
     {
+      "src": "/hackathon/ai/?",
+      "dest": "/hackathon-ai.html"
+    },
+    {
+      "src": "/hackathon/ai-contest/?",
+      "dest": "/hackathon-ai-contest.html"
+    },
+    {
       "src": "/hackathon/([a-z0-9-]+)/?",
       "dest": "/hackathon/$1.html"
     },
