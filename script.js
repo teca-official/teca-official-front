@@ -2479,9 +2479,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let filteredClubs = getAllClubs().filter(club => {
             // 해커톤 접수 상태 탭
-            if (window.isHackathonPage && hackathonStatus === 'new') {
-                if (!isNewHackathon(club)) return false;
-            } else if (window.isHackathonPage && hackathonStatus === 'saved') {
+            if (window.isHackathonPage && hackathonStatus === 'saved') {
                 if (!isSavedHackathon(club)) return false;
             } else if (window.isHackathonPage && hackathonStatus !== 'all' && getRecruitStatus(club) !== hackathonStatus) return false;
             if (window.isBootcampPage && hackathonStatus !== 'all' && getBootcampStatus(club) !== hackathonStatus) return false;
@@ -2678,17 +2676,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     populateFilters();
 
-    // 해커톤: 이번 주 추가 · 관심 탭 (접수 상태 탭 옆에 붙임)
+    // 해커톤: 관심 탭 (접수 상태 탭 옆에 붙임)
     if (window.isHackathonPage) setupHackathonExtraTabs();
 
     function setupHackathonExtraTabs() {
         const group = document.querySelector('[data-status-tab]')?.parentElement;
         if (!group) return;
         const tabClass = 'shrink-0 px-3.5 py-2 rounded border text-sm font-semibold border-slate-300 dark:border-slate-700';
-        const newCount = getNewHackathons().length;
-        if (newCount > 0) {
-            group.insertAdjacentHTML('beforeend', `<button type="button" data-status-tab="new" aria-pressed="false" class="${tabClass}">이번 주 추가 <span class="tabular-nums">${newCount}</span></button>`);
-        }
         group.insertAdjacentHTML('beforeend', `<button type="button" data-status-tab="saved" aria-pressed="false" class="${tabClass}"><span class="material-symbols-outlined align-[-3px] mr-0.5 text-[16px] leading-none text-primary" style="font-variation-settings: 'FILL' 1">bookmark</span>관심 <span class="tabular-nums" id="saved-tab-count"></span></button>`);
         updateSavedTab();
     }
@@ -2700,6 +2694,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const countEl = document.getElementById('saved-tab-count');
         if (countEl) countEl.textContent = count;
         tab.classList.toggle('hidden', count === 0 && hackathonStatus !== 'saved');
+    }
+
+    // 홈 메뉴의 해커톤·대회 탭 옆에 이번 주 추가된 대회 수 (누르면 해커톤 페이지 전체 목록으로, 새 대회는 NEW 표시)
+    if (!window.isHackathonPage && !window.isBootcampPage && (location.pathname === '/' || location.pathname === '/index.html')) addHackathonNewBadge();
+
+    function addHackathonNewBadge() {
+        const link = document.querySelector('nav[aria-label="카테고리"] a[href="/hackathon"]');
+        const count = getNewHackathons().length;
+        if (!link || count === 0) return;
+        link.classList.add('inline-flex', 'items-center', 'gap-1.5');
+        link.setAttribute('aria-label', `해커톤·대회, 이번 주에 추가된 대회 ${count}개`);
+        link.insertAdjacentHTML('beforeend', `<span class="px-1.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-900/40 text-primary dark:text-orange-300 text-[11px] font-bold leading-none tabular-nums">이번 주 +${count}</span>`);
+        link.addEventListener('click', () => trackEvent('hackathon_new_badge_click', { new_count: count, page: getPageName() }));
     }
 
     // 관심 저장 별 버튼 (목록 표·모바일 카드)
