@@ -295,8 +295,8 @@ const Bootcamp = {
     // ── 2026-12-26 전수조사: 날짜는 공식 페이지 기준, 공식 날짜가 없으면 "공고 확인" ──
 
     // 대기업·기업형 (무료/채용연계)
-    SSAFY_1: { name: "SSAFY (상반기)", link: "https://www.ssafy.com/", dots: "🌕🌕🌕", icon: "💙", themeColor: "slate-500", recruitStart: "4월 27일 2026", recruitEnd: "5월 11일 2026", activity: ["7월", "8월", "9월", "10월", "11월", "12월", "1월", "2월", "3월", "4월", "5월", "6월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.FREE], description: "삼성에서 운영하는 12개월 집중 SW 교육. 수료 후 삼성 계열사 입사 기회 제공", fields: [Field.WEB, Field.BACKEND, Field.ANDROID] },
-    SSAFY_2: { name: "SSAFY (하반기)", link: "https://www.ssafy.com/", dots: "🌕🌕🌕", icon: "💙", themeColor: "slate-500", recruitStart: "10월 26일 2026", recruitEnd: "11월 9일 2026", activity: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.FREE], description: "삼성에서 운영하는 1년 집중 SW·AI 교육 17기. AI 응용·피지컬 AI 트랙, 월 100만원 교육지원금, 2027년 1월 입과", fields: [Field.AI, Field.WEB, Field.BACKEND] },
+    SSAFY_1: { name: "SSAFY (상반기)", searchName: "SSAFY(싸피) 상반기", link: "https://www.ssafy.com/", dots: "🌕🌕🌕", icon: "💙", themeColor: "slate-500", recruitStart: "4월 27일 2026", recruitEnd: "5월 11일 2026", activity: ["7월", "8월", "9월", "10월", "11월", "12월", "1월", "2월", "3월", "4월", "5월", "6월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.FREE], description: "삼성에서 운영하는 12개월 집중 SW 교육. 수료 후 삼성 계열사 입사 기회 제공", fields: [Field.WEB, Field.BACKEND, Field.ANDROID] },
+    SSAFY_2: { name: "SSAFY (하반기)", searchName: "SSAFY(싸피) 하반기", link: "https://www.ssafy.com/", dots: "🌕🌕🌕", icon: "💙", themeColor: "slate-500", recruitStart: "10월 26일 2026", recruitEnd: "11월 9일 2026", activity: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.FREE], description: "삼성에서 운영하는 1년 집중 SW·AI 교육 17기. AI 응용·피지컬 AI 트랙, 월 100만원 교육지원금, 2027년 1월 입과", fields: [Field.AI, Field.WEB, Field.BACKEND] },
     WOOWACOURSE: { name: "우아한테크코스", link: "https://www.woowacourse.io/", dots: "🌕🌕🌕", icon: "🍊", themeColor: "slate-500", recruitStart: "추후 공지", recruitEnd: "추후 공지", activity: ["미정"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], cost: [BootcampCost.FREE], description: "우아한형제들에서 운영하는 실무형 개발자 교육 프로그램. 다음 교육은 AI 시대에 맞춰 개편 중이며 선발 일정은 추후 공지 (26.11.25 공지)", fields: [Field.WEB, Field.BACKEND, Field.ANDROID] },
     KAKAO_TECH_FULLSTACK: { name: "카카오 테크 부트캠프 (풀스택)", link: "https://kakaotechbootcamp.com/", dots: "🌕🌕🌕", icon: "💛", themeColor: "slate-500", recruitStart: "10월 19일 2026", recruitEnd: "11월 15일 2026", activity: ["12월", "1월", "2월", "3월", "4월", "5월", "6월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], cost: [BootcampCost.GOV_FUNDED], description: "Java, React, SpringBoot, MySQL을 활용한 풀스택 개발자 양성 과정입니다. 교육 일정: 26.12.28 - 27.6.29", fields: [Field.WEB, Field.BACKEND] },
     KAKAO_TECH_AI: { name: "카카오 테크 부트캠프 (AI 실무)", link: "https://kakaotechbootcamp.com/", dots: "🌕🌕🌕", icon: "💛", themeColor: "slate-500", recruitStart: "10월 19일 2026", recruitEnd: "11월 15일 2026", activity: ["12월", "1월", "2월", "3월", "4월", "5월", "6월"], eligibility: [Eligibility.UNIVERSITY, Eligibility.WORKER], cost: [BootcampCost.GOV_FUNDED], description: "AI 이론과 LLM 기반 서비스 개발을 배우고, 서비스 구현·기술 통합 역량을 키우는 실무 개발자 과정입니다. (DeepLearning, NLP, FastAPI, Transformer)", fields: [Field.AI, Field.DL] },
@@ -1947,7 +1947,7 @@ const ItemDetails = {
 //   공식 페이지에 있는 공식 이미지 주소만 넣습니다 (링커리어 같은 모음 사이트 이미지 금지).
 // 통계: 패널을 열면 detail_open, '홈페이지로 가기'를 누르면 link_click(section: 'detail_panel'), 캘린더 추가는 calendar_add(calendar: google|apple|outlook_web|outlook_app)
 const DETAIL_PAGES = {
-    hackathon: { base: '/hackathon', label: '해커톤·대회', listTitle: '해커톤·프로그래밍 대회 추천·일정·상금·수상작 실시간 총정리 | TECA', unit: '대회', listAnchor: '해커톤·대회 일정 전체 보기' },
+    hackathon: { base: '/hackathon', label: '해커톤·대회', listTitle: '해커톤·프로그래밍 대회 추천·일정·상금·수상작 | 대학생 IT 공모전 사이트 TECA', unit: '대회', listAnchor: '해커톤·대회 일정 전체 보기' },
     bootcamp: { base: '/bootcamp', label: '부트캠프', listTitle: '부트캠프 추천 순위 2027 · 국비지원·무료 비교 | TECA', unit: '부트캠프', listAnchor: '부트캠프 추천·비교 전체 보기' },
     // IT 동아리 목록은 / 에 있어서 목록 주소(listPath)를 따로 둡니다. 개발 직군이 있는 동아리만 (마케팅·경영 동아리 제외)
     club: { base: '/club', listPath: '/', label: 'IT 동아리', listTitle: 'IT 연합동아리 모음 추천 순위 | TECA', unit: '동아리', listAnchor: 'IT 연합동아리 전체 보기' },
@@ -2551,9 +2551,11 @@ function getItemPageTitle(page, club) {
     const end = parseDate(club.recruitEnd || '');
     const conf = DETAIL_PAGES[page];
     const year = getItemPageYear(club);
+    // 사람들이 다른 이름으로도 찾는 항목은 searchName 을 검색 제목에만 씀 (화면 이름은 name 그대로)
+    const name = club.searchName || club.name;
     const head = page === 'hackathon'
-        ? `${club.name}${year ? ` ${year}` : ''}`
-        : `${club.name}${year ? ` ${year}` : ''} 모집`;
+        ? `${name}${year ? ` ${year}` : ''}`
+        : `${name}${year ? ` ${year}` : ''} 모집`;
     // 붙인 연도와 마감 연도가 다르면 마감일에 연도를 같이 적음 (예: 2027 대회, 2026년 12월 24일 마감)
     const endYear = end && year && String(end.getFullYear()) !== year ? `${end.getFullYear()}년 ` : '';
     const parts = [head, end ? `${endYear}${end.getMonth() + 1}월 ${end.getDate()}일 마감` : (page === 'hackathon' ? '접수 일정' : '모집 일정')];
