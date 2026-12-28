@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-dwit-ai-security-deadline@teca-official.co.kr
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:[마감] 대우능력개발원 AI 기반 정보보안 전문가 과
+ 정 모집 마감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2026년 12월 30일 (수)\n상
+ 세 정보: https://teca-official.co.kr/bootcamp/dwit-ai-security\n공식 
+ 홈페이지: https://www.dwit.ai.kr/bootcamps/ai-security
+URL:https://teca-official.co.kr/bootcamp/dwit-ai-security
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 대우능력개발원 AI 기반 정보보안 전
+ 문가 과정
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

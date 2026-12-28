@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-oz-bx-design-deadline@teca-official.co.kr
+DTSTAMP:20261113T000000Z
+DTSTART;VALUE=DATE:20261113
+DTEND;VALUE=DATE:20261114
+SUMMARY:[마감] 오즈코딩스쿨 AI BX 프로덕트 디자이너 캠프 
+ 모집 마감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2026년 11월 13일 (금)\n상
+ 세 정보: https://teca-official.co.kr/bootcamp/oz-bx-design\n공식 홈
+ 페이지: https://ozcodingschool.com/ozcoding/bxdesigncamp/b
+URL:https://teca-official.co.kr/bootcamp/oz-bx-design
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 오즈코딩스쿨 AI BX 프로덕트 디자이
+ 너 캠프
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

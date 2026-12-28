@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-programmers-devcourse-spring-msa-deadline@teca-official.co.kr
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:[마감] 프로그래머스 데브코스 (심화) Spring AI·MSA 
+ 백엔드 모집 마감
+DESCRIPTION:모집 기간: 공고 확인 ~ 2026년 12월 17일 (목)\n상
+ 세 정보: https://teca-official.co.kr/bootcamp/programmers-devcourse-spr
+ ing-msa\n공식 홈페이지: https://school.programmers.co.kr/learn/cours
+ es/26328
+URL:https://teca-official.co.kr/bootcamp/programmers-devcourse-spring-msa
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 프로그래머스 데브코스 (심화) Spring 
+ AI·MSA 백엔드
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

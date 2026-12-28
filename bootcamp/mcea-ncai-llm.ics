@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bootcamp-mcea-ncai-llm-deadline@teca-official.co.kr
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:[마감] 미래융합교육원 생성형 AI(LLM·RAG) 개발자 (NC
+  AI) 모집 마감
+DESCRIPTION:모집 기간: 2026년 11월 12일 (목) ~ 2026년 12월 29일 
+ (화)\n상세 정보: https://teca-official.co.kr/bootcamp/mcea-ncai-llm\n
+ 공식 홈페이지: https://mcea.co.kr/133
+URL:https://teca-official.co.kr/bootcamp/mcea-ncai-llm
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 미래융합교육원 생성형 AI(LLM·RAG) 개
+ 발자 (NC AI)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
