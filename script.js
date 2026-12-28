@@ -1024,7 +1024,12 @@ function renderHackathonSidebar() {
     const upcoming = withInfo.filter(x => x.info.status === 'upcoming');
 
     const summary = document.getElementById('hackathon-summary');
-    if (summary) summary.textContent = `접수 중 ${open.length} · 접수 예정 ${upcoming.length} · ${now.getMonth() + 1}월 ${now.getDate()}일 기준`;
+    if (summary) {
+        // 이번 주(최근 7일) 새로 추가된 대회 수는 버튼 없이 주황 문구로만
+        const newCount = all.filter(club => isNewHackathon(club, now)).length;
+        const newText = newCount > 0 ? ` · <span class="font-semibold text-primary dark:text-orange-400">이번 주 ${newCount}개 새로 추가</span>` : '';
+        summary.innerHTML = `접수 중 ${open.length} · 접수 예정 ${upcoming.length}${newText} · ${now.getMonth() + 1}월 ${now.getDate()}일 기준`;
+    }
 
     const linkItem = (club, right, rightClass) => {
         const name = `<a ${getItemLinkAttrs(club)} class="hover:underline underline-offset-4" data-club-name="${escapeAttr(club.name)}">${club.name}</a>`;
