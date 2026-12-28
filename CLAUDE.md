@@ -13,6 +13,7 @@
 - 대회(`Hackathon`)·부트캠프(`Bootcamp`)·동아리(`Club`) 데이터나 `hackathon.html`·`bootcamp.html`·`index.html`을 수정한 뒤에는 `node scripts/build-detail-pages.js`를 실행해 항목별 상세 페이지(`hackathon/*.html`, `bootcamp/*.html`, `club/*.html`)와 `sitemap.xml`을 갱신할 것 (자동 생성 파일이므로 예외로 허용, 직접 고치지 말 것). 항목 키가 곧 주소(`SWIFT_CHALLENGE` → `/hackathon/swift-challenge`, `UMC_1` → `/club/umc-1`)이므로 이미 있는 키는 바꾸지 말 것
 - 대회·부트캠프·동아리 데이터를 수정한 뒤에는 `node scripts/build-monthly-pages.js`도 실행해 월별 모아보기 페이지(`monthly/*.html`)와 `sitemap.xml`을 갱신할 것 (자동 생성 파일이므로 예외로 허용, 직접 고치지 말 것)
 - 대회(`Hackathon`) 데이터나 `hackathon.html`을 수정한 뒤에는 `node scripts/build-topic-pages.js`도 실행해 AI 해커톤(`/hackathon/ai`)·AI 공모전(`/hackathon/ai-contest`) 고정 주소 페이지(`hackathon-ai.html`, `hackathon-ai-contest.html`)와 `sitemap.xml`을 갱신할 것 (자동 생성 파일이므로 예외로 허용, 직접 고치지 말 것). `ai`, `ai-contest`는 고정 주소라 대회 키로 쓰지 말 것
+- AI 도우미가 읽는 `llms.txt`의 접수 중 목록(`OPEN_ITEMS` 마커 사이)은 `scripts/build-llms-txt.js`가 만들고, GitHub Actions(`llms-txt.yml`)가 매일 그리고 main의 `script.js`가 바뀔 때 자동으로 갱신해 커밋합니다. 직접 고치지 말고, 자동 커밋과 충돌하지 않게 데이터 수정 PR에는 `llms.txt`를 넣지 말 것 (확인만 할 때는 `node scripts/build-llms-txt.js --dry-run`). 마커 밖의 사이트 소개 글은 직접 고쳐도 됩니다
 - 대회(`Hackathon`)를 새로 추가할 때는 항목에 `addedAt: "YYYY-MM-DD"`(추가한 날, 한국 시간)를 넣을 것. 해커톤 목록의 NEW 표시와 홈 메뉴의 "이번 주 +N" 배지가 이 값으로 최근 7일 안에 추가된 대회를 셉니다
 - 상세 패널 사진은 항목에 `images: ["공식 이미지 주소"]`로 넣을 것 (공식 페이지 이미지만, 모음 사이트 이미지 금지)
 
