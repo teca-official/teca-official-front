@@ -25,6 +25,18 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <!-- TOPIC_PAGES:START -->
+  <url>
+    <loc>https://teca-official.co.kr/hackathon/ai</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teca-official.co.kr/hackathon/ai-contest</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- TOPIC_PAGES:END -->
   <!-- DETAIL_PAGES:START -->
   <url>
     <loc>https://teca-official.co.kr/hackathon/swift-challenge</loc>

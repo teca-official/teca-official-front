@@ -855,7 +855,7 @@ function renderHackathonMobile(clubs) {
 
 function renderHackathonSidebar() {
     const now = new Date();
-    const all = Object.values(Hackathon);
+    const all = Object.values(Hackathon).filter(matchesListPreset);
     const withInfo = all.map(club => ({ club, info: getDdayInfo(club, now) }));
     const open = withInfo.filter(x => x.info.status === 'open');
     const upcoming = withInfo.filter(x => x.info.status === 'upcoming');
@@ -1684,6 +1684,20 @@ function getItemListPath(page) {
     return DETAIL_PAGES[page].listPath || DETAIL_PAGES[page].base;
 }
 
+// AI 해커톤(/hackathon/ai)처럼 분야 필터를 건 채로 여는 고정 주소 페이지.
+// scripts/build-topic-pages.js 가 페이지에 window.tecaListPreset = { page, id, fields, listPath, listTitle } 를 넣습니다.
+function getListPreset(page) {
+    const preset = window.tecaListPreset;
+    return preset && preset.page === page ? preset : null;
+}
+
+function matchesListPreset(club) {
+    const preset = getListPreset(getPageName());
+    if (!preset) return true;
+    const names = new Set((preset.fields || []).flatMap(category => FilterCategory[category] || []));
+    return (club.fields || []).some(f => names.has(f.name));
+}
+
 let detailClubSource = null;
 function getDetailSource(page) {
     if (page === 'club') {
@@ -2072,7 +2086,8 @@ function setupItemDetailPanel(page) {
     const overlay = document.getElementById('item-overlay');
     const body = document.getElementById('item-panel-body');
     const footer = document.getElementById('item-panel-footer');
-    const listTitle = conf.listTitle;
+    const listPreset = getListPreset(page);
+    const listTitle = (listPreset && listPreset.listTitle) || conf.listTitle;
     let currentKey = null;
     let pushedFromList = false; // 목록에서 열어 history 를 한 칸 쌓았는지
     let lastFocus = null;
@@ -2156,7 +2171,7 @@ function setupItemDetailPanel(page) {
             return;
         }
         pushedFromList = false;
-        setUrl('replaceState', null, getItemListPath(page));
+        setUrl('replaceState', null, (listPreset && listPreset.listPath) || getItemListPath(page));
         hide();
     }
 
@@ -2602,6 +2617,53 @@ document.addEventListener('DOMContentLoaded', () => {
 
         renderTable(filteredClubs);
         renderMobileCards(filteredClubs);
+        if (window.isHackathonPage) updateActiveFilterUI();
+    }
+
+    // 해커톤: 켜 둔 필터가 보이게 (필터 버튼에 색과 개수, 목록 위에 눌러서 푸는 칩)
+    const ACTIVE_FILTER_LABELS = { eligibility: '상금/혜택', mode: '진행 방식', prizeSize: '총상금', fields: '분야', months: '모집 시기', tiers: '등급' };
+    // 글자는 진하게 두고, 주황은 개수 배지에만 씁니다 (읽기 쉽게)
+    const FILTER_BUTTON_IDLE = ['border-slate-300', 'dark:border-slate-700'];
+    const FILTER_BUTTON_ACTIVE = ['border-slate-900', 'dark:border-slate-100', 'font-semibold', 'text-slate-900', 'dark:text-white'];
+
+    function updateActiveFilterUI() {
+        const active = Object.keys(ACTIVE_FILTER_LABELS).flatMap(key => [...(activeFilters[key] || [])].map(value => ({ key, value })));
+        const button = document.getElementById('filter-button');
+        if (button) {
+            const on = active.length > 0;
+            FILTER_BUTTON_IDLE.forEach(c => button.classList.toggle(c, !on));
+            FILTER_BUTTON_ACTIVE.forEach(c => button.classList.toggle(c, on));
+            button.innerHTML = on
+                ? `필터<span class="ml-1.5 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-white text-[11px] font-bold leading-none tabular-nums align-[1px]">${active.length}</span>`
+                : '필터';
+            button.setAttribute('aria-label', on ? `필터 ${active.length}개 적용됨` : '필터');
+        }
+        let row = document.getElementById('active-filter-chips');
+        if (!row) {
+            const controls = document.querySelector('[data-status-tab]')?.closest('.mb-3');
+            if (!controls) return;
+            controls.insertAdjacentHTML('afterend', '<div id="active-filter-chips" class="flex flex-wrap items-center gap-1.5 mb-3" aria-label="적용된 필터"></div>');
+            row = document.getElementById('active-filter-chips');
+            row.addEventListener('click', (e) => {
+                const chip = e.target.closest('[data-remove-filter]');
+                if (!chip) return;
+                const key = chip.dataset.filterKey;
+                const value = chip.dataset.removeFilter;
+                if (!activeFilters[key]) return;
+                activeFilters[key].delete(value);
+                document.querySelectorAll(`#filter-dropdown input[data-filter-key="${key}"]`).forEach(cb => {
+                    if (cb.value === value) cb.checked = false;
+                });
+                applyFilters();
+                trackEvent('filter_apply', { filter_type: key, filter_value: value, action: 'remove', source: 'chip', page: getPageName() });
+            });
+        }
+        row.classList.toggle('hidden', active.length === 0);
+        row.innerHTML = active.map(({ key, value }) => `
+            <button type="button" data-filter-key="${escapeAttr(key)}" data-remove-filter="${escapeAttr(value)}" aria-label="${escapeAttr(value)} 필터 해제" class="inline-flex items-center gap-1 pl-3 pr-2 py-1.5 rounded-full border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 text-[13px] text-slate-900 dark:text-slate-100 hover:border-slate-900 dark:hover:border-slate-100">
+                <span><span class="text-slate-500 dark:text-slate-400">${ACTIVE_FILTER_LABELS[key]}</span> <span class="font-semibold">${escapeAttr(value)}</span></span>
+                <span class="material-symbols-outlined text-[16px] leading-none text-slate-500 dark:text-slate-400" aria-hidden="true">close</span>
+            </button>`).join('');
     }
 
     const filterButton = document.getElementById('filter-button');
@@ -2675,6 +2737,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     populateFilters();
+
+    // 고정 주소 페이지(/hackathon/ai 등): 분야 필터를 켠 채로 시작
+    const listPreset = getListPreset(getPageName());
+    if (listPreset) {
+        (listPreset.fields || []).forEach(category => {
+            if (!FilterCategory[category]) return;
+            activeFilters.fields.add(category);
+            document.querySelectorAll('#filter-fields input[data-filter-key="fields"]').forEach(cb => {
+                if (cb.value === category) cb.checked = true;
+            });
+        });
+    }
 
     // 해커톤: 관심 탭 (접수 상태 탭 옆에 붙임)
     if (window.isHackathonPage) setupHackathonExtraTabs();
@@ -2751,8 +2825,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Initial render
-    renderTable();
-    renderMobileCards();
+    if (listPreset) {
+        applyFilters();
+    } else {
+        renderTable();
+        renderMobileCards();
+    }
     renderDeadlines();
     if (window.isHackathonPage || window.isBootcampPage) {
         if (window.isHackathonPage) renderHackathonSidebar();
@@ -2778,7 +2856,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageLabels = { it: 'IT 동아리', marketing: '마케팅/경영', bootcamp: '부트캠프', hackathon: '해커톤/대회' };
     trackEvent('page_view', {
         page: pageName,
-        page_title: pageLabels[pageName] || pageName
+        page_title: pageLabels[pageName] || pageName,
+        ...(listPreset ? { list_preset: listPreset.id } : {})
     });
 
     // Analytics: link_click (desktop table)
