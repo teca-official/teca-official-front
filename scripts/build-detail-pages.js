@@ -28,7 +28,7 @@ const SITEMAP_PATH = path.join(ROOT, "sitemap.xml");
 const PAGES = {
     hackathon: { template: "hackathon.html", dir: "hackathon", label: "해커톤·대회", jsonldMarker: "HACKATHON_JSONLD", listSlots: true, listOnlyMarkers: ["LIST_INTRO"] },
     bootcamp: { template: "bootcamp.html", dir: "bootcamp", label: "부트캠프", listSlots: true, listOnlyMarkers: ["LIST_INTRO"] },
-    club: { template: "index.html", dir: "club", label: "IT 동아리", listUrl: `${SITE}/` },
+    club: { template: "index.html", dir: "club", label: "IT 동아리", listSlots: true, listUrl: `${SITE}/` },
 };
 const GENERATED_MARK = "<!-- 자동 생성 파일: scripts/build-detail-pages.js 가 만듭니다. 직접 고치지 말고 script.js 데이터를 고친 뒤 다시 실행하세요. -->";
 

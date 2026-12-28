@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * 해커톤·대회, 부트캠프 목록을 HTML 에 미리 넣는 스크립트 (자바스크립트를 실행하지 않는 검색 로봇도 읽도록)
- *   hackathon.html, bootcamp.html, hackathon-ai.html, hackathon-ai-contest.html
+ * 해커톤·대회, 부트캠프, IT 동아리 목록을 HTML 에 미리 넣는 스크립트 (자바스크립트를 실행하지 않는 검색 로봇도 읽도록)
+ *   hackathon.html, bootcamp.html, hackathon-ai.html, hackathon-ai-contest.html, index.html(IT 동아리)
  *
  * 화면을 그리는 script.js 의 함수를 그대로 실행해 나온 HTML 을 같은 자리(표, 요약 문구, 사이드바)에 넣습니다.
  * 그래서 사람이 보는 목록과 내용·순서가 같고, 브라우저에서는 script.js 가 같은 자리를 다시 그려 최신 상태로 바꿉니다.
@@ -29,6 +29,7 @@ const PAGES = [
     { file: "hackathon-ai.html", page: "hackathon" },
     { file: "hackathon-ai-contest.html", page: "hackathon" },
     { file: "bootcamp.html", page: "bootcamp" },
+    { file: "index.html", page: "club" },
 ];
 
 function referenceTime() {
@@ -69,7 +70,7 @@ function renderLists(source, html, page, nowMs) {
     const keys = vm.runInContext(`(() => {
         const clubs = getAllClubs().filter(matchesListPreset);
         renderTable(clubs);
-        ${page === "hackathon" ? "renderHackathonSidebar();" : "renderBootcampSidebar();"}
+        ${{ hackathon: "renderHackathonSidebar();", bootcamp: "renderBootcampSidebar();" }[page] || ""}
         return clubs.map(club => getItemRef(club).key);
     })()`, context);
     return { elements, keys };
@@ -91,7 +92,7 @@ function buildPage(source, html, conf, nowMs) {
     }
     // 목록의 상세 링크가 실제 페이지로 이어지는지 확인
     const table = findSlot(next, "club-list");
-    const links = [...next.slice(table.start, table.end).matchAll(/href="(\/(?:hackathon|bootcamp)\/[a-z0-9-]+)"/g)].map((m) => m[1]);
+    const links = [...next.slice(table.start, table.end).matchAll(/href="(\/(?:hackathon|bootcamp|club)\/[a-z0-9-]+)"/g)].map((m) => m[1]);
     if (!keys.length || links.length !== keys.length) throw new Error(`${conf.file}: 항목 ${keys.length}개인데 상세 링크가 ${links.length}개입니다.`);
     const missing = links.filter((href) => !fs.existsSync(path.join(ROOT, `${href}.html`)));
     return { next, count: keys.length, missing };

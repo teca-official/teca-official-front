@@ -1,5 +1,5 @@
 /**
- * 목록 페이지(hackathon.html, bootcamp.html, hackathon-ai*.html)에서 script.js 가 채우는 자리.
+ * 목록 페이지(index.html, hackathon.html, bootcamp.html, hackathon-ai*.html)에서 script.js 가 채우는 자리.
  * build-list-html.js 가 같은 자리를 HTML 에 미리 채우고,
  * build-detail-pages.js 는 비우고, build-topic-pages.js 는 지금 채워진 내용을 그대로 옮깁니다.
  */
