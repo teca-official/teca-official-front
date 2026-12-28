@@ -6,7 +6,8 @@
  *
  * 내용은 해커톤·대회 목록(hackathon.html)과 같고, 대회 분야 필터를 켠 채로 엽니다.
  * 페이지마다 자기 <title>, 설명, canonical, h1, 소개 글, 구조화 데이터(JSON-LD)를 따로 둡니다.
- * 목록은 화면에서 script.js 가 그리고, 이 스크립트는 hackathon.html 을 틀로 머리말과 JSON-LD 만 바꿉니다.
+ * 이 스크립트는 hackathon.html 을 틀로 머리말과 JSON-LD 만 바꿉니다. HTML 에 미리 넣는 목록은
+ * scripts/build-list-html.js 가 채우므로 여기서는 지금 파일에 있는 목록을 그대로 둡니다 (새 파일이면 빈 목록).
  * sitemap.xml 의 TOPIC_PAGES 마커 사이도 같이 갱신합니다.
  *
  * hackathon.html 이나 대회(Hackathon) 데이터를 고친 뒤 실행해 주세요.
@@ -22,6 +23,7 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const { copyListSlots } = require("./lib/list-slots.js");
 
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://teca-official.co.kr";
@@ -197,7 +199,9 @@ function main() {
     for (const topic of TOPICS) {
         if (keySlugs.has(topic.slug)) throw new Error(`대회 키 주소 /hackathon/${topic.slug} 가 고정 주소 페이지와 겹칩니다. 대회 키를 바꿔 주세요.`);
         const list = ordered(items.filter((item) => matches(item, topic, FilterCategory)), today);
-        outputs.set(path.join(ROOT, topic.file), buildPage(template, topic, list, today));
+        const file = path.join(ROOT, topic.file);
+        const current = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
+        outputs.set(file, copyListSlots(buildPage(template, topic, list, today), current));
         counts.push(`${topic.crumb} ${list.length}건`);
     }
 

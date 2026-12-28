@@ -1005,14 +1005,14 @@ function renderHackathonTable(clubs) {
         return `
         <tr class="relative group hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors ${closed ? 'opacity-60' : ''}" data-club-name="${escapeAttr(club.name)}">
             <td class="px-3 py-3.5 align-top"><span class="font-semibold tabular-nums whitespace-nowrap ${getDdayClass(info)}">${info.label}</span></td>
-            <td class="px-3 py-3.5 align-top"><div>${name}${getNewBadgeHtml(club, now)}</div><p class="mt-0.5 text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1">${getModeTag(club)}${club.description}</p></td>
+            <td class="px-3 py-3.5 align-top"><div>${name}${getNewBadgeHtml(club, now)}</div><p class="mt-0.5 text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1">${getModeTag(club)}${club.description}</p>${getPastWinnersHtml(club.name, 'mt-1.5')}</td>
             <td class="px-3 py-3.5 align-top text-sm tabular-nums whitespace-nowrap">${formatShortDate(club.recruitEnd, now)}</td>
             <td class="px-3 py-3.5 align-top text-sm text-right"><div class="flex flex-col items-end">${getHackathonPrizeHtml(club)}</div></td>
             <td class="px-3 py-3.5 align-top"><div class="flex flex-wrap gap-1">${getFieldTags(club)}</div></td>
             <td class="pl-1 pr-3 py-2.5 align-top text-right">${getSaveButtonHtml(club)}</td>
         </tr>`;
     }).join('');
-    decoratePastWinners(tbody, 'desktop');
+    bindPastWinnerClicks(tbody, 'desktop');
 }
 
 function renderHackathonMobile(clubs) {
@@ -1044,7 +1044,7 @@ function renderHackathonMobile(clubs) {
             ${getSaveButtonHtml(club, '-mt-1 -mr-1.5')}
         </div>`;
     }).join('');
-    decoratePastWinners(container, 'mobile');
+    decoratePastWinnerCards(container);
 }
 
 function renderHackathonSidebar() {
@@ -1745,24 +1745,16 @@ function bindPastWinnerClicks(root, view) {
     });
 }
 
-// 해커톤 표/카드가 그려진 뒤 "지난 수상작" 목록을 붙입니다.
-function decoratePastWinners(container, view) {
-    if (!container) return;
-    if (view === 'desktop') {
-        container.querySelectorAll('tr[data-club-name]').forEach(row => {
-            const html = getPastWinnersHtml(row.dataset.clubName, 'mt-1.5');
-            if (html && row.cells[1]) row.cells[1].insertAdjacentHTML('beforeend', html);
-        });
-    } else {
-        container.querySelectorAll('[data-club-name]').forEach(card => {
-            const html = getPastWinnersHtml(card.dataset.clubName, 'pl-[68px] pb-3 border-b border-slate-200 dark:border-slate-800');
-            if (!html) return;
-            card.classList.remove('border-b', 'py-4');
-            card.classList.add('pt-4', 'pb-2');
-            card.insertAdjacentHTML('afterend', html);
-        });
-    }
-    bindPastWinnerClicks(container, view);
+// 모바일 카드가 그려진 뒤 "지난 수상작" 목록을 카드 아래에 붙입니다. (표에는 renderHackathonTable 이 바로 넣습니다)
+function decoratePastWinnerCards(container) {
+    container.querySelectorAll('[data-club-name]').forEach(card => {
+        const html = getPastWinnersHtml(card.dataset.clubName, 'pl-[68px] pb-3 border-b border-slate-200 dark:border-slate-800');
+        if (!html) return;
+        card.classList.remove('border-b', 'py-4');
+        card.classList.add('pt-4', 'pb-2');
+        card.insertAdjacentHTML('afterend', html);
+    });
+    bindPastWinnerClicks(container, 'mobile');
 }
 
 // ── 동아리 공식 채널·후기 ──
