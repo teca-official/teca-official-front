@@ -622,6 +622,13 @@ function trackEvent(name, params) {
     }
 }
 
+// 사람 확인(visit-check.js): 실제 입력이 있었던 방문만 GA 이벤트 human_confirmed 로 표시합니다.
+if (document.head) {
+    const visitCheck = document.createElement('script');
+    visitCheck.src = '/visit-check.js';
+    document.head.appendChild(visitCheck);
+}
+
 function getEligibilityBadge(type) {
     if (type === Eligibility.UNIVERSITY) return `<span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-300 text-xs w-fit">대학생</span>`;
     if (type === Eligibility.WORKER) return `<span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-300 text-xs w-fit">현직자</span>`;

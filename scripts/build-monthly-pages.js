@@ -370,7 +370,7 @@ function makeShell(template, { title, description, url, primary, activeNav, json
     let analytics = template.slice(analyticsStart, analyticsEnd + "</script>".length);
     analytics = analytics.replace(/setDefaultEventParameters\(\{ page: '[^']*' \}\)/, "setDefaultEventParameters({ page: 'monthly' })");
 
-    let html = `${head}<script type="application/ld+json">\n${JSON.stringify(jsonLd, null, 2).replace(/</g, "\\u003c")}\n</script>\n${header}\n${body}\n</div>\n${analytics}\n</body></html>\n`;
+    let html = `${head}<script type="application/ld+json">\n${JSON.stringify(jsonLd, null, 2).replace(/</g, "\\u003c")}\n</script>\n${header}\n${body}\n</div>\n${analytics}\n<script src="/visit-check.js"></script>\n</body></html>\n`;
     // 하위 폴더에서도 열리도록 상대 주소를 루트 기준으로
     html = html.replace(/(\s(?:src|href)=")(?!https?:|\/|#|mailto:|data:|javascript:)([^"]+)"/g, '$1/$2"');
     return html;
