@@ -286,8 +286,6 @@ const Bootcamp = {
     WOORI_FISA: { name: "우리FISA", link: "https://www.woorifisa.com/", dots: "🌕🌕", icon: "🏦", themeColor: "slate-500", recruitStart: "2027년 1월 예정", recruitEnd: "추후 공지", activity: ["3월", "4월", "5월", "6월", "7월", "8월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "우리에프아이에스가 운영하는 984시간 금융 IT 교육 7기. 클라우드 엔지니어링·AI 엔지니어링·클라우드 서비스 개발 중 1개, 자부담 50만원·훈련장려금 월 30만원", fields: [Field.CLOUD, Field.AI, Field.BACKEND] },
     KT_CLOUD_TECH_UP: { name: "kt cloud TECH UP", link: "https://ktcloud.kpii.or.kr", dots: "🌕🌕", icon: "☁️", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "공고 확인", activity: ["12월", "1월", "2월", "3월", "4월", "5월", "6월", "7월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "kt cloud가 만든 디지털 실무 인재 육성 프로그램. 풀스택·프론트엔드·백엔드·클라우드 네이티브·PM 등 과정 (26.12.31~27.7.13)", fields: [Field.WEB, Field.BACKEND, Field.CLOUD, Field.PM] },
     SKT_FLY_AI: { name: "SKT FLY AI", link: "https://www.skttechacademy.com", dots: "🌕🌕", icon: "🔺", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "공고 확인", activity: ["미정"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "SK텔레콤이 운영하는 약 10주 AI 실무 K-디지털 트레이닝 과정. 우수 수료생 SK텔레콤 신입 지원 우대", fields: [Field.AI] },
-    LGCNS_AM_INSPIRE: { name: "LG CNS AM Inspire Camp", link: "https://lgcnscamp.kr/", dots: "🌕🌕", icon: "❤️", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "공고 확인", activity: ["미정"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "LG CNS가 운영하는 약 6개월 AI·클라우드·IT 서비스 운영 실무 K-디지털 트레이닝 과정", fields: [Field.AI, Field.CLOUD] },
-    LGU_URECA: { name: "LG U+ 유레카", link: "https://lgupluskdt.recruiter.co.kr/career/home", dots: "🌕🌕", icon: "❤️", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "공고 확인", activity: ["미정"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "LG유플러스 현업 개발자가 참여하는 약 7개월 SW 교육. 프론트엔드·백엔드 과정, 수료 시 신입 채용 우대", fields: [Field.WEB, Field.BACKEND] },
     HANWHA_VEDA: { name: "한화비전 VEDA", link: "https://www.vedacademy.co.kr/", dots: "🌕🌕", icon: "🧡", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "공고 확인", activity: ["미정"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "한화비전이 운영하는 약 5개월 비전 엣지 디바이스 SW 개발자 과정. 우수 수료생 인턴 서류·코딩테스트 면제", fields: [Field.AI, Field.DEVELOPER] },
     LIG_EMBEDDED_SW: { name: "LIG D&A 임베디드 SW 스쿨", link: "https://ligdna.recruiter.co.kr/career/jobs/128296", dots: "🌕🌕", icon: "🛡️", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "공고 확인", activity: ["미정"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "LIG D&A가 운영하는 약 6개월 방산 임베디드 SW 교육. 수료생 채용 우대", fields: [Field.DEVELOPER] },
     SAP_CODE: { name: "SAP CODE 아카데미", link: "https://www.sap-code.co.kr", dots: "🌕🌕", icon: "💠", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "공고 확인", activity: ["미정"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "SAP코리아가 운영하는 약 9개월 SAP 실무 K-디지털 트레이닝 과정. 현직자 강의와 채용 연계", fields: [Field.DEVELOPER] },
@@ -369,11 +367,11 @@ const Bootcamp = {
 
     // 사설 부트캠프·학원
     ESTCAMP_IOS: { name: "이스트캠프 iOS 앱 개발 실전 과정", link: "https://estcamp.co.kr/", dots: "🌕🌕", icon: "🍎", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "공고 확인", activity: ["12월", "1월", "2월", "3월", "4월", "5월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "이스트소프트 이스트캠프의 SwiftUI·UIKit iOS 앱 개발 국비 과정. 월 최대 30만원 훈련장려금·스터디카페 지원 (26.12.29~27.5.18)", fields: [Field.IOS, Field.APP] },
-    CODEIT_DATA_ANALYST: { name: "코드잇 스프린트 AI 활용 데이터 분석가", link: "https://sprint.codeit.kr/track/data", dots: "🌕", icon: "📊", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "공고 확인", activity: ["미정"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "코드잇 스프린트 AI 활용 데이터 분석가 부트캠프. 실시간 온라인+강남 캠퍼스 오프라인, 인턴십 100% 보장·맥북 대여·1:1 커리어 멘토링 (모집·교육 일정 공개 예정)", fields: [Field.DATA_ANALYSIS, Field.AI] },
+    CODEIT_DATA_ANALYST: { name: "코드잇 스프린트 AI 활용 데이터 분석가", link: "https://sprint.codeit.kr/track/data", dots: "🌕", icon: "📊", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "12월 28일 2026", activity: ["12월", "1월", "2월", "3월", "4월", "5월", "6월", "7월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "코드잇 스프린트 AI 활용 데이터 분석가 부트캠프. 100% 실시간 온라인, 인턴십 100% 보장·맥북 대여·1:1 커리어 멘토링 (26.12.29~27.7.27)", fields: [Field.DATA_ANALYSIS, Field.AI] },
     AIFFEL_AI_DATA: { name: "아이펠 AI 데이터 인텔리전스", link: "https://aiffel.io/ai-data", dots: "🌕", icon: "📈", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "공고 확인", activity: ["12월", "1월", "2월", "3월", "4월", "5월", "6월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "모두의연구소 아이펠 AI 데이터 인텔리전스 3기. 6개월 온라인 50%·오프라인 50%, 수강료 0원·훈련장려금 최대 240만원·Claude 팀 플랜 지원 (26.12.29~27.06.23)", fields: [Field.DATA_ANALYSIS, Field.AI, Field.ML] },
     PROGRAMMERS_DEVCOURSE_GENAI_BE: { name: "프로그래머스 데브코스 생성형 AI 활용 백엔드", link: "https://school.programmers.co.kr/learn/courses/26118", dots: "🌕", icon: "🧠", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "8월 20일 2026", activity: ["8월", "9월", "10월", "11월", "12월", "1월", "2월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "그렙 프로그래머스 데브코스 생성형 AI 활용 백엔드 개발 9기. 100% 온라인 약 6개월, 자부담 최대 60만원·훈련장려금 최대 174만원 (26.08.26~27.02.26)", fields: [Field.BACKEND, Field.AI] },
     PROGRAMMERS_DEVCOURSE_SPRING_MSA: { name: "프로그래머스 데브코스 (심화) Spring AI·MSA 백엔드", link: "https://school.programmers.co.kr/learn/courses/26328", dots: "🌕", icon: "🌱", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "12월 17일 2026", activity: ["12월", "1월", "2월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "그렙 프로그래머스 데브코스 Spring AI와 MSA를 활용한 백엔드 단기심화 10기. 10주 온·오프 병행, 자부담 30만원(500만원 상당 국비) (26.12.21~27.02.24)", fields: [Field.SPRING, Field.BACKEND, Field.AI] },
-    OZ_BX_DESIGN: { name: "오즈코딩스쿨 AI BX 프로덕트 디자이너 캠프", link: "https://ozcodingschool.com/ozcoding/bxdesigncamp/b", dots: "🌕", icon: "🎨", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "11월 13일 2026", activity: ["11월", "12월", "1월", "2월", "3월", "4월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "오즈코딩스쿨(넥스트러너스) AI BX 프로덕트 디자이너 캠프. 100% 온라인 풀타임, AI·BX·UX/UI 포트폴리오 3개, 자부담 50만원·훈련장려금 월 최대 90만원(자격별) (26.11.19~27.04.14)", fields: [Field.DESIGN, Field.UX] },
+    OZ_BX_DESIGN: { name: "오즈코딩스쿨 AI BX 프로덕트 디자이너 캠프", link: "https://ozcodingschool.com/ozcoding/bxdesigncamp/b", dots: "🌕", icon: "🎨", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "12월 29일 2026", activity: ["12월", "1월", "2월", "3월", "4월", "5월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "오즈코딩스쿨(넥스트러너스) AI BX 프로덕트 디자이너 캠프. 100% 온라인 풀타임, AI·BX·UX/UI 포트폴리오 3개, 자부담 50만원·훈련장려금 월 최대 90만원(자격별) (26.12.30~27.05.27)", fields: [Field.DESIGN, Field.UX] },
     OPENPATH_UXUI_PORTFOLIO: { name: "오픈패스 UX/UI 포트폴리오 과정", link: "https://openpath.kr/event/view/portfolio-2027-1", dots: "🌕", icon: "🎨", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "12월 31일 2026", activity: ["1월", "2월", "3월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "듀오톤 오픈패스의 8주 실무형 UX/UI 포트폴리오 과정(강남 오프라인 월·수·금), 내일배움카드 자부담 444,870원·듀오톤 인턴십 기회 (27.01.08~27.03.03)", fields: [Field.UX, Field.DESIGN] },
     HIMEDIA_IBM_AI_AGENT: { name: "하이미디어 IBM 클라우드네이티브 AI에이전트 부트캠프", link: "https://new.ai-kdt.co.kr/", dots: "🌕", icon: "🧠", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "공고 확인", activity: ["12월", "1월", "2월", "3월", "4월", "5월", "6월", "7월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "하이미디어아카데미 종로의 IBM 커리큘럼(프론트·백엔드·DevOps·AI Agent) 7기 국비 과정. 자부담 0~60만원, 1,040시간 (26.12.29~27.7.7)", fields: [Field.WEB, Field.BACKEND, Field.CLOUD, Field.AI] },
     SIST_AI_CLOUD_BE: { name: "쌍용교육센터 생성형 AI 에이전트 클라우드 백엔드 부트캠프", link: "https://www.sist.co.kr/employment/gangnam/index.jsp", dots: "🌕", icon: "🖥️", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "공고 확인", activity: ["1월", "2월", "3월", "4월", "5월", "6월", "7월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "쌍용교육센터 강남의 Java·Spring·AWS·Docker/K8s·LLM 에이전트 백엔드 국비 과정. 자부담 40만원, 월별 개강 (1월반 27.1.19~27.7.2)", fields: [Field.BACKEND, Field.SPRING, Field.CLOUD, Field.AI] },
@@ -382,6 +380,126 @@ const Bootcamp = {
     MBC_BUSAN_VR_GAME: { name: "MBC아카데미 부산 유니티 VR 게임개발자 과정", link: "https://bs.mbccomputer.co.kr/front/education/course/1741", dots: "🌕", icon: "🥽", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "1월 11일 2027", activity: ["1월", "2월", "3월", "4월", "5월", "6월", "7월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "MBC아카데미 부산 캠퍼스의 기업주도형 유니티 게임·VR 개발 정규 6개월 과정, 최대 100% 국비·노트북 제공·협력 기업 취업 연계 (27.01.12 개강)", fields: [Field.DEVELOPER] },
     DWIT_AI_SECURITY: { name: "대우능력개발원 AI 기반 정보보안 전문가 과정", link: "https://www.dwit.ai.kr/bootcamps/ai-security", dots: "🌕", icon: "🛡️", themeColor: "slate-500", recruitStart: "공고 확인", recruitEnd: "12월 30일 2026", activity: ["12월", "1월", "2월", "3월", "4월", "5월", "6월"], eligibility: [Eligibility.UNIVERSITY], cost: [BootcampCost.GOV_FUNDED], description: "대우능력개발원(상봉)의 AI 기반 정보보안(보안) 전문가 6개월 국비 과정(910시간), 교육비 0~40만원·NVIDIA DGX 실습·300개 기업 채용 협약 (26.12.30 개강)", fields: [Field.DEVELOPER, Field.AI] },
 };
+
+// 부트캠프 진행 방식 (목록의 "방식" 칸)
+const BootcampMode = {
+    ONLINE: "온라인",
+    OFFLINE: "오프라인",
+    HYBRID: "온·오프라인"
+};
+
+// 부트캠프 혜택 태그 (공식 페이지에 적힌 것만 붙입니다)
+const BootcampTag = {
+    HIRING: "채용 연계",
+    INTERN: "인턴십",
+    STIPEND: "지원금",
+    LAPTOP: "장비 지원",
+    HOUSING: "숙식 제공",
+    MENTORING: "현직자 멘토링",
+    NON_MAJOR: "비전공 가능",
+    CARD: "내일배움카드"
+};
+
+// 부트캠프별 진행 정보. 키는 Bootcamp의 키와 같아야 합니다. 공식 페이지에서 확인한 값만 넣고, 모르면 칸을 비웁니다.
+// mode: BootcampMode, location: 교육 장소(시·구), hours: 요일·시간, eduStart/eduEnd: 교육 기간("YYYY-MM-DD"),
+// duration: 총 기간(날짜를 모를 때), costText: 실제 부담 금액, tags: BootcampTag 목록
+const BootcampInfo = {
+    SSAFY_1: { mode: BootcampMode.OFFLINE, location: "서울·대전·광주·구미·부울경", duration: "12개월", costText: "무료", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR] },
+    KAKAO_TECH_AI: { mode: BootcampMode.HYBRID, location: "경기 성남 판교", hours: "평일 09:00~18:00", eduStart: "2026-12-28", eduEnd: "2027-06-29", duration: "6개월", costText: "자부담 60만원", tags: [BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.CARD] },
+    KRAFTON_JUNGLE_GAME: { mode: BootcampMode.OFFLINE, location: "경기 용인", eduStart: "2027-03-02", eduEnd: "2027-08-18", duration: "24주", costText: "자부담 60만원", tags: [BootcampTag.INTERN, BootcampTag.HOUSING, BootcampTag.MENTORING, BootcampTag.CARD] },
+    LG_AIMERS: { mode: BootcampMode.HYBRID, eduStart: "2026-06-22", eduEnd: "2026-09-20", duration: "약 3개월 (9기 기준)", tags: [BootcampTag.HIRING, BootcampTag.NON_MAJOR] },
+    WOORI_FISA: { mode: BootcampMode.OFFLINE, location: "서울 마포 상암", hours: "평일 09:00~18:00", duration: "984시간", costText: "자부담 50만원", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    ENCORE_AI_CAMPUS: { mode: BootcampMode.OFFLINE, duration: "6개월", costText: "자부담 0원", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.NON_MAJOR] },
+    SWM_SEOUL: { location: "서울 마포", duration: "약 8개월 (예비 2개월 + 본 연수 6개월)", tags: [BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR] },
+    YEARDREAM_SCHOOL: { mode: BootcampMode.ONLINE, duration: "기본 6개월 + 심화 3개월", tags: [BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.NON_MAJOR] },
+    SESAC: { mode: BootcampMode.OFFLINE, location: "서울 자치구별 캠퍼스", costText: "무료" },
+    LIKELION_CLOUD: { mode: BootcampMode.ONLINE, hours: "평일 09:00~19:00", eduStart: "2026-12-29", eduEnd: "2027-05-28", duration: "880시간 (약 5개월)", costText: "교육비 최대 100% 지원 (자부담은 카드 유형별)", tags: [BootcampTag.HIRING, BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    NBC_JAVA: { mode: BootcampMode.ONLINE, hours: "월~금 09:00~21:00", duration: "7주", tags: [BootcampTag.INTERN, BootcampTag.LAPTOP, BootcampTag.CARD] },
+    CODEIT_FULLSTACK: { mode: BootcampMode.ONLINE, hours: "월~금 09:00~19:00", eduStart: "2026-12-29", eduEnd: "2027-07-28", duration: "7개월", costText: "자부담 60만원", tags: [BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.CARD] },
+    CODEIT_LLM: { mode: BootcampMode.HYBRID, location: "서울 강남", hours: "월~금 09:00~19:00 (오프라인 기간 10:00~19:00)", eduStart: "2027-01-28", eduEnd: "2027-07-29", duration: "6개월", costText: "자부담 0원", tags: [BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    AIFFEL_AI_AGENT: { mode: BootcampMode.HYBRID, location: "서울 금천 가산", hours: "평일 10:00~18:00", eduStart: "2027-02-11", eduEnd: "2027-08-13", duration: "6개월", costText: "자부담 0원", tags: [BootcampTag.STIPEND, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    AWS_CLOUD_AI_BUILDERS: { mode: BootcampMode.OFFLINE, location: "서울 금천 가산", duration: "1,080시간 (약 6.5개월)", costText: "자부담 0원", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.MENTORING, BootcampTag.NON_MAJOR] },
+    HL_INTELLIGENT_VEHICLE: { mode: BootcampMode.OFFLINE, location: "서울 금천 가산", hours: "1일 7시간 (요일 미기재)", eduStart: "2025-12-23", eduEnd: "2026-06-25", duration: "6개월", tags: [BootcampTag.HIRING, BootcampTag.MENTORING, BootcampTag.CARD] },
+    INTEL_AI_APP_SEOUL: { mode: BootcampMode.OFFLINE, location: "서울 서대문", hours: "1일 8시간 (요일 미기재)", eduStart: "2025-12-29", eduEnd: "2026-07-01", duration: "944시간 (118일)", costText: "자부담 0원 (첫 수강 기준)", tags: [BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    HRI_AI_INSIGHT: { mode: BootcampMode.HYBRID, location: "서울 금천 가산·동대문", hours: "평일 09:00~18:00", eduStart: "2026-12-28", eduEnd: "2027-08-11", costText: "자부담 0원", tags: [BootcampTag.HIRING, BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.CARD] },
+    MBC_STRAFFIC_MOBILITY: { location: "부산 부산진", hours: "월~금 09:30~18:00", eduStart: "2027-01-13", duration: "6개월", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.MENTORING] },
+    KOPO_HIGHTECH_IT: { location: "대전 동구", duration: "10개월", costText: "무료" },
+    CODEIT_DATA_ANALYST: { mode: BootcampMode.ONLINE, hours: "월~금 09:00~19:00", eduStart: "2026-12-29", eduEnd: "2027-07-27", duration: "30주", costText: "자부담 60만원", tags: [BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.CARD] },
+    OZ_BX_DESIGN: { mode: BootcampMode.ONLINE, hours: "월~금 10:00~19:00", eduStart: "2026-12-30", eduEnd: "2027-05-27", duration: "20주", costText: "자부담 50만원", tags: [BootcampTag.HIRING, BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR] },
+    MBC_ACADEMY_AIX: { location: "서울 관악 신림", hours: "월~금 09:30~18:10", eduStart: "2027-01-12", duration: "4~5개월", tags: [BootcampTag.HIRING, BootcampTag.STIPEND] },
+    SSAFY_2: { duration: "12개월", costText: "무료", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.NON_MAJOR] },
+    KAKAO_TECH_CLOUD: { mode: BootcampMode.HYBRID, location: "경기 성남 판교", hours: "평일 09:00~18:00", eduStart: "2026-12-28", eduEnd: "2027-06-29", duration: "약 6개월", costText: "자부담 60만원", tags: [BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    SOFTEER: { mode: BootcampMode.OFFLINE, location: "서울 강남 (학동역)", hours: "평일 전일제 (시간 미기재)", eduStart: "2026-12-28", eduEnd: "2027-02-26", duration: "8주", costText: "무료", tags: [BootcampTag.HIRING, BootcampTag.LAPTOP, BootcampTag.NON_MAJOR] },
+    KT_AIVLE_1: { mode: BootcampMode.OFFLINE, location: "전국 5개 KT 거점", duration: "6개월", tags: [BootcampTag.MENTORING] },
+    KT_CLOUD_TECH_UP: { mode: BootcampMode.ONLINE, hours: "평일 09:00~18:00", eduStart: "2026-12-31", eduEnd: "2027-07-13", duration: "약 7개월", costText: "자부담 60만원", tags: [BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.CARD] },
+    HANWHA_VEDA: { mode: BootcampMode.OFFLINE, location: "서울 강남", hours: "평일 09:00~17:00 (프로젝트 기간 09:00~18:00)", eduStart: "2026-03-23", eduEnd: "2026-08-28", duration: "약 5개월 (810시간)", costText: "자부담 50만원", tags: [BootcampTag.HIRING, BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    POSCO_AI_BIGDATA: { mode: BootcampMode.HYBRID, duration: "12주", costText: "무료", tags: [BootcampTag.HIRING, BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.HOUSING] },
+    SWM_BUSAN: { location: "부산 부산진구", duration: "약 8개월 (예비 2개월 + 본 연수 6개월)", tags: [BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR] },
+    WHITEHAT_SCHOOL: { mode: BootcampMode.HYBRID, duration: "약 6개월", tags: [BootcampTag.MENTORING] },
+    SESAC_AI_PLUS: { location: "서울 (마포·중구·종로·동작·서대문)", costText: "무료" },
+    LIKELION_AI: { mode: BootcampMode.OFFLINE, location: "서울 중구 (동대문)", hours: "평일 09:30~19:00", eduStart: "2026-12-23", eduEnd: "2027-02-25", duration: "10주 (343시간)", costText: "최대 0원 (국비 최대 100%)", tags: [BootcampTag.HIRING, BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.CARD] },
+    NBC_PM: { mode: BootcampMode.ONLINE, hours: "평일 09:00~21:00", eduStart: "2026-12-28", eduEnd: "2027-06-10", duration: "약 5개월", costText: "자부담 60만원", tags: [BootcampTag.HIRING, BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.CARD] },
+    CODEIT_AI: { mode: BootcampMode.ONLINE, hours: "평일 09:00~19:00", eduStart: "2026-12-29", eduEnd: "2027-07-27", duration: "약 7개월", costText: "자부담 60만원", tags: [BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.CARD] },
+    CODEIT_DATA_SCIENTIST: { mode: BootcampMode.HYBRID, location: "서울 강남", hours: "평일 09:00~19:00 (오프라인 기간 10:00~19:00)", eduStart: "2027-02-03", eduEnd: "2027-07-30", duration: "약 6개월", costText: "자부담 0원", tags: [BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.CARD] },
+    AIFFEL_LLM: { mode: BootcampMode.HYBRID, location: "서울 금천 (가산디지털단지)", hours: "평일 10:00~18:00", eduStart: "2027-03-11", eduEnd: "2027-09-03", duration: "약 6개월", costText: "자부담 0원", tags: [BootcampTag.STIPEND, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    AWS_CLOUD_SCHOOL: { mode: BootcampMode.OFFLINE, location: "서울 금천 (가산)", hours: "1일 8시간 (요일·시각 미기재)", eduStart: "2025-12-23", eduEnd: "2026-07-10", duration: "6.5개월 (1,050시간)", costText: "자부담 0원", tags: [BootcampTag.HIRING, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    LG_HELLOVISION_DATA: { mode: BootcampMode.OFFLINE, location: "서울 서초", hours: "1일 8시간 (요일·시각 미기재)", eduStart: "2025-12-16", eduEnd: "2026-06-19", duration: "6개월 (1,000시간)", costText: "자부담 0원", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    INTEL_AI_APP_GOYANG: { mode: BootcampMode.OFFLINE, location: "경기 고양 (주엽)", hours: "1일 8시간 (요일·시각 미기재)", eduStart: "2025-12-29", eduEnd: "2026-06-25", duration: "약 6개월 (944시간)", costText: "자부담 0원 (첫 수강 전액 지원)", tags: [BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    ACORN_HANWHA_ML: { mode: BootcampMode.OFFLINE, location: "서울 마포 (홍대입구)", hours: "평일 09:00~18:00", duration: "6개월", costText: "무료", tags: [BootcampTag.HIRING, BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    MCEA_NCAI_LLM: { mode: BootcampMode.OFFLINE, location: "대전 서구", hours: "09:00~18:00 (요일 미기재)", eduStart: "2026-12-30", eduEnd: "2027-07-01", duration: "약 6개월 (1,040시간)", costText: "자부담 0원", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.HOUSING, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    ICT_POLY_CLOUD_NETWORK: { mode: BootcampMode.OFFLINE, location: "경기 광주", eduStart: "2027-03-04", eduEnd: "2027-08-25", duration: "6개월 (800시간)", costText: "자부담 30만원", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.HOUSING, BootcampTag.NON_MAJOR] },
+    AIFFEL_AI_DATA: { mode: BootcampMode.HYBRID, location: "서울 서남권", hours: "평일 10:00~18:00", eduStart: "2026-12-29", eduEnd: "2027-06-23", duration: "6개월", costText: "자부담 0원", tags: [BootcampTag.HIRING, BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    OPENPATH_UXUI_PORTFOLIO: { mode: BootcampMode.OFFLINE, location: "서울 강남", hours: "월·수·금 10:00~19:00", eduStart: "2027-01-08", eduEnd: "2027-03-03", duration: "8주", costText: "자부담 444,870원", tags: [BootcampTag.HIRING, BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    MBC_UNITY_GAME: { mode: BootcampMode.OFFLINE, location: "서울 강동 (천호)", hours: "평일 09:00~19:10", eduStart: "2027-01-04", duration: "7개월", costText: "최대 0원 (국비 최대 100%)", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.MENTORING, BootcampTag.NON_MAJOR] },
+    WOOWACOURSE: { mode: BootcampMode.OFFLINE, location: "경기 성남 판교", hours: "평일 10:00~18:00", duration: "약 10개월", costText: "무료", tags: [BootcampTag.NON_MAJOR] },
+    APPLE_ACADEMY: { mode: BootcampMode.OFFLINE, location: "경북 포항", hours: "평일 4시간 (오전/오후 랜덤 배정)", eduStart: "2027-03-08", duration: "9개월", costText: "무료", tags: [BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING] },
+    SK_AIGEN: { duration: "약 22개월", tags: [BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR] },
+    KT_AIVLE_2: { mode: BootcampMode.OFFLINE, location: "전국 5개 KT 거점", duration: "6개월", tags: [BootcampTag.MENTORING] },
+    SKT_FLY_AI: { mode: BootcampMode.OFFLINE, duration: "약 10주 (420시간)", tags: [BootcampTag.HIRING, BootcampTag.MENTORING] },
+    LIG_EMBEDDED_SW: { duration: "약 6개월", tags: [BootcampTag.HIRING] },
+    WOORI_WON_IT: { mode: BootcampMode.OFFLINE, location: "서울 마포", hours: "평일 09:00~18:00", eduStart: "2026-08-25", eduEnd: "2026-12-11", duration: "600시간 (약 4개월)", costText: "무료", tags: [BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR] },
+    GYEONGSAN_42: { mode: BootcampMode.OFFLINE, location: "경북 경산", hours: "24시간 자율 (연중무휴 캠퍼스)", duration: "라피신 4주 + 본과정 최대 24개월", costText: "무료", tags: [BootcampTag.STIPEND, BootcampTag.NON_MAJOR] },
+    KISA_BOB: { mode: BootcampMode.OFFLINE, duration: "약 8개월 (7월~이듬해 2월)", tags: [BootcampTag.MENTORING] },
+    SNU_KDT_FINTECH: { mode: BootcampMode.OFFLINE, location: "서울 관악", hours: "풀타임 (시간 미표기)", eduStart: "2026-12-30", eduEnd: "2027-08-19", duration: "7개월", costText: "자부담 60만원", tags: [BootcampTag.CARD] },
+    LIKELION_HDC_AIOT: { mode: BootcampMode.OFFLINE, location: "서울 강남", hours: "평일 09:30~18:30", eduStart: "2026-12-28", eduEnd: "2027-07-02", duration: "약 6개월 (960시간)", costText: "자부담 50만원", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    NBC_MARKETER: { mode: BootcampMode.ONLINE, hours: "평일 09:00~21:00", eduStart: "2026-12-28", eduEnd: "2027-06-10", duration: "약 21주", costText: "자부담 60만원", tags: [BootcampTag.HIRING, BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.CARD] },
+    CODEIT_PRODUCT_DESIGN: { mode: BootcampMode.ONLINE, hours: "평일 09:00~19:00", eduStart: "2026-12-29", eduEnd: "2027-07-26", duration: "약 30주", costText: "자부담 60만원", tags: [BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.CARD] },
+    CODEIT_IT_FOUNDER: { mode: BootcampMode.ONLINE, hours: "평일 09:00~19:00", eduStart: "2027-02-11", eduEnd: "2027-08-26", duration: "약 6개월", costText: "자부담 60만원", tags: [BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.CARD] },
+    PROGRAMMERS_DEVCOURSE_BE: { mode: BootcampMode.ONLINE, hours: "09:00~18:00 (실시간)", eduStart: "2026-11-20", eduEnd: "2027-04-30", duration: "약 5개월", costText: "자부담 50만원", tags: [BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.CARD] },
+    AWS_AI_SCHOOL: { mode: BootcampMode.OFFLINE, location: "서울 금천 (가산)", hours: "1일 8시간", eduStart: "2025-12-23", eduEnd: "2026-07-10", duration: "6.5개월 (1,040시간)", costText: "자부담 0원", tags: [BootcampTag.HIRING, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    WINS_CLOUD_SECURITY: { mode: BootcampMode.OFFLINE, location: "부산 해운대 (센텀)", hours: "1일 8시간 (공휴일·일부 주말 제외)", duration: "6개월 (1,000시간)", costText: "자부담 60만원", tags: [BootcampTag.HIRING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    INTEL_AI_APP_CHANGWON: { mode: BootcampMode.OFFLINE, location: "경남 창원", hours: "1일 8시간", eduStart: "2026-07-01", eduEnd: "2026-12-23", duration: "약 6개월 (944시간)", costText: "자부담 50만원", tags: [BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    MEGAZONE_AI_SECURITY: { location: "경기 고양 (일산)", hours: "평일 09:00~18:00", eduStart: "2027-01-11", duration: "6개월", costText: "자부담 0원", tags: [BootcampTag.HIRING, BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.NON_MAJOR] },
+    KU_INISW: { mode: BootcampMode.OFFLINE, location: "서울 성북 (고려대 안암)", hours: "평일 09:00~18:00", eduStart: "2026-12-30", eduEnd: "2027-06-01", duration: "약 5개월 (800시간)", costText: "무료", tags: [BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.MENTORING, BootcampTag.CARD] },
+    ICT_POLY_DB_AI: { location: "경기 광주", eduStart: "2027-03-08", eduEnd: "2027-09-02", duration: "6개월 (960시간)", costText: "무료", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.HOUSING, BootcampTag.MENTORING, BootcampTag.NON_MAJOR] },
+    PROGRAMMERS_DEVCOURSE_GENAI_BE: { mode: BootcampMode.ONLINE, hours: "09:00~18:00", eduStart: "2026-08-26", eduEnd: "2027-02-26", duration: "약 6개월", costText: "자부담 최대 60만원", tags: [BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    HIMEDIA_IBM_AI_AGENT: { mode: BootcampMode.OFFLINE, location: "서울 종로", hours: "평일 09:30~18:30", eduStart: "2026-12-29", eduEnd: "2027-07-07", duration: "1,040시간 (130일)", costText: "자부담 0~60만원", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    MBC_BUSAN_VR_GAME: { mode: BootcampMode.HYBRID, location: "부산 부산진 (부전동)", hours: "평일 09:30~18:10", eduStart: "2027-01-12", duration: "6개월", costText: "자부담 0원~ (최대 100% 국비)", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.NON_MAJOR] },
+    KAKAO_TECH_FULLSTACK: { mode: BootcampMode.HYBRID, location: "성남 판교", hours: "평일 09:00~18:00", eduStart: "2026-12-28", eduEnd: "2027-06-29", duration: "6개월", costText: "자부담 60만원", tags: [BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    KRAFTON_JUNGLE: { mode: BootcampMode.OFFLINE, location: "경기 용인", eduStart: "2027-02-22", eduEnd: "2027-08-06", duration: "약 22주", costText: "자부담 50만원", tags: [BootcampTag.INTERN, BootcampTag.HOUSING, BootcampTag.MENTORING, BootcampTag.CARD] },
+    SK_SKALA: { mode: BootcampMode.OFFLINE, location: "판교·광주·울산", hours: "평일 09:00~18:00", duration: "약 5개월", costText: "교육비 전액 지원", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.HOUSING, BootcampTag.MENTORING] },
+    HYUNDAI_AUTOEVER: { mode: BootcampMode.OFFLINE, location: "서울 가산", eduStart: "2026-12-30", eduEnd: "2027-07-05", duration: "6개월(1,000시간)", costText: "자부담 60만원", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    SAP_CODE: { duration: "약 9개월", tags: [BootcampTag.HIRING] },
+    SK_SHIELDUS_ROOKIES: { mode: BootcampMode.HYBRID, location: "서울 중구", hours: "평일 09:00~18:00", eduStart: "2026-12-29", eduEnd: "2027-06-30", duration: "약 6개월(960시간)", costText: "자부담 50만원", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.CARD] },
+    CODYSSEY: { location: "서울 강남", tags: [BootcampTag.STIPEND] },
+    KSHIELD_JUNIOR: { mode: BootcampMode.HYBRID, duration: "380시간 (온라인 80 + 오프라인 300)", tags: [BootcampTag.INTERN] },
+    LIKELION_BE_JAVA: { mode: BootcampMode.ONLINE, hours: "평일 하루 약 9시간", eduStart: "2026-12-22", eduEnd: "2027-06-10", duration: "약 6개월", costText: "내일배움카드 유형별 상이 (최대 100% 지원)", tags: [BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.CARD] },
+    NBC_BACKEND: { mode: BootcampMode.ONLINE, hours: "평일 09:00~21:00", eduStart: "2026-12-30", eduEnd: "2027-07-01", duration: "약 6개월", costText: "자부담 60만원", tags: [BootcampTag.HIRING, BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.CARD] },
+    CODEIT_SPRING: { mode: BootcampMode.ONLINE, hours: "평일 09:00~19:00", eduStart: "2026-12-29", eduEnd: "2027-07-27", duration: "약 7개월", costText: "자부담 60만원", tags: [BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.CARD] },
+    CODEIT_AI_APP: { mode: BootcampMode.HYBRID, location: "서울 강남", hours: "평일 09:00~19:00 (오프라인 기간 10:00~19:00)", eduStart: "2027-01-27", eduEnd: "2027-07-28", duration: "약 6개월", costText: "자부담 0원", tags: [BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.CARD] },
+    ELICE_AI_AGENT: { mode: BootcampMode.HYBRID, location: "서울 강남·부산 동구·춘천", hours: "평일 10:00~18:00", eduStart: "2026-12-30", eduEnd: "2027-05-14", duration: "약 4.5개월(647시간)", costText: "자부담 0원", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    AWS_CLOUD_AI_ENGINEER: { mode: BootcampMode.OFFLINE, location: "서울 가산", duration: "약 6.5개월(1,080시간)", costText: "자부담 0원", tags: [BootcampTag.STIPEND, BootcampTag.MENTORING, BootcampTag.NON_MAJOR] },
+    HYUNDAI_ROTEM_AI: { mode: BootcampMode.OFFLINE, location: "서울 강남", eduStart: "2026-08-12", eduEnd: "2027-02-17", duration: "6개월(960시간)", tags: [BootcampTag.STIPEND, BootcampTag.MENTORING, BootcampTag.CARD] },
+    TELECHIPS_EMBEDDED: { mode: BootcampMode.OFFLINE, location: "서울 가산", hours: "하루 8시간", eduStart: "2026-12-14", eduEnd: "2027-06-17", duration: "6개월(1,000시간)", costText: "자부담 60만원", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.MENTORING, BootcampTag.CARD] },
+    ROKEY_ROBOTICS_AI: { mode: BootcampMode.HYBRID, location: "서울 구로", hours: "09:30~16:30 (또는 18:30)", duration: "6개월", costText: "국비 지원 (금액 미명시)", tags: [BootcampTag.HIRING, BootcampTag.INTERN, BootcampTag.STIPEND, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    NEOWIZ_K_GAME_ACADEMY: { location: "서울 강동 (천호)", hours: "평일 09:30~18:00", eduStart: "2027-01-04", duration: "8~9개월", costText: "최대 100% 국비 지원 (구직자 최대 수강료 0원)", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.MENTORING, BootcampTag.NON_MAJOR] },
+    KOPO_BUNDANG_AI_SW: { location: "성남 분당", duration: "10개월", costText: "무료", tags: [BootcampTag.NON_MAJOR] },
+    ESTCAMP_IOS: { mode: BootcampMode.ONLINE, hours: "평일 09:00~18:00", eduStart: "2026-12-29", eduEnd: "2027-05-18", duration: "4.5개월", tags: [BootcampTag.STIPEND] },
+    PROGRAMMERS_DEVCOURSE_SPRING_MSA: { mode: BootcampMode.HYBRID, location: "서울 서초", hours: "09:00~18:00", eduStart: "2026-12-21", eduEnd: "2027-02-24", duration: "10주", costText: "자부담 30만원", tags: [BootcampTag.STIPEND, BootcampTag.LAPTOP, BootcampTag.MENTORING, BootcampTag.CARD] },
+    SIST_AI_CLOUD_BE: { mode: BootcampMode.OFFLINE, location: "서울 강남", hours: "09:00~18:00", eduStart: "2027-01-19", eduEnd: "2027-07-02", duration: "약 5.5개월(896시간)", costText: "자부담 40만원", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+    DWIT_AI_SECURITY: { mode: BootcampMode.OFFLINE, location: "서울 중랑 (상봉)", hours: "평일 09:00~17:30", eduStart: "2026-12-30", duration: "6개월(910시간)", costText: "자부담 0~40만원", tags: [BootcampTag.HIRING, BootcampTag.STIPEND, BootcampTag.MENTORING, BootcampTag.NON_MAJOR, BootcampTag.CARD] },
+};
+
 
 const HackathonPrize = {
     PRIZE: "상금",
@@ -1010,29 +1128,83 @@ function getBootcampActivityTag(club) {
     return `<span class="font-medium text-slate-700 dark:text-slate-300">${text} 교육</span> · `;
 }
 
+
+// ── 부트캠프 목록 칸: 이름·모집 상태·마감일·태그·교육 기간·시간·방식·비용 ──
+function getBootcampInfo(club) {
+    const ref = getItemRef(club);
+    return (ref && BootcampInfo[ref.key]) || {};
+}
+
+// 상태 칸: "모집 중" + D-day / "모집 예정" + 시작일 / "마감" / "공고 확인"
+function getBootcampStatusHtml(info) {
+    const label = { open: '모집 중', upcoming: '모집 예정', closed: '마감', tbd: '공고 확인' }[info.status];
+    const tone = info.status === 'open'
+        ? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-900/30 dark:text-emerald-300 dark:ring-emerald-400/30'
+        : info.status === 'upcoming'
+            ? 'bg-slate-50 text-slate-700 ring-slate-500/20 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-500/30'
+            : 'bg-white text-slate-500 ring-slate-300 dark:bg-transparent dark:text-slate-400 dark:ring-slate-700';
+    const sub = info.status === 'open' && info.label !== '모집 중' ? info.label : info.status === 'upcoming' ? info.label : '';
+    return `<span class="inline-flex px-2 py-0.5 rounded text-xs font-semibold ring-1 ring-inset whitespace-nowrap ${tone}">${label}</span>${sub ? `<span class="block mt-1 text-xs font-semibold tabular-nums whitespace-nowrap ${getBootcampDdayClass(info)}">${sub}</span>` : ''}`;
+}
+
+// 혜택 태그: 채용 연계는 녹색으로 강조
+function getBootcampTagsHtml(club) {
+    const tags = getBootcampInfo(club).tags || [];
+    return tags.map(t => t === BootcampTag.HIRING
+        ? `<span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-semibold whitespace-nowrap">${t}</span>`
+        : `<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">${t}</span>`).join('');
+}
+
+// 교육 기간: "26.12.29 ~ 27.5.18" (지난 기수면 표시), 날짜가 없으면 총 기간
+function getBootcampEduPeriodText(club, now = new Date()) {
+    const info = getBootcampInfo(club);
+    const short = d => { const [y, m, dd] = d.split('-'); return `${y.slice(2)}.${Number(m)}.${Number(dd)}`; };
+    if (info.eduStart || info.eduEnd) {
+        const text = `${info.eduStart ? short(info.eduStart) : ''} ~ ${info.eduEnd ? short(info.eduEnd) : ''}`.trim();
+        const past = info.eduEnd && new Date(`${info.eduEnd}T23:59:59+09:00`) < now;
+        return past ? `${text} (지난 기수)` : text;
+    }
+    return info.duration || '';
+}
+
+function getBootcampModeText(club) {
+    const info = getBootcampInfo(club);
+    return [info.mode, info.location].filter(Boolean).join(' · ');
+}
+
+// 비용: 실제 부담 금액이 있으면 그 금액, 없으면 무료/국비지원/유료 배지
 function getBootcampCostHtml(club) {
-    return `<div class="flex flex-wrap justify-end gap-1">${(club.cost || []).map(c => getCostBadge(c)).join('')}</div>`;
+    const info = getBootcampInfo(club);
+    const badges = (club.cost || []).map(c => getCostBadge(c)).join('');
+    if (info.costText) return `<span class="block text-sm font-semibold text-slate-900 dark:text-slate-100">${escapeHtml(info.costText)}</span><div class="flex flex-wrap gap-1 mt-1">${badges}</div>`;
+    return `<div class="flex flex-wrap gap-1">${badges}</div>`;
 }
 
 function renderBootcampTable(clubs) {
     const tbody = document.getElementById('club-list');
     if (!tbody) return;
     if (clubs.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-12 text-slate-500">조건에 맞는 부트캠프가 없습니다.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-12 text-slate-500">조건에 맞는 부트캠프가 없습니다.</td></tr>`;
         return;
     }
     const now = new Date();
+    const muted = 'text-[13px] text-slate-500 dark:text-slate-400';
     tbody.innerHTML = clubs.map(club => {
         const info = getBootcampDdayInfo(club, now);
         const closed = info.status === 'closed';
+        const bi = getBootcampInfo(club);
+        const tags = getBootcampTagsHtml(club);
         const name = `<a ${getItemLinkAttrs(club)} class="font-semibold text-[15px] leading-snug hover:underline underline-offset-4 after:absolute after:inset-0">${club.name}</a>`;
+        const period = getBootcampEduPeriodText(club, now);
+        const mode = getBootcampModeText(club);
         return `
         <tr class="relative group hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors ${closed ? 'opacity-60' : ''}" data-club-name="${escapeAttr(club.name)}">
-            <td class="px-3 py-3.5 align-top"><span class="font-semibold tabular-nums whitespace-nowrap ${getBootcampDdayClass(info)}">${info.label}</span></td>
-            <td class="px-3 py-3.5 align-top"><div>${name}</div><p class="mt-0.5 text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1">${getBootcampActivityTag(club)}${club.description}</p></td>
+            <td class="px-3 py-3.5 align-top">${getBootcampStatusHtml(info)}</td>
+            <td class="px-3 py-3.5 align-top"><div>${name}</div>${tags ? `<div class="flex flex-wrap gap-1 mt-1.5">${tags}</div>` : ''}</td>
             <td class="px-3 py-3.5 align-top text-sm tabular-nums whitespace-nowrap">${getBootcampEndText(club, now)}</td>
-            <td class="px-3 py-3.5 align-top text-sm text-right">${getBootcampCostHtml(club)}</td>
-            <td class="px-3 py-3.5 align-top"><div class="flex flex-wrap gap-1">${getFieldTags(club)}</div></td>
+            <td class="px-3 py-3.5 align-top text-sm"><span class="block tabular-nums">${period || '<span class="text-slate-400">-</span>'}</span>${bi.hours ? `<span class="block mt-0.5 ${muted}">${escapeHtml(bi.hours)}</span>` : ''}</td>
+            <td class="px-3 py-3.5 align-top text-sm">${mode ? escapeHtml(mode) : '<span class="text-slate-400">-</span>'}</td>
+            <td class="px-3 py-3.5 align-top">${getBootcampCostHtml(club)}</td>
         </tr>`;
     }).join('');
 }
@@ -1047,23 +1219,27 @@ function renderBootcampMobile(clubs) {
     const now = new Date();
     container.innerHTML = clubs.map(club => {
         const info = getBootcampDdayInfo(club, now);
-        const Tag = 'a';
-        const hrefAttr = getItemLinkAttrs(club);
+        const bi = getBootcampInfo(club);
         const endText = getBootcampEndText(club, now);
         const hasEndDate = !!parseDate(club.recruitEnd || '');
+        const period = getBootcampEduPeriodText(club, now);
+        const mode = getBootcampModeText(club);
+        const tags = getBootcampTagsHtml(club);
+        const line = (label, value) => value ? `<span class="flex gap-2"><span class="w-12 shrink-0 text-slate-500 dark:text-slate-400">${label}</span><span class="min-w-0">${value}</span></span>` : '';
         return `
-        <${Tag} ${hrefAttr} class="flex gap-3 py-4 border-b border-slate-200 dark:border-slate-800 ${info.status === 'closed' ? 'opacity-60' : ''}" data-club-name="${escapeAttr(club.name)}">
-            <span class="w-14 shrink-0 font-semibold tabular-nums text-sm pt-0.5 ${getBootcampDdayClass(info)}">${info.label}</span>
-            <span class="min-w-0 flex-1">
-                <span class="block font-semibold leading-snug">${club.name}</span>
-                <span class="block mt-0.5 text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1">${club.description}</span>
-                <span class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-[13px]">
-                    ${hasEndDate ? `<span class="tabular-nums text-slate-600 dark:text-slate-300">마감 ${endText}</span>` : ''}
-                    ${(club.cost || []).map(c => getCostBadge(c)).join('')}
-                    ${getFieldTags(club)}
-                </span>
+        <a ${getItemLinkAttrs(club)} class="block py-4 border-b border-slate-200 dark:border-slate-800 ${info.status === 'closed' ? 'opacity-60' : ''}" data-club-name="${escapeAttr(club.name)}">
+            <span class="flex items-start justify-between gap-3">
+                <span class="font-semibold leading-snug">${club.name}</span>
+                <span class="shrink-0 text-right">${getBootcampStatusHtml(info)}</span>
             </span>
-        </${Tag}>`;
+            ${tags ? `<span class="flex flex-wrap gap-1 mt-1.5">${tags}</span>` : ''}
+            <span class="grid gap-1 mt-2 text-[13px]">
+                ${line('마감', hasEndDate ? `<span class="tabular-nums">${endText}</span>` : escapeHtml(endText))}
+                ${line('교육', period ? `<span class="tabular-nums">${escapeHtml(period)}</span>${bi.hours ? ` · ${escapeHtml(bi.hours)}` : ''}` : (bi.hours ? escapeHtml(bi.hours) : ''))}
+                ${line('방식', mode ? escapeHtml(mode) : '')}
+                ${line('비용', bi.costText ? escapeHtml(bi.costText) : (club.cost || []).join('·'))}
+            </span>
+        </a>`;
     }).join('');
 }
 
@@ -1074,7 +1250,7 @@ function renderBootcampSidebar() {
     const upcoming = withInfo.filter(x => x.info.status === 'upcoming');
 
     const summary = document.getElementById('bootcamp-summary');
-    if (summary) summary.textContent = `모집 중 ${open.length} · 모집 예정 ${upcoming.length} · ${now.getMonth() + 1}월 ${now.getDate()}일 기준`;
+    if (summary) summary.textContent = `전체 ${withInfo.length}곳 · 모집 중 ${open.length} · 모집 예정 ${upcoming.length} · ${now.getMonth() + 1}월 ${now.getDate()}일 기준`;
 
     const linkItem = (club, right, rightClass) => {
         const name = `<a ${getItemLinkAttrs(club)} class="hover:underline underline-offset-4" data-club-name="${escapeAttr(club.name)}">${club.name}</a>`;
@@ -1171,11 +1347,12 @@ function renderSidebarBanners(page) {
         container.innerHTML = '';
         return;
     }
-    container.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2">${banners.map((b, i) => {
+    const top = page === 'bootcamp'; // 부트캠프는 목록 맨 위 가로 광고, 해커톤은 사이드바
+    container.innerHTML = `${top ? '<p class="mb-2 text-xs font-semibold text-slate-500 dark:text-slate-400">추천 부트캠프</p>' : ''}<div class="grid grid-cols-2 ${top ? 'md:grid-cols-4' : 'sm:grid-cols-4 lg:grid-cols-2'} gap-2">${banners.map((b, i) => {
         const id = `${page}:${b.key}`;
         const ad = b.sponsored ? `<span class="absolute top-1.5 left-1.5 px-1 py-px rounded-sm bg-white/90 text-[10px] font-bold text-slate-700 tracking-wide">AD</span>` : '';
         return `
-        <a href="${b.club.link}" target="_blank" rel="noopener${b.sponsored ? ' sponsored' : ''}" class="group relative block aspect-square overflow-hidden rounded bg-slate-800 ring-1 ring-slate-200 dark:ring-slate-800" data-banner-id="${escapeAttr(id)}" data-banner-name="${escapeAttr(b.club.name)}" data-banner-slot="${i + 1}">
+        <a href="${b.club.link}" target="_blank" rel="noopener${b.sponsored ? ' sponsored' : ''}" class="group relative block ${top ? 'aspect-[16/9]' : 'aspect-square'} overflow-hidden rounded bg-slate-800 ring-1 ring-slate-200 dark:ring-slate-800" data-banner-id="${escapeAttr(id)}" data-banner-name="${escapeAttr(b.club.name)}" data-banner-slot="${i + 1}">
             ${b.fit === 'contain' ? `<img src="${escapeAttr(b.image)}" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover scale-125 blur-md opacity-70">` : ''}
             <img src="${escapeAttr(b.image)}" alt="${escapeAttr(b.club.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="absolute inset-0 w-full h-full ${b.fit === 'contain' ? 'object-contain' : 'object-cover'} transition-transform duration-300 group-hover:scale-105" style="object-position:${escapeAttr(b.position || 'center')}">
             ${ad}
@@ -1660,8 +1837,6 @@ const ItemDetails = {
         WOORI_FISA: {"organizer": "우리에프아이에스 (운영 글로벌소프트웨어캠퍼스, K-디지털 트레이닝 디지털 선도기업 아카데미)", "eligibility": "미취업자 및 졸업예정자(전공·나이 무관), 내일배움카드 보유·발급 대상, 전일 대면 교육(09~18시) 참여 가능", "location": "서울 마포구 월드컵북로 434 상암IT타워 6층", "curriculum": "클라우드 엔지니어링 / AI 엔지니어링 / 클라우드 서비스 개발 중 1개 과정 (과정별 30명, 오프라인)", "cost": "자비부담금 50만원", "selection": "지원서 → 서류 발표 → 면접·IT역량테스트 → 최종 합격", "howToApply": "공식 사이트에서 7기 모집 알림 신청 (문의 공식 문의 메일)", "schedule": [{"label": "7기 모집", "date": "2027년 1월 예정"}, {"label": "7기 개강", "date": "2027년 2월 말 ~ 3월 초 예정 (총 984시간)"}], "benefits": ["훈련장려금 월 30만원 (출석률 80% 이상)", "노트북 무료 제공", "Udemy 구독권", "PCCP·PCSQL·PCCE 응시권 중 1개", "우수 수료생 우리금융 계열사 채용 우대 (수료 후 2년)"], "sources": ["https://www.woorifisa.com/"], "memo": "7기 정확한 모집 일정은 아직 미공지"},
         KT_CLOUD_TECH_UP: {"organizer": "kt cloud (K-디지털 트레이닝)", "eligibility": "내일배움카드 보유·발급 가능(잔액 필요), 국내 거주, 최근 5년 내 KDT 참여 이력 없음, 학력·스펙 무관", "location": "ZEP 메타버스 실시간 온라인 (풀스택 기준)", "curriculum": "풀스택·프론트엔드·백엔드·생성형 AI·사이버 보안·클라우드 인프라·클라우드 네이티브·프로덕트 디자인·PM 과정. 풀스택은 7개월(React·Node.js·Spring → 프로젝트), 50명", "cost": "자비부담금 60만원 (2026년 정책 기준), 최대 18,566,400원 국비 지원", "selection": "지원서 제출 → 고용24 수강신청 → 서류 심사·선발 → 결과 안내", "howToApply": "과정 페이지의 온라인 지원서 제출 후 고용24 수강신청", "schedule": [{"label": "지원 기간 (풀스택)", "date": "2026년 12월 4일 ~ 12월 31일"}, {"label": "교육 기간 (풀스택·프론트엔드·백엔드·클라우드 네이티브·PM)", "date": "2026년 12월 31일 ~ 2027년 7월 13일"}, {"label": "교육 기간 (생성형 AI·사이버 보안·클라우드 인프라)", "date": "2026년 9월 30일 ~ 2027년 4월 20일"}, {"label": "교육 기간 (프로덕트 디자인)", "date": "2026년 10월 30일 ~ 2027년 5월 21일"}], "eventStart": "2026-12-31", "eventEnd": "2027-07-13", "benefits": ["훈련장려금 최대 월 30만원", "클라우드 실습 환경·생성형 AI 도구 지원", "노트북 대여(대상자)", "멘토링·해커톤·특강·코드리뷰·이력서 컨설팅"], "images": ["https://statics.goorm.io/ktcloud-techup/landing/og-image.png"], "sources": ["https://ktcloud.kpii.or.kr", "https://ktcloud.kpii.or.kr/fullstack/"], "memo": "모집 일정은 과정별로 다름(위 지원 기간은 풀스택 기준). 평일 09~18시"},
         SKT_FLY_AI: {"organizer": "SK텔레콤 (고용노동부·한국산업인력공단·직업능력심사평가원, K-디지털 트레이닝)", "eligibility": "대학(원) 졸업예정자·졸업생 등 취업 준비생", "curriculum": "이론 교육, Design Thinking 워크숍, 합동 해커톤, 팀별 AI 서비스 개발 (교수·AI 기업 대표·SKT 현업 개발자 멘토)", "selection": "면접·코딩테스트", "schedule": [{"label": "9기 교육 (2026년)", "date": "2026년 6월 22일부터 10주 (420시간 오프라인)"}, {"label": "9기 수료식 (2026년)", "date": "2026년 9월 4일"}], "benefits": ["우수 수료자 채용 우대 등"], "images": ["https://news-static.sktelecom.com/wp-content/uploads/2026/09/SKT-%EB%89%B4%EC%8A%A4%EB%A3%B8_Fly-AI-9%EA%B8%B0-%EC%88%98%EB%A3%8C%EC%8B%9D_Thumb_FB.jpg"], "sources": ["https://www.skttechacademy.com", "https://news.sktelecom.com/230405"], "memo": "공식 사이트는 내용을 읽을 수 없음. SK텔레콤 뉴스룸의 2026년 9기 수료 기사 기준(9기 67명), 다음 기수 일정 미확인"},
-        LGCNS_AM_INSPIRE: {"organizer": "LG CNS", "eligibility": "국내외 대학 졸업(예정)자 중 국민내일배움카드 발급 가능자, 전공 무관 (클라우드·생성형 AI·프로그래밍 전공·경험자 우대)", "location": "이론 온라인, 실습 동국대 서울캠퍼스 오프라인 (1기 기준)", "curriculum": "1~4개월 온라인 이론(MSA·DevOps·Agile·AI 활용) → 5~6개월 오프라인 실습 프로젝트", "cost": "선발자 교육비 전액 지원 (1기 기준)", "selection": "서류 → 면접", "schedule": [{"label": "1기 접수 (2024년)", "date": "2024년 12월 3일까지"}, {"label": "1기 합격 발표 (2024년)", "date": "2024년 12월 16일"}, {"label": "1기 교육 (2024년)", "date": "2024년 12월 20일 ~ 2025년 6월 26일"}], "benefits": ["LG CNS 클라우드 전문가 커리어 멘토링", "월 훈련장려금", "Meet Up Day·채용설명회 등 취업 지원"], "sources": ["https://lgcnscamp.kr/", "https://lg.co.kr/media/release/28401"], "memo": "공식 사이트(lgcnscamp.kr)는 내용을 읽을 수 없음. LG 보도자료의 2024년 1기 기준이며 최신 기수 일정은 미확인"},
-        LGU_URECA: {"organizer": "LG유플러스 (고용노동부 K-디지털 트레이닝 사업, 멀티캠퍼스 협업 운영)", "eligibility": "최근 5년 이내 K-디지털 트레이닝 수강 이력이 없는 대한민국 국민 (2024년 보도자료 기준)", "curriculum": "프론트엔드 / 백엔드 개발자 트랙, 현업 프로젝트 기반 커리큘럼 (2024년 기준 약 7개월, 오프라인 서초 또는 온라인 선택)", "cost": "전 과정 무료 (2024년 보도자료 기준)", "benefits": ["수료 시 LG유플러스 입사 지원에서 서류 전형·코딩테스트 면제 (2024년 보도자료 기준)", "현업 개발자 멘토링"], "sources": ["https://lgupluskdt.recruiter.co.kr/career/home", "https://www.lg.co.kr/media/release/27697"], "memo": "공식 채용 페이지는 본문이 스크립트로만 렌더링되어 내용 확인 불가. 위 내용은 LG 공식 보도자료(2024년 5월, 첫 과정) 기준이며 현재 기수 일정 미확인"},
         HANWHA_VEDA: {"organizer": "한화비전 · 글로벌소프트웨어캠퍼스 · 한국능률협회컨설팅 (KDT 디지털 선도기업 아카데미)", "eligibility": "내일배움카드 발급 가능자, 풀타임 참여 및 수료 후 취업 가능자 (졸업예정자·취준생·비전공자 등)", "location": "글로벌소프트웨어캠퍼스 강남센터 (서울 강남구 도곡로 112 서한빌딩 3층)", "curriculum": "C++, 임베디드 시스템, 리눅스 프로그래밍, 디바이스 드라이버, ARM, 영상기술(인코딩/디코딩·RTP), AI CCTV 활용 프로젝트 (810시간, 주 5일)", "cost": "교육비 96% 할인, 자부담금 50만원", "selection": "서류 전형 → 통합 면접(기본 역량 테스트·지원 동기)", "howToApply": "공식 사이트 '신청하기'에서 온라인 지원 (나인하이어)", "schedule": [{"label": "추가모집 (4기)", "date": "2026년 3월 4일 ~ 3월 10일"}, {"label": "서류 전형 마감 (4기)", "date": "2026년 3월 10일"}, {"label": "통합 면접 (4기)", "date": "2026년 3월 10일 ~ 3월 13일"}, {"label": "합격자 발표 (4기)", "date": "2026년 3월 17일"}, {"label": "교육 기간 (4기)", "date": "2026년 3월 23일 ~ 8월 28일"}], "benefits": ["훈련장려금 월 최대 30만원", "한화비전 명의 수료증", "우수 수료생 채용전제형 인턴 지원 시 서류·코딩테스트 면제", "교육용 노트북·교재·라즈베리파이4 키트 제공", "프로젝트용 한화비전 CCTV 및 HW 장비 지원", "현직자 멘토링·연구세미나"], "images": ["https://cdn.imweb.me/upload/S202501020d783fca207ed/fd70cf8247ce2.png"], "sources": ["https://www.vedacademy.co.kr/"], "memo": "공식 사이트는 4기(2026년 3~8월) 기준 정보만 게시. 다음 기수 일정 미공지. 모집 인원 57명"},
         LIG_EMBEDDED_SW: {"organizer": "LIG D&A (LIG Defense&Aerospace)", "images": ["https://infra1-static.recruiter.co.kr/builder/2026/03/31/70507ff6-0aee-4565-a5c3-71ec1b523982.png"], "sources": ["https://ligdna.recruiter.co.kr/career/jobs/128296"], "memo": "공식 공고 제목은 'LIG D&A The SSEN 임베디드SW 스쿨 5기 모집'. 본문이 스크립트로만 렌더링되어 자격·일정·혜택은 공식 페이지에서 읽을 수 없음"},
         ENCORE_AI_CAMPUS: {"organizer": "SK네트웍스 Family AI 캠퍼스 (운영: 엔코아)", "eligibility": "코딩 경험·전공 무관", "location": "100% 오프라인 (교육장 주소 미기재)", "curriculum": "6개월 과정 · 멀티 에이전트 AI 오케스트레이션 / LLM 지식그래프(GraphRAG) AI 엔지니어링 / AI Ready 데이터 엔지니어링(MLOps) 캠프, 팀 프로젝트 4회 이상", "cost": "교육비 0원 (전액 정부지원)", "selection": "인터뷰 합격 후 프리코스 제공, 개강 전 교육 매니저 1:1 컨설팅", "benefits": ["훈련지원금 최대 240만원(6개월 기준, 월 최대 40만원)", "고사양 노트북 무상 대여", "프리코스 온라인 강의·웰컴키트", "AWS·GPU·유료 AI 툴·인프런 강의 등 지원(과정별 상이)", "우수 수료생·최우수 팀 장학금", "수료생 대상 단독 채용 전형"], "sources": ["https://encorecampus.ai/"], "memo": "'12월 과정 수강생 모집 중'으로만 표기, 정확한 접수 기간 미기재"},
@@ -1935,8 +2110,12 @@ function renderItemDetailInner(page, key, now = null) {
         rows += row('활동 기간', activity);
         rows += row('진행 방식', club.mode ? escapeHtml(club.mode) : '');
     } else {
-        rows += row('비용', (club.cost || []).length ? `<div class="flex flex-wrap gap-1">${club.cost.map(c => getCostBadge(c)).join('')}</div>` : '');
-        rows += row('교육 기간', activity);
+        const bi = BootcampInfo[key] || {};
+        rows += row('비용', (bi.costText || (club.cost || []).length) ? `${bi.costText ? `<span class="font-semibold">${escapeHtml(bi.costText)}</span>` : ''}<div class="flex flex-wrap gap-1 ${bi.costText ? 'mt-1' : ''}">${(club.cost || []).map(c => getCostBadge(c)).join('')}</div>` : '');
+        rows += row('교육 기간', getBootcampEduPeriodText(club, now || new Date(0)) || activity);
+        rows += row('교육 시간', bi.hours ? escapeHtml(bi.hours) : '');
+        rows += row('진행 방식', getBootcampModeText(club) ? escapeHtml(getBootcampModeText(club)) : '');
+        rows += row('혜택', (bi.tags || []).length ? `<div class="flex flex-wrap gap-1">${getBootcampTagsHtml(club)}</div>` : '');
     }
     rows += row('대상', eligibility ? `<div class="flex flex-wrap gap-1">${eligibility}</div>` : '');
     rows += row('분야', fields);

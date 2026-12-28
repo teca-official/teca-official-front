@@ -407,16 +407,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://teca-official.co.kr/bootcamp/lgcns-am-inspire</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://teca-official.co.kr/bootcamp/lgu-ureca</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://teca-official.co.kr/bootcamp/hanwha-veda</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

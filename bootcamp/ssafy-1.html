@@ -174,11 +174,19 @@
         </div>
         <div class="grid grid-cols-[88px_1fr] gap-3 py-3 border-b border-slate-100 dark:border-border-dark">
             <dt class="text-[13px] text-slate-500 dark:text-slate-400">비용</dt>
-            <dd class="text-sm text-slate-900 dark:text-slate-100 min-w-0"><div class="flex flex-wrap gap-1"><span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 text-xs w-fit">무료</span></div></dd>
+            <dd class="text-sm text-slate-900 dark:text-slate-100 min-w-0"><span class="font-semibold">무료</span><div class="flex flex-wrap gap-1 mt-1"><span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 text-xs w-fit">무료</span></div></dd>
         </div>
         <div class="grid grid-cols-[88px_1fr] gap-3 py-3 border-b border-slate-100 dark:border-border-dark">
             <dt class="text-[13px] text-slate-500 dark:text-slate-400">교육 기간</dt>
-            <dd class="text-sm text-slate-900 dark:text-slate-100 min-w-0">7월 ~ 6월</dd>
+            <dd class="text-sm text-slate-900 dark:text-slate-100 min-w-0">12개월</dd>
+        </div>
+        <div class="grid grid-cols-[88px_1fr] gap-3 py-3 border-b border-slate-100 dark:border-border-dark">
+            <dt class="text-[13px] text-slate-500 dark:text-slate-400">진행 방식</dt>
+            <dd class="text-sm text-slate-900 dark:text-slate-100 min-w-0">오프라인 · 서울·대전·광주·구미·부울경</dd>
+        </div>
+        <div class="grid grid-cols-[88px_1fr] gap-3 py-3 border-b border-slate-100 dark:border-border-dark">
+            <dt class="text-[13px] text-slate-500 dark:text-slate-400">혜택</dt>
+            <dd class="text-sm text-slate-900 dark:text-slate-100 min-w-0"><div class="flex flex-wrap gap-1"><span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-semibold whitespace-nowrap">채용 연계</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">지원금</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">장비 지원</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">현직자 멘토링</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">비전공 가능</span></div></dd>
         </div>
         <div class="grid grid-cols-[88px_1fr] gap-3 py-3 border-b border-slate-100 dark:border-border-dark">
             <dt class="text-[13px] text-slate-500 dark:text-slate-400">대상</dt>
@@ -282,12 +290,13 @@
 </div>
 </header>
 <main class="flex-1 px-4 sm:px-6 pb-8 md:pb-12">
-<div class="max-w-7xl mx-auto w-full pt-8 lg:flex lg:items-start lg:gap-10">
-<div class="min-w-0 lg:flex-1">
+<div class="max-w-7xl mx-auto w-full pt-8">
+<div class="min-w-0">
 <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-5">
 <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">부트캠프 추천·비교</h1>
 <p class="text-sm text-slate-500 dark:text-slate-400 tabular-nums" id="bootcamp-summary">모집 일정을 불러오는 중</p>
 </div>
+<section id="bootcamp-banners" class="mb-5" hidden aria-label="추천 부트캠프"></section>
 
 <div class="flex flex-col md:flex-row gap-2 md:items-center mb-3">
 <div class="flex gap-1.5 overflow-x-auto" role="group" aria-label="모집 상태">
@@ -343,14 +352,15 @@
 </div>
 <!-- Desktop/Tablet Table View -->
 <div class="hidden md:block overflow-x-auto notion-scroll">
-<table class="w-full min-w-[720px] text-left border-collapse border-t-2 border-slate-900 dark:border-slate-300">
+<table class="w-full min-w-[900px] text-left border-collapse border-t-2 border-slate-900 dark:border-slate-300">
 <thead>
 <tr class="border-b border-slate-300 dark:border-slate-700">
-<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-24">마감</th>
+<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-24">상태</th>
 <th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs">부트캠프</th>
-<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-32">마감일</th>
-<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-28 text-right">비용</th>
-<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-40">분야</th>
+<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-28">마감일</th>
+<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-48">교육 기간·시간</th>
+<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-40">방식</th>
+<th scope="col" class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-32">비용</th>
 </tr>
 </thead>
 <tbody class="divide-y divide-slate-200 dark:divide-slate-800" id="club-list"></tbody>
@@ -360,25 +370,13 @@
 <div class="md:hidden border-t-2 border-slate-900 dark:border-slate-300" id="club-list-mobile"></div>
 <script>
 (function(){
-var r='<tr class="animate-pulse"><td class="px-3 py-4"><div class="w-10 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div></td><td class="px-3 py-4"><div class="w-64 h-4 bg-slate-200 dark:bg-slate-800 rounded mb-2"></div><div class="w-80 h-3 bg-slate-100 dark:bg-slate-900 rounded"></div></td><td class="px-3 py-4"><div class="w-16 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div></td><td class="px-3 py-4"><div class="w-16 h-4 bg-slate-200 dark:bg-slate-800 rounded ml-auto"></div></td><td class="px-3 py-4"><div class="w-20 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div></td></tr>';
+var r='<tr class="animate-pulse"><td class="px-3 py-4"><div class="w-10 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div></td><td class="px-3 py-4"><div class="w-64 h-4 bg-slate-200 dark:bg-slate-800 rounded mb-2"></div><div class="w-80 h-3 bg-slate-100 dark:bg-slate-900 rounded"></div></td><td class="px-3 py-4"><div class="w-16 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div></td><td class="px-3 py-4"><div class="w-28 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div></td><td class="px-3 py-4"><div class="w-20 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div></td><td class="px-3 py-4"><div class="w-16 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div></td></tr>';
 var c='<div class="flex gap-3 py-4 border-b border-slate-200 dark:border-slate-800 animate-pulse"><div class="w-14 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div><div class="flex-1"><div class="w-48 h-4 bg-slate-200 dark:bg-slate-800 rounded mb-2"></div><div class="w-full h-3 bg-slate-100 dark:bg-slate-900 rounded"></div></div></div>';
 document.getElementById('club-list').innerHTML=r.repeat(15);
 document.getElementById('club-list-mobile').innerHTML=c.repeat(15);
 })();
 </script>
 </div>
-<aside id="bootcamp-sidebar" class="mt-10 lg:mt-0 lg:w-72 lg:shrink-0 lg:sticky lg:top-6 space-y-8 text-sm">
-<section id="bootcamp-banners" hidden aria-label="추천 부트캠프"></section>
-<section>
-<h2 class="font-bold pb-2 mb-3 border-b border-slate-900 dark:border-slate-300">이번 주 마감</h2>
-<ol class="space-y-2.5" id="bootcamp-this-week"></ol>
-</section>
-<section>
-<h2 class="font-bold pb-2 mb-3 border-b border-slate-900 dark:border-slate-300">곧 모집 시작</h2>
-<ol class="space-y-2.5" id="bootcamp-upcoming"></ol>
-</section>
-<p class="text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">부트캠프를 운영하는 곳이라면 <a href="/bootcamp/submit" class="text-slate-900 dark:text-slate-100 underline underline-offset-4">부트캠프 직접 등록</a>으로 과정 정보를 보내 주세요. 검토 후 무료로 올려 드려요.</p>
-</aside>
 </div>
 <div class="max-w-7xl mx-auto">
 <!-- Notice -->
@@ -386,7 +384,7 @@ document.getElementById('club-list-mobile').innerHTML=c.repeat(15);
 <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded">
 <div class="flex items-start gap-2">
 <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-<span class="font-semibold">"공고 확인"</span>은 아직 다음 기수 일정이 나오지 않았거나 과정마다 일정이 달라서 날짜를 적지 않은 곳입니다. <span class="font-semibold">"상시"</span>는 수시로 지원을 받는 곳입니다. 정확한 모집 일정은 각 부트캠프 공식 사이트에서 확인하세요.
+<span class="font-semibold">"공고 확인"</span>은 아직 다음 기수 일정이 나오지 않았거나 과정마다 일정이 달라서 날짜를 적지 않은 곳입니다. <span class="font-semibold">"상시"</span>는 수시로 지원을 받는 곳입니다. 정확한 모집 일정은 각 부트캠프 공식 사이트에서 확인하세요. 부트캠프를 운영하는 곳이라면 <a href="/bootcamp/submit" class="text-slate-900 dark:text-slate-100 underline underline-offset-4">부트캠프 직접 등록</a>으로 과정 정보를 보내 주세요.
 </p>
 </div>
 </div>
