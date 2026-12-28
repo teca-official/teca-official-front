@@ -64,7 +64,7 @@ const FilterCategory = {
 
 // 페이지별 표시할 카테고리
 const PAGE_CATEGORIES = {
-    bootcamp: [Category.WEB, Category.BACKEND, Category.MOBILE, Category.AI, Category.CLOUD, Category.DESIGN, Category.MARKETING],
+    bootcamp: [Category.WEB, Category.BACKEND, Category.MOBILE, Category.AI, Category.CLOUD, Category.DESIGN, Category.PM, Category.MARKETING],
     marketing: [Category.PM, Category.DESIGN, Category.MARKETING],
     hackathon: [Category.AI, Category.WEB, Category.BACKEND, Category.MOBILE],
 };
@@ -1126,6 +1126,24 @@ function getBootcampActivityTag(club) {
     return `<span class="font-medium text-slate-700 dark:text-slate-300">${text} 교육</span> · `;
 }
 
+
+// ── 부트캠프 필터용 지역 (BootcampInfo.location 글자로 나눕니다. 여러 곳에서 하면 여러 지역) ──
+const BOOTCAMP_REGIONS = [
+    ['서울', /서울|강남|마포|서초|종로|가산|구로|신촌|신림|관악|성북|동대문|중구|중랑|강동|서대문|금천/],
+    ['경기', /경기|성남|판교|분당|고양|일산|용인/],
+    ['부산·울산·경남', /부산|부울경|울산|창원|경남/],
+    ['대구·경북', /대구|경북|포항|경산|구미/],
+    ['대전·충청', /대전|충청|충남|충북|천안/],
+    ['광주·전라', /광주|전남|전북|전라/],
+    ['강원', /강원|춘천/],
+];
+
+function getBootcampRegions(club) {
+    const loc = getBootcampInfo(club).location || '';
+    // "경기 광주"는 경기로만 셉니다
+    const text = loc.replace(/경기\s*광주/g, '경기');
+    return BOOTCAMP_REGIONS.filter(([, re]) => re.test(text)).map(([name]) => name);
+}
 
 // ── 부트캠프 목록 칸: 이름·모집 상태·마감일·태그·교육 기간·시간·방식·비용 ──
 function getBootcampInfo(club) {
@@ -2615,12 +2633,39 @@ document.addEventListener('DOMContentLoaded', () => {
         tiers: new Set(),
         months: new Set(),
         mode: new Set(),
-        prizeSize: new Set()
+        prizeSize: new Set(),
+        bcMode: new Set(),
+        bcTags: new Set(),
+        bcRegion: new Set()
     };
     let currentSortOrder = 'default';
     let hackathonStatus = 'all';
 
+    // 부트캠프 필터: 칩(눌러서 켜고 끄는 버튼) 모양
+    function bootcampChips(key, items) {
+        return items.map(([value, label, count]) => `
+            <label class="cursor-pointer">
+                <input type="checkbox" value="${escapeAttr(value)}" data-filter-key="${key}" class="peer sr-only">
+                <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border text-[13px] border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-500 peer-checked:bg-slate-900 peer-checked:border-slate-900 peer-checked:text-white dark:peer-checked:bg-slate-100 dark:peer-checked:text-slate-900 peer-focus-visible:ring-2 peer-focus-visible:ring-primary transition-colors">${label}${count !== undefined ? `<span class="tabular-nums text-[11px] opacity-60">${count}</span>` : ''}</span>
+            </label>`).join('');
+    }
+
+    function populateBootcampFilters() {
+        const all = Object.values(Bootcamp);
+        const countBy = fn => v => all.filter(c => fn(c, v)).length;
+        const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+        const withCount = (values, fn) => values.map(v => [v, v, countBy(fn)(v)]).filter(x => x[2] > 0);
+        set('filter-bc-mode', bootcampChips('bcMode', withCount(Object.values(BootcampMode), (c, v) => getBootcampInfo(c).mode === v)));
+        set('filter-bc-tags', bootcampChips('bcTags', withCount(Object.values(BootcampTag), (c, v) => (getBootcampInfo(c).tags || []).includes(v))));
+        set('filter-eligibility', bootcampChips('eligibility', withCount(Object.values(BootcampCost), (c, v) => (c.cost || []).includes(v))));
+        set('filter-bc-region', bootcampChips('bcRegion', withCount(BOOTCAMP_REGIONS.map(r => r[0]), (c, v) => getBootcampRegions(c).includes(v))));
+        const cats = Object.keys(FilterCategory).filter(c => PAGE_CATEGORIES.bootcamp.includes(c));
+        set('filter-fields', bootcampChips('fields', cats.map(c => [c, c])));
+        set('filter-months', bootcampChips('months', Array.from({ length: 12 }, (_, i) => [`${i + 1}월`, `${i + 1}월`])));
+    }
+
     function populateFilters() {
+        if (window.isBootcampPage) return populateBootcampFilters();
         // 비용 필터 (부트캠프 전용) / 상금 필터 (해커톤 전용) / 신청 자격 필터 (동아리)
         const eligibilityContainer = document.getElementById('filter-eligibility');
         if (window.isHackathonPage && eligibilityContainer) {
@@ -2758,6 +2803,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!activeFilters.tiers.has(club.dots)) return false;
             }
 
+            // 부트캠프: 진행 방식(하나라도) · 혜택(모두 갖춘 곳) · 지역(하나라도)
+            if (window.isBootcampPage) {
+                const bi = getBootcampInfo(club);
+                if (activeFilters.bcMode.size > 0 && !activeFilters.bcMode.has(bi.mode)) return false;
+                if (activeFilters.bcTags.size > 0 && ![...activeFilters.bcTags].every(t => (bi.tags || []).includes(t))) return false;
+                if (activeFilters.bcRegion.size > 0 && !getBootcampRegions(club).some(r => activeFilters.bcRegion.has(r))) return false;
+            }
+
             // 진행 방식: 온·오프라인 혼합 대회는 둘 다에 포함
             if (activeFilters.mode.size > 0) {
                 if (!club.mode) return false;
@@ -2817,6 +2870,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 .map((club, i) => ({ club, i, v: prizeToManwon(club.prizeAmount) }))
                 .sort((a, b) => (b.v - a.v) || (a.i - b.i))
                 .map(x => x.club);
+        } else if (currentSortOrder === 'eduStart') {
+            // 교육 시작 빠른 순 (오늘 이후 시작만 앞에, 날짜 없는 곳은 뒤)
+            const today = new Date().toISOString().slice(0, 10);
+            const key = c => { const d = getBootcampInfo(c).eduStart; return d && d >= today ? d : '9999'; };
+            filteredClubs = filteredClubs
+                .map((club, i) => ({ club, i, k: key(club) }))
+                .sort((a, b) => a.k.localeCompare(b.k) || (a.i - b.i))
+                .map(x => x.club);
         } else if (currentSortOrder !== 'default') {
             filteredClubs.sort((a, b) => {
                 const scoreA = calculateScore(a.dots);
@@ -2828,6 +2889,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         renderTable(filteredClubs);
         renderMobileCards(filteredClubs);
+
+        // 부트캠프: 필터 버튼에 켠 개수, 필터 창 아래에 결과 수
+        if (window.isBootcampPage) {
+            const n = ['eligibility', 'fields', 'months', 'bcMode', 'bcTags', 'bcRegion'].reduce((sum, k) => sum + activeFilters[k].size, 0);
+            const badge = document.getElementById('filter-count');
+            if (badge) { badge.textContent = n; badge.classList.toggle('hidden', n === 0); }
+            const result = document.getElementById('filter-result-count');
+            if (result) result.textContent = `${filteredClubs.length}곳 보기`;
+        }
     }
 
     const filterButton = document.getElementById('filter-button');
@@ -2835,6 +2905,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const resetFiltersButton = document.getElementById('reset-filters');
     const sortButton = document.getElementById('sort-button');
     const sortDropdown = document.getElementById('sort-dropdown');
+
+    // 필터 창의 "N곳 보기" 버튼은 창을 닫기만 합니다 (필터는 누를 때마다 바로 적용)
+    filterDropdown.addEventListener('click', (e) => {
+        if (e.target.closest('[data-close-filter]')) filterDropdown.classList.add('hidden');
+    });
 
     filterButton.addEventListener('click', (e) => {
         e.stopPropagation();

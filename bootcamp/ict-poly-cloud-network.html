@@ -252,29 +252,40 @@
 <input class="w-full px-3.5 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-100 focus:border-transparent outline-none text-sm" placeholder="부트캠프명, 기술 스택, 분야 검색" type="text" />
 </label>
 <div class="relative">
-<button class="px-3.5 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-800 text-sm whitespace-nowrap" id="filter-button">필터</button>
-<div class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded shadow-md z-50 p-4 max-h-96 overflow-y-auto notion-scroll" id="filter-dropdown">
-<div class="flex justify-between items-center mb-4">
-<h3 class="font-bold">필터</h3>
-<button class="text-sm text-primary hover:underline" id="reset-filters">초기화</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-800 text-sm whitespace-nowrap" id="filter-button" aria-haspopup="dialog">필터<span class="hidden min-w-[18px] px-1 rounded-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[11px] font-semibold tabular-nums text-center" id="filter-count">0</span></button>
+<div class="hidden fixed inset-x-0 bottom-0 max-h-[85vh] md:absolute md:inset-x-auto md:bottom-auto md:right-0 md:mt-2 md:w-[26rem] md:max-h-[70vh] flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-t-xl md:rounded-lg shadow-xl z-50" id="filter-dropdown" role="dialog" aria-label="부트캠프 필터">
+<div class="flex justify-between items-center px-5 pt-4 pb-3 border-b border-slate-200 dark:border-slate-800">
+<h3 class="text-base font-bold">필터</h3>
+<button class="text-[13px] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" id="reset-filters">초기화</button>
 </div>
-<div class="space-y-4">
-<div>
-<h4 class="font-semibold text-sm mb-2 text-slate-600 dark:text-slate-400">비용</h4>
-<div class="space-y-1" id="filter-eligibility"></div>
+<div class="px-5 overflow-y-auto notion-scroll">
+<section class="py-4 border-b border-slate-100 dark:border-slate-800 last:border-0">
+<h4 class="mb-2.5 text-[13px] font-semibold text-slate-900 dark:text-slate-100">진행 방식</h4>
+<div class="flex flex-wrap gap-1.5" id="filter-bc-mode"></div>
+</section>
+<section class="py-4 border-b border-slate-100 dark:border-slate-800 last:border-0">
+<h4 class="mb-2.5 text-[13px] font-semibold text-slate-900 dark:text-slate-100">혜택 <span class="font-normal text-slate-500 dark:text-slate-400">고른 것을 모두 갖춘 곳</span></h4>
+<div class="flex flex-wrap gap-1.5" id="filter-bc-tags"></div>
+</section>
+<section class="py-4 border-b border-slate-100 dark:border-slate-800 last:border-0">
+<h4 class="mb-2.5 text-[13px] font-semibold text-slate-900 dark:text-slate-100">비용</h4>
+<div class="flex flex-wrap gap-1.5" id="filter-eligibility"></div>
+</section>
+<section class="py-4 border-b border-slate-100 dark:border-slate-800 last:border-0">
+<h4 class="mb-2.5 text-[13px] font-semibold text-slate-900 dark:text-slate-100">지역 <span class="font-normal text-slate-500 dark:text-slate-400">오프라인 교육 장소</span></h4>
+<div class="flex flex-wrap gap-1.5" id="filter-bc-region"></div>
+</section>
+<section class="py-4 border-b border-slate-100 dark:border-slate-800 last:border-0">
+<h4 class="mb-2.5 text-[13px] font-semibold text-slate-900 dark:text-slate-100">교육 분야</h4>
+<div class="flex flex-wrap gap-1.5" id="filter-fields"></div>
+</section>
+<section class="py-4 border-b border-slate-100 dark:border-slate-800 last:border-0">
+<h4 class="mb-2.5 text-[13px] font-semibold text-slate-900 dark:text-slate-100">모집 시기</h4>
+<div class="flex flex-wrap gap-1.5" id="filter-months"></div>
+</section>
 </div>
-<div>
-<h4 class="font-semibold text-sm mb-2 text-slate-600 dark:text-slate-400">교육 분야</h4>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-sm" id="filter-fields"></div>
-</div>
-<div>
-<h4 class="font-semibold text-sm mb-2 text-slate-600 dark:text-slate-400">티어</h4>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-1 text-sm" id="filter-tiers"></div>
-</div>
-<div>
-<h4 class="font-semibold text-sm mb-2 text-slate-600 dark:text-slate-400">모집 시기</h4>
-<div class="grid grid-cols-4 gap-x-3 gap-y-1 text-sm" id="filter-months"></div>
-</div>
+<div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800">
+<button type="button" class="w-full py-2.5 rounded bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold tabular-nums" id="filter-result-count" data-close-filter>결과 보기</button>
 </div>
 </div>
 </div>
@@ -283,8 +294,7 @@
 <div class="hidden absolute right-0 mt-2 w-44 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded shadow-md z-50 p-2" id="sort-dropdown">
 <div class="space-y-1">
 <label class="flex items-center gap-2 px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded cursor-pointer"><input checked="" class="form-radio text-primary focus:ring-primary/50" name="sort" type="radio" value="default"/><span class="text-sm">마감 빠른 순</span></label>
-<label class="flex items-center gap-2 px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded cursor-pointer"><input class="form-radio text-primary focus:ring-primary/50" name="sort" type="radio" value="desc"/><span class="text-sm">티어 높은순</span></label>
-<label class="flex items-center gap-2 px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded cursor-pointer"><input class="form-radio text-primary focus:ring-primary/50" name="sort" type="radio" value="asc"/><span class="text-sm">티어 낮은순</span></label>
+<label class="flex items-center gap-2 px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded cursor-pointer"><input class="form-radio text-primary focus:ring-primary/50" name="sort" type="radio" value="eduStart"/><span class="text-sm">교육 시작 빠른 순</span></label>
 </div>
 </div>
 </div>
@@ -326,19 +336,6 @@ document.getElementById('club-list-mobile').innerHTML=c.repeat(15);
 <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
 <span class="font-semibold">"공고 확인"</span>은 아직 다음 기수 일정이 나오지 않았거나 과정마다 일정이 달라서 날짜를 적지 않은 곳입니다. <span class="font-semibold">"상시"</span>는 수시로 지원을 받는 곳입니다. 정확한 모집 일정은 각 부트캠프 공식 사이트에서 확인하세요. 부트캠프를 운영하는 곳이라면 <a href="/bootcamp/submit" class="text-slate-900 dark:text-slate-100 underline underline-offset-4">부트캠프 직접 등록</a>으로 과정 정보를 보내 주세요.
 </p>
-</div>
-</div>
-</div>
-<!-- Tier Guide -->
-<div class="mt-4 max-w-7xl mx-auto">
-<div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded">
-<h3 class="font-semibold text-sm mb-3 flex items-center gap-2 text-slate-700 dark:text-slate-300">
-티어 선정 기준 (필터·정렬에 쓰여요)
-</h3>
-<div class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-<p><span class="font-medium">🌕</span> : 입문자 접근 가능, 국비지원 부트캠프</p>
-<p><span class="font-medium">🌕🌕</span> : 경쟁력 있는 무료 부트캠프, 체계적인 커리큘럼</p>
-<p><span class="font-medium">🌕🌕🌕</span> : 대기업 운영, 최고 경쟁률, 업계 인지도 최상위</p>
 </div>
 </div>
 </div>
