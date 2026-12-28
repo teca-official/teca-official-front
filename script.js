@@ -778,7 +778,7 @@ function getSaveButtonHtml(club, extraClass = '-m-1') {
     const key = getHackathonKey(club);
     if (!key) return '';
     const saved = isSavedHackathon(club);
-    return `<button type="button" data-save-key="${escapeAttr(key)}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="${saved ? '관심 대회에서 빼기' : '관심 대회로 저장'}" title="${saved ? '관심 대회에서 빼기' : '관심 대회로 저장'}" class="relative z-10 shrink-0 inline-flex items-center justify-center w-8 h-8 rounded hover:bg-slate-100 dark:hover:bg-slate-800 ${saved ? 'text-primary' : 'text-slate-300 dark:text-slate-600 hover:text-slate-500'} ${extraClass}"><span class="material-symbols-outlined text-[20px] leading-none" style="font-variation-settings: 'FILL' ${saved ? 1 : 0}">star</span></button>`;
+    return `<button type="button" data-save-key="${escapeAttr(key)}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="${saved ? '관심 대회에서 빼기' : '관심 대회로 저장'}" title="${saved ? '관심 대회에서 빼기' : '관심 대회로 저장'}" class="relative z-10 shrink-0 inline-flex items-center justify-center w-8 h-8 rounded hover:bg-slate-100 dark:hover:bg-slate-800 ${saved ? 'text-primary' : 'text-slate-300 dark:text-slate-600 hover:text-slate-500'} ${extraClass}"><span class="material-symbols-outlined text-[20px] leading-none" style="font-variation-settings: 'FILL' ${saved ? 1 : 0}">bookmark</span></button>`;
 }
 
 function updateSaveButtons(key, saved) {
@@ -800,7 +800,7 @@ function renderHackathonTable(clubs) {
     const tbody = document.getElementById('club-list');
     if (!tbody) return;
     if (clubs.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-12 text-slate-500">조건에 맞는 대회가 없습니다.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-12 text-slate-500">조건에 맞는 대회가 없습니다.</td></tr>`;
         return;
     }
     const now = new Date();
@@ -811,10 +811,11 @@ function renderHackathonTable(clubs) {
         return `
         <tr class="relative group hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors ${closed ? 'opacity-60' : ''}" data-club-name="${escapeAttr(club.name)}">
             <td class="px-3 py-3.5 align-top"><span class="font-semibold tabular-nums whitespace-nowrap ${getDdayClass(info)}">${info.label}</span></td>
-            <td class="px-3 py-3.5 align-top"><div class="flex items-start gap-2"><div class="min-w-0 flex-1">${name}${getNewBadgeHtml(club, now)}</div>${getSaveButtonHtml(club)}</div><p class="mt-0.5 text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1">${getModeTag(club)}${club.description}</p></td>
+            <td class="px-3 py-3.5 align-top"><div>${name}${getNewBadgeHtml(club, now)}</div><p class="mt-0.5 text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1">${getModeTag(club)}${club.description}</p></td>
             <td class="px-3 py-3.5 align-top text-sm tabular-nums whitespace-nowrap">${formatShortDate(club.recruitEnd, now)}</td>
             <td class="px-3 py-3.5 align-top text-sm text-right"><div class="flex flex-col items-end">${getHackathonPrizeHtml(club)}</div></td>
             <td class="px-3 py-3.5 align-top"><div class="flex flex-wrap gap-1">${getFieldTags(club)}</div></td>
+            <td class="pl-1 pr-3 py-2.5 align-top text-right">${getSaveButtonHtml(club)}</td>
         </tr>`;
     }).join('');
     decoratePastWinners(tbody, 'desktop');
@@ -830,15 +831,13 @@ function renderHackathonMobile(clubs) {
     const now = new Date();
     container.innerHTML = clubs.map(club => {
         const info = getDdayInfo(club, now);
-        const Tag = 'a';
         const hrefAttr = getItemLinkAttrs(club);
         const prize = club.prizeAmount ? `<span class="font-semibold tabular-nums">${club.prizeAmount}</span>` : '';
         return `
-        <div class="relative">
-        <${Tag} ${hrefAttr} class="flex gap-3 py-4 pr-9 border-b border-slate-200 dark:border-slate-800 ${info.status === 'closed' ? 'opacity-60' : ''}" data-club-name="${escapeAttr(club.name)}">
+        <div class="relative flex gap-3 py-4 border-b border-slate-200 dark:border-slate-800 ${info.status === 'closed' ? 'opacity-60' : ''}" data-club-name="${escapeAttr(club.name)}">
             <span class="w-14 shrink-0 font-semibold tabular-nums text-sm pt-0.5 ${getDdayClass(info)}">${info.label}</span>
             <span class="min-w-0 flex-1">
-                <span class="block font-semibold leading-snug">${club.name}${getNewBadgeHtml(club, now)}</span>
+                <a ${hrefAttr} class="block font-semibold leading-snug after:absolute after:inset-0">${club.name}${getNewBadgeHtml(club, now)}</a>
                 <span class="block mt-0.5 text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1">${club.description}</span>
                 <span class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-[13px]">
                     <span class="tabular-nums text-slate-600 dark:text-slate-300">마감 ${formatShortDate(club.recruitEnd, now)}</span>
@@ -848,8 +847,7 @@ function renderHackathonMobile(clubs) {
                     ${getFieldTags(club)}
                 </span>
             </span>
-        </${Tag}>
-        ${getSaveButtonHtml(club, 'absolute right-0 top-3')}
+            ${getSaveButtonHtml(club, '-mt-1 -mr-1.5')}
         </div>`;
     }).join('');
     decoratePastWinners(container, 'mobile');
@@ -2691,7 +2689,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (newCount > 0) {
             group.insertAdjacentHTML('beforeend', `<button type="button" data-status-tab="new" aria-pressed="false" class="${tabClass}">이번 주 추가 <span class="tabular-nums">${newCount}</span></button>`);
         }
-        group.insertAdjacentHTML('beforeend', `<button type="button" data-status-tab="saved" aria-pressed="false" class="${tabClass}"><span class="material-symbols-outlined align-[-3px] mr-0.5 text-[16px] leading-none text-primary" style="font-variation-settings: 'FILL' 1">star</span>관심 <span class="tabular-nums" id="saved-tab-count"></span></button>`);
+        group.insertAdjacentHTML('beforeend', `<button type="button" data-status-tab="saved" aria-pressed="false" class="${tabClass}"><span class="material-symbols-outlined align-[-3px] mr-0.5 text-[16px] leading-none text-primary" style="font-variation-settings: 'FILL' 1">bookmark</span>관심 <span class="tabular-nums" id="saved-tab-count"></span></button>`);
         updateSavedTab();
     }
 
