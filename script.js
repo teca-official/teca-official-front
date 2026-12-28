@@ -855,7 +855,7 @@ function renderHackathonMobile(clubs) {
 
 function renderHackathonSidebar() {
     const now = new Date();
-    const all = Object.values(Hackathon);
+    const all = Object.values(Hackathon).filter(matchesListPreset);
     const withInfo = all.map(club => ({ club, info: getDdayInfo(club, now) }));
     const open = withInfo.filter(x => x.info.status === 'open');
     const upcoming = withInfo.filter(x => x.info.status === 'upcoming');
@@ -1684,6 +1684,20 @@ function getItemListPath(page) {
     return DETAIL_PAGES[page].listPath || DETAIL_PAGES[page].base;
 }
 
+// AI 해커톤(/hackathon/ai)처럼 분야 필터를 건 채로 여는 고정 주소 페이지.
+// scripts/build-topic-pages.js 가 페이지에 window.tecaListPreset = { page, id, fields, listPath, listTitle } 를 넣습니다.
+function getListPreset(page) {
+    const preset = window.tecaListPreset;
+    return preset && preset.page === page ? preset : null;
+}
+
+function matchesListPreset(club) {
+    const preset = getListPreset(getPageName());
+    if (!preset) return true;
+    const names = new Set((preset.fields || []).flatMap(category => FilterCategory[category] || []));
+    return (club.fields || []).some(f => names.has(f.name));
+}
+
 let detailClubSource = null;
 function getDetailSource(page) {
     if (page === 'club') {
@@ -2072,7 +2086,8 @@ function setupItemDetailPanel(page) {
     const overlay = document.getElementById('item-overlay');
     const body = document.getElementById('item-panel-body');
     const footer = document.getElementById('item-panel-footer');
-    const listTitle = conf.listTitle;
+    const listPreset = getListPreset(page);
+    const listTitle = (listPreset && listPreset.listTitle) || conf.listTitle;
     let currentKey = null;
     let pushedFromList = false; // 목록에서 열어 history 를 한 칸 쌓았는지
     let lastFocus = null;
@@ -2156,7 +2171,7 @@ function setupItemDetailPanel(page) {
             return;
         }
         pushedFromList = false;
-        setUrl('replaceState', null, getItemListPath(page));
+        setUrl('replaceState', null, (listPreset && listPreset.listPath) || getItemListPath(page));
         hide();
     }
 
@@ -2678,6 +2693,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     populateFilters();
 
+    // 고정 주소 페이지(/hackathon/ai 등): 분야 필터를 켠 채로 시작
+    const listPreset = getListPreset(getPageName());
+    if (listPreset) {
+        (listPreset.fields || []).forEach(category => {
+            if (!FilterCategory[category]) return;
+            activeFilters.fields.add(category);
+            document.querySelectorAll('#filter-fields input[data-filter-key="fields"]').forEach(cb => {
+                if (cb.value === category) cb.checked = true;
+            });
+        });
+    }
+
     // 해커톤: 이번 주 추가 · 관심 탭 (접수 상태 탭 옆에 붙임)
     if (window.isHackathonPage) setupHackathonExtraTabs();
 
@@ -2685,7 +2712,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const group = document.querySelector('[data-status-tab]')?.parentElement;
         if (!group) return;
         const tabClass = 'shrink-0 px-3.5 py-2 rounded border text-sm font-semibold border-slate-300 dark:border-slate-700';
-        const newCount = getNewHackathons().length;
+        const newCount = getNewHackathons().filter(matchesListPreset).length;
         if (newCount > 0) {
             group.insertAdjacentHTML('beforeend', `<button type="button" data-status-tab="new" aria-pressed="false" class="${tabClass}">이번 주 추가 <span class="tabular-nums">${newCount}</span></button>`);
         }
@@ -2744,8 +2771,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Initial render
-    renderTable();
-    renderMobileCards();
+    if (listPreset) {
+        applyFilters();
+    } else {
+        renderTable();
+        renderMobileCards();
+    }
     renderDeadlines();
     if (window.isHackathonPage || window.isBootcampPage) {
         if (window.isHackathonPage) renderHackathonSidebar();
@@ -2771,7 +2802,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageLabels = { it: 'IT 동아리', marketing: '마케팅/경영', bootcamp: '부트캠프', hackathon: '해커톤/대회' };
     trackEvent('page_view', {
         page: pageName,
-        page_title: pageLabels[pageName] || pageName
+        page_title: pageLabels[pageName] || pageName,
+        ...(listPreset ? { list_preset: listPreset.id } : {})
     });
 
     // Analytics: link_click (desktop table)
