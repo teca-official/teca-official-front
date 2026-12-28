@@ -2624,8 +2624,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 해커톤: 켜 둔 필터가 보이게 (필터 버튼에 색과 개수, 목록 위에 눌러서 푸는 칩)
     const ACTIVE_FILTER_LABELS = { eligibility: '상금/혜택', mode: '진행 방식', prizeSize: '총상금', fields: '분야', months: '모집 시기', tiers: '등급' };
-    const FILTER_BUTTON_IDLE = ['bg-white', 'dark:bg-card-dark', 'border-slate-300', 'dark:border-slate-700', 'hover:bg-slate-50', 'dark:hover:bg-slate-800'];
-    const FILTER_BUTTON_ACTIVE = ['border-primary', 'text-primary', 'bg-primary/10', 'dark:bg-primary/20', 'font-semibold'];
+    // 글자는 진하게 두고, 주황은 개수 배지에만 씁니다 (읽기 쉽게)
+    const FILTER_BUTTON_IDLE = ['border-slate-300', 'dark:border-slate-700'];
+    const FILTER_BUTTON_ACTIVE = ['border-slate-900', 'dark:border-slate-100', 'font-semibold', 'text-slate-900', 'dark:text-white'];
 
     function updateActiveFilterUI() {
         const active = Object.keys(ACTIVE_FILTER_LABELS).flatMap(key => [...(activeFilters[key] || [])].map(value => ({ key, value })));
@@ -2634,7 +2635,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const on = active.length > 0;
             FILTER_BUTTON_IDLE.forEach(c => button.classList.toggle(c, !on));
             FILTER_BUTTON_ACTIVE.forEach(c => button.classList.toggle(c, on));
-            button.innerHTML = on ? `필터 <span class="tabular-nums">${active.length}</span>` : '필터';
+            button.innerHTML = on
+                ? `필터<span class="ml-1.5 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-white text-[11px] font-bold leading-none tabular-nums align-[1px]">${active.length}</span>`
+                : '필터';
             button.setAttribute('aria-label', on ? `필터 ${active.length}개 적용됨` : '필터');
         }
         let row = document.getElementById('active-filter-chips');
@@ -2659,9 +2662,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         row.classList.toggle('hidden', active.length === 0);
         row.innerHTML = active.map(({ key, value }) => `
-            <button type="button" data-filter-key="${escapeAttr(key)}" data-remove-filter="${escapeAttr(value)}" aria-label="${escapeAttr(value)} 필터 해제" class="inline-flex items-center gap-1 pl-2.5 pr-1.5 py-1 rounded-full border border-primary text-primary bg-primary/10 dark:bg-primary/20 text-xs font-semibold hover:bg-primary/20">
-                <span>${ACTIVE_FILTER_LABELS[key]}: ${escapeAttr(value)}</span>
-                <span class="material-symbols-outlined text-[14px] leading-none" aria-hidden="true">close</span>
+            <button type="button" data-filter-key="${escapeAttr(key)}" data-remove-filter="${escapeAttr(value)}" aria-label="${escapeAttr(value)} 필터 해제" class="inline-flex items-center gap-1 pl-3 pr-2 py-1.5 rounded-full border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 text-[13px] text-slate-900 dark:text-slate-100 hover:border-slate-900 dark:hover:border-slate-100">
+                <span><span class="text-slate-500 dark:text-slate-400">${ACTIVE_FILTER_LABELS[key]}</span> <span class="font-semibold">${escapeAttr(value)}</span></span>
+                <span class="material-symbols-outlined text-[16px] leading-none text-slate-500 dark:text-slate-400" aria-hidden="true">close</span>
             </button>`).join('');
     }
 
