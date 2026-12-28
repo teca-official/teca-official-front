@@ -20,14 +20,15 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const { clearListSlots } = require("./lib/list-slots.js");
 
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://teca-official.co.kr";
 const SITEMAP_PATH = path.join(ROOT, "sitemap.xml");
 const PAGES = {
-    hackathon: { template: "hackathon.html", dir: "hackathon", label: "해커톤·대회", jsonldMarker: "HACKATHON_JSONLD", listOnlyMarkers: ["LIST_INTRO"] },
-    bootcamp: { template: "bootcamp.html", dir: "bootcamp", label: "부트캠프", listOnlyMarkers: ["LIST_INTRO"] },
-    club: { template: "index.html", dir: "club", label: "IT 동아리", listUrl: `${SITE}/` },
+    hackathon: { template: "hackathon.html", dir: "hackathon", label: "해커톤·대회", jsonldMarker: "HACKATHON_JSONLD", listSlots: true, listOnlyMarkers: ["LIST_INTRO"] },
+    bootcamp: { template: "bootcamp.html", dir: "bootcamp", label: "부트캠프", listSlots: true, listOnlyMarkers: ["LIST_INTRO"] },
+    club: { template: "index.html", dir: "club", label: "IT 동아리", listSlots: true, listUrl: `${SITE}/` },
 };
 const GENERATED_MARK = "<!-- 자동 생성 파일: scripts/build-detail-pages.js 가 만듭니다. 직접 고치지 말고 script.js 데이터를 고친 뒤 다시 실행하세요. -->";
 
@@ -187,7 +188,8 @@ function buildPage(site, template, page, key) {
     const description = site.getItemPageDescription(page, club);
     const image = site.getItemImages(club)[0];
 
-    let html = template;
+    // 목록 페이지에 미리 넣어 둔 목록(build-list-html.js)은 상세 페이지마다 겹치지 않게 비움
+    let html = conf.listSlots ? clearListSlots(template) : template;
     // 사이트 이름(WebSite) JSON-LD 는 홈 페이지에만 둠
     html = html.replace(/<!-- SITE_JSONLD:START -->[\s\S]*?<!-- SITE_JSONLD:END -->\n?/, "");
     html = setMeta(html, /(<title>)[^<]*(<\/title>)/, esc(title), "title");
