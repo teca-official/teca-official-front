@@ -2969,9 +2969,11 @@ document.addEventListener('DOMContentLoaded', () => {
         let row = document.getElementById('active-filter-chips');
         if (!row) {
             // 칩 줄은 검색·필터 줄 바로 아래 (동아리 페이지는 상태 탭이 없어 필터 버튼이 있는 줄 기준)
-            const controls = document.querySelector('[data-status-tab]')?.closest('.mb-3') || document.getElementById('filter-button')?.closest('.md\\:flex-row');
+            const tabRow = document.querySelector('[data-status-tab]')?.closest('.mb-3');
+            const controls = tabRow || document.getElementById('filter-button')?.closest('.md\\:flex-row');
             if (!controls) return;
-            controls.insertAdjacentHTML('afterend', '<div id="active-filter-chips" class="flex flex-wrap items-center gap-1.5 mb-3" aria-label="적용된 필터"></div>');
+            // 해커톤·부트캠프는 검색 줄에 아래 여백(mb-3)이 있고, 동아리는 없어서 칩 줄 위에 간격을 줍니다
+            controls.insertAdjacentHTML('afterend', `<div id="active-filter-chips" class="flex flex-wrap items-center gap-1.5 mb-3${tabRow ? '' : ' mt-3'}" aria-label="적용된 필터"></div>`);
             row = document.getElementById('active-filter-chips');
             row.addEventListener('click', (e) => {
                 const chip = e.target.closest('[data-remove-filter]');
