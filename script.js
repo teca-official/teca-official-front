@@ -1024,7 +1024,12 @@ function renderHackathonSidebar() {
     const upcoming = withInfo.filter(x => x.info.status === 'upcoming');
 
     const summary = document.getElementById('hackathon-summary');
-    if (summary) summary.textContent = `접수 중 ${open.length} · 접수 예정 ${upcoming.length} · ${now.getMonth() + 1}월 ${now.getDate()}일 기준`;
+    if (summary) {
+        // 이번 주(최근 7일) 새로 추가된 대회 수는 버튼 없이 주황 문구로만
+        const newCount = all.filter(club => isNewHackathon(club, now)).length;
+        const newText = newCount > 0 ? ` · <span class="font-semibold text-primary dark:text-orange-400">이번 주 ${newCount}개 새로 추가</span>` : '';
+        summary.innerHTML = `접수 중 ${open.length} · 접수 예정 ${upcoming.length}${newText} · ${now.getMonth() + 1}월 ${now.getDate()}일 기준`;
+    }
 
     const linkItem = (club, right, rightClass) => {
         const name = `<a ${getItemLinkAttrs(club)} class="hover:underline underline-offset-4" data-club-name="${escapeAttr(club.name)}">${club.name}</a>`;
@@ -3101,8 +3106,9 @@ document.addEventListener('DOMContentLoaded', () => {
         tab.classList.toggle('hidden', count === 0 && hackathonStatus !== 'saved');
     }
 
-    // 홈 메뉴의 해커톤·대회 탭 옆에 이번 주 추가된 대회 수 (누르면 해커톤 페이지 전체 목록으로, 새 대회는 NEW 표시)
-    if (!window.isHackathonPage && !window.isBootcampPage && (location.pathname === '/' || location.pathname === '/index.html')) addHackathonNewBadge();
+    // 메뉴의 해커톤·대회 탭 옆에 이번 주 추가된 대회 수 (누르면 해커톤 페이지 전체 목록으로, 새 대회는 NEW 표시)
+    // 모든 페이지(홈·부트캠프·해커톤 포함) 메뉴에 표시
+    addHackathonNewBadge();
 
     function addHackathonNewBadge() {
         const link = document.querySelector('nav[aria-label="카테고리"] a[href="/hackathon"]');
