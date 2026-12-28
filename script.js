@@ -2704,6 +2704,20 @@ document.addEventListener('DOMContentLoaded', () => {
         tab.classList.toggle('hidden', count === 0 && hackathonStatus !== 'saved');
     }
 
+    // 홈 메뉴의 해커톤·대회 탭 옆에 이번 주 추가된 대회 수 (누르면 해커톤 페이지 이번 주 추가 탭으로)
+    if (!window.isHackathonPage && !window.isBootcampPage && (location.pathname === '/' || location.pathname === '/index.html')) addHackathonNewBadge();
+
+    function addHackathonNewBadge() {
+        const link = document.querySelector('nav[aria-label="카테고리"] a[href="/hackathon"]');
+        const count = getNewHackathons().length;
+        if (!link || count === 0) return;
+        link.href = '/hackathon?tab=new';
+        link.classList.add('inline-flex', 'items-center', 'gap-1.5');
+        link.setAttribute('aria-label', `해커톤·대회, 이번 주에 추가된 대회 ${count}개`);
+        link.insertAdjacentHTML('beforeend', `<span class="px-1.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-900/40 text-primary dark:text-orange-300 text-[11px] font-bold leading-none tabular-nums">이번 주 +${count}</span>`);
+        link.addEventListener('click', () => trackEvent('hackathon_new_badge_click', { new_count: count, page: getPageName() }));
+    }
+
     // 관심 저장 별 버튼 (목록 표·모바일 카드)
     if (window.isHackathonPage) {
         document.addEventListener('click', (e) => {
@@ -2766,6 +2780,11 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (getPageName() === 'it' && document.getElementById('club-list')) {
         // IT 동아리 목록: 동아리를 누르면 상세 패널 (주소 /club/키)
         setupItemDetailPanel('club');
+    }
+
+    // 홈 배지에서 들어오면(?tab=new) 이번 주 추가 탭을 바로 엶
+    if (window.isHackathonPage && new URLSearchParams(location.search).get('tab') === 'new') {
+        document.querySelector('[data-status-tab="new"]')?.click();
     }
 
     // Analytics: page_view
