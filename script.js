@@ -3472,12 +3472,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (getPageName() !== 'it') return;
     if (window.isRecommendPage || window.isSubmitPage) return;
 
-    const logo = document.querySelector('header img[alt="Logo"]');
+    const logo = document.querySelector('#site-logo');
     if (!logo) return;
 
-    logo.style.cursor = 'pointer';
+    // 로고는 홈 링크라서, 이미 홈에 있을 때만 이스터에그를 띄움
+    if (!['/', '/index.html'].includes(window.location.pathname)) return;
 
-    logo.addEventListener('click', function () {
+    logo.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+
         if (document.getElementById('easter-egg-modal')) return;
 
         trackEvent('favicon_easter_egg_click', { page: getPageName() });

@@ -415,7 +415,7 @@ function buildMonthPage(site, template, cat, m, recruit, second, monthsByCat) {
                 name: title,
                 description,
                 inLanguage: "ko-KR",
-                isPartOf: { "@type": "WebSite", name: "teca", url: `${SITE}/` },
+                isPartOf: { "@type": "WebSite", name: "TECA", url: `${SITE}/` },
                 mainEntity: {
                     "@type": "ItemList",
                     numberOfItems: all.length,
@@ -485,7 +485,7 @@ function buildHub(template, counts, monthsByCat) {
                 name: title,
                 description,
                 inLanguage: "ko-KR",
-                isPartOf: { "@type": "WebSite", name: "teca", url: `${SITE}/` },
+                isPartOf: { "@type": "WebSite", name: "TECA", url: `${SITE}/` },
                 hasPart: CAT_ORDER.flatMap((cat) => [...monthsByCat[cat]].sort((a, b) => a - b).map((m) => ({ "@type": "CollectionPage", name: CATS[cat].h1(m), url: `${SITE}${monthPath(cat, m)}` }))),
             },
             breadcrumb([{ name: "TECA", url: `${SITE}/` }, { name: "월별 모아보기", url }]),
