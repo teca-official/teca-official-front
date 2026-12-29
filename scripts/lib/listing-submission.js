@@ -324,7 +324,7 @@ function issueTitle(sub) {
 function issueBody(sub) {
     const conf = getKind(sub.kind);
     return [
-        `${conf.noun} 쪽에서 teca 등록 폼(${conf.submitPath})으로 보낸 정보예요. 자동으로 PR이 만들어지고, 검토 후 머지하면 목록에 올라가요.`,
+        `${conf.noun} 쪽에서 TECA 등록 폼(${conf.submitPath})으로 보낸 정보예요. 자동으로 PR이 만들어지고, 검토 후 머지하면 목록에 올라가요.`,
         "",
         summaryText(sub),
         "",
