@@ -16,6 +16,7 @@
 - AI 도우미가 읽는 `llms.txt`의 접수 중 목록(`OPEN_ITEMS` 마커 사이)은 `scripts/build-llms-txt.js`가 만들고, GitHub Actions(`llms-txt.yml`)가 매일 그리고 main의 `script.js`가 바뀔 때 자동으로 갱신해 커밋합니다. 직접 고치지 말고, 자동 커밋과 충돌하지 않게 데이터 수정 PR에는 `llms.txt`를 넣지 말 것 (확인만 할 때는 `node scripts/build-llms-txt.js --dry-run`). 마커 밖의 사이트 소개 글은 직접 고쳐도 됩니다
 - `hackathon.html`·`hackathon-ai.html`·`hackathon-ai-contest.html`·`bootcamp.html`·`index.html`(IT 동아리)의 목록(`#club-list` 표, 요약 문구, 사이드바 목록)은 검색 로봇이 읽도록 `scripts/build-list-html.js`가 화면과 같은 함수로 미리 넣고, 위와 같은 GitHub Actions가 매일 그리고 main의 데이터가 바뀔 때 갱신해 커밋합니다. 직접 고치지 말고, 자동 커밋과 충돌하지 않게 데이터 수정 PR에는 이 목록 변경을 넣지 말 것 (확인만 할 때는 `node scripts/build-list-html.js --dry-run`). 목록 모양을 바꿀 때는 `script.js`의 `renderHackathonTable`·`renderBootcampTable`·`renderTable`만 고치면 됩니다
 - 대회(`Hackathon`)를 새로 추가할 때는 항목에 `addedAt: "YYYY-MM-DD"`(추가한 날, 한국 시간)를 넣을 것. 해커톤 목록의 NEW 표시와 홈 메뉴의 "이번 주 +N" 배지가 이 값으로 최근 7일 안에 추가된 대회를 셉니다
+- 새 대회 주간 메일(`scripts/send-weekly-newsletter.js`)은 지난 메일 뒤에 새로 생긴 대회 키를 git 기록으로 찾습니다. 이미 있는 대회의 키를 바꾸면 새 대회로 다시 실리므로 바꾸지 말 것. 메일 내용은 `node scripts/send-weekly-newsletter.js --dry-run`으로 확인할 것
 - 상세 패널 사진은 항목에 `images: ["공식 이미지 주소"]`로 넣을 것 (공식 페이지 이미지만, 모음 사이트 이미지 금지)
 
 ## 로직 수정 금지
