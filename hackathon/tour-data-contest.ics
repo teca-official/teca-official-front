@@ -5,20 +5,22 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:hackathon-tour-data-contest-deadline@teca-official.co.kr
-DTSTAMP:20260506T000000Z
-DTSTART;VALUE=DATE:20260506
-DTEND;VALUE=DATE:20260507
-SUMMARY:[마감] 2026 관광데이터 활용 공모전 접수 마감
+DTSTAMP:20260506T070000Z
+DTSTART:20260506T063000Z
+DTEND:20260506T070000Z
+SUMMARY:[마감] 2026 관광데이터 활용 공모전 (웹·앱 개발 부
+ 문) 접수 마감
 DESCRIPTION:접수 기간: 2026년 3월 30일 (월) ~ 2026년 5월 6일 (
- 수)\n상세 정보: https://teca-official.co.kr/hackathon/tour-data-conte
- st\n공식 홈페이지: https://api.visitkorea.or.kr/#/cntSearchDetail?no
- =1
+ 수) 16:00\n상세 정보: https://teca-official.co.kr/hackathon/tour-data
+ -contest\n공식 홈페이지: https://api.visitkorea.or.kr/#/cntSearchDet
+ ail?no=1
 URL:https://teca-official.co.kr/hackathon/tour-data-contest
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:내일 마감: 2026 관광데이터 활용 공모전
-TRIGGER:-PT15H
+DESCRIPTION:내일 마감: 2026 관광데이터 활용 공모전 (웹·앱 
+ 개발 부문)
+TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 END:VCALENDAR

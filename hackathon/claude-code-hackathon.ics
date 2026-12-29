@@ -5,11 +5,11 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:hackathon-claude-code-hackathon-deadline@teca-official.co.kr
-DTSTAMP:20260426T000000Z
-DTSTART;VALUE=DATE:20260426
-DTEND;VALUE=DATE:20260427
+DTSTAMP:20260419T000000Z
+DTSTART;VALUE=DATE:20260419
+DTEND;VALUE=DATE:20260420
 SUMMARY:[마감] Built with Opus 4.7: a Claude Code hackathon 접수 마감
-DESCRIPTION:접수 기간: 2026년 4월 18일 (토) ~ 2026년 4월 26일 (
+DESCRIPTION:접수 기간: 2026년 4월 18일 (토) ~ 2026년 4월 19일 (
  일)\n상세 정보: https://teca-official.co.kr/hackathon/claude-code-hac
  kathon\n공식 홈페이지: https://cerebralvalley.ai/e/built-with-4-7-ha
  ckathon
