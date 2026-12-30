@@ -38,32 +38,32 @@ const Eligibility = {
 };
 
 const Field = {
-    PM: { name: "PM", class: "tag-pm" },
-    DESIGN: { name: "Design", class: "tag-design" },
-    IOS: { name: "iOS", class: "tag-ios" },
-    ANDROID: { name: "Android", class: "tag-android" },
-    WEB: { name: "WEB", class: "tag-frontend" },
-    SPRING: { name: "SpringBoot", class: "tag-backend" },
-    NODE: { name: "Node.js", class: "tag-backend" },
-    BACKEND: { name: "Backend", class: "tag-backend" },
-    REACT_NATIVE: { name: "ReactNative", class: "tag-dev" },
-    UX: { name: "UX", class: "tag-design" },
-    DJANGO: { name: "Django", class: "tag-backend" },
-    NONE: { name: "무관", class: "tag-neutral" },
-    MARKETING: { name: "Marketing", class: "tag-marketing" },
-    DEVELOPER: { name: "Developer", class: "tag-dev" },
-    CLOUD: { name: "클라우드", class: "tag-dev" },
-    VENDOR_NEUTRAL: { name: "무관", class: "tag-neutral" },
-    DATA_ANALYSIS: { name: "데이터 분석", class: "tag-ai" },
-    DATA_VIZ: { name: "데이터 시각화", class: "tag-ai" },
-    DATA_ENGINEERING: { name: "데이터 엔지니어링", class: "tag-ai" },
-    ML: { name: "머신러닝", class: "tag-ai" },
-    DL: { name: "딥러닝", class: "tag-ai" },
-    AI: { name: "AI", class: "tag-ai" },
-    LLM: { name: "LLM", class: "tag-ai" },
-    APP: { name: "앱", class: "tag-dev" },
-    FLUTTER: { name: "Flutter", class: "tag-dev" },
-    MANAGEMENT: { name: "경영", class: "tag-management" }
+    PM: { name: "PM", class: "tag-pm !text-yellow-800 dark:!text-yellow-400" },
+    DESIGN: { name: "Design", class: "tag-design !text-purple-800 dark:!text-purple-400" },
+    IOS: { name: "iOS", class: "tag-ios !text-pink-800 dark:!text-pink-400" },
+    ANDROID: { name: "Android", class: "tag-android !text-green-800 dark:!text-green-400" },
+    WEB: { name: "WEB", class: "tag-frontend !text-blue-800 dark:!text-blue-400" },
+    SPRING: { name: "SpringBoot", class: "tag-backend !text-red-800 dark:!text-red-400" },
+    NODE: { name: "Node.js", class: "tag-backend !text-red-800 dark:!text-red-400" },
+    BACKEND: { name: "Backend", class: "tag-backend !text-red-800 dark:!text-red-400" },
+    REACT_NATIVE: { name: "ReactNative", class: "tag-dev !text-blue-800 dark:!text-blue-400" },
+    UX: { name: "UX", class: "tag-design !text-purple-800 dark:!text-purple-400" },
+    DJANGO: { name: "Django", class: "tag-backend !text-red-800 dark:!text-red-400" },
+    NONE: { name: "무관", class: "tag-neutral !text-slate-700 dark:!text-slate-400" },
+    MARKETING: { name: "Marketing", class: "tag-marketing !text-emerald-800 dark:!text-emerald-500" },
+    DEVELOPER: { name: "Developer", class: "tag-dev !text-blue-800 dark:!text-blue-400" },
+    CLOUD: { name: "클라우드", class: "tag-dev !text-blue-800 dark:!text-blue-400" },
+    VENDOR_NEUTRAL: { name: "무관", class: "tag-neutral !text-slate-700 dark:!text-slate-400" },
+    DATA_ANALYSIS: { name: "데이터 분석", class: "tag-ai !text-orange-800 dark:!text-orange-400" },
+    DATA_VIZ: { name: "데이터 시각화", class: "tag-ai !text-orange-800 dark:!text-orange-400" },
+    DATA_ENGINEERING: { name: "데이터 엔지니어링", class: "tag-ai !text-orange-800 dark:!text-orange-400" },
+    ML: { name: "머신러닝", class: "tag-ai !text-orange-800 dark:!text-orange-400" },
+    DL: { name: "딥러닝", class: "tag-ai !text-orange-800 dark:!text-orange-400" },
+    AI: { name: "AI", class: "tag-ai !text-orange-800 dark:!text-orange-400" },
+    LLM: { name: "LLM", class: "tag-ai !text-orange-800 dark:!text-orange-400" },
+    APP: { name: "앱", class: "tag-dev !text-blue-800 dark:!text-blue-400" },
+    FLUTTER: { name: "Flutter", class: "tag-dev !text-blue-800 dark:!text-blue-400" },
+    MANAGEMENT: { name: "경영", class: "tag-management !text-pink-800 dark:!text-pink-500" }
 };
 
 // 필터 카테고리 Enum
@@ -630,24 +630,24 @@ if (document.head) {
 }
 
 function getEligibilityBadge(type) {
-    if (type === Eligibility.UNIVERSITY) return `<span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-300 text-xs w-fit">대학생</span>`;
-    if (type === Eligibility.WORKER) return `<span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-300 text-xs w-fit">현직자</span>`;
-    if (type === Eligibility.SINCHON) return `<span class="px-2 py-0.5 rounded bg-pink-100 dark:bg-pink-900/40 text-pink-600 dark:text-pink-300 text-xs w-fit">신촌지역대학생</span>`;
+    if (type === Eligibility.UNIVERSITY) return `<span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span>`;
+    if (type === Eligibility.WORKER) return `<span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">현직자</span>`;
+    if (type === Eligibility.SINCHON) return `<span class="px-2 py-0.5 rounded bg-pink-100 dark:bg-pink-900/40 text-pink-800 dark:text-pink-300 text-xs w-fit">신촌지역대학생</span>`;
     return "";
 }
 
 function getCostBadge(cost) {
-    if (cost === BootcampCost.FREE) return `<span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 text-xs w-fit">무료</span>`;
-    if (cost === BootcampCost.GOV_FUNDED) return `<span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-300 text-xs w-fit">국비지원</span>`;
-    if (cost === BootcampCost.PAID) return `<span class="px-2 py-0.5 rounded bg-orange-100 dark:bg-orange-900/40 text-orange-600 dark:text-orange-300 text-xs w-fit">유료</span>`;
+    if (cost === BootcampCost.FREE) return `<span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-xs w-fit">무료</span>`;
+    if (cost === BootcampCost.GOV_FUNDED) return `<span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300 text-xs w-fit">국비지원</span>`;
+    if (cost === BootcampCost.PAID) return `<span class="px-2 py-0.5 rounded bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-300 text-xs w-fit">유료</span>`;
     return "";
 }
 
 function getPrizeBadge(prize) {
-    if (prize === HackathonPrize.PRIZE) return `<span class="px-2 py-0.5 rounded bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-300 text-xs w-fit">상금</span>`;
-    if (prize === HackathonPrize.RECRUITMENT) return `<span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-300 text-xs w-fit">채용우대</span>`;
-    if (prize === HackathonPrize.RESEARCH) return `<span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-300 text-xs w-fit">연구지원</span>`;
-    if (prize === HackathonPrize.CERTIFICATE) return `<span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-300 text-xs w-fit">수료증</span>`;
+    if (prize === HackathonPrize.PRIZE) return `<span class="px-2 py-0.5 rounded bg-violet-100 dark:bg-violet-900/40 text-violet-800 dark:text-violet-300 text-xs w-fit">상금</span>`;
+    if (prize === HackathonPrize.RECRUITMENT) return `<span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300 text-xs w-fit">채용우대</span>`;
+    if (prize === HackathonPrize.RESEARCH) return `<span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs w-fit">연구지원</span>`;
+    if (prize === HackathonPrize.CERTIFICATE) return `<span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">수료증</span>`;
     return "";
 }
 
@@ -3155,7 +3155,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!link || count === 0) return;
         link.classList.add('inline-flex', 'items-center', 'gap-1.5');
         link.setAttribute('aria-label', `해커톤·대회, 이번 주에 추가된 대회 ${count}개`);
-        link.insertAdjacentHTML('beforeend', `<span class="px-1.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-900/40 text-primary dark:text-orange-300 text-[11px] font-bold leading-none tabular-nums">이번 주 +${count}</span>`);
+        link.insertAdjacentHTML('beforeend', `<span class="px-1.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 text-[11px] font-bold leading-none tabular-nums">이번 주 +${count}</span>`);
         link.addEventListener('click', () => trackEvent('hackathon_new_badge_click', { new_count: count, page: getPageName() }));
     }
 
@@ -3399,7 +3399,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         ${reviews.map(r => `
                             <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/50">
                                 <div class="flex items-center gap-2 mb-2">
-                                    <span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-300 text-xs font-medium">${r.cohort}</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs font-medium">${r.cohort}</span>
                                     <span class="text-xs text-slate-400">${r.anonymous ? '익명' : r.author}</span>
                                     <span class="text-xs text-slate-300 dark:text-slate-600">&middot;</span>
                                     <span class="text-xs text-slate-400">${r.date.slice(0, 7).replace('-', '.')}</span>
