@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-qwen-autorag-hackathon-deadline@teca-official.co.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:[마감] Build with Qwen: AutoRAG Hackathon 2026 접수 마감
+DESCRIPTION:접수 기간: 2026년 11월 23일 (월) ~ 2026년 11월 29일 
+ (일)\n상세 정보: https://teca-official.co.kr/hackathon/qwen-autorag-h
+ ackathon\n공식 홈페이지: https://luma.com/pcd9sjr8
+URL:https://teca-official.co.kr/hackathon/qwen-autorag-hackathon
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: Build with Qwen: AutoRAG Hackathon 2026
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

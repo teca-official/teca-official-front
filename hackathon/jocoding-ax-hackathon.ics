@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-jocoding-ax-hackathon-deadline@teca-official.co.kr
+DTSTAMP:20260710T000000Z
+DTSTART;VALUE=DATE:20260710
+DTEND;VALUE=DATE:20260711
+SUMMARY:[마감] AX 인재전쟁 해커톤 1기 (OpenAI × 조코딩AX파
+ 트너스) 접수 마감
+DESCRIPTION:접수 기간: 2026년 6월 23일 (화) ~ 2026년 7월 10일 (
+ 금)\n상세 정보: https://teca-official.co.kr/hackathon/jocoding-ax-hac
+ kathon\n공식 홈페이지: https://hackathon.jocodingax.ai/
+URL:https://teca-official.co.kr/hackathon/jocoding-ax-hackathon
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: AX 인재전쟁 해커톤 1기 (OpenAI × 조코
+ 딩AX파트너스)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

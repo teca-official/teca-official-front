@@ -339,6 +339,51 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://teca-official.co.kr/hackathon/bank-in-terminal</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://teca-official.co.kr/hackathon/skhynix-ai-hackathon</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://teca-official.co.kr/hackathon/nhn-nan</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://teca-official.co.kr/hackathon/krafton-ai-rnd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://teca-official.co.kr/hackathon/wanted-ai-championship</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://teca-official.co.kr/hackathon/jocoding-ax-hackathon</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://teca-official.co.kr/hackathon/qwen-autorag-hackathon</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://teca-official.co.kr/hackathon/weather-ai-hackathon</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://teca-official.co.kr/hackathon/hallym-ai-startup-hackathon</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://teca-official.co.kr/bootcamp/ssafy-1</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

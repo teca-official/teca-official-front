@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TECA//teca-official.co.kr//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hackathon-wanted-ai-championship-deadline@teca-official.co.kr
+DTSTAMP:20260918T000000Z
+DTSTART;VALUE=DATE:20260918
+DTEND;VALUE=DATE:20260919
+SUMMARY:[마감] 원티드 AI Championship 2026 접수 마감
+DESCRIPTION:접수 기간: 2026년 8월 24일 (월) ~ 2026년 9월 18일 (
+ 금)\n상세 정보: https://teca-official.co.kr/hackathon/wanted-ai-champ
+ ionship\n공식 홈페이지: https://www.wanted.co.kr/ai-builders/2026-ai
+ -championship/services
+URL:https://teca-official.co.kr/hackathon/wanted-ai-championship
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일 마감: 원티드 AI Championship 2026
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
