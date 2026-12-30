@@ -1,7 +1,7 @@
 name: 상세 페이지 자동 생성
 
 # 대회·부트캠프·동아리 데이터(script.js)가 바뀌면 항목별 상세 페이지(hackathon/*.html, bootcamp/*.html, club/*.html),
-# 월별 모아보기 페이지(monthly/*.html), AI 해커톤·AI 공모전 고정 주소 페이지(hackathon-ai*.html)와 sitemap.xml 을 다시 만듭니다.
+# 월별 모아보기 페이지(monthly/*.html), 조건별 고정 주소 페이지(hackathon-ai*.html, bootcamp-*.html)와 sitemap.xml 을 다시 만듭니다.
 # - PR: 최신인지 검사만 (다르면 실패 → node scripts/build-detail-pages.js, node scripts/build-monthly-pages.js 실행 후 커밋)
 # - main: 다르면 자동으로 만들어서 커밋
 
@@ -22,6 +22,9 @@ on:
       - "scripts/build-topic-pages.js"
       - "hackathon-ai.html"
       - "hackathon-ai-contest.html"
+      - "bootcamp-government-funded.html"
+      - "bootcamp-ai.html"
+      - "bootcamp-free.html"
       - ".github/workflows/detail-pages.yml"
   push:
     branches: [main]
@@ -40,6 +43,9 @@ on:
       - "scripts/build-topic-pages.js"
       - "hackathon-ai.html"
       - "hackathon-ai-contest.html"
+      - "bootcamp-government-funded.html"
+      - "bootcamp-ai.html"
+      - "bootcamp-free.html"
   workflow_dispatch:
 
 permissions:
@@ -68,10 +74,10 @@ jobs:
           node scripts/build-detail-pages.js
           node scripts/build-monthly-pages.js
           node scripts/build-topic-pages.js
-          if [ -n "$(git status --porcelain -- hackathon bootcamp club monthly sitemap.xml hackathon-ai.html hackathon-ai-contest.html)" ]; then
+          if [ -n "$(git status --porcelain -- hackathon bootcamp club monthly sitemap.xml hackathon-ai.html hackathon-ai-contest.html bootcamp-government-funded.html bootcamp-ai.html bootcamp-free.html)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A hackathon bootcamp club monthly sitemap.xml hackathon-ai.html hackathon-ai-contest.html
+            git add -A hackathon bootcamp club monthly sitemap.xml hackathon-ai.html hackathon-ai-contest.html bootcamp-government-funded.html bootcamp-ai.html bootcamp-free.html
             git commit -m "[chore] 상세 페이지 자동 갱신"
             git push
           else

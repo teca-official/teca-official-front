@@ -122,7 +122,7 @@ function normalizeSubmission(kind, input, opts = {}) {
 
     const slug = cleanField(input, "slug", 40, { required: true, label: "영문 이름" }).toLowerCase();
     if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(slug) || slug.length < 3) throw new SubmissionError("slug", "영문 이름은 영문 소문자·숫자·하이픈(-)으로 3자 이상 적어 주세요.");
-    if (["submit", "index", "api"].includes(slug)) throw new SubmissionError("slug", "다른 영문 이름을 적어 주세요.");
+    if (["submit", "index", "api", "ai", "free", "government-funded"].includes(slug)) throw new SubmissionError("slug", "다른 영문 이름을 적어 주세요.");
 
     const name = cleanField(input, "name", LIMITS.name, { required: true, label: conf.nameLabel, min: 2 });
     const link = cleanUrl(input.link, "link", kind === "club" ? "공식 지원 페이지" : "공식 모집 페이지", { required: true });

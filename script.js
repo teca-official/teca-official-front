@@ -1304,7 +1304,7 @@ function renderBootcampMobile(clubs) {
 
 function renderBootcampSidebar() {
     const now = new Date();
-    const withInfo = Object.values(Bootcamp).map(club => ({ club, info: getBootcampDdayInfo(club, now) }));
+    const withInfo = Object.values(Bootcamp).filter(matchesListPreset).map(club => ({ club, info: getBootcampDdayInfo(club, now) }));
     const open = withInfo.filter(x => x.info.status === 'open');
     const upcoming = withInfo.filter(x => x.info.status === 'upcoming');
 
@@ -1964,8 +1964,9 @@ function getItemListPath(page) {
     return DETAIL_PAGES[page].listPath || DETAIL_PAGES[page].base;
 }
 
-// AI 해커톤(/hackathon/ai)처럼 분야 필터를 건 채로 여는 고정 주소 페이지.
-// scripts/build-topic-pages.js 가 페이지에 window.tecaListPreset = { page, id, fields, listPath, listTitle } 를 넣습니다.
+// AI 해커톤(/hackathon/ai), 국비지원 부트캠프(/bootcamp/government-funded)처럼 조건을 건 채로 여는 고정 주소 페이지.
+// scripts/build-topic-pages.js 가 페이지에 window.tecaListPreset = { page, id, fields, cost, freeOnly, listPath, listTitle } 를 넣습니다.
+//   fields: 분야 필터, cost: 비용 필터(부트캠프), freeOnly: 내는 돈이 없는 부트캠프만 (필터 창에 없는 조건이라 늘 걸려 있음)
 function getListPreset(page) {
     const preset = window.tecaListPreset;
     return preset && preset.page === page ? preset : null;
@@ -1973,9 +1974,23 @@ function getListPreset(page) {
 
 function matchesListPreset(club) {
     const preset = getListPreset(getPageName());
-    if (!preset) return true;
-    const names = new Set((preset.fields || []).flatMap(category => FilterCategory[category] || []));
-    return (club.fields || []).some(f => names.has(f.name));
+    return !preset || matchesPreset(club, preset);
+}
+
+function matchesPreset(club, preset) {
+    if ((preset.fields || []).length) {
+        const names = new Set(preset.fields.flatMap(category => FilterCategory[category] || []));
+        if (!(club.fields || []).some(f => names.has(f.name))) return false;
+    }
+    if ((preset.cost || []).length && !(club.cost || []).some(c => preset.cost.includes(c))) return false;
+    if (preset.freeOnly && !isFreeBootcamp(club)) return false;
+    return true;
+}
+
+// 내는 돈이 없는 부트캠프: 교육비가 무료이거나, 국비지원으로 자부담이 0원이라고 적힌 곳.
+// '최대 0원', '0원~', '최대 100% 지원'처럼 사람에 따라 돈을 낼 수 있는 곳은 뺍니다.
+function isFreeBootcamp(club) {
+    return (club.cost || []).includes(BootcampCost.FREE) || /^(무료|자부담 0원)(?!~)/.test(getBootcampInfo(club).costText || '');
 }
 
 let detailClubSource = null;
@@ -2710,7 +2725,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function populateBootcampFilters() {
-        const all = Object.values(Bootcamp);
+        const preset = getListPreset('bootcamp');
+        const all = Object.values(Bootcamp).filter(club => !(preset && preset.freeOnly) || isFreeBootcamp(club));
         const countBy = fn => v => all.filter(c => fn(c, v)).length;
         const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
         const withCount = (values, fn) => values.map(v => [v, v, countBy(fn)(v)]).filter(x => x[2] > 0);
@@ -2840,6 +2856,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!isSavedHackathon(club)) return false;
             } else if (window.isHackathonPage && hackathonStatus !== 'all' && getRecruitStatus(club) !== hackathonStatus) return false;
             if (window.isBootcampPage && hackathonStatus !== 'all' && getBootcampStatus(club) !== hackathonStatus) return false;
+            if (listPreset && listPreset.freeOnly && !isFreeBootcamp(club)) return false;
 
             // 0. Search Filter
             if (searchTerm) {
@@ -3113,7 +3130,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     populateFilters();
 
-    // 고정 주소 페이지(/hackathon/ai 등): 분야 필터를 켠 채로 시작
+    // 고정 주소 페이지(/hackathon/ai, /bootcamp/ai 등): 분야·비용 필터를 켠 채로 시작
     const listPreset = getListPreset(getPageName());
     if (listPreset) {
         (listPreset.fields || []).forEach(category => {
@@ -3121,6 +3138,12 @@ document.addEventListener('DOMContentLoaded', () => {
             activeFilters.fields.add(category);
             document.querySelectorAll('#filter-fields input[data-filter-key="fields"]').forEach(cb => {
                 if (cb.value === category) cb.checked = true;
+            });
+        });
+        (listPreset.cost || []).forEach(cost => {
+            activeFilters.eligibility.add(cost);
+            document.querySelectorAll('#filter-eligibility input[data-filter-key="eligibility"]').forEach(cb => {
+                if (cb.value === cost) cb.checked = true;
             });
         });
     }

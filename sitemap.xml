@@ -36,6 +36,21 @@
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://teca-official.co.kr/bootcamp/government-funded</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teca-official.co.kr/bootcamp/ai</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teca-official.co.kr/bootcamp/free</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
   <!-- TOPIC_PAGES:END -->
   <!-- DETAIL_PAGES:START -->
   <url>

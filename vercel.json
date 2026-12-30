@@ -80,6 +80,18 @@
       "dest": "/submit-bootcamp.html"
     },
     {
+      "src": "/bootcamp/government-funded/?",
+      "dest": "/bootcamp-government-funded.html"
+    },
+    {
+      "src": "/bootcamp/ai/?",
+      "dest": "/bootcamp-ai.html"
+    },
+    {
+      "src": "/bootcamp/free/?",
+      "dest": "/bootcamp-free.html"
+    },
+    {
       "src": "/club/submit/?",
       "dest": "/submit-club.html"
     },

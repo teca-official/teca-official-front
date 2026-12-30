@@ -113,6 +113,9 @@
 - [AI 해커톤](https://teca-official.co.kr/hackathon/ai): AI·LLM·데이터 분야 해커톤만 모은 목록
 - [AI 공모전·경진대회](https://teca-official.co.kr/hackathon/ai-contest): AI 공모전, 경진대회, 챌린지 목록
 - [부트캠프](https://teca-official.co.kr/bootcamp): 국비지원·무료 개발, AI, 데이터, 디자인 부트캠프의 모집 상태와 비용
+- [국비지원 부트캠프](https://teca-official.co.kr/bootcamp/government-funded): 내일배움카드·KDT 등 국비지원 부트캠프의 모집 일정과 자부담
+- [AI 부트캠프](https://teca-official.co.kr/bootcamp/ai): AI·LLM·데이터 분야 부트캠프만 모은 목록
+- [무료 부트캠프](https://teca-official.co.kr/bootcamp/free): 교육비가 무료이거나 국비지원으로 자부담이 0원인 부트캠프
 - [IT 연합 동아리](https://teca-official.co.kr/): 대학생·직장인이 지원할 수 있는 IT 연합 동아리의 모집 일정과 모집 분야
 - [월별 모아보기](https://teca-official.co.kr/monthly): 1월부터 12월까지 달마다 접수·모집하는 해커톤, 동아리, 부트캠프
 
