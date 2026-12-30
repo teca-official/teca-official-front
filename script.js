@@ -1387,6 +1387,8 @@ function getSidebarBanners(page, now = new Date()) {
     };
     const auto = Object.keys(source)
         .filter(key => !used.has(key))
+        // 조건을 건 부트캠프 페이지(/bootcamp/free 등)에서는 그 조건에 맞는 과정만
+        .filter(key => page !== 'bootcamp' || matchesListPreset(source[key]))
         .map(key => toBanner(key))
         .filter(Boolean)
         .sort((a, b) => {
