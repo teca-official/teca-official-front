@@ -117,7 +117,7 @@ function renderJsonLd(topic, url, list, today) {
         url,
         inLanguage: "ko-KR",
         dateModified: fmt(today),
-        isPartOf: { "@type": "WebSite", name: "teca", url: `${SITE}/` },
+        isPartOf: { "@type": "WebSite", name: "TECA", url: `${SITE}/` },
         breadcrumb: {
             "@type": "BreadcrumbList",
             itemListElement: [

@@ -159,7 +159,7 @@ function renderJsonLd(site, page, key, club, url, title, description) {
                 name: title,
                 description,
                 inLanguage: "ko-KR",
-                isPartOf: { "@type": "WebSite", name: "teca", url: `${SITE}/` },
+                isPartOf: { "@type": "WebSite", name: "TECA", url: `${SITE}/` },
                 breadcrumb: { "@id": `${url}#breadcrumb` },
                 ...(event ? { mainEntity: { "@id": event["@id"] } } : {}),
                 ...(site.getItemImages(club)[0] ? { primaryImageOfPage: site.getItemImages(club)[0] } : {}),
@@ -201,7 +201,8 @@ function buildPage(site, template, page, key) {
     html = setMeta(html, /(<meta property="og:url" content=")[^"]*("\/>)/, url, "og:url");
     html = setMeta(html, /(<meta name="twitter:title" content=")[^"]*("\/>)/, esc(title), "twitter:title");
     html = setMeta(html, /(<meta name="twitter:description" content=")[^"]*("\/>)/, esc(description), "twitter:description");
-    if (image) html = html.replace(/(<meta property="og:url" content="[^"]*"\/>)/, `$1\n<meta property="og:image" content="${esc(image)}"/>`);
+    // 항목 사진이 없으면 템플릿의 기본 공유 이미지(og-image.png)를 그대로 씀
+    if (image) html = setMeta(html, /(<meta property="og:image" content=")[^"]*("\/>)/, esc(image), "og:image");
 
     // 목록용 JSON-LD 는 빼고 이 항목 것으로
     if (conf.jsonldMarker) {

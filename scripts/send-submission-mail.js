@@ -10,7 +10,7 @@
  *   GITHUB_REPOSITORY      owner/repo
  *   RESEND_API_KEY         Resend API 키 (없으면 건너뜀)
  *   SUBMISSION_EMAIL_KEY   연락 이메일 암호화 키 (Vercel 의 같은 이름 값과 같아야 함, 없으면 건너뜀)
- *   MAIL_FROM              보내는 주소 (기본값 "teca <noreply@teca-official.co.kr>", Resend 에서 인증한 도메인이어야 함)
+ *   MAIL_FROM              보내는 주소 (기본값 "TECA <noreply@teca-official.co.kr>", Resend 에서 인증한 도메인이어야 함)
  *   MAIL_REPLY_TO          답장 받을 주소 (선택)
  *   SITE_URL               기본값 https://teca-official.co.kr
  *
@@ -53,16 +53,16 @@ async function gh(path, init = {}) {
 }
 
 function mailText({ kind, name, slug, site }) {
-    const lines = ["안녕하세요, teca입니다.", ""];
+    const lines = ["안녕하세요, TECA입니다.", ""];
     if (kind === "hackathon") {
-        lines.push(`보내 주신 '${name}' 대회 정보를 확인하고 teca 해커톤·대회 목록에 올렸어요.`, "", `상세 페이지: ${site}/hackathon/${slug}`);
+        lines.push(`보내 주신 '${name}' 대회 정보를 확인하고 TECA 해커톤·대회 목록에 올렸어요.`, "", `상세 페이지: ${site}/hackathon/${slug}`);
     } else if (kind === "bootcamp") {
-        lines.push(`보내 주신 '${name}' 과정 정보를 확인하고 teca 부트캠프 목록에 올렸어요.`, "", `상세 페이지: ${site}/bootcamp/${slug}`);
+        lines.push(`보내 주신 '${name}' 과정 정보를 확인하고 TECA 부트캠프 목록에 올렸어요.`, "", `상세 페이지: ${site}/bootcamp/${slug}`);
     } else {
-        lines.push(`보내 주신 '${name}' 모집 정보를 확인하고 teca IT 동아리 목록에 올렸어요.`, "", `IT 동아리 목록: ${site}/`);
+        lines.push(`보내 주신 '${name}' 모집 정보를 확인하고 TECA IT 동아리 목록에 올렸어요.`, "", `IT 동아리 목록: ${site}/`);
     }
-    lines.push("", "고칠 내용이 생기면 등록 폼으로 다시 보내 주세요.", "", "teca 드림");
-    return { subject: `[teca] ${name} 등록이 완료됐어요`, text: lines.join("\n") };
+    lines.push("", "고칠 내용이 생기면 등록 폼으로 다시 보내 주세요.", "", "TECA 드림");
+    return { subject: `[TECA] ${name} 등록이 완료됐어요`, text: lines.join("\n") };
 }
 
 async function main() {
@@ -91,7 +91,7 @@ async function main() {
     const site = (process.env.SITE_URL || "https://teca-official.co.kr").replace(/\/+$/, "");
     const { subject, text } = mailText({ kind, name, slug, site });
 
-    const payload = { from: process.env.MAIL_FROM || "teca <noreply@teca-official.co.kr>", to: [email], subject, text };
+    const payload = { from: process.env.MAIL_FROM || "TECA <noreply@teca-official.co.kr>", to: [email], subject, text };
     if (process.env.MAIL_REPLY_TO) payload.reply_to = process.env.MAIL_REPLY_TO;
     const r = await fetch("https://api.resend.com/emails", {
         method: "POST",

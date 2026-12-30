@@ -334,7 +334,7 @@ function issueTitle(sub) {
 
 function issueBody(sub) {
     return [
-        "주최 측이 teca 등록 폼(/hackathon/submit)으로 보낸 대회 정보예요. 자동으로 PR이 만들어지고, 검토 후 머지하면 목록과 상세 페이지에 올라가요.",
+        "주최 측이 TECA 등록 폼(/hackathon/submit)으로 보낸 대회 정보예요. 자동으로 PR이 만들어지고, 검토 후 머지하면 목록과 상세 페이지에 올라가요.",
         "",
         summaryText(sub),
         "",
