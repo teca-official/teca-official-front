@@ -2667,7 +2667,37 @@ function renderTable(clubs = getAllClubs()) {
     }).join('');
 }
 
+// 모바일(768px 미만)은 목록이 첫 화면부터 보이도록, PC에서 목록 위에 있는 칸(data-mobile-slot:
+// 부트캠프 추천 배너, 다가오는 동아리 일정)을 목록 세 번째 항목 아래로 옮깁니다. PC에서는 원래 자리로 돌아갑니다.
+const MOBILE_SLOT_AFTER = 3;
+const mobileSlotAnchors = new Map(); // 칸 → 원래 자리 표시
+
+function restoreMobileSlots() {
+    mobileSlotAnchors.forEach((anchor, slot) => anchor.after(slot));
+}
+
+function placeMobileSlots() {
+    const list = document.getElementById('club-list-mobile');
+    const slots = [...document.querySelectorAll('[data-mobile-slot]')];
+    if (!list || slots.length === 0) return;
+    slots.forEach(slot => {
+        if (mobileSlotAnchors.has(slot)) return;
+        const anchor = document.createComment('mobile-slot');
+        slot.before(anchor);
+        mobileSlotAnchors.set(slot, anchor);
+    });
+    restoreMobileSlots();
+    if (!window.matchMedia('(max-width: 767px)').matches || !list.children.length) return;
+    list.children[Math.min(MOBILE_SLOT_AFTER, list.children.length) - 1].after(...slots);
+}
+
 function renderMobileCards(clubs = getAllClubs()) {
+    restoreMobileSlots(); // 목록을 새로 그릴 때 옮겨 둔 칸이 지워지지 않게 먼저 뺍니다
+    drawMobileCards(clubs);
+    placeMobileSlots();
+}
+
+function drawMobileCards(clubs) {
     if (window.isHackathonPage) return renderHackathonMobile(clubs);
     if (window.isBootcampPage) return renderBootcampMobile(clubs);
     const container = document.getElementById('club-list-mobile');
@@ -3252,6 +3282,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const result = document.getElementById('filter-result-count');
         if (result) result.textContent = `${getAllClubs().length}${window.isBootcampPage ? '곳' : '개'} 보기`;
     }
+    window.matchMedia('(max-width: 767px)').addEventListener('change', placeMobileSlots);
     renderDeadlines();
     if (window.isHackathonPage || window.isBootcampPage) {
         if (window.isHackathonPage) renderHackathonSidebar();
@@ -3304,6 +3335,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const clubListMobile = document.getElementById('club-list-mobile');
     if (clubListMobile) {
         clubListMobile.addEventListener('click', (e) => {
+            if (e.target.closest('[data-mobile-slot]')) return; // 목록 사이로 옮긴 배너·일정은 따로 기록합니다
             const card = e.target.closest('a');
             if (card && !card.dataset.itemKey) {
                 const clubName = card.dataset.clubName || card.querySelector('.font-bold')?.textContent || '';

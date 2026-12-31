@@ -236,7 +236,7 @@ function buildPage(template, topic, list, today) {
     const crumb = `<nav aria-label="현재 위치" class="w-full text-[13px] text-slate-500 dark:text-slate-400"><a href="${base.path}" class="hover:text-slate-900 dark:hover:text-white">${base.crumb}</a> <span aria-hidden="true">/</span> ${esc(topic.crumb)}</nav>\n`;
     html = setOnce(html, /(<h1 class="[^"]*">)[^<]*(<\/h1>)/, esc(topic.h1), "h1");
     html = html.replace(/(<h1 class=")/, `${crumb}$1`);
-    html = replaceBetween(html, "LIST_INTRO", `<p class="-mt-2 mb-5 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">${esc(topic.intro)}${siblingLinks(topic)}</p>`);
+    html = replaceBetween(html, "LIST_INTRO", `<p class="order-last md:order-none mt-6 md:-mt-2 md:mb-5 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">${esc(topic.intro)}${siblingLinks(topic)}</p>`);
 
     // /hackathon/ai 처럼 하위 주소에서도 열리도록 상대 주소를 루트 기준으로
     html = html.replace(/(\s(?:src|href)=")(?!https?:|\/|#|mailto:|data:|javascript:)([^"]+)"/g, '$1/$2"');
