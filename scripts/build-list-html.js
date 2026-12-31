@@ -20,10 +20,9 @@ process.env.TZ = "Asia/Seoul"; // script.js 는 실행 환경의 현지 시각�
 
 const fs = require("fs");
 const path = require("path");
-const vm = require("vm");
 const { SLOT_IDS, findSlot, setSlot } = require("./lib/list-slots.js");
+const { ROOT, createSiteContext } = require("./lib/site.js");
 
-const ROOT = path.join(__dirname, "..");
 const PAGES = [
     { file: "hackathon.html", page: "hackathon" },
     { file: "hackathon-ai.html", page: "hackathon" },
@@ -44,38 +43,25 @@ function referenceTime() {
 }
 
 // 브라우저 없이 script.js 를 실행하고, 목록 함수가 채운 내용을 id 별로 돌려줌
-function renderLists(source, html, page, nowMs) {
+function renderLists(html, page, nowMs) {
     const elements = {};
     for (const id of SLOT_IDS) {
         const el = { innerHTML: "", querySelectorAll: () => [] };
         Object.defineProperty(el, "textContent", { set(v) { el.innerHTML = String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;"); } });
         elements[id] = el;
     }
-    const noop = () => {};
-    const document = {
-        addEventListener: noop,
-        querySelector: () => null,
-        querySelectorAll: () => [],
-        getElementById: (id) => elements[id] || null,
-    };
-    // 기준 시각을 고정한 Date
-    const FixedDate = class extends Date {
-        constructor(...args) { if (args.length) super(...args); else super(nowMs); }
-        static now() { return nowMs; }
-    };
     // 고정 주소 페이지(/hackathon/ai, /bootcamp/ai 등)는 페이지에 적힌 조건을 건 목록
     const preset = /window\.tecaListPreset = (\{.*?\});<\/script>/.exec(html);
     const window = { isHackathonPage: page === "hackathon", isBootcampPage: page === "bootcamp" };
     if (preset) window.tecaListPreset = JSON.parse(preset[1]);
 
-    const context = vm.createContext({ window, document, console, Date: FixedDate, Intl, URLSearchParams });
-    vm.runInContext(source, context, { filename: "script.js" });
-    const keys = vm.runInContext(`(() => {
+    const { run } = createSiteContext({ window, nowMs, document: { getElementById: (id) => elements[id] || null } });
+    const keys = run(`(() => {
         const clubs = getAllClubs().filter(matchesListPreset);
         renderTable(clubs);
         ${{ hackathon: "renderHackathonSidebar();", bootcamp: "renderBootcampSidebar();" }[page] || ""}
         return clubs.map(club => getItemRef(club).key);
-    })()`, context);
+    })()`);
     return { elements, keys };
 }
 
@@ -84,8 +70,8 @@ function tidy(html) {
     return html.replace(/<button\b[^>]*\bdata-save-key=[\s\S]*?<\/button>/g, "").replace(/\s*\n\s*/g, "\n").trim();
 }
 
-function buildPage(source, html, conf, nowMs) {
-    const { elements, keys } = renderLists(source, html, conf.page, nowMs);
+function buildPage(html, conf, nowMs) {
+    const { elements, keys } = renderLists(html, conf.page, nowMs);
     let next = html;
     for (const id of SLOT_IDS) {
         if (!findSlot(html, id)) continue;
@@ -104,11 +90,10 @@ function buildPage(source, html, conf, nowMs) {
 function main() {
     const nowMs = referenceTime();
     const dryRun = process.argv.includes("--dry-run");
-    const source = fs.readFileSync(path.join(ROOT, "script.js"), "utf8");
     for (const conf of PAGES) {
         const file = path.join(ROOT, conf.file);
         const html = fs.readFileSync(file, "utf8");
-        const { next, count, missing } = buildPage(source, html, conf, nowMs);
+        const { next, count, missing } = buildPage(html, conf, nowMs);
         // 데이터가 막 바뀐 직후에는 상세 페이지가 뒤따라 만들어질 수 있어 알리기만 함
         if (missing.length) console.error(`${conf.file}: 아직 없는 상세 페이지 ${missing.join(", ")}`);
         if (!dryRun && next !== html) fs.writeFileSync(file, next);

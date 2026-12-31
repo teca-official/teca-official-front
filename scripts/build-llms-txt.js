@@ -18,11 +18,9 @@
 
 const fs = require("fs");
 const path = require("path");
-const vm = require("vm");
 const { isAggregator } = require("./lib/hackathon-submission.js");
+const { ROOT, SITE, loadSite } = require("./lib/site.js");
 
-const ROOT = path.join(__dirname, "..");
-const SITE = "https://teca-official.co.kr";
 const LLMS_PATH = path.join(ROOT, "llms.txt");
 const START = "<!-- OPEN_ITEMS:START -->";
 const END = "<!-- OPEN_ITEMS:END -->";
@@ -33,23 +31,6 @@ const SECTIONS = [
     { page: "bootcamp", title: "부트캠프", word: "모집", list: "/bootcamp" },
     { page: "club", title: "IT 동아리", word: "모집", list: "/" },
 ];
-
-// script.js 를 화면 없이 실행해 데이터와 상태 계산 함수를 가져옴 (build-monthly-pages.js 와 같은 방식)
-function loadSite() {
-    const source = fs.readFileSync(path.join(ROOT, "script.js"), "utf8");
-    const noop = () => {};
-    const fakeDocument = {
-        addEventListener: noop,
-        querySelector: () => null,
-        querySelectorAll: () => [],
-        getElementById: () => null,
-        createElement: () => ({ style: {}, classList: { add: noop, remove: noop }, appendChild: noop }),
-        body: { appendChild: noop },
-    };
-    const context = vm.createContext({ window: {}, document: fakeDocument, console, Date, Intl, URLSearchParams });
-    vm.runInContext(source, context, { filename: "script.js" });
-    return vm.runInContext("({ ItemDetails, getDetailSource, getItemPath, getItemStatusInfo, parseDate, parseRecruitDateTime, sortHackathonsByStatus, sortBootcampsByStatus })", context);
-}
 
 // 한국 시간 기준 오늘 0시. script.js 의 날짜 계산과 같이 실행 환경의 현지 시각으로 표현
 function referenceDay() {
@@ -149,7 +130,7 @@ function renderSection(site, section, today) {
 }
 
 function main() {
-    const site = loadSite();
+    const site = loadSite(["ItemDetails", "getDetailSource", "getItemPath", "getItemStatusInfo", "parseDate", "parseRecruitDateTime", "sortHackathonsByStatus", "sortBootcampsByStatus"]);
     const today = referenceDay();
     const current = fs.readFileSync(LLMS_PATH, "utf8");
     const s = current.indexOf(START), e = current.indexOf(END);

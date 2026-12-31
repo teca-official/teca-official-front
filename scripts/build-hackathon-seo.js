@@ -18,15 +18,12 @@
 
 const fs = require("fs");
 const path = require("path");
-const vm = require("vm");
+const { ROOT, SITE, loadSite, todayKST, parseDay: parseDate, parseIsoDay, formatDay: fmt, jsonLdTag, replaceBetween } = require("./lib/site.js");
 
-const ROOT = path.join(__dirname, "..");
-const SCRIPT_PATH = path.join(ROOT, "script.js");
 const HTML_PATH = path.join(ROOT, "hackathon.html");
-const PAGE_URL = "https://teca-official.co.kr/hackathon";
+const PAGE_URL = `${SITE}/hackathon`;
 const PAGE_NAME = "2027 해커톤·프로그래밍 대회 추천·일정·상금·수상작 실시간 총정리 | TECA";
 const PAGE_DESCRIPTION = "해커톤·프로그래밍 대회의 접수 일정과 상금, 지난 수상작을 한곳에 모았어요. 대학생·개발자 해커톤과 AI 대회를 마감 빠른 순으로 비교하고 온라인·오프라인, 분야, 모집 월별로 골라 보세요.";
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 function parseArgs(argv) {
     const args = {};
@@ -37,35 +34,10 @@ function parseArgs(argv) {
     return args;
 }
 
-// 한국 시간 기준 오늘 날짜 (UTC 자정으로 표현)
-function todayKST() {
-    const now = new Date(Date.now() + 9 * 60 * 60 * 1000);
-    return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-}
-
-// script.js의 parseDate()와 동일한 형식: "3월 13일 2026" 또는 "3월 13일 2026 18:00"
-function parseDate(str) {
-    const m = (str || "").match(/^(\d+)월 (\d+)일 (\d{4})/);
-    if (!m) return null;
-    return Date.UTC(Number(m[3]), Number(m[1]) - 1, Number(m[2]));
-}
-
-function fmt(utc, sep = "-") {
-    const d = new Date(utc);
-    return [d.getUTCFullYear(), String(d.getUTCMonth() + 1).padStart(2, "0"), String(d.getUTCDate()).padStart(2, "0")].join(sep);
-}
-
-// script.js 앞부분(데이터 정의)만 실행해 Hackathon 객체를 가져온다
+// 상세 페이지 주소(/hackathon/키)를 쓰기 위해 키를 같이 넘김
 function loadHackathons() {
-    const source = fs.readFileSync(SCRIPT_PATH, "utf8");
-    const header = "const Hackathon = {";
-    const start = source.indexOf(header);
-    if (start < 0) throw new Error("script.js에서 Hackathon 데이터를 찾지 못했습니다.");
-    const end = source.indexOf("\n};", start);
-    const dataSource = source.slice(0, end + 3) + "\n({ Hackathon });";
-    const { Hackathon } = vm.runInNewContext(dataSource, {}, { filename: "script.js" });
-    // 상세 페이지 주소(/hackathon/키)를 쓰기 위해 키를 같이 넘김 (scripts/build-detail-pages.js 와 같은 규칙)
-    return Object.entries(Hackathon).map(([key, item]) => ({ ...item, key }));
+    const { getDetailSource, getItemPath } = loadSite(["getDetailSource", "getItemPath"]);
+    return Object.entries(getDetailSource("hackathon")).map(([key, item]) => ({ ...item, url: SITE + getItemPath("hackathon", key) }));
 }
 
 function splitByDeadline(items, today) {
@@ -92,7 +64,7 @@ function renderJsonLd({ open, past }, today) {
         url: PAGE_URL,
         inLanguage: "ko-KR",
         dateModified: fmt(today),
-        isPartOf: { "@type": "WebSite", name: "TECA", url: "https://teca-official.co.kr/" },
+        isPartOf: { "@type": "WebSite", name: "TECA", url: `${SITE}/` },
         mainEntity: {
             "@type": "ItemList",
             name: "해커톤·대회 접수 일정",
@@ -102,30 +74,17 @@ function renderJsonLd({ open, past }, today) {
                 "@type": "ListItem",
                 position: i + 1,
                 name: item.name,
-                url: `https://teca-official.co.kr/hackathon/${item.key.toLowerCase().replace(/_/g, "-")}`,
+                url: item.url,
                 description: `접수 ${fmt(item.start)} ~ ${fmt(item.end)}. ${item.description}`,
             })),
         },
     };
-    // </script> 조기 종료 방지
-    const json = JSON.stringify(data, null, 2).replace(/</g, "\\u003c");
-    return `<script type="application/ld+json">\n${json}\n</script>`;
-}
-
-function replaceBetween(html, name, content) {
-    const startMarker = `<!-- ${name}:START -->`;
-    const endMarker = `<!-- ${name}:END -->`;
-    const start = html.indexOf(startMarker);
-    const end = html.indexOf(endMarker);
-    if (start < 0 || end < 0 || end < start) throw new Error(`hackathon.html에서 ${name} 마커를 찾지 못했습니다.`);
-    return html.slice(0, start + startMarker.length) + "\n" + content + "\n" + html.slice(end);
+    return jsonLdTag(data);
 }
 
 function main() {
     const args = parseArgs(process.argv.slice(2));
-    const today = args.today
-        ? parseDate(args.today.replace(/^(\d{4})-(\d{2})-(\d{2})$/, (_, y, m, d) => `${Number(m)}월 ${Number(d)}일 ${y}`))
-        : todayKST();
+    const today = args.today ? parseIsoDay(args.today) : todayKST();
     if (today === null) {
         console.error("--today 형식은 YYYY-MM-DD 입니다.");
         process.exit(1);
@@ -133,8 +92,8 @@ function main() {
 
     const groups = splitByDeadline(loadHackathons(), today);
     const html = fs.readFileSync(HTML_PATH, "utf8");
-    let next = replaceBetween(html, "HACKATHON_JSONLD", renderJsonLd(groups, today));
-    next = replaceBetween(next, "HACKATHON_STATIC_LIST", renderStaticList(groups, today));
+    let next = replaceBetween(html, "HACKATHON_JSONLD", renderJsonLd(groups, today), "hackathon.html");
+    next = replaceBetween(next, "HACKATHON_STATIC_LIST", renderStaticList(), "hackathon.html");
 
     // --check: 날짜(갱신일) 차이는 무시하고 목록 내용만 비교
     const normalize = (s) => s.replace(/\d{4}-\d{2}-\d{2}/g, "DATE");

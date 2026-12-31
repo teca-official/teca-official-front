@@ -18,10 +18,8 @@
 
 const fs = require("fs");
 const path = require("path");
-const vm = require("vm");
+const { ROOT, SITE, loadSite, escapeHtml: esc, jsonLdTag } = require("./lib/site.js");
 
-const ROOT = path.join(__dirname, "..");
-const SITE = "https://teca-official.co.kr";
 const OUT_DIR = path.join(ROOT, "monthly");
 const SITEMAP_PATH = path.join(ROOT, "sitemap.xml");
 const GENERATED_MARK = "<!-- 자동 생성 파일: scripts/build-monthly-pages.js 가 만듭니다. 직접 고치지 말고 script.js 데이터를 고친 뒤 다시 실행하세요. -->";
@@ -128,23 +126,6 @@ const MONTH_NOTES = {
     },
 };
 
-function loadSite() {
-    const source = fs.readFileSync(path.join(ROOT, "script.js"), "utf8");
-    const noop = () => {};
-    const fakeDocument = {
-        addEventListener: noop,
-        querySelector: () => null,
-        querySelectorAll: () => [],
-        getElementById: () => null,
-        createElement: () => ({ style: {}, classList: { add: noop, remove: noop }, appendChild: noop }),
-        body: { appendChild: noop },
-    };
-    const context = vm.createContext({ window: {}, document: fakeDocument, console, Date, Intl, URLSearchParams });
-    vm.runInContext(source, context, { filename: "script.js" });
-    return vm.runInContext("({ Hackathon, Bootcamp, Club, ItemDetails, getDetailSource, getItemPath, parseDate })", context);
-}
-
-const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const pad = (n) => String(n).padStart(2, "0");
 const ymKey = (d) => d.getFullYear() * 12 + d.getMonth();
 const monthSlug = (cat, m) => `${cat}-${pad(m)}`;
@@ -199,10 +180,10 @@ function startMonth(item) {
 
 function collect(site) {
     const entries = { hackathon: [], bootcamp: [], club: [] };
-    for (const [key, item] of Object.entries(site.Hackathon)) {
+    for (const [key, item] of Object.entries(site.getDetailSource("hackathon"))) {
         entries.hackathon.push({ key, item, href: site.getItemPath("hackathon", key), internal: true, recruit: recruitMonths(site, item), second: eventMonths(site, "hackathon", key, item) });
     }
-    for (const [key, item] of Object.entries(site.Bootcamp)) {
+    for (const [key, item] of Object.entries(site.getDetailSource("bootcamp"))) {
         const sm = startMonth(item);
         entries.bootcamp.push({ key, item, href: site.getItemPath("bootcamp", key), internal: true, recruit: recruitMonths(site, item), second: sm ? [sm] : [] });
     }
@@ -370,7 +351,7 @@ function makeShell(template, { title, description, url, primary, activeNav, json
     let analytics = template.slice(analyticsStart, analyticsEnd + "</script>".length);
     analytics = analytics.replace(/setDefaultEventParameters\(\{ page: '[^']*' \}\)/, "setDefaultEventParameters({ page: 'monthly' })");
 
-    let html = `${head}<script type="application/ld+json">\n${JSON.stringify(jsonLd, null, 2).replace(/</g, "\\u003c")}\n</script>\n${header}\n${body}\n</div>\n${analytics}\n<script src="/visit-check.js"></script>\n</body></html>\n`;
+    let html = `${head}${jsonLdTag(jsonLd)}\n${header}\n${body}\n</div>\n${analytics}\n<script src="/visit-check.js"></script>\n</body></html>\n`;
     // 하위 폴더에서도 열리도록 상대 주소를 루트 기준으로
     html = html.replace(/(\s(?:src|href)=")(?!https?:|\/|#|mailto:|data:|javascript:)([^"]+)"/g, '$1/$2"');
     return html;
@@ -503,7 +484,7 @@ ${cols.join("\n")}
 
 function main() {
     const check = process.argv.includes("--check");
-    const site = loadSite();
+    const site = loadSite(["ItemDetails", "getDetailSource", "getItemPath", "parseDate"]);
     const template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     const entries = collect(site);
 

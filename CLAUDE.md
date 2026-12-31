@@ -18,6 +18,11 @@
 - 대회(`Hackathon`)를 새로 추가할 때는 항목에 `addedAt: "YYYY-MM-DD"`(추가한 날, 한국 시간)를 넣을 것. 해커톤 목록의 NEW 표시와 홈 메뉴의 "이번 주 +N" 배지가 이 값으로 최근 7일 안에 추가된 대회를 셉니다
 - 상세 패널 사진은 항목에 `images: ["공식 이미지 주소"]`로 넣을 것 (공식 페이지 이미지만, 모음 사이트 이미지 금지)
 
+## 스크립트와 테스트
+
+- `scripts/`의 빌드 스크립트가 `script.js`를 실행하거나 날짜·JSON-LD를 다룰 때는 `scripts/lib/site.js`의 함수를 쓸 것 (스크립트마다 새로 만들지 말 것)
+- 수정한 뒤에는 `node --test tests/*.test.js`를 실행할 것. PR마다 GitHub Actions(`test.yml`)도 같은 테스트를 돌립니다
+
 ## 로직 수정 금지
 
 - `renderDeadlines()` 함수의 다가오는 일정 표시 로직은 수정하지 말 것

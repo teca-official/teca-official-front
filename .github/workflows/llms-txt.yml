@@ -24,7 +24,7 @@ on:
       - "index.html"
       - "scripts/build-llms-txt.js"
       - "scripts/build-list-html.js"
-      - "scripts/lib/list-slots.js"
+      - "scripts/lib/**"
   pull_request:
     paths:
       - "script.js"
@@ -39,7 +39,7 @@ on:
       - "index.html"
       - "scripts/build-llms-txt.js"
       - "scripts/build-list-html.js"
-      - "scripts/lib/list-slots.js"
+      - "scripts/lib/**"
       - ".github/workflows/llms-txt.yml"
   workflow_dispatch:
 

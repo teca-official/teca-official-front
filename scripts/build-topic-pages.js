@@ -26,12 +26,9 @@
 
 const fs = require("fs");
 const path = require("path");
-const vm = require("vm");
 const { copyListSlots } = require("./lib/list-slots.js");
+const { ROOT, SITE, loadSite, todayKST, parseDay: parseDate, formatDay: fmt, escapeHtml: esc, jsonLdTag, replaceBetween } = require("./lib/site.js");
 
-const ROOT = path.join(__dirname, "..");
-const SITE = "https://teca-official.co.kr";
-const SCRIPT_PATH = path.join(ROOT, "script.js");
 const SITEMAP_PATH = path.join(ROOT, "sitemap.xml");
 const generatedMark = (template) => `<!-- 자동 생성 파일: scripts/build-topic-pages.js 가 만듭니다. 직접 고치지 말고 ${template} 이나 script.js 를 고친 뒤 다시 실행하세요. -->`;
 
@@ -114,33 +111,7 @@ const TOPICS = [
     },
 ];
 
-// 한국 시간 기준 오늘 (UTC 자정으로 표현)
-function todayKST() {
-    const now = new Date(Date.now() + 9 * 60 * 60 * 1000);
-    return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-}
-
-// script.js 의 parseDate() 와 같은 형식: "3월 13일 2026" 또는 "3월 13일 2026 18:00"
-function parseDate(str) {
-    const m = (str || "").match(/^(\d+)월 (\d+)일 (\d{4})/);
-    if (!m) return null;
-    return Date.UTC(Number(m[3]), Number(m[1]) - 1, Number(m[2]));
-}
-
-function fmt(utc) {
-    const d = new Date(utc);
-    return [d.getUTCFullYear(), String(d.getUTCMonth() + 1).padStart(2, "0"), String(d.getUTCDate()).padStart(2, "0")].join("-");
-}
-
 // 브라우저 없이 script.js 를 실행해 데이터와 조건 함수(matchesPreset)를 가져옴. 화면과 같은 함수라 목록이 같습니다.
-function loadSite() {
-    const noop = () => {};
-    const document = { addEventListener: noop, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null };
-    const context = vm.createContext({ window: {}, document, console, Date, Intl, URLSearchParams });
-    vm.runInContext(fs.readFileSync(SCRIPT_PATH, "utf8"), context, { filename: "script.js" });
-    return vm.runInContext("({ getDetailSource, getItemSlug, matchesPreset })", context);
-}
-
 // 대회: 접수 중·예정(마감 빠른 순) 다음 지난 대회(최근 마감 순). hackathon.html 의 JSON-LD 와 같은 순서
 function ordered(items, today) {
     const valid = items
@@ -155,8 +126,6 @@ function ordered(items, today) {
 function withDates(items) {
     return items.map((item) => ({ ...item, start: parseDate(item.recruitStart), end: parseDate(item.recruitEnd) }));
 }
-
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 function renderJsonLd(topic, base, url, list, today) {
     const data = {
@@ -189,22 +158,12 @@ function renderJsonLd(topic, base, url, list, today) {
             })),
         },
     };
-    const json = JSON.stringify(data, null, 2).replace(/</g, "\\u003c");
-    return `<script type="application/ld+json">\n${json}\n</script>`;
+    return jsonLdTag(data);
 }
 
 function setOnce(html, re, value, label) {
     if (!re.test(html)) throw new Error(`틀 HTML 에서 ${label} 을(를) 찾지 못했습니다.`);
     return html.replace(re, (m, a, b) => `${a}${value}${b}`);
-}
-
-function replaceBetween(html, name, content) {
-    const startMarker = `<!-- ${name}:START -->`;
-    const endMarker = `<!-- ${name}:END -->`;
-    const start = html.indexOf(startMarker);
-    const end = html.indexOf(endMarker);
-    if (start < 0 || end < 0 || end < start) throw new Error(`틀 HTML 에서 ${name} 마커를 찾지 못했습니다.`);
-    return html.slice(0, start + startMarker.length) + "\n" + content + "\n" + html.slice(end);
 }
 
 // 같은 종류의 다른 조건 페이지로 가는 글자 링크 (부트캠프)
@@ -229,14 +188,14 @@ function buildPage(template, topic, list, today) {
     html = setOnce(html, /(<meta name="twitter:description" content=")[^"]*("\/>)/, esc(topic.ogDescription), "twitter:description");
     const jsonLd = renderJsonLd(topic, base, url, list, today);
     // bootcamp.html 에는 구조화 데이터 자리가 없어서 머리말 끝에 넣음
-    if (topic.page === "hackathon") html = replaceBetween(html, "HACKATHON_JSONLD", jsonLd);
+    if (topic.page === "hackathon") html = replaceBetween(html, "HACKATHON_JSONLD", jsonLd, base.template);
     else html = html.replace("</head>", () => `${jsonLd}\n</head>`);
 
     // 제목 위에 전체 목록으로 가는 경로 표시
     const crumb = `<nav aria-label="현재 위치" class="w-full text-[13px] text-slate-500 dark:text-slate-400"><a href="${base.path}" class="hover:text-slate-900 dark:hover:text-white">${base.crumb}</a> <span aria-hidden="true">/</span> ${esc(topic.crumb)}</nav>\n`;
     html = setOnce(html, /(<h1 class="[^"]*">)[^<]*(<\/h1>)/, esc(topic.h1), "h1");
     html = html.replace(/(<h1 class=")/, `${crumb}$1`);
-    html = replaceBetween(html, "LIST_INTRO", `<p class="order-last md:order-none mt-6 md:-mt-2 md:mb-5 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">${esc(topic.intro)}${siblingLinks(topic)}</p>`);
+    html = replaceBetween(html, "LIST_INTRO", `<p class="order-last md:order-none mt-6 md:-mt-2 md:mb-5 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">${esc(topic.intro)}${siblingLinks(topic)}</p>`, base.template);
 
     // /hackathon/ai 처럼 하위 주소에서도 열리도록 상대 주소를 루트 기준으로
     html = html.replace(/(\s(?:src|href)=")(?!https?:|\/|#|mailto:|data:|javascript:)([^"]+)"/g, '$1/$2"');
@@ -252,7 +211,7 @@ function buildPage(template, topic, list, today) {
 function main() {
     const check = process.argv.includes("--check");
     const today = todayKST();
-    const site = loadSite();
+    const site = loadSite(["getDetailSource", "getItemSlug", "matchesPreset"]);
 
     const outputs = new Map();
     const counts = [];

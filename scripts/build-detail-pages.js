@@ -19,11 +19,9 @@
 
 const fs = require("fs");
 const path = require("path");
-const vm = require("vm");
 const { clearListSlots } = require("./lib/list-slots.js");
+const { ROOT, SITE, loadSite, escapeHtml: esc, jsonLdTag } = require("./lib/site.js");
 
-const ROOT = path.join(__dirname, "..");
-const SITE = "https://teca-official.co.kr";
 const SITEMAP_PATH = path.join(ROOT, "sitemap.xml");
 const PAGES = {
     hackathon: { template: "hackathon.html", dir: "hackathon", label: "해커톤·대회", jsonldMarker: "HACKATHON_JSONLD", listSlots: true, listOnlyMarkers: ["LIST_INTRO"] },
@@ -32,27 +30,8 @@ const PAGES = {
 };
 const GENERATED_MARK = "<!-- 자동 생성 파일: scripts/build-detail-pages.js 가 만듭니다. 직접 고치지 말고 script.js 데이터를 고친 뒤 다시 실행하세요. -->";
 
-// 브라우저 없이 script.js 를 실행해 데이터와 패널 그리는 함수를 가져온다
-function loadSite() {
-    const source = fs.readFileSync(path.join(ROOT, "script.js"), "utf8");
-    const noop = () => {};
-    const fakeDocument = {
-        addEventListener: noop,
-        querySelector: () => null,
-        querySelectorAll: () => [],
-        getElementById: () => null,
-        createElement: () => ({ style: {}, classList: { add: noop, remove: noop }, appendChild: noop }),
-        body: { appendChild: noop },
-    };
-    const context = vm.createContext({ window: {}, document: fakeDocument, console, Date, Intl, URLSearchParams });
-    vm.runInContext(source, context, { filename: "script.js" });
-    return vm.runInContext(
-        "({ Hackathon, Bootcamp, Club, getDetailSource, ItemDetails, getItemSlug, getItemPath, getItemCalendarTitle, getItemCalendarDetails, getItemDeadlineRange, getOutlookWebCalendarUrl, renderItemDetailInner, renderItemPanelShell, getItemPageTitle, getItemPageDescription, getItemImages, getRecruitPeriodText, parseDate, getClubLinks })",
-        context
-    );
-}
-
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// 상세 페이지를 그리는 데 쓰는 script.js 의 데이터와 함수
+const SITE_NAMES = ["getDetailSource", "ItemDetails", "getItemSlug", "getItemPath", "getItemCalendarTitle", "getItemCalendarDetails", "getItemDeadlineRange", "renderItemDetailInner", "renderItemPanelShell", "getItemPageTitle", "getItemPageDescription", "getItemImages", "parseDate", "getClubLinks"];
 
 function setMeta(html, re, value, label) {
     if (!re.test(html)) throw new Error(`템플릿에서 ${label} 를 찾지 못했습니다.`);
@@ -176,8 +155,7 @@ function renderJsonLd(site, page, key, club, url, title, description) {
             ...(event ? [event] : []),
         ],
     };
-    const json = JSON.stringify(data, null, 2).replace(/</g, "\\u003c");
-    return `<script type="application/ld+json">\n${json}\n</script>`;
+    return jsonLdTag(data);
 }
 
 function buildPage(site, template, page, key) {
@@ -291,7 +269,7 @@ function renderSitemapEntries(site, refs) {
 
 function main() {
     const check = process.argv.includes("--check");
-    const site = loadSite();
+    const site = loadSite(SITE_NAMES);
     const outputs = new Map(); // 절대 경로 → 내용
     const refs = [];
 

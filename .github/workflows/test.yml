@@ -1,0 +1,23 @@
+name: 테스트
+
+# 데이터, 저장소에 든 HTML, 등록 폼 처리를 검사합니다. 내 컴퓨터에서는 node --test tests/*.test.js
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 테스트
+        run: node --test tests/*.test.js
