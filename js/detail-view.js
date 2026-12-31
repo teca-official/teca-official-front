@@ -48,7 +48,7 @@ function renderItemDetailInner(page, key, now = null) {
         rows += row('활동 기간', activity);
         rows += row('진행 방식', club.mode ? escapeHtml(club.mode) : '');
     } else {
-        const bi = BootcampInfo[key] || {};
+        const bi = getBootcampRecord(key);
         rows += row('비용', (bi.costText || (club.cost || []).length) ? `${bi.costText ? `<span class="font-semibold">${escapeHtml(bi.costText)}</span>` : ''}<div class="flex flex-wrap gap-1 ${bi.costText ? 'mt-1' : ''}">${(club.cost || []).map(c => getCostBadge(c)).join('')}</div>` : '');
         rows += row('교육 기간', getBootcampEduPeriodText(club, now || new Date(0)) || activity);
         rows += row('교육 시간', bi.hours ? escapeHtml(bi.hours) : '');
@@ -57,7 +57,7 @@ function renderItemDetailInner(page, key, now = null) {
     }
     rows += row('대상', eligibility ? `<div class="flex flex-wrap gap-1">${eligibility}</div>` : '');
     rows += row('분야', fields);
-    const det = (ItemDetails[page] && ItemDetails[page][key]) || {};
+    const det = getItemDetailRecord(page, key);
     const text = v => v ? escapeHtml(v) : '';
     rows += row('주최', text(det.organizer));
     rows += row('자격', text(det.eligibility));

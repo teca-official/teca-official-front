@@ -15,6 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
         bcTags: new Set(),
         bcRegion: new Set()
     };
+    // 목록에 담는 항목의 종류 (IT 동아리와 마케팅·경영 페이지는 둘 다 동아리)
+    const listKind = window.isHackathonPage ? 'hackathon' : window.isBootcampPage ? 'bootcamp' : 'club';
     let currentSortOrder = 'default';
     let hackathonStatus = 'all';
 
@@ -29,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function populateBootcampFilters() {
         const preset = getListPreset('bootcamp');
-        const all = Object.values(Bootcamp).filter(club => !(preset && preset.freeOnly) || isFreeBootcamp(club));
+        const all = getItems('bootcamp').filter(club => !(preset && preset.freeOnly) || isFreeBootcamp(club));
         const countBy = fn => v => all.filter(c => fn(c, v)).length;
         const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
         const withCount = (values, fn) => values.map(v => [v, v, countBy(fn)(v)]).filter(x => x[2] > 0);
@@ -106,8 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const tiersContainer = document.getElementById('filter-tiers');
         if (tiersContainer) {
-            const dataSource = window.isHackathonPage ? Hackathon : window.isBootcampPage ? Bootcamp : Club;
-            const uniqueTiers = [...new Set(Object.values(dataSource).map(c => c.dots))].sort((a, b) => calculateScore(b) - calculateScore(a));
+            const uniqueTiers = [...new Set(getItems(listKind).map(c => c.dots))].sort((a, b) => calculateScore(b) - calculateScore(a));
             tiersContainer.innerHTML = uniqueTiers.map(tier => `
                 <label class="flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" value="${tier}" data-filter-key="tiers" class="form-checkbox rounded text-primary focus:ring-primary/50">
@@ -151,147 +152,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function applyFilters() {
         const searchInput = document.querySelector('input');
-        const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
-
-        let filteredClubs = getAllClubs().filter(club => {
-            // 해커톤 접수 상태 탭
-            if (window.isHackathonPage && hackathonStatus === 'saved') {
-                if (!isSavedHackathon(club)) return false;
-            } else if (window.isHackathonPage && hackathonStatus !== 'all' && getRecruitStatus(club) !== hackathonStatus) return false;
-            if (window.isBootcampPage && hackathonStatus !== 'all' && getBootcampStatus(club) !== hackathonStatus) return false;
-            if (listPreset && listPreset.freeOnly && !isFreeBootcamp(club)) return false;
-
-            // 0. Search Filter
-            if (searchTerm) {
-                const searchableText = [
-                    club.name,
-                    club.description,
-                    ...club.fields.map(f => f.name)
-                ].join(' ').toLowerCase();
-                if (!searchableText.includes(searchTerm)) return false;
-            }
-
-            if (activeFilters.eligibility.size > 0) {
-                if (window.isHackathonPage) {
-                    const hasPrizeMatch = club.prize.some(p => activeFilters.eligibility.has(p));
-                    if (!hasPrizeMatch) return false;
-                } else if (window.isBootcampPage) {
-                    const hasCostMatch = club.cost.some(c => activeFilters.eligibility.has(c));
-                    if (!hasCostMatch) return false;
-                } else {
-                    const clubEligibilities = new Set();
-                    if (club.eligibility.includes(Eligibility.UNIVERSITY) || club.eligibility.includes(Eligibility.SINCHON)) {
-                        clubEligibilities.add('대학생');
-                    }
-                    if (club.eligibility.includes(Eligibility.WORKER)) {
-                        clubEligibilities.add('현직자');
-                    }
-                    const intersection = new Set([...clubEligibilities].filter(x => activeFilters.eligibility.has(x)));
-                    if (intersection.size === 0) return false;
-                }
-            }
-
-            if (activeFilters.fields.size > 0) {
-                const clubFields = club.fields.map(f => f.name);
-                // 선택된 카테고리들의 필드들을 합침
-                const selectedFields = new Set();
-                activeFilters.fields.forEach(category => {
-                    if (FilterCategory[category]) {
-                        FilterCategory[category].forEach(field => selectedFields.add(field));
-                    }
-                });
-                // 동아리의 필드 중 하나라도 선택된 필드에 포함되면 통과
-                const hasMatch = clubFields.some(field => selectedFields.has(field));
-                if (!hasMatch) return false;
-            }
-
-            if (activeFilters.tiers.size > 0) {
-                if (!activeFilters.tiers.has(club.dots)) return false;
-            }
-
-            // 부트캠프: 진행 방식(하나라도) · 혜택(모두 갖춘 곳) · 지역(하나라도)
-            if (window.isBootcampPage) {
-                const bi = getBootcampInfo(club);
-                if (activeFilters.bcMode.size > 0 && !activeFilters.bcMode.has(bi.mode)) return false;
-                if (activeFilters.bcTags.size > 0 && ![...activeFilters.bcTags].every(t => (bi.tags || []).includes(t))) return false;
-                if (activeFilters.bcRegion.size > 0 && !getBootcampRegions(club).some(r => activeFilters.bcRegion.has(r))) return false;
-            }
-
-            // 진행 방식: 온·오프라인 혼합 대회는 둘 다에 포함
-            if (activeFilters.mode.size > 0) {
-                if (!club.mode) return false;
-                const modes = club.mode === HackathonMode.HYBRID ? [HackathonMode.ONLINE, HackathonMode.OFFLINE] : [club.mode];
-                if (!modes.some(m => activeFilters.mode.has(m))) return false;
-            }
-
-            // 총상금 규모: 선택한 조건 중 하나라도 맞으면 통과
-            if (activeFilters.prizeSize.size > 0) {
-                const manwon = prizeToManwon(club.prizeAmount);
-                const ok = [...activeFilters.prizeSize].some(label => PRIZE_SIZE_FILTERS[label] && manwon >= PRIZE_SIZE_FILTERS[label]);
-                if (!ok) return false;
-            }
-
-            if (activeFilters.months.size > 0 && (window.isHackathonPage || window.isBootcampPage)) {
-                // 해커톤·부트캠프: 고른 달에 접수(모집)할 수 있는 것만. 이미 마감한 건 빼고, 접수 중·예정인 것의 기간이 걸친 달로 봅니다.
-                // 상시 모집은 어느 달에나 지원할 수 있어서 포함, 날짜가 없는 곳(공고 확인·일정 미정)은 뺍니다.
-                if (window.isBootcampPage && isAlwaysOpen(club)) return true;
-                const status = window.isHackathonPage ? getRecruitStatus(club) : getBootcampStatus(club);
-                if (status === 'closed' || status === 'tbd') return false;
-                const start = parseDate(club.recruitStart || ''), end = parseDate(club.recruitEnd || '');
-                const from = start || end, to = end || start;
-                if (!from) return false;
-                const spanned = new Set();
-                for (let k = from.getFullYear() * 12 + from.getMonth(); k <= to.getFullYear() * 12 + to.getMonth() && spanned.size < 12; k++) spanned.add(`${(k % 12) + 1}월`);
-                if (![...activeFilters.months].some(m => spanned.has(m))) return false;
-            } else if (activeFilters.months.size > 0) {
-                // recruitStart에서 월 추출 (예: "1월 20일 2025" -> 1)
-                const monthMatch = club.recruitStart.match(/(\d+)월/);
-                if (!monthMatch) return false;
-                const recruitMonth = parseInt(monthMatch[1]);
-
-                // 분기별 매핑
-                const quarterMap = {
-                    '1~3월': [1, 2, 3],
-                    '4~6월': [4, 5, 6],
-                    '7~9월': [7, 8, 9],
-                    '10~12월': [10, 11, 12]
-                };
-
-                // 선택된 분기에 해당하는 월인지 확인
-                let hasMatch = false;
-                activeFilters.months.forEach(quarter => {
-                    if (quarterMap[quarter] && quarterMap[quarter].includes(recruitMonth)) {
-                        hasMatch = true;
-                    }
-                });
-                if (!hasMatch) return false;
-            }
-
-            return true;
+        const matched = filterItems(getAllClubs(), {
+            page: listKind,
+            search: searchInput ? searchInput.value : '',
+            status: hackathonStatus,
+            filters: activeFilters,
+            freeOnly: !!(listPreset && listPreset.freeOnly),
+            isSaved: isSavedHackathon
         });
-
-        if (currentSortOrder === 'prize') {
-            // 상금 높은 순. 금액이 같거나 없으면 기본 순서(접수중 우선)를 유지합니다.
-            filteredClubs = filteredClubs
-                .map((club, i) => ({ club, i, v: prizeToManwon(club.prizeAmount) }))
-                .sort((a, b) => (b.v - a.v) || (a.i - b.i))
-                .map(x => x.club);
-        } else if (currentSortOrder === 'eduStart') {
-            // 교육 시작 빠른 순 (오늘 이후 시작만 앞에, 날짜 없는 곳은 뒤)
-            const today = new Date().toISOString().slice(0, 10);
-            const key = c => { const d = getBootcampInfo(c).eduStart; return d && d >= today ? d : '9999'; };
-            filteredClubs = filteredClubs
-                .map((club, i) => ({ club, i, k: key(club) }))
-                .sort((a, b) => a.k.localeCompare(b.k) || (a.i - b.i))
-                .map(x => x.club);
-        } else if (currentSortOrder !== 'default') {
-            filteredClubs.sort((a, b) => {
-                const scoreA = calculateScore(a.dots);
-                const scoreB = calculateScore(b.dots);
-                if (currentSortOrder === 'desc') return scoreB - scoreA;
-                return scoreA - scoreB;
-            });
-        }
+        const filteredClubs = sortItems(matched, currentSortOrder);
 
         renderTable(filteredClubs);
         renderMobileCards(filteredClubs);
@@ -493,7 +362,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             e.stopPropagation();
             const key = btn.dataset.saveKey;
-            if (!Object.prototype.hasOwnProperty.call(Hackathon, key)) return;
+            if (!Object.prototype.hasOwnProperty.call(getItemMap('hackathon'), key)) return;
             const keys = getSavedHackathonKeys();
             const saved = !keys.includes(key);
             const next = saved ? [...keys, key] : keys.filter(k => k !== key);
@@ -501,7 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
             updateSaveButtons(key, saved);
             updateSavedTab();
             if (hackathonStatus === 'saved') applyFilters();
-            trackEvent('hackathon_save', { item_key: key, club_name: Hackathon[key].name, action: saved ? 'add' : 'remove', saved_count: next.length, page: getPageName() });
+            trackEvent('hackathon_save', { item_key: key, club_name: getItemMap('hackathon')[key].name, action: saved ? 'add' : 'remove', saved_count: next.length, page: getPageName() });
         }, true);
     }
 
@@ -660,9 +529,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(panel);
 
     function findClubByName(name) {
-        const sources = [Club, Bootcamp, Hackathon];
-        for (const src of sources) {
-            const found = Object.values(src).find(c => c.name === name);
+        for (const page of ['club', 'bootcamp', 'hackathon']) {
+            const found = getItems(page).find(c => c.name === name);
             if (found) return found;
         }
         return null;

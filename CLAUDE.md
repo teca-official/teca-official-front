@@ -21,7 +21,8 @@
 ## 코드 구조
 
 - `script.js`에는 데이터만 둘 것 (동아리·부트캠프·대회, 필터 값, 상세 정보). 계산과 화면 코드는 `js/`에 역할별로 둡니다
-  - `analytics.js` 테스트 모드와 GA 이벤트 / `format.js` 날짜·글자 / `items.js` 항목 읽기·상태·정렬(HTML 없음) / `item-pages.js` 주소·상세 제목·캘린더
+  - `store.js` 데이터 읽기 창구. `js/`의 다른 파일은 `Hackathon`·`Bootcamp`·`Club` 같은 `script.js`의 데이터 객체를 직접 쓰지 말고 `getItems()`·`getItemMap()` 등으로만 읽을 것
+  - `analytics.js` 테스트 모드와 GA 이벤트 / `format.js` 날짜·글자 / `items.js` 목록 고르기·상태·관심 저장(HTML 없음) / `filters.js` 거르기·정렬(화면을 읽지 않음) / `item-pages.js` 주소·상세 제목·캘린더
   - `list-view.js` 표와 카드 / `sidebar.js` 다가오는 일정·사이드바·배너 / `detail-view.js` 상세 패널 / `page.js` 페이지 시작과 이벤트 연결
 - 파일 사이에 `import`는 없고, HTML의 `<script>` 순서대로 읽어 같은 전역 이름을 나눠 씁니다. `js/`에 파일을 더하면 `scripts/lib/site.js`의 `LOGIC_FILES`와 `script.js`를 쓰는 HTML의 `<script>` 태그에 같은 순서로 넣을 것
 - 화면 코드를 바꾸는 작업은 `js/`를 고치면 되고, 위의 "데이터 수정 규칙"은 데이터만 바꿀 때의 규칙입니다

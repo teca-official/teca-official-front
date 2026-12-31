@@ -65,7 +65,7 @@ function renderDeadlines() {
 
 function renderHackathonSidebar() {
     const now = new Date();
-    const all = Object.values(Hackathon).filter(matchesListPreset);
+    const all = getItems('hackathon').filter(matchesListPreset);
     const withInfo = all.map(club => ({ club, info: getDdayInfo(club, now) }));
     const open = withInfo.filter(x => x.info.status === 'open');
     const upcoming = withInfo.filter(x => x.info.status === 'upcoming');
@@ -109,7 +109,7 @@ function renderHackathonSidebar() {
 
 function renderBootcampSidebar() {
     const now = new Date();
-    const withInfo = Object.values(Bootcamp).filter(matchesListPreset).map(club => ({ club, info: getBootcampDdayInfo(club, now) }));
+    const withInfo = getItems('bootcamp').filter(matchesListPreset).map(club => ({ club, info: getBootcampDdayInfo(club, now) }));
     const open = withInfo.filter(x => x.info.status === 'open');
     const upcoming = withInfo.filter(x => x.info.status === 'upcoming');
 
@@ -148,7 +148,7 @@ function renderBootcampSidebar() {
 }
 
 function getSidebarBanners(page, now = new Date()) {
-    const source = page === 'hackathon' ? Hackathon : Bootcamp;
+    const source = getItemMap(page);
     const ddayOf = page === 'hackathon' ? getDdayInfo : getBootcampDdayInfo;
     const toBanner = (key, extra = {}) => {
         const club = source[key];
@@ -158,7 +158,7 @@ function getSidebarBanners(page, now = new Date()) {
         return b;
     };
 
-    const pinned = (SidebarBanners[page] || [])
+    const pinned = getPinnedBanners(page)
         .filter(p => {
             const start = p.start ? parseRecruitDateTime(p.start, false) : null;
             const end = p.end ? parseRecruitDateTime(p.end, true) : null;

@@ -323,9 +323,11 @@
 </script>
 <script>window.isRecommendPage = true;</script>
 <script src="script.js"></script>
+<script src="/js/store.js"></script>
 <script src="/js/analytics.js"></script>
 <script src="/js/format.js"></script>
 <script src="/js/items.js"></script>
+<script src="/js/filters.js"></script>
 <script src="/js/item-pages.js"></script>
 <script src="/js/list-view.js"></script>
 <script src="/js/sidebar.js"></script>
@@ -541,7 +543,7 @@
         document.getElementById('results-container').classList.remove('hidden');
 
         const allResults = [];
-        Object.values(Club).forEach(club => {
+        getItems('club').forEach(club => {
             const score = calculateScore(club);
             if (score >= 40) {
                 allResults.push({ club, score });

@@ -12,7 +12,7 @@ const ROOT = path.join(__dirname, "..", "..");
 const SITE = "https://teca-official.co.kr";
 // 페이지가 불러오는 순서. 데이터(script.js)가 먼저이고, 파일을 더하면 HTML 의 <script> 태그에도 같은 순서로 넣습니다 (tests/pages.test.js 가 검사)
 const DATA_FILE = "script.js";
-const LOGIC_FILES = ["analytics", "format", "items", "item-pages", "list-view", "sidebar", "detail-view", "page"].map((name) => `js/${name}.js`);
+const LOGIC_FILES = ["store", "analytics", "format", "items", "filters", "item-pages", "list-view", "sidebar", "detail-view", "page"].map((name) => `js/${name}.js`);
 
 const readSource = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
 const readDataSource = () => readSource(DATA_FILE);

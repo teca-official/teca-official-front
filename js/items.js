@@ -17,7 +17,7 @@ function hasDevPosition(club) {
 }
 
 function getMarketingClubs() {
-    return Object.values(Club).filter(club =>
+    return getItems('club').filter(club =>
         club.fields.some(f => f.name === Field.MARKETING.name || f.name === Field.MANAGEMENT.name || f.name === Field.PM.name)
     ).sort((a, b) => {
         const dateA = parseMonthDay(a.recruitStart);
@@ -31,10 +31,10 @@ function getMarketingClubs() {
 }
 
 function getAllClubs() {
-    if (window.isHackathonPage) return sortHackathonsByStatus(Object.values(Hackathon));
-    if (window.isBootcampPage) return sortBootcampsByStatus(Object.values(Bootcamp));
+    if (window.isHackathonPage) return sortHackathonsByStatus(getItems('hackathon'));
+    if (window.isBootcampPage) return sortBootcampsByStatus(getItems('bootcamp'));
     if (window.isMarketingPage) return getMarketingClubs();
-    return Object.values(Club).filter(club => hasDevPosition(club)).sort((a, b) => {
+    return getItems('club').filter(club => hasDevPosition(club)).sort((a, b) => {
         const dateA = parseMonthDay(a.recruitStart);
         const dateB = parseMonthDay(b.recruitStart);
         if (!dateA && !dateB) return 0;
@@ -139,14 +139,14 @@ function isNewHackathon(club, now = new Date()) {
 }
 
 function getNewHackathons(now = new Date()) {
-    return Object.values(Hackathon).filter(club => isNewHackathon(club, now));
+    return getItems('hackathon').filter(club => isNewHackathon(club, now));
 }
 const SAVED_HACKATHONS_STORAGE_KEY = 'teca:saved-hackathons';
 
 function getSavedHackathonKeys() {
     try {
         const list = JSON.parse(localStorage.getItem(SAVED_HACKATHONS_STORAGE_KEY) || '[]');
-        return Array.isArray(list) ? list.filter(key => Object.prototype.hasOwnProperty.call(Hackathon, key)) : [];
+        return Array.isArray(list) ? list.filter(key => Object.prototype.hasOwnProperty.call(getItemMap('hackathon'), key)) : [];
     } catch (e) {
         return [];
     }
@@ -164,7 +164,8 @@ function setSavedHackathonKeys(keys) {
 function getHackathonKey(club) {
     const ref = getItemRef(club);
     if (ref && ref.page === 'hackathon') return ref.key;
-    return Object.keys(Hackathon).find(key => Hackathon[key] === club) || null;
+    const map = getItemMap('hackathon');
+    return Object.keys(map).find(key => map[key] === club) || null;
 }
 
 function isSavedHackathon(club) {
@@ -243,7 +244,7 @@ function getBootcampRegions(club) {
 
 function getBootcampInfo(club) {
     const ref = getItemRef(club);
-    return (ref && BootcampInfo[ref.key]) || {};
+    return ref ? getBootcampRecord(ref.key) : {};
 }
 
 // 내는 돈이 없는 부트캠프: 교육비가 무료이거나, 국비지원으로 자부담이 0원이라고 적힌 곳.
@@ -278,10 +279,10 @@ function matchesPreset(club, preset) {
 let detailClubSource = null;
 function getDetailSource(page) {
     if (page === 'club') {
-        if (!detailClubSource) detailClubSource = Object.fromEntries(Object.entries(Club).filter(([, c]) => hasDevPosition(c)));
+        if (!detailClubSource) detailClubSource = Object.fromEntries(Object.entries(getItemMap('club')).filter(([, c]) => hasDevPosition(c)));
         return detailClubSource;
     }
-    return page === 'hackathon' ? Hackathon : Bootcamp;
+    return getItemMap(page);
 }
 
 let detailKeyByItem = null;
@@ -298,7 +299,7 @@ function getItemRef(club) {
 
 function getItemDetails(club) {
     const ref = getItemRef(club);
-    return (ref && ItemDetails[ref.page] && ItemDetails[ref.page][ref.key]) || {};
+    return ref ? getItemDetailRecord(ref.page, ref.key) : {};
 }
 
 function getItemImages(club) {
@@ -340,9 +341,10 @@ let pastWinnersByName = null;
 function getPastWinnersByName(name) {
     if (!pastWinnersByName) {
         pastWinnersByName = {};
-        Object.entries(HackathonPastWinners).forEach(([key, items]) => {
-            if (Hackathon[key] && items.length) {
-                pastWinnersByName[Hackathon[key].name] = [...items].sort((a, b) =>
+        const hackathons = getItemMap('hackathon');
+        Object.entries(getPastWinnerMap()).forEach(([key, items]) => {
+            if (hackathons[key] && items.length) {
+                pastWinnersByName[hackathons[key].name] = [...items].sort((a, b) =>
                     String(b.edition).localeCompare(String(a.edition)) ||
                     PAST_WINNER_TYPE_ORDER.indexOf(a.type) - PAST_WINNER_TYPE_ORDER.indexOf(b.type));
             }
@@ -356,7 +358,7 @@ function getClubLinksKey(key) {
     return String(key || '').replace(/_(\d+|H\d|SUMMER|WINTER)$/, '');
 }
 function getClubLinks(key) {
-    const entry = ClubLinks[getClubLinksKey(key)] || {};
+    const entry = getClubLinkRecord(getClubLinksKey(key));
     const channels = (entry.channels || []).filter(c => /^https:\/\//.test(c.url));
     const reviews = (entry.reviews || [])
         .filter(r => /^https:\/\//.test(r.url))
