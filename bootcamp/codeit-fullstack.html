@@ -293,13 +293,13 @@
 </div>
 </header>
 <main class="flex-1 px-4 sm:px-6 pb-8 md:pb-12">
-<div class="max-w-7xl mx-auto w-full pt-8">
-<div class="min-w-0">
-<div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-5">
+<div class="max-w-7xl mx-auto w-full pt-4 md:pt-8">
+<div class="min-w-0 flex flex-col md:block">
+<div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-3 md:mb-5">
 <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">부트캠프 추천·비교</h1>
 <p class="text-sm text-slate-500 dark:text-slate-400 tabular-nums" id="bootcamp-summary">모집 일정을 불러오는 중</p>
 </div>
-<section id="bootcamp-banners" class="mb-5" hidden aria-label="추천 부트캠프"></section>
+<section id="bootcamp-banners" data-mobile-slot class="order-last md:order-none py-5 md:py-0 border-b md:border-b-0 border-slate-200 dark:border-slate-800 md:mb-5" hidden aria-label="추천 부트캠프"></section>
 
 <div class="flex flex-col md:flex-row gap-2 md:items-center mb-3">
 <div class="flex gap-1.5 overflow-x-auto" role="group" aria-label="모집 상태">
