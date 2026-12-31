@@ -3,8 +3,8 @@
  * 해커톤·대회, 부트캠프, IT 동아리 목록을 HTML 에 미리 넣는 스크립트 (자바스크립트를 실행하지 않는 검색 로봇도 읽도록)
  *   hackathon.html, bootcamp.html, index.html(IT 동아리), 고정 주소 페이지(hackathon-ai.html, hackathon-ai-contest.html, bootcamp-government-funded.html, bootcamp-ai.html, bootcamp-free.html)
  *
- * 화면을 그리는 script.js 의 함수를 그대로 실행해 나온 HTML 을 같은 자리(표, 요약 문구, 사이드바)에 넣습니다.
- * 그래서 사람이 보는 목록과 내용·순서가 같고, 브라우저에서는 script.js 가 같은 자리를 다시 그려 최신 상태로 바꿉니다.
+ * 화면을 그리는 js/ 의 함수를 그대로 실행해 나온 HTML 을 같은 자리(표, 요약 문구, 사이드바)에 넣습니다.
+ * 그래서 사람이 보는 목록과 내용·순서가 같고, 브라우저에서는 js/page.js 가 같은 자리를 다시 그려 최신 상태로 바꿉니다.
  * 눌러도 동작하지 않는 관심 저장 버튼만 뺍니다. 모바일 카드 목록은 표와 내용이 같아서 넣지 않습니다.
  *
  * D-day 와 접수 상태는 날마다 바뀌므로 .github/workflows/llms-txt.yml 이 매일, 그리고 main 의 데이터가 바뀔 때 실행해서 커밋합니다.

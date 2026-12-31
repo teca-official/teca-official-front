@@ -32,7 +32,7 @@ const SECTIONS = [
     { page: "club", title: "IT 동아리", word: "모집", list: "/" },
 ];
 
-// 한국 시간 기준 오늘 0시. script.js 의 날짜 계산과 같이 실행 환경의 현지 시각으로 표현
+// 한국 시간 기준 오늘 0시. js/format.js 의 날짜 계산과 같이 실행 환경의 현지 시각으로 표현
 function referenceDay() {
     const i = process.argv.indexOf("--date");
     let y, m, d;

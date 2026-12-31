@@ -294,6 +294,14 @@ html,body{overflow-x:clip}
 </style>
 <script>window.isSubmitPage = true;</script>
 <script src="/script.js"></script>
+<script src="/js/analytics.js"></script>
+<script src="/js/format.js"></script>
+<script src="/js/items.js"></script>
+<script src="/js/item-pages.js"></script>
+<script src="/js/list-view.js"></script>
+<script src="/js/sidebar.js"></script>
+<script src="/js/detail-view.js"></script>
+<script src="/js/page.js"></script>
 <script>
 (function () {
     // 서버 검사(scripts/lib/hackathon-submission.js)와 같은 선택지
@@ -371,7 +379,7 @@ html,body{overflow-x:clip}
         for (const name of Object.keys(ROWS)) (d[name] || []).forEach(v => addRow(name, v));
     }
 
-    // 미리보기: 해커톤 목록·상세 패널과 같은 함수(script.js)로 그립니다
+    // 미리보기: 해커톤 목록·상세 패널과 같은 함수(js/)로 그립니다
     const PV_KEY = "__SUBMIT_PREVIEW__";
     const siteDate = (iso, time) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? `${+m[2]}월 ${+m[3]}일 ${m[1]}${time ? " " + time : ""}` : ""; };
     function months(d) {

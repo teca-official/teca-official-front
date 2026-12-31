@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
-const { ROOT, SITE, loadSite } = require("../scripts/lib/site.js");
+const { ROOT, SITE, DATA_FILE, LOGIC_FILES, loadSite } = require("../scripts/lib/site.js");
 
 const site = loadSite(["getDetailSource", "getItemPath"]);
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
@@ -30,6 +30,14 @@ test("페이지마다 제목, 설명, 광고, Clarity 가 있다", () => {
         if (canonicalOf(html)) assert.ok(pick(html, /<meta name="description" content="([^"]+)"/), `${file}: description`);
         assert.equal(html.includes("ca-pub-4418325964986302"), hasAds(file), `${file}: AdSense`);
         assert.ok(html.includes("xf80ewqiem"), `${file}: Clarity`);
+    }
+});
+
+test("데이터와 화면 코드를 빠짐없이 순서대로 불러온다", () => {
+    assert.deepEqual(fs.readdirSync(path.join(ROOT, "js")).map((f) => `js/${f}`).sort(), [...LOGIC_FILES].sort());
+    for (const file of PAGES) {
+        const scripts = [...read(file).matchAll(/<script src="\/?((?:js\/)?[a-z-]+\.js)"><\/script>/g)].map((m) => m[1]);
+        if (scripts.includes(DATA_FILE)) assert.deepEqual(scripts, [DATA_FILE, ...LOGIC_FILES], file);
     }
 });
 

@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - "script.js"
+      - "js/**"
       - "hackathon.html"
       - "bootcamp.html"
       - "index.html"
@@ -31,6 +32,7 @@ on:
     branches: [main]
     paths:
       - "script.js"
+      - "js/**"
       - "hackathon.html"
       - "bootcamp.html"
       - "index.html"
