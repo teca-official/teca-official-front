@@ -1,0 +1,12 @@
+---
+import DetailPage from "../../components/DetailPage.astro";
+import { getDetailRefs } from "../../lib/detail-pages.js";
+
+export function getStaticPaths() {
+    return [
+        ...getDetailRefs("club").map((item) => ({ params: { slug: item.slug }, props: { item } })),
+    ];
+}
+const { item } = Astro.props;
+---
+<DetailPage {item} />

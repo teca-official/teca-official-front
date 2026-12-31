@@ -1,0 +1,57 @@
+// script.js 데이터가 페이지 주소와 화면이 기대하는 모양인지 검사합니다. 실행: node --test tests/*.test.js
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { loadSite } = require("../scripts/lib/site.js");
+
+const site = loadSite(["Hackathon", "Bootcamp", "Club", "BootcampInfo", "ItemDetails", "HackathonPastWinners", "getItemSlug", "getRecruitStatus", "sortHackathonsByStatus", "prizeToManwon"]);
+const SOURCES = { hackathon: site.Hackathon, bootcamp: site.Bootcamp, club: site.Club };
+// 고정 주소 페이지·등록 폼이 쓰는 주소라 항목 키로 쓰면 안 되는 말
+const RESERVED = { hackathon: ["ai", "ai-contest", "submit"], bootcamp: ["ai", "free", "government-funded", "submit"], club: ["submit"] };
+
+for (const [page, source] of Object.entries(SOURCES)) {
+    test(`${page}: 항목마다 화면에 필요한 값이 있다`, () => {
+        for (const [key, item] of Object.entries(source)) {
+            assert.match(key, /^[A-Z][A-Z0-9_]*$/, key);
+            for (const field of ["name", "description", "recruitStart", "recruitEnd"]) assert.equal(typeof item[field], "string", `${key}.${field}`);
+            for (const field of ["activity", "fields"]) assert.ok(Array.isArray(item[field]), `${key}.${field}`);
+            assert.ok(item.fields.every((f) => f && f.name && f.class), `${key}: Field 에 없는 분야가 있습니다`);
+            if (item.link) assert.match(item.link, /^https?:\/\//, `${key}.link`);
+        }
+    });
+
+    test(`${page}: 주소가 겹치지 않고 예약된 주소를 쓰지 않는다`, () => {
+        const slugs = Object.keys(source).map((key) => site.getItemSlug(key));
+        assert.equal(new Set(slugs).size, slugs.length);
+        for (const slug of RESERVED[page]) assert.ok(!slugs.includes(slug), slug);
+    });
+}
+
+test("추가 정보의 키는 모두 실제 항목을 가리킨다", () => {
+    for (const [page, details] of Object.entries(site.ItemDetails)) for (const key of Object.keys(details)) assert.ok(SOURCES[page][key], `ItemDetails.${page}.${key}`);
+    for (const key of Object.keys(site.BootcampInfo)) assert.ok(site.Bootcamp[key], `BootcampInfo.${key}`);
+    for (const key of Object.keys(site.HackathonPastWinners)) assert.ok(site.Hackathon[key], `HackathonPastWinners.${key}`);
+});
+
+test("접수 상태는 시작·마감 시각을 기준으로 나뉜다", () => {
+    const item = { recruitStart: "1월 7일 2027", recruitEnd: "1월 20일 2027 18:00" };
+    const at = (...args) => site.getRecruitStatus(item, new Date(...args));
+    assert.equal(at(2027, 0, 6, 23, 59), "upcoming");
+    assert.equal(at(2027, 0, 7, 0, 0), "open");
+    assert.equal(at(2027, 0, 20, 17, 59), "open");
+    assert.equal(at(2027, 0, 20, 18, 1), "closed");
+    assert.equal(site.getRecruitStatus({ ...item, recruitEnd: "1월 20일 2027" }, new Date(2027, 0, 20, 23, 0)), "open"); // 시각이 없으면 그날 끝까지
+});
+
+test("대회 목록은 접수 중, 접수 예정, 마감 순서다", () => {
+    const now = new Date(2027, 0, 5);
+    const order = { open: 0, upcoming: 1, closed: 2 };
+    const ranks = site.sortHackathonsByStatus(Object.values(site.Hackathon), now).map((item) => order[site.getRecruitStatus(item, now)]);
+    assert.deepEqual(ranks, [...ranks].sort());
+});
+
+test("상금 글자를 만원 단위로 바꾼다", () => {
+    assert.equal(site.prizeToManwon("4,000만원"), 4000);
+    assert.equal(site.prizeToManwon("약 1억원"), 10000);
+    assert.equal(site.prizeToManwon("$30,000"), 4200);
+    assert.equal(site.prizeToManwon(""), 0);
+});

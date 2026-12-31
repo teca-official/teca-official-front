@@ -19,13 +19,11 @@
 process.env.TZ = "Asia/Seoul";
 
 const fs = require("fs");
-const path = require("path");
-const vm = require("vm");
 const { execFileSync } = require("child_process");
 const news = require("./lib/newsletter.js");
+const { ROOT, SITE: DEFAULT_SITE, loadSite, escapeHtml: esc } = require("./lib/site.js");
 
-const ROOT = path.join(__dirname, "..");
-const SITE = (process.env.SITE_URL || "https://teca-official.co.kr").replace(/\/+$/, "");
+const SITE = (process.env.SITE_URL || DEFAULT_SITE).replace(/\/+$/, "");
 const SHOW = 5; // 메일에 직접 싣는 대회 수. 나머지는 사이트에서 보기
 const DAY = 86400000;
 const MAX_BACK_DAYS = 28;
@@ -37,39 +35,25 @@ const arg = (name) => {
 };
 const pad = (n) => String(n).padStart(2, "0");
 const isoDay = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Resend 가 {{{ }}} 를 변수로 읽으므로 데이터에 있는 중괄호 묶음은 풀어 둠
 const plain = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim().replace(/\{\{+|\}\}+/g, "");
-
-// script.js 를 화면 없이 실행해 데이터와 상태 계산 함수를 가져옴 (build-llms-txt.js 와 같은 방식)
-function loadSite(source) {
-    const noop = () => {};
-    const fakeDocument = {
-        addEventListener: noop, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null,
-        createElement: () => ({ style: {}, classList: { add: noop, remove: noop }, appendChild: noop }),
-        body: { appendChild: noop },
-    };
-    const context = vm.createContext({ window: {}, document: fakeDocument, console, Date, Intl, URLSearchParams });
-    vm.runInContext(source, context, { filename: "script.js" });
-    return context;
-}
 
 const git = (...args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
 
 function keysAt(since) {
     const rev = git("rev-list", "-1", "--first-parent", `--before=${since.toISOString()}`, "HEAD").trim();
     if (!rev) throw new Error(`${isoDay(since)} 이전 커밋이 없습니다. 전체 git 기록(fetch-depth: 0)이 필요합니다.`);
-    return new Set(vm.runInContext("Object.keys(Hackathon)", loadSite(git("show", `${rev}:script.js`))));
+    // 옛 script.js 에는 화면 코드가 같이 들어 있을 수 있어, 그 파일만 실행해 키를 읽음
+    const { Hackathon } = loadSite(["Hackathon"], { dataSource: git("show", `${rev}:script.js`), logicFiles: [] });
+    return new Set(Object.keys(Hackathon));
 }
 
 function collectNew(since, now) {
     const before = keysAt(since);
-    const site = loadSite(fs.readFileSync(path.join(ROOT, "script.js"), "utf8"));
-    const { Hackathon, sort, status, path: itemPath, parseDate } = vm.runInContext(
-        "({ Hackathon, sort: sortHackathonsByStatus, status: getDdayInfo, path: getItemPath, parseDate })", site);
+    const { Hackathon, sortHackathonsByStatus, getDdayInfo, getItemPath, parseDate } = loadSite(["Hackathon", "sortHackathonsByStatus", "getDdayInfo", "getItemPath", "parseDate"]);
     const keyOf = new Map(Object.entries(Hackathon).map(([k, v]) => [v, k]));
-    return sort(Object.values(Hackathon), now)
-        .map(item => ({ item, key: keyOf.get(item), status: status(item, now).status }))
+    return sortHackathonsByStatus(Object.values(Hackathon), now)
+        .map(item => ({ item, key: keyOf.get(item), status: getDdayInfo(item, now).status }))
         .filter(x => !before.has(x.key) && x.status !== "closed")
         .map(x => ({
             name: plain(x.item.name),
@@ -77,7 +61,7 @@ function collectNew(since, now) {
             when: whenText(x.item, x.status, parseDate),
             prize: plain(x.item.prizeAmount) || (x.item.prize || []).map(plain).join(", "),
             mode: plain(x.item.mode),
-            path: itemPath("hackathon", x.key),
+            path: getItemPath("hackathon", x.key),
         }));
 }
 

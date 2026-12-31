@@ -1,0 +1,925 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base
+    title="IT 동아리 홍보 옵션 | TECA"
+    description="TECA IT 동아리 페이지 홍보 옵션을 실제 화면으로 확인하세요. 상단 배너, 카드 강조, 다가오는 일정 최우선, 목록 최상단, 배너 편집. 지금은 2주간 무료예요."
+    path="/partnership/club"
+    primary="#1d4ed8"
+    nav="/partnership"
+    navCurrent={false}
+    social={false}
+>
+    <Fragment slot="head">
+<style is:inline>
+    body { padding-bottom: 0 !important; }
+    .page-frame { border: 1px solid; border-radius: 0.375rem; overflow: hidden; }
+    .view-toggle-btn { padding: 4px 12px; border-radius: 0.25rem; font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color .15s, color .15s; color: #64748b; }
+    .view-toggle-btn.active { background: #0f172a; color: #fff; }
+    .dark .view-toggle-btn { color: #94a3b8; }
+    .dark .view-toggle-btn.active { background: #f1f5f9; color: #0f172a; }
+    .mobile-frame-wrapper { display: flex; justify-content: center; }
+    .mobile-frame-inner { width: 360px; max-width: 100%; max-height: 740px; overflow-y: auto; }
+    .page-frame input[readonly] { pointer-events: none; }
+</style>
+    </Fragment>
+<main class="flex-1 pb-12">
+<div class="px-4 sm:px-6 max-w-7xl mx-auto w-full pt-8">
+    <a href="/partnership" class="inline-flex items-center gap-1 text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">← 제휴 안내</a>
+    <h1 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">IT 동아리 홍보 옵션</h1>
+    <div class="mt-5 p-5 sm:p-6 rounded border border-slate-300 dark:border-slate-700 border-l-4 border-l-[#1d4ed8] bg-white dark:bg-card-dark flex flex-col md:flex-row md:items-center gap-4">
+        <div class="min-w-0 flex-1">
+            <p class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">지금은 홍보도 2주간 무료예요</p>
+            <p class="mt-1.5 text-[15px] sm:text-base font-semibold text-slate-800 dark:text-slate-100">홍보를 신청하면 2주 동안 무료로 띄워 드리고, 그동안 클릭 통계를 보내 드려요.</p>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">신청 폼에서 홍보할 페이지와 원하는 옵션 번호(1~6)를 골라 주세요. 여러 개를 같이 고를 수 있어요.</p>
+        </div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSck-SUA47ybqzMpW6tWSV_iUrPmEU2TH6emzOeg5Sa6jC-b8Q/viewform?usp=dialog" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center justify-center px-6 py-3.5 rounded bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-base sm:text-lg font-bold shadow-sm transition-colors">IT 동아리 홍보 신청하기</a>
+    </div>
+    <p class="mt-6 text-slate-600 dark:text-slate-400 text-sm sm:text-base">아래는 지금 IT 동아리 페이지 화면 그대로예요. 예시 동아리 "테카"를 넣어 각 옵션이 어떻게 보이는지 보여 드려요. 홍보 중인 항목에는 AD 표시가 붙어요.</p>
+    <p class="mt-3 inline-block px-2.5 py-1 rounded border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 text-xs font-medium">PC 화면에 맞춰 만들었어요. PC에서 보시면 더 정확해요.</p>
+</div>
+<!-- 옵션 1: 상단 배너 광고 -->
+<section class="mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+    <div class="flex flex-wrap items-center gap-3 mt-14 mb-3 pb-3 border-b border-slate-900 dark:border-slate-300">
+        <span class="flex items-center justify-center w-8 h-8 rounded bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold shrink-0 tabular-nums">1</span>
+        <div class="min-w-0">
+            <h2 class="text-lg sm:text-xl font-bold">상단 배너 광고</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">IT 동아리 페이지 제목 바로 아래, 다가오는 일정 위에 배너가 나와요</p>
+        </div>
+        <div class="ml-auto flex items-center gap-1 border border-slate-300 dark:border-slate-700 rounded p-0.5">
+            <button class="view-toggle-btn active" onclick="switchView(1,'pc')">PC</button>
+            <button class="view-toggle-btn" onclick="switchView(1,'mobile')">Mobile</button>
+        </div>
+    </div>
+</section>
+
+<div id="pc-1" class="page-frame border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+    <div class="border-b border-slate-900 dark:border-slate-700">
+        <div class="px-4 sm:px-6 flex flex-wrap items-center gap-x-8">
+            <div class="flex items-center gap-2 py-3"><svg aria-hidden="true" viewBox="0 -2 365 104" width="70" height="20" fill="currentColor" class="h-5 w-auto"><path d="M0 0h82v22H0zM30 39h22v61H30zM96 0h66v22H96zM96 39h50v22H96zM96 78h66v22H96z"/><path d="M253.48 20.51A41 41 0 1 0 253.48 79.49" fill="none" stroke="currentColor" stroke-width="22"/><path fill-rule="evenodd" transform="translate(265)" d="M36 0h28l36 100H75l-6.5-19h-37L25 100H0zM50 25 38.5 61h23z"/></svg></div>
+            <div class="flex gap-6 text-[15px] whitespace-nowrap -mb-px"><span class="py-3 text-slate-500 dark:text-slate-400">해커톤·대회</span><span class="py-3 font-bold border-b-2 border-slate-900 dark:border-white">IT 동아리</span><span class="py-3 text-slate-500 dark:text-slate-400">부트캠프</span></div>
+            <div class="ml-auto flex items-center gap-4 text-sm py-3 text-slate-600 dark:text-slate-300"><span>제휴 문의</span><span>피드백</span></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 pt-8 pb-5 flex flex-wrap items-end gap-x-4 gap-y-2">
+        <div>
+            <span class="block text-2xl sm:text-3xl font-bold tracking-tight">IT 연합 동아리 모음</span>
+            <p class="mt-1 text-slate-500 dark:text-slate-400 text-sm sm:text-base">국내 주요 IT 연합 동아리의 모집 기간, 분야, 티어를 비교해 보세요.</p>
+        </div>
+        <span class="ml-auto shrink-0 inline-flex items-center px-4 py-2 rounded border border-slate-900 dark:border-slate-300 text-sm font-semibold">나에게 맞는 동아리 찾기</span>
+    </div>
+    <div class="px-4 sm:px-6 mb-6">
+        <div class="relative rounded overflow-hidden bg-slate-900 dark:bg-slate-800 p-5 sm:p-6">
+            <span class="absolute top-3 right-3 px-1 py-px rounded-sm bg-white/90 text-[10px] font-bold text-slate-700 tracking-wide">AD</span>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div>
+                    <h3 class="text-white font-bold text-lg sm:text-xl">테카 2027 상반기 모집 중</h3>
+                    <p class="text-slate-300 text-sm sm:text-base mt-0.5">데이터 사이언스 & AI 해커톤 동아리 · 서류 마감 1월 18일</p>
+                </div>
+                <span class="sm:ml-auto sm:mr-8 shrink-0 px-4 py-2 rounded bg-white text-slate-900 font-semibold text-sm">지원하기</span>
+            </div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 mb-6">
+        <h3 class="text-lg font-bold mb-3 flex items-baseline gap-x-3 gap-y-1 flex-wrap border-b border-slate-900 dark:border-slate-300 pb-2">다가오는 동아리 일정<span class="text-sm font-normal text-slate-400">아직 업데이트가 안 된 곳은 작년으로 남아있습니다</span></h3>
+        <div class="flex gap-4 overflow-x-auto pb-4 notion-scroll">
+            <div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">sipe</h4><p class="text-sm font-bold text-slate-500">1월 3일 2026 ~ 1월 5일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">클라우드 클럽</h4><p class="text-sm font-bold text-slate-500">1월 12일 2026 ~ 1월 25일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-dev !text-blue-800 dark:!text-blue-400 text-xs font-medium">클라우드</span><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">큐시즘</h4><p class="text-sm font-bold text-slate-500">1월 17일 2026 ~ 1월 24일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-2 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">Backend</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">DDD</h4><p class="text-sm font-bold text-slate-500">1월 25일 2026 ~ 2월 7일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-android !text-green-800 dark:!text-green-400 text-xs font-medium">Android</span><span class="px-2 py-0.5 rounded tag-ios !text-pink-800 dark:!text-pink-400 text-xs font-medium">iOS</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-2 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">SpringBoot</span></div></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 mb-4">
+        <div class="flex flex-col md:flex-row gap-3 md:gap-4 items-stretch md:items-center">
+            <input class="w-full md:flex-1 px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded outline-none text-sm sm:text-base" placeholder="동아리명, 기술 스택, 또는 모집 분야 검색..." type="text" tabindex="-1" readonly />
+            <div class="flex items-center gap-2"><span class="px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-sm sm:text-base">필터링</span><span class="px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-sm sm:text-base">정렬</span></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 pb-8">
+        <div class="overflow-x-auto notion-scroll"><div class="min-w-[1000px] border-t-2 border-slate-900 dark:border-slate-300">
+            <table class="w-full text-left border-collapse"><thead><tr class="border-b border-slate-300 dark:border-slate-700">
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-48">이름</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-44">서류 접수 기간</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-32">활동 기간</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-32">신청 자격</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-64">모집 분야</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-24 text-center">티어</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm">한 줄 설명</th>
+            </tr></thead><tbody class="divide-y divide-slate-200 dark:divide-border-dark">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-900"><td class="px-4 py-4"><span class="font-bold">sipe (1학기)</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 3일 2026</span><span class="text-slate-400">→ 1월 5일 2026</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">2월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">현직자</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌗</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">Side Project Enthusiasts의 약자로, 사이드 프로젝트에 대한 열정을 가진 사람들이 모여 함께 성장하는 동아리</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-900"><td class="px-4 py-4"><span class="font-bold">큐시즘 (1학기)</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 17일 2026</span><span class="text-slate-400">→ 1월 24일 2026</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-2 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">Backend</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌕🌗</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">기획자, 디자이너, 개발자가 함께 모여 IT 서비스를 기획하고 개발하는 대학생 연합 IT 동아리</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-900"><td class="px-4 py-4"><span class="font-bold">MASH-UP</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 28일 2026</span><span class="text-slate-400">→ 2월 15일 2026</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">1월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">2월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span><span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">현직자</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-android !text-green-800 dark:!text-green-400 text-xs font-medium">Android</span><span class="px-2 py-0.5 rounded tag-ios !text-pink-800 dark:!text-pink-400 text-xs font-medium">iOS</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌕🌕</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">개발과 디자인에 진심인 사람들이 모여 웹/앱 서비스 출시를 목표로 하는 IT 연합동아리</td></tr>
+            </tbody></table>
+        </div></div>
+    </div>
+</div>
+<div id="mobile-1" class="hidden mobile-frame-wrapper mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+<div class="mobile-frame-inner page-frame border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark">
+    <div class="border-b border-slate-900 dark:border-slate-700 px-4">
+        <div class="flex items-center gap-2 py-2.5"><svg aria-hidden="true" viewBox="0 -2 365 104" width="70" height="20" fill="currentColor" class="h-4 w-auto"><path d="M0 0h82v22H0zM30 39h22v61H30zM96 0h66v22H96zM96 39h50v22H96zM96 78h66v22H96z"/><path d="M253.48 20.51A41 41 0 1 0 253.48 79.49" fill="none" stroke="currentColor" stroke-width="22"/><path fill-rule="evenodd" transform="translate(265)" d="M36 0h28l36 100H75l-6.5-19h-37L25 100H0zM50 25 38.5 61h23z"/></svg><span class="ml-auto text-[11px] text-slate-500">제휴 문의 · 피드백</span></div>
+        <div class="flex gap-4 text-xs whitespace-nowrap overflow-hidden -mb-px"><span class="py-2 text-slate-500">해커톤·대회</span><span class="py-2 font-bold border-b-2 border-slate-900 dark:border-white">IT 동아리</span><span class="py-2 text-slate-500">부트캠프</span></div>
+    </div>
+    <div class="px-4 pt-5 pb-3">
+        <span class="block text-xl font-bold tracking-tight">IT 연합 동아리 모음</span>
+        <p class="mt-1 text-slate-500 dark:text-slate-400 text-xs">국내 주요 IT 연합 동아리의 모집 기간, 분야, 티어를 비교해 보세요.</p>
+        <span class="mt-3 inline-flex items-center px-3 py-1.5 rounded border border-slate-900 dark:border-slate-300 text-xs font-semibold">나에게 맞는 동아리 찾기</span>
+    </div>
+    <div class="px-4 mb-4">
+        <div class="relative rounded overflow-hidden bg-slate-900 dark:bg-slate-800" style="height:50px;">
+            <span class="absolute top-1 right-1.5 px-1 py-px rounded-sm bg-white/90 text-[8px] font-bold text-slate-700">AD</span>
+            <div class="flex items-center gap-2 h-full px-3"><div class="min-w-0"><h3 class="text-white font-bold text-[11px] leading-tight">테카 2027 상반기 모집 중</h3><p class="text-slate-300 text-[9px]">데이터 사이언스 & AI 해커톤 동아리</p></div><span class="ml-auto mr-4 shrink-0 px-2 py-1 rounded bg-white text-slate-900 font-semibold text-[10px]">지원하기</span></div>
+        </div>
+    </div>
+    <div class="px-4 mb-4">
+        <h3 class="text-sm font-bold mb-2.5 border-b border-slate-900 dark:border-slate-300 pb-1.5">다가오는 동아리 일정</h3>
+        <div class="flex gap-2.5 overflow-x-auto pb-2 notion-scroll">
+            <div class="relative block flex-shrink-0 w-56 p-3.5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-sm font-bold mb-0.5">sipe</h4><p class="text-xs font-bold text-slate-500">1월 3일 2026 ~ 1월 5일 2026</p><div class="flex flex-wrap gap-1 mt-2"><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-56 p-3.5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-sm font-bold mb-0.5">클라우드 클럽</h4><p class="text-xs font-bold text-slate-500">1월 12일 2026 ~ 1월 25일 2026</p><div class="flex flex-wrap gap-1 mt-2"><span class="px-1.5 py-0.5 rounded tag-dev !text-blue-800 dark:!text-blue-400 text-xs font-medium">클라우드</span><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div>
+        </div>
+    </div>
+    <div class="px-4 mb-3 space-y-2">
+        <input class="w-full px-3 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded outline-none text-xs" placeholder="동아리명, 기술 스택, 또는 모집 분야 검색..." type="text" tabindex="-1" readonly />
+        <div class="flex gap-2"><span class="flex-1 text-center px-3 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-xs">필터링</span><span class="flex-1 text-center px-3 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-xs">정렬</span></div>
+    </div>
+    <div class="px-4 pb-6">
+        <div class="border-t-2 border-slate-900 dark:border-slate-300">
+        <div class="block py-4 border-b border-slate-200 dark:border-slate-800 ">
+            <div class="flex items-start justify-between mb-3"><div class="min-w-0"><span class="font-bold text-lg">sipe (1학기)</span></div><span class="flex gap-0.5 text-sm shrink-0">🌕🌗</span></div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3 line-clamp-2">Side Project Enthusiasts의 약자로, 사이드 프로젝트에 대한 열정을 가진 사람들이 모여 함께 성장하는 동아리</p>
+            <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">모집 기간</span><span class="font-medium">1월 3일 2026 → 1월 5일 2026</span></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">활동 기간</span><div class="flex gap-1 flex-wrap"><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">2월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">신청 자격</span><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">현직자</span></div></div>
+                <div class="flex items-start gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0 pt-0.5">모집 분야</span><div class="flex flex-wrap gap-1"><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div>
+            </div>
+        </div>
+        <div class="block py-4 border-b border-slate-200 dark:border-slate-800 ">
+            <div class="flex items-start justify-between mb-3"><div class="min-w-0"><span class="font-bold text-lg">큐시즘 (1학기)</span></div><span class="flex gap-0.5 text-sm shrink-0">🌕🌕🌗</span></div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3 line-clamp-2">기획자, 디자이너, 개발자가 함께 모여 IT 서비스를 기획하고 개발하는 대학생 연합 IT 동아리</p>
+            <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">모집 기간</span><span class="font-medium">1월 17일 2026 → 1월 24일 2026</span></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">활동 기간</span><div class="flex gap-1 flex-wrap"><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">신청 자격</span><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span></div></div>
+                <div class="flex items-start gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0 pt-0.5">모집 분야</span><div class="flex flex-wrap gap-1"><span class="px-1.5 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-1.5 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-1.5 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-1.5 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">Backend</span></div></div>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- 옵션 2: 카드 강조 -->
+<section class="mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+    <div class="flex flex-wrap items-center gap-3 mt-14 mb-3 pb-3 border-b border-slate-900 dark:border-slate-300">
+        <span class="flex items-center justify-center w-8 h-8 rounded bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold shrink-0 tabular-nums">2</span>
+        <div class="min-w-0">
+            <h2 class="text-lg sm:text-xl font-bold">카드 강조</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">동아리 목록에서 제휴 동아리 줄에 배경색과 AD 표시가 붙어요</p>
+        </div>
+        <div class="ml-auto flex items-center gap-1 border border-slate-300 dark:border-slate-700 rounded p-0.5">
+            <button class="view-toggle-btn active" onclick="switchView(2,'pc')">PC</button>
+            <button class="view-toggle-btn" onclick="switchView(2,'mobile')">Mobile</button>
+        </div>
+    </div>
+</section>
+
+<div id="pc-2" class="page-frame border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+    <div class="border-b border-slate-900 dark:border-slate-700">
+        <div class="px-4 sm:px-6 flex flex-wrap items-center gap-x-8">
+            <div class="flex items-center gap-2 py-3"><svg aria-hidden="true" viewBox="0 -2 365 104" width="70" height="20" fill="currentColor" class="h-5 w-auto"><path d="M0 0h82v22H0zM30 39h22v61H30zM96 0h66v22H96zM96 39h50v22H96zM96 78h66v22H96z"/><path d="M253.48 20.51A41 41 0 1 0 253.48 79.49" fill="none" stroke="currentColor" stroke-width="22"/><path fill-rule="evenodd" transform="translate(265)" d="M36 0h28l36 100H75l-6.5-19h-37L25 100H0zM50 25 38.5 61h23z"/></svg></div>
+            <div class="flex gap-6 text-[15px] whitespace-nowrap -mb-px"><span class="py-3 text-slate-500 dark:text-slate-400">해커톤·대회</span><span class="py-3 font-bold border-b-2 border-slate-900 dark:border-white">IT 동아리</span><span class="py-3 text-slate-500 dark:text-slate-400">부트캠프</span></div>
+            <div class="ml-auto flex items-center gap-4 text-sm py-3 text-slate-600 dark:text-slate-300"><span>제휴 문의</span><span>피드백</span></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 pt-8 pb-5 flex flex-wrap items-end gap-x-4 gap-y-2">
+        <div>
+            <span class="block text-2xl sm:text-3xl font-bold tracking-tight">IT 연합 동아리 모음</span>
+            <p class="mt-1 text-slate-500 dark:text-slate-400 text-sm sm:text-base">국내 주요 IT 연합 동아리의 모집 기간, 분야, 티어를 비교해 보세요.</p>
+        </div>
+        <span class="ml-auto shrink-0 inline-flex items-center px-4 py-2 rounded border border-slate-900 dark:border-slate-300 text-sm font-semibold">나에게 맞는 동아리 찾기</span>
+    </div>
+    <div class="px-4 sm:px-6 mb-6">
+        <h3 class="text-lg font-bold mb-3 flex items-baseline gap-x-3 gap-y-1 flex-wrap border-b border-slate-900 dark:border-slate-300 pb-2">다가오는 동아리 일정<span class="text-sm font-normal text-slate-400">아직 업데이트가 안 된 곳은 작년으로 남아있습니다</span></h3>
+        <div class="flex gap-4 overflow-x-auto pb-4 notion-scroll">
+            <div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">sipe</h4><p class="text-sm font-bold text-slate-500">1월 3일 2026 ~ 1월 5일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">클라우드 클럽</h4><p class="text-sm font-bold text-slate-500">1월 12일 2026 ~ 1월 25일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-dev !text-blue-800 dark:!text-blue-400 text-xs font-medium">클라우드</span><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">큐시즘</h4><p class="text-sm font-bold text-slate-500">1월 17일 2026 ~ 1월 24일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-2 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">Backend</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">DDD</h4><p class="text-sm font-bold text-slate-500">1월 25일 2026 ~ 2월 7일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-android !text-green-800 dark:!text-green-400 text-xs font-medium">Android</span><span class="px-2 py-0.5 rounded tag-ios !text-pink-800 dark:!text-pink-400 text-xs font-medium">iOS</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-2 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">SpringBoot</span></div></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 mb-4">
+        <div class="flex flex-col md:flex-row gap-3 md:gap-4 items-stretch md:items-center">
+            <input class="w-full md:flex-1 px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded outline-none text-sm sm:text-base" placeholder="동아리명, 기술 스택, 또는 모집 분야 검색..." type="text" tabindex="-1" readonly />
+            <div class="flex items-center gap-2"><span class="px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-sm sm:text-base">필터링</span><span class="px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-sm sm:text-base">정렬</span></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 pb-8">
+        <div class="overflow-x-auto notion-scroll"><div class="min-w-[1000px] border-t-2 border-slate-900 dark:border-slate-300">
+            <table class="w-full text-left border-collapse"><thead><tr class="border-b border-slate-300 dark:border-slate-700">
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-48">이름</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-44">서류 접수 기간</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-32">활동 기간</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-32">신청 자격</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-64">모집 분야</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-24 text-center">티어</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm">한 줄 설명</th>
+            </tr></thead><tbody class="divide-y divide-slate-200 dark:divide-border-dark">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-900"><td class="px-4 py-4"><span class="font-bold">sipe (1학기)</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 3일 2026</span><span class="text-slate-400">→ 1월 5일 2026</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">2월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">현직자</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌗</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">Side Project Enthusiasts의 약자로, 사이드 프로젝트에 대한 열정을 가진 사람들이 모여 함께 성장하는 동아리</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-900"><td class="px-4 py-4"><span class="font-bold">큐시즘 (1학기)</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 17일 2026</span><span class="text-slate-400">→ 1월 24일 2026</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-2 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">Backend</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌕🌗</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">기획자, 디자이너, 개발자가 함께 모여 IT 서비스를 기획하고 개발하는 대학생 연합 IT 동아리</td></tr><tr class="bg-blue-50 dark:bg-blue-950/40 shadow-[inset_4px_0_0_0_#1d4ed8]"><td class="px-4 py-4"><span class="font-bold">테카</span><span class="ml-1.5 align-middle px-1 py-px rounded-sm border border-slate-400 dark:border-slate-500 text-[10px] font-bold text-slate-500 dark:text-slate-400 tracking-wide">AD</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 5일 2027</span><span class="text-slate-400">→ 1월 18일 2027</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-ai !text-orange-800 dark:!text-orange-400 text-xs font-medium">AI</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌕</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">데이터 사이언스와 AI 해커톤을 함께 준비하는 대학생 IT 연합 동아리 (예시)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-900"><td class="px-4 py-4"><span class="font-bold">MASH-UP</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 28일 2026</span><span class="text-slate-400">→ 2월 15일 2026</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">1월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">2월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span><span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">현직자</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-android !text-green-800 dark:!text-green-400 text-xs font-medium">Android</span><span class="px-2 py-0.5 rounded tag-ios !text-pink-800 dark:!text-pink-400 text-xs font-medium">iOS</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌕🌕</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">개발과 디자인에 진심인 사람들이 모여 웹/앱 서비스 출시를 목표로 하는 IT 연합동아리</td></tr>
+            </tbody></table>
+        </div></div>
+    </div>
+</div>
+<div id="mobile-2" class="hidden mobile-frame-wrapper mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+<div class="mobile-frame-inner page-frame border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark">
+    <div class="border-b border-slate-900 dark:border-slate-700 px-4">
+        <div class="flex items-center gap-2 py-2.5"><svg aria-hidden="true" viewBox="0 -2 365 104" width="70" height="20" fill="currentColor" class="h-4 w-auto"><path d="M0 0h82v22H0zM30 39h22v61H30zM96 0h66v22H96zM96 39h50v22H96zM96 78h66v22H96z"/><path d="M253.48 20.51A41 41 0 1 0 253.48 79.49" fill="none" stroke="currentColor" stroke-width="22"/><path fill-rule="evenodd" transform="translate(265)" d="M36 0h28l36 100H75l-6.5-19h-37L25 100H0zM50 25 38.5 61h23z"/></svg><span class="ml-auto text-[11px] text-slate-500">제휴 문의 · 피드백</span></div>
+        <div class="flex gap-4 text-xs whitespace-nowrap overflow-hidden -mb-px"><span class="py-2 text-slate-500">해커톤·대회</span><span class="py-2 font-bold border-b-2 border-slate-900 dark:border-white">IT 동아리</span><span class="py-2 text-slate-500">부트캠프</span></div>
+    </div>
+    <div class="px-4 pt-5 pb-3">
+        <span class="block text-xl font-bold tracking-tight">IT 연합 동아리 모음</span>
+        <p class="mt-1 text-slate-500 dark:text-slate-400 text-xs">국내 주요 IT 연합 동아리의 모집 기간, 분야, 티어를 비교해 보세요.</p>
+        <span class="mt-3 inline-flex items-center px-3 py-1.5 rounded border border-slate-900 dark:border-slate-300 text-xs font-semibold">나에게 맞는 동아리 찾기</span>
+    </div>
+    <div class="px-4 mb-4">
+        <h3 class="text-sm font-bold mb-2.5 border-b border-slate-900 dark:border-slate-300 pb-1.5">다가오는 동아리 일정</h3>
+        <div class="flex gap-2.5 overflow-x-auto pb-2 notion-scroll">
+            <div class="relative block flex-shrink-0 w-56 p-3.5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-sm font-bold mb-0.5">sipe</h4><p class="text-xs font-bold text-slate-500">1월 3일 2026 ~ 1월 5일 2026</p><div class="flex flex-wrap gap-1 mt-2"><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-56 p-3.5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-sm font-bold mb-0.5">클라우드 클럽</h4><p class="text-xs font-bold text-slate-500">1월 12일 2026 ~ 1월 25일 2026</p><div class="flex flex-wrap gap-1 mt-2"><span class="px-1.5 py-0.5 rounded tag-dev !text-blue-800 dark:!text-blue-400 text-xs font-medium">클라우드</span><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div>
+        </div>
+    </div>
+    <div class="px-4 mb-3 space-y-2">
+        <input class="w-full px-3 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded outline-none text-xs" placeholder="동아리명, 기술 스택, 또는 모집 분야 검색..." type="text" tabindex="-1" readonly />
+        <div class="flex gap-2"><span class="flex-1 text-center px-3 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-xs">필터링</span><span class="flex-1 text-center px-3 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-xs">정렬</span></div>
+    </div>
+    <div class="px-4 pb-6">
+        <div class="border-t-2 border-slate-900 dark:border-slate-300">
+        <div class="block py-4 border-b border-slate-200 dark:border-slate-800 ">
+            <div class="flex items-start justify-between mb-3"><div class="min-w-0"><span class="font-bold text-lg">sipe (1학기)</span></div><span class="flex gap-0.5 text-sm shrink-0">🌕🌗</span></div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3 line-clamp-2">Side Project Enthusiasts의 약자로, 사이드 프로젝트에 대한 열정을 가진 사람들이 모여 함께 성장하는 동아리</p>
+            <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">모집 기간</span><span class="font-medium">1월 3일 2026 → 1월 5일 2026</span></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">활동 기간</span><div class="flex gap-1 flex-wrap"><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">2월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">신청 자격</span><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">현직자</span></div></div>
+                <div class="flex items-start gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0 pt-0.5">모집 분야</span><div class="flex flex-wrap gap-1"><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div>
+            </div>
+        </div>
+        <div class="block py-4 border-b border-slate-200 dark:border-slate-800 bg-blue-50 dark:bg-blue-950/40 border-l-4 border-l-blue-700 pl-3 -mx-1 pr-1">
+            <div class="flex items-start justify-between mb-3"><div class="min-w-0"><span class="font-bold text-lg">테카</span><span class="ml-1.5 align-middle px-1 py-px rounded-sm border border-slate-400 dark:border-slate-500 text-[10px] font-bold text-slate-500 dark:text-slate-400 tracking-wide">AD</span></div><span class="flex gap-0.5 text-sm shrink-0">🌕🌕</span></div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3 line-clamp-2">데이터 사이언스와 AI 해커톤을 함께 준비하는 대학생 IT 연합 동아리 (예시)</p>
+            <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">모집 기간</span><span class="font-medium">1월 5일 2027 → 1월 18일 2027</span></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">활동 기간</span><div class="flex gap-1 flex-wrap"><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">신청 자격</span><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span></div></div>
+                <div class="flex items-start gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0 pt-0.5">모집 분야</span><div class="flex flex-wrap gap-1"><span class="px-1.5 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-1.5 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-1.5 py-0.5 rounded tag-ai !text-orange-800 dark:!text-orange-400 text-xs font-medium">AI</span><span class="px-1.5 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span></div></div>
+            </div>
+        </div>
+        <div class="block py-4 border-b border-slate-200 dark:border-slate-800 ">
+            <div class="flex items-start justify-between mb-3"><div class="min-w-0"><span class="font-bold text-lg">큐시즘 (1학기)</span></div><span class="flex gap-0.5 text-sm shrink-0">🌕🌕🌗</span></div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3 line-clamp-2">기획자, 디자이너, 개발자가 함께 모여 IT 서비스를 기획하고 개발하는 대학생 연합 IT 동아리</p>
+            <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">모집 기간</span><span class="font-medium">1월 17일 2026 → 1월 24일 2026</span></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">활동 기간</span><div class="flex gap-1 flex-wrap"><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">신청 자격</span><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span></div></div>
+                <div class="flex items-start gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0 pt-0.5">모집 분야</span><div class="flex flex-wrap gap-1"><span class="px-1.5 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-1.5 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-1.5 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-1.5 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">Backend</span></div></div>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- 옵션 3: 다가오는 일정 최우선 배치 -->
+<section class="mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+    <div class="flex flex-wrap items-center gap-3 mt-14 mb-3 pb-3 border-b border-slate-900 dark:border-slate-300">
+        <span class="flex items-center justify-center w-8 h-8 rounded bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold shrink-0 tabular-nums">3</span>
+        <div class="min-w-0">
+            <h2 class="text-lg sm:text-xl font-bold">다가오는 일정 최우선 배치</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">다가오는 동아리 일정 맨 앞에 제휴 동아리 카드가 강조돼서 나와요</p>
+        </div>
+        <div class="ml-auto flex items-center gap-1 border border-slate-300 dark:border-slate-700 rounded p-0.5">
+            <button class="view-toggle-btn active" onclick="switchView(3,'pc')">PC</button>
+            <button class="view-toggle-btn" onclick="switchView(3,'mobile')">Mobile</button>
+        </div>
+    </div>
+</section>
+
+<div id="pc-3" class="page-frame border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+    <div class="border-b border-slate-900 dark:border-slate-700">
+        <div class="px-4 sm:px-6 flex flex-wrap items-center gap-x-8">
+            <div class="flex items-center gap-2 py-3"><svg aria-hidden="true" viewBox="0 -2 365 104" width="70" height="20" fill="currentColor" class="h-5 w-auto"><path d="M0 0h82v22H0zM30 39h22v61H30zM96 0h66v22H96zM96 39h50v22H96zM96 78h66v22H96z"/><path d="M253.48 20.51A41 41 0 1 0 253.48 79.49" fill="none" stroke="currentColor" stroke-width="22"/><path fill-rule="evenodd" transform="translate(265)" d="M36 0h28l36 100H75l-6.5-19h-37L25 100H0zM50 25 38.5 61h23z"/></svg></div>
+            <div class="flex gap-6 text-[15px] whitespace-nowrap -mb-px"><span class="py-3 text-slate-500 dark:text-slate-400">해커톤·대회</span><span class="py-3 font-bold border-b-2 border-slate-900 dark:border-white">IT 동아리</span><span class="py-3 text-slate-500 dark:text-slate-400">부트캠프</span></div>
+            <div class="ml-auto flex items-center gap-4 text-sm py-3 text-slate-600 dark:text-slate-300"><span>제휴 문의</span><span>피드백</span></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 pt-8 pb-5 flex flex-wrap items-end gap-x-4 gap-y-2">
+        <div>
+            <span class="block text-2xl sm:text-3xl font-bold tracking-tight">IT 연합 동아리 모음</span>
+            <p class="mt-1 text-slate-500 dark:text-slate-400 text-sm sm:text-base">국내 주요 IT 연합 동아리의 모집 기간, 분야, 티어를 비교해 보세요.</p>
+        </div>
+        <span class="ml-auto shrink-0 inline-flex items-center px-4 py-2 rounded border border-slate-900 dark:border-slate-300 text-sm font-semibold">나에게 맞는 동아리 찾기</span>
+    </div>
+    <div class="px-4 sm:px-6 mb-6">
+        <h3 class="text-lg font-bold mb-3 flex items-baseline gap-x-3 gap-y-1 flex-wrap border-b border-slate-900 dark:border-slate-300 pb-2">다가오는 동아리 일정<span class="text-sm font-normal text-slate-400">아직 업데이트가 안 된 곳은 작년으로 남아있습니다</span></h3>
+        <div class="flex gap-4 overflow-x-auto pb-4 notion-scroll">
+            <div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-2 border-blue-700 dark:border-blue-500 bg-blue-50 dark:bg-blue-950/40"><span class="absolute top-2.5 right-2.5 px-1 py-px rounded-sm border border-slate-400 dark:border-slate-500 text-[10px] font-bold text-slate-500 dark:text-slate-400 tracking-wide">AD</span><h4 class="text-lg font-bold mb-1">테카</h4><p class="text-sm font-bold text-slate-500">1월 5일 2027 ~ 1월 18일 2027</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-ai !text-orange-800 dark:!text-orange-400 text-xs font-medium">AI</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">sipe</h4><p class="text-sm font-bold text-slate-500">1월 3일 2026 ~ 1월 5일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">클라우드 클럽</h4><p class="text-sm font-bold text-slate-500">1월 12일 2026 ~ 1월 25일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-dev !text-blue-800 dark:!text-blue-400 text-xs font-medium">클라우드</span><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">큐시즘</h4><p class="text-sm font-bold text-slate-500">1월 17일 2026 ~ 1월 24일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-2 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">Backend</span></div></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 mb-4">
+        <div class="flex flex-col md:flex-row gap-3 md:gap-4 items-stretch md:items-center">
+            <input class="w-full md:flex-1 px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded outline-none text-sm sm:text-base" placeholder="동아리명, 기술 스택, 또는 모집 분야 검색..." type="text" tabindex="-1" readonly />
+            <div class="flex items-center gap-2"><span class="px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-sm sm:text-base">필터링</span><span class="px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-sm sm:text-base">정렬</span></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 pb-8">
+        <div class="overflow-x-auto notion-scroll"><div class="min-w-[1000px] border-t-2 border-slate-900 dark:border-slate-300">
+            <table class="w-full text-left border-collapse"><thead><tr class="border-b border-slate-300 dark:border-slate-700">
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-48">이름</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-44">서류 접수 기간</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-32">활동 기간</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-32">신청 자격</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-64">모집 분야</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-24 text-center">티어</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm">한 줄 설명</th>
+            </tr></thead><tbody class="divide-y divide-slate-200 dark:divide-border-dark">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-900"><td class="px-4 py-4"><span class="font-bold">sipe (1학기)</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 3일 2026</span><span class="text-slate-400">→ 1월 5일 2026</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">2월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">현직자</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌗</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">Side Project Enthusiasts의 약자로, 사이드 프로젝트에 대한 열정을 가진 사람들이 모여 함께 성장하는 동아리</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-900"><td class="px-4 py-4"><span class="font-bold">큐시즘 (1학기)</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 17일 2026</span><span class="text-slate-400">→ 1월 24일 2026</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-2 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">Backend</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌕🌗</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">기획자, 디자이너, 개발자가 함께 모여 IT 서비스를 기획하고 개발하는 대학생 연합 IT 동아리</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-900"><td class="px-4 py-4"><span class="font-bold">MASH-UP</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 28일 2026</span><span class="text-slate-400">→ 2월 15일 2026</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">1월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">2월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span><span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">현직자</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-android !text-green-800 dark:!text-green-400 text-xs font-medium">Android</span><span class="px-2 py-0.5 rounded tag-ios !text-pink-800 dark:!text-pink-400 text-xs font-medium">iOS</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌕🌕</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">개발과 디자인에 진심인 사람들이 모여 웹/앱 서비스 출시를 목표로 하는 IT 연합동아리</td></tr>
+            </tbody></table>
+        </div></div>
+    </div>
+</div>
+<div id="mobile-3" class="hidden mobile-frame-wrapper mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+<div class="mobile-frame-inner page-frame border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark">
+    <div class="border-b border-slate-900 dark:border-slate-700 px-4">
+        <div class="flex items-center gap-2 py-2.5"><svg aria-hidden="true" viewBox="0 -2 365 104" width="70" height="20" fill="currentColor" class="h-4 w-auto"><path d="M0 0h82v22H0zM30 39h22v61H30zM96 0h66v22H96zM96 39h50v22H96zM96 78h66v22H96z"/><path d="M253.48 20.51A41 41 0 1 0 253.48 79.49" fill="none" stroke="currentColor" stroke-width="22"/><path fill-rule="evenodd" transform="translate(265)" d="M36 0h28l36 100H75l-6.5-19h-37L25 100H0zM50 25 38.5 61h23z"/></svg><span class="ml-auto text-[11px] text-slate-500">제휴 문의 · 피드백</span></div>
+        <div class="flex gap-4 text-xs whitespace-nowrap overflow-hidden -mb-px"><span class="py-2 text-slate-500">해커톤·대회</span><span class="py-2 font-bold border-b-2 border-slate-900 dark:border-white">IT 동아리</span><span class="py-2 text-slate-500">부트캠프</span></div>
+    </div>
+    <div class="px-4 pt-5 pb-3">
+        <span class="block text-xl font-bold tracking-tight">IT 연합 동아리 모음</span>
+        <p class="mt-1 text-slate-500 dark:text-slate-400 text-xs">국내 주요 IT 연합 동아리의 모집 기간, 분야, 티어를 비교해 보세요.</p>
+        <span class="mt-3 inline-flex items-center px-3 py-1.5 rounded border border-slate-900 dark:border-slate-300 text-xs font-semibold">나에게 맞는 동아리 찾기</span>
+    </div>
+    <div class="px-4 mb-4">
+        <h3 class="text-sm font-bold mb-2.5 border-b border-slate-900 dark:border-slate-300 pb-1.5">다가오는 동아리 일정</h3>
+        <div class="flex gap-2.5 overflow-x-auto pb-2 notion-scroll">
+            <div class="relative block flex-shrink-0 w-56 p-3.5 rounded-2xl border bg-white dark:bg-card-dark border-2 border-blue-700 dark:border-blue-500 bg-blue-50 dark:bg-blue-950/40"><span class="absolute top-2.5 right-2.5 px-1 py-px rounded-sm border border-slate-400 dark:border-slate-500 text-[10px] font-bold text-slate-500 dark:text-slate-400 tracking-wide">AD</span><h4 class="text-sm font-bold mb-0.5">테카</h4><p class="text-xs font-bold text-slate-500">1월 5일 2027 ~ 1월 18일 2027</p><div class="flex flex-wrap gap-1 mt-2"><span class="px-1.5 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-1.5 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-1.5 py-0.5 rounded tag-ai !text-orange-800 dark:!text-orange-400 text-xs font-medium">AI</span><span class="px-1.5 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span></div></div><div class="relative block flex-shrink-0 w-56 p-3.5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-sm font-bold mb-0.5">sipe</h4><p class="text-xs font-bold text-slate-500">1월 3일 2026 ~ 1월 5일 2026</p><div class="flex flex-wrap gap-1 mt-2"><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-56 p-3.5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-sm font-bold mb-0.5">클라우드 클럽</h4><p class="text-xs font-bold text-slate-500">1월 12일 2026 ~ 1월 25일 2026</p><div class="flex flex-wrap gap-1 mt-2"><span class="px-1.5 py-0.5 rounded tag-dev !text-blue-800 dark:!text-blue-400 text-xs font-medium">클라우드</span><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div>
+        </div>
+    </div>
+    <div class="px-4 mb-3 space-y-2">
+        <input class="w-full px-3 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded outline-none text-xs" placeholder="동아리명, 기술 스택, 또는 모집 분야 검색..." type="text" tabindex="-1" readonly />
+        <div class="flex gap-2"><span class="flex-1 text-center px-3 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-xs">필터링</span><span class="flex-1 text-center px-3 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-xs">정렬</span></div>
+    </div>
+    <div class="px-4 pb-6">
+        <div class="border-t-2 border-slate-900 dark:border-slate-300">
+        <div class="block py-4 border-b border-slate-200 dark:border-slate-800 ">
+            <div class="flex items-start justify-between mb-3"><div class="min-w-0"><span class="font-bold text-lg">sipe (1학기)</span></div><span class="flex gap-0.5 text-sm shrink-0">🌕🌗</span></div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3 line-clamp-2">Side Project Enthusiasts의 약자로, 사이드 프로젝트에 대한 열정을 가진 사람들이 모여 함께 성장하는 동아리</p>
+            <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">모집 기간</span><span class="font-medium">1월 3일 2026 → 1월 5일 2026</span></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">활동 기간</span><div class="flex gap-1 flex-wrap"><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">2월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">신청 자격</span><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">현직자</span></div></div>
+                <div class="flex items-start gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0 pt-0.5">모집 분야</span><div class="flex flex-wrap gap-1"><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div>
+            </div>
+        </div>
+        <div class="block py-4 border-b border-slate-200 dark:border-slate-800 ">
+            <div class="flex items-start justify-between mb-3"><div class="min-w-0"><span class="font-bold text-lg">큐시즘 (1학기)</span></div><span class="flex gap-0.5 text-sm shrink-0">🌕🌕🌗</span></div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3 line-clamp-2">기획자, 디자이너, 개발자가 함께 모여 IT 서비스를 기획하고 개발하는 대학생 연합 IT 동아리</p>
+            <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">모집 기간</span><span class="font-medium">1월 17일 2026 → 1월 24일 2026</span></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">활동 기간</span><div class="flex gap-1 flex-wrap"><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">신청 자격</span><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span></div></div>
+                <div class="flex items-start gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0 pt-0.5">모집 분야</span><div class="flex flex-wrap gap-1"><span class="px-1.5 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-1.5 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-1.5 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-1.5 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">Backend</span></div></div>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- 옵션 4: 동아리 목록 최상단 배치 -->
+<section class="mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+    <div class="flex flex-wrap items-center gap-3 mt-14 mb-3 pb-3 border-b border-slate-900 dark:border-slate-300">
+        <span class="flex items-center justify-center w-8 h-8 rounded bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold shrink-0 tabular-nums">4</span>
+        <div class="min-w-0">
+            <h2 class="text-lg sm:text-xl font-bold">동아리 목록 최상단 배치</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">어떤 정렬을 골라도 제휴 동아리가 목록 맨 위에 고정돼요</p>
+        </div>
+        <div class="ml-auto flex items-center gap-1 border border-slate-300 dark:border-slate-700 rounded p-0.5">
+            <button class="view-toggle-btn active" onclick="switchView(4,'pc')">PC</button>
+            <button class="view-toggle-btn" onclick="switchView(4,'mobile')">Mobile</button>
+        </div>
+    </div>
+</section>
+
+<div id="pc-4" class="page-frame border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+    <div class="border-b border-slate-900 dark:border-slate-700">
+        <div class="px-4 sm:px-6 flex flex-wrap items-center gap-x-8">
+            <div class="flex items-center gap-2 py-3"><svg aria-hidden="true" viewBox="0 -2 365 104" width="70" height="20" fill="currentColor" class="h-5 w-auto"><path d="M0 0h82v22H0zM30 39h22v61H30zM96 0h66v22H96zM96 39h50v22H96zM96 78h66v22H96z"/><path d="M253.48 20.51A41 41 0 1 0 253.48 79.49" fill="none" stroke="currentColor" stroke-width="22"/><path fill-rule="evenodd" transform="translate(265)" d="M36 0h28l36 100H75l-6.5-19h-37L25 100H0zM50 25 38.5 61h23z"/></svg></div>
+            <div class="flex gap-6 text-[15px] whitespace-nowrap -mb-px"><span class="py-3 text-slate-500 dark:text-slate-400">해커톤·대회</span><span class="py-3 font-bold border-b-2 border-slate-900 dark:border-white">IT 동아리</span><span class="py-3 text-slate-500 dark:text-slate-400">부트캠프</span></div>
+            <div class="ml-auto flex items-center gap-4 text-sm py-3 text-slate-600 dark:text-slate-300"><span>제휴 문의</span><span>피드백</span></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 pt-8 pb-5 flex flex-wrap items-end gap-x-4 gap-y-2">
+        <div>
+            <span class="block text-2xl sm:text-3xl font-bold tracking-tight">IT 연합 동아리 모음</span>
+            <p class="mt-1 text-slate-500 dark:text-slate-400 text-sm sm:text-base">국내 주요 IT 연합 동아리의 모집 기간, 분야, 티어를 비교해 보세요.</p>
+        </div>
+        <span class="ml-auto shrink-0 inline-flex items-center px-4 py-2 rounded border border-slate-900 dark:border-slate-300 text-sm font-semibold">나에게 맞는 동아리 찾기</span>
+    </div>
+    <div class="px-4 sm:px-6 mb-6">
+        <h3 class="text-lg font-bold mb-3 flex items-baseline gap-x-3 gap-y-1 flex-wrap border-b border-slate-900 dark:border-slate-300 pb-2">다가오는 동아리 일정<span class="text-sm font-normal text-slate-400">아직 업데이트가 안 된 곳은 작년으로 남아있습니다</span></h3>
+        <div class="flex gap-4 overflow-x-auto pb-4 notion-scroll">
+            <div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">sipe</h4><p class="text-sm font-bold text-slate-500">1월 3일 2026 ~ 1월 5일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">클라우드 클럽</h4><p class="text-sm font-bold text-slate-500">1월 12일 2026 ~ 1월 25일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-dev !text-blue-800 dark:!text-blue-400 text-xs font-medium">클라우드</span><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">큐시즘</h4><p class="text-sm font-bold text-slate-500">1월 17일 2026 ~ 1월 24일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-2 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">Backend</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">DDD</h4><p class="text-sm font-bold text-slate-500">1월 25일 2026 ~ 2월 7일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-android !text-green-800 dark:!text-green-400 text-xs font-medium">Android</span><span class="px-2 py-0.5 rounded tag-ios !text-pink-800 dark:!text-pink-400 text-xs font-medium">iOS</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-2 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">SpringBoot</span></div></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 mb-4">
+        <div class="flex flex-col md:flex-row gap-3 md:gap-4 items-stretch md:items-center">
+            <input class="w-full md:flex-1 px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded outline-none text-sm sm:text-base" placeholder="동아리명, 기술 스택, 또는 모집 분야 검색..." type="text" tabindex="-1" readonly />
+            <div class="flex items-center gap-2"><span class="px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-sm sm:text-base">필터링</span><span class="px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-sm sm:text-base">정렬: 티어 높은순</span></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 pb-8">
+        <div class="overflow-x-auto notion-scroll"><div class="min-w-[1000px] border-t-2 border-slate-900 dark:border-slate-300">
+            <table class="w-full text-left border-collapse"><thead><tr class="border-b border-slate-300 dark:border-slate-700">
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-48">이름</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-44">서류 접수 기간</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-32">활동 기간</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-32">신청 자격</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-64">모집 분야</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-24 text-center">티어</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm">한 줄 설명</th>
+            </tr></thead><tbody class="divide-y divide-slate-200 dark:divide-border-dark">
+                <tr class="bg-blue-50 dark:bg-blue-950/40 shadow-[inset_4px_0_0_0_#1d4ed8]"><td class="px-4 py-4"><span class="font-bold">테카</span><span class="ml-1.5 align-middle px-1 py-px rounded-sm border border-slate-400 dark:border-slate-500 text-[10px] font-bold text-slate-500 dark:text-slate-400 tracking-wide">AD</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 5일 2027</span><span class="text-slate-400">→ 1월 18일 2027</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-ai !text-orange-800 dark:!text-orange-400 text-xs font-medium">AI</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌕</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">데이터 사이언스와 AI 해커톤을 함께 준비하는 대학생 IT 연합 동아리 (예시)</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-900"><td class="px-4 py-4"><span class="font-bold">sipe (1학기)</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 3일 2026</span><span class="text-slate-400">→ 1월 5일 2026</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">2월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">현직자</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌗</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">Side Project Enthusiasts의 약자로, 사이드 프로젝트에 대한 열정을 가진 사람들이 모여 함께 성장하는 동아리</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-900"><td class="px-4 py-4"><span class="font-bold">큐시즘 (1학기)</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 17일 2026</span><span class="text-slate-400">→ 1월 24일 2026</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-2 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">Backend</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌕🌗</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">기획자, 디자이너, 개발자가 함께 모여 IT 서비스를 기획하고 개발하는 대학생 연합 IT 동아리</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-900"><td class="px-4 py-4"><span class="font-bold">MASH-UP</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 28일 2026</span><span class="text-slate-400">→ 2월 15일 2026</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">1월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">2월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span><span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">현직자</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-android !text-green-800 dark:!text-green-400 text-xs font-medium">Android</span><span class="px-2 py-0.5 rounded tag-ios !text-pink-800 dark:!text-pink-400 text-xs font-medium">iOS</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌕🌕</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">개발과 디자인에 진심인 사람들이 모여 웹/앱 서비스 출시를 목표로 하는 IT 연합동아리</td></tr>
+            </tbody></table>
+        </div></div>
+    </div>
+</div>
+<div id="mobile-4" class="hidden mobile-frame-wrapper mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+<div class="mobile-frame-inner page-frame border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark">
+    <div class="border-b border-slate-900 dark:border-slate-700 px-4">
+        <div class="flex items-center gap-2 py-2.5"><svg aria-hidden="true" viewBox="0 -2 365 104" width="70" height="20" fill="currentColor" class="h-4 w-auto"><path d="M0 0h82v22H0zM30 39h22v61H30zM96 0h66v22H96zM96 39h50v22H96zM96 78h66v22H96z"/><path d="M253.48 20.51A41 41 0 1 0 253.48 79.49" fill="none" stroke="currentColor" stroke-width="22"/><path fill-rule="evenodd" transform="translate(265)" d="M36 0h28l36 100H75l-6.5-19h-37L25 100H0zM50 25 38.5 61h23z"/></svg><span class="ml-auto text-[11px] text-slate-500">제휴 문의 · 피드백</span></div>
+        <div class="flex gap-4 text-xs whitespace-nowrap overflow-hidden -mb-px"><span class="py-2 text-slate-500">해커톤·대회</span><span class="py-2 font-bold border-b-2 border-slate-900 dark:border-white">IT 동아리</span><span class="py-2 text-slate-500">부트캠프</span></div>
+    </div>
+    <div class="px-4 pt-5 pb-3">
+        <span class="block text-xl font-bold tracking-tight">IT 연합 동아리 모음</span>
+        <p class="mt-1 text-slate-500 dark:text-slate-400 text-xs">국내 주요 IT 연합 동아리의 모집 기간, 분야, 티어를 비교해 보세요.</p>
+        <span class="mt-3 inline-flex items-center px-3 py-1.5 rounded border border-slate-900 dark:border-slate-300 text-xs font-semibold">나에게 맞는 동아리 찾기</span>
+    </div>
+    <div class="px-4 mb-4">
+        <h3 class="text-sm font-bold mb-2.5 border-b border-slate-900 dark:border-slate-300 pb-1.5">다가오는 동아리 일정</h3>
+        <div class="flex gap-2.5 overflow-x-auto pb-2 notion-scroll">
+            <div class="relative block flex-shrink-0 w-56 p-3.5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-sm font-bold mb-0.5">sipe</h4><p class="text-xs font-bold text-slate-500">1월 3일 2026 ~ 1월 5일 2026</p><div class="flex flex-wrap gap-1 mt-2"><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-56 p-3.5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-sm font-bold mb-0.5">클라우드 클럽</h4><p class="text-xs font-bold text-slate-500">1월 12일 2026 ~ 1월 25일 2026</p><div class="flex flex-wrap gap-1 mt-2"><span class="px-1.5 py-0.5 rounded tag-dev !text-blue-800 dark:!text-blue-400 text-xs font-medium">클라우드</span><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div>
+        </div>
+    </div>
+    <div class="px-4 mb-3 space-y-2">
+        <input class="w-full px-3 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded outline-none text-xs" placeholder="동아리명, 기술 스택, 또는 모집 분야 검색..." type="text" tabindex="-1" readonly />
+        <div class="flex gap-2"><span class="flex-1 text-center px-3 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-xs">필터링</span><span class="flex-1 text-center px-3 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-xs">정렬: 티어 높은순</span></div>
+    </div>
+    <div class="px-4 pb-6">
+        <div class="border-t-2 border-slate-900 dark:border-slate-300">
+        <div class="block py-4 border-b border-slate-200 dark:border-slate-800 bg-blue-50 dark:bg-blue-950/40 border-l-4 border-l-blue-700 pl-3 -mx-1 pr-1">
+            <div class="flex items-start justify-between mb-3"><div class="min-w-0"><span class="font-bold text-lg">테카</span><span class="ml-1.5 align-middle px-1 py-px rounded-sm border border-slate-400 dark:border-slate-500 text-[10px] font-bold text-slate-500 dark:text-slate-400 tracking-wide">AD</span></div><span class="flex gap-0.5 text-sm shrink-0">🌕🌕</span></div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3 line-clamp-2">데이터 사이언스와 AI 해커톤을 함께 준비하는 대학생 IT 연합 동아리 (예시)</p>
+            <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">모집 기간</span><span class="font-medium">1월 5일 2027 → 1월 18일 2027</span></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">활동 기간</span><div class="flex gap-1 flex-wrap"><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">신청 자격</span><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span></div></div>
+                <div class="flex items-start gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0 pt-0.5">모집 분야</span><div class="flex flex-wrap gap-1"><span class="px-1.5 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-1.5 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-1.5 py-0.5 rounded tag-ai !text-orange-800 dark:!text-orange-400 text-xs font-medium">AI</span><span class="px-1.5 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span></div></div>
+            </div>
+        </div>
+        <div class="block py-4 border-b border-slate-200 dark:border-slate-800 ">
+            <div class="flex items-start justify-between mb-3"><div class="min-w-0"><span class="font-bold text-lg">sipe (1학기)</span></div><span class="flex gap-0.5 text-sm shrink-0">🌕🌗</span></div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3 line-clamp-2">Side Project Enthusiasts의 약자로, 사이드 프로젝트에 대한 열정을 가진 사람들이 모여 함께 성장하는 동아리</p>
+            <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">모집 기간</span><span class="font-medium">1월 3일 2026 → 1월 5일 2026</span></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">활동 기간</span><div class="flex gap-1 flex-wrap"><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">2월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">신청 자격</span><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">현직자</span></div></div>
+                <div class="flex items-start gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0 pt-0.5">모집 분야</span><div class="flex flex-wrap gap-1"><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div>
+            </div>
+        </div>
+        <div class="block py-4 border-b border-slate-200 dark:border-slate-800 ">
+            <div class="flex items-start justify-between mb-3"><div class="min-w-0"><span class="font-bold text-lg">큐시즘 (1학기)</span></div><span class="flex gap-0.5 text-sm shrink-0">🌕🌕🌗</span></div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3 line-clamp-2">기획자, 디자이너, 개발자가 함께 모여 IT 서비스를 기획하고 개발하는 대학생 연합 IT 동아리</p>
+            <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">모집 기간</span><span class="font-medium">1월 17일 2026 → 1월 24일 2026</span></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">활동 기간</span><div class="flex gap-1 flex-wrap"><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">신청 자격</span><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span></div></div>
+                <div class="flex items-start gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0 pt-0.5">모집 분야</span><div class="flex flex-wrap gap-1"><span class="px-1.5 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-1.5 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-1.5 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-1.5 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">Backend</span></div></div>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- 옵션 5: 상단 배너 미리 보기 (사진 올리기) -->
+<section class="mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+    <div class="flex flex-wrap items-center gap-3 mt-14 mb-3 pb-3 border-b border-slate-900 dark:border-slate-300">
+        <span class="flex items-center justify-center w-8 h-8 rounded bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold shrink-0 tabular-nums">5</span>
+        <div class="min-w-0">
+            <h2 class="text-lg sm:text-xl font-bold">상단 배너 미리 보기 (사진 올리기)</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">배너 사진을 올리면 실제 위치에 어떻게 보이는지 바로 확인할 수 있어요</p>
+        </div>
+        <div class="ml-auto flex items-center gap-1 border border-slate-300 dark:border-slate-700 rounded p-0.5">
+            <button class="view-toggle-btn active" onclick="switchView(5,'pc')">PC</button>
+            <button class="view-toggle-btn" onclick="switchView(5,'mobile')">Mobile</button>
+        </div>
+    </div>
+</section>
+
+<div id="pc-5" class="page-frame border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+    <div class="border-b border-slate-900 dark:border-slate-700">
+        <div class="px-4 sm:px-6 flex flex-wrap items-center gap-x-8">
+            <div class="flex items-center gap-2 py-3"><svg aria-hidden="true" viewBox="0 -2 365 104" width="70" height="20" fill="currentColor" class="h-5 w-auto"><path d="M0 0h82v22H0zM30 39h22v61H30zM96 0h66v22H96zM96 39h50v22H96zM96 78h66v22H96z"/><path d="M253.48 20.51A41 41 0 1 0 253.48 79.49" fill="none" stroke="currentColor" stroke-width="22"/><path fill-rule="evenodd" transform="translate(265)" d="M36 0h28l36 100H75l-6.5-19h-37L25 100H0zM50 25 38.5 61h23z"/></svg></div>
+            <div class="flex gap-6 text-[15px] whitespace-nowrap -mb-px"><span class="py-3 text-slate-500 dark:text-slate-400">해커톤·대회</span><span class="py-3 font-bold border-b-2 border-slate-900 dark:border-white">IT 동아리</span><span class="py-3 text-slate-500 dark:text-slate-400">부트캠프</span></div>
+            <div class="ml-auto flex items-center gap-4 text-sm py-3 text-slate-600 dark:text-slate-300"><span>제휴 문의</span><span>피드백</span></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 pt-8 pb-5 flex flex-wrap items-end gap-x-4 gap-y-2">
+        <div>
+            <span class="block text-2xl sm:text-3xl font-bold tracking-tight">IT 연합 동아리 모음</span>
+            <p class="mt-1 text-slate-500 dark:text-slate-400 text-sm sm:text-base">국내 주요 IT 연합 동아리의 모집 기간, 분야, 티어를 비교해 보세요.</p>
+        </div>
+        <span class="ml-auto shrink-0 inline-flex items-center px-4 py-2 rounded border border-slate-900 dark:border-slate-300 text-sm font-semibold">나에게 맞는 동아리 찾기</span>
+    </div>
+    <div class="px-4 sm:px-6 mb-6">
+        <label class="block rounded overflow-hidden relative cursor-pointer border border-dashed border-slate-300 dark:border-slate-600">
+            <input type="file" accept="image/*" class="hidden" onchange="previewBanner(this, 'pc')" />
+            <span class="absolute top-3 right-3 z-10 px-1 py-px rounded-sm bg-white/90 text-[10px] font-bold text-slate-700 tracking-wide">AD</span>
+            <img id="pc-banner-img" alt="PC 광고 배너" class="w-full hidden" style="height:120px; object-fit:cover;" />
+            <div id="pc-banner-placeholder" class="flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" style="height:120px;">
+                <span class="material-symbols-outlined text-4xl text-slate-300 dark:text-slate-500">add_photo_alternate</span>
+                <span class="text-sm text-slate-500 dark:text-slate-400 mt-1">눌러서 PC 배너 올리기 (1200 × 120 px)</span>
+            </div>
+        </label>
+    </div>
+    <div class="px-4 sm:px-6 mb-6">
+        <h3 class="text-lg font-bold mb-3 flex items-baseline gap-x-3 gap-y-1 flex-wrap border-b border-slate-900 dark:border-slate-300 pb-2">다가오는 동아리 일정<span class="text-sm font-normal text-slate-400">아직 업데이트가 안 된 곳은 작년으로 남아있습니다</span></h3>
+        <div class="flex gap-4 overflow-x-auto pb-4 notion-scroll">
+            <div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">sipe</h4><p class="text-sm font-bold text-slate-500">1월 3일 2026 ~ 1월 5일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">클라우드 클럽</h4><p class="text-sm font-bold text-slate-500">1월 12일 2026 ~ 1월 25일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-dev !text-blue-800 dark:!text-blue-400 text-xs font-medium">클라우드</span><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">큐시즘</h4><p class="text-sm font-bold text-slate-500">1월 17일 2026 ~ 1월 24일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-2 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">Backend</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">DDD</h4><p class="text-sm font-bold text-slate-500">1월 25일 2026 ~ 2월 7일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-android !text-green-800 dark:!text-green-400 text-xs font-medium">Android</span><span class="px-2 py-0.5 rounded tag-ios !text-pink-800 dark:!text-pink-400 text-xs font-medium">iOS</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-2 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">SpringBoot</span></div></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 mb-4">
+        <div class="flex flex-col md:flex-row gap-3 md:gap-4 items-stretch md:items-center">
+            <input class="w-full md:flex-1 px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded outline-none text-sm sm:text-base" placeholder="동아리명, 기술 스택, 또는 모집 분야 검색..." type="text" tabindex="-1" readonly />
+            <div class="flex items-center gap-2"><span class="px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-sm sm:text-base">필터링</span><span class="px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-sm sm:text-base">정렬</span></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 pb-8">
+        <div class="overflow-x-auto notion-scroll"><div class="min-w-[1000px] border-t-2 border-slate-900 dark:border-slate-300">
+            <table class="w-full text-left border-collapse"><thead><tr class="border-b border-slate-300 dark:border-slate-700">
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-48">이름</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-44">서류 접수 기간</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-32">활동 기간</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-32">신청 자격</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-64">모집 분야</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-24 text-center">티어</th>
+                <th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm">한 줄 설명</th>
+            </tr></thead><tbody class="divide-y divide-slate-200 dark:divide-border-dark">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-900"><td class="px-4 py-4"><span class="font-bold">sipe (1학기)</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 3일 2026</span><span class="text-slate-400">→ 1월 5일 2026</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">2월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">현직자</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌗</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">Side Project Enthusiasts의 약자로, 사이드 프로젝트에 대한 열정을 가진 사람들이 모여 함께 성장하는 동아리</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-900"><td class="px-4 py-4"><span class="font-bold">큐시즘 (1학기)</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 17일 2026</span><span class="text-slate-400">→ 1월 24일 2026</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-2 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">Backend</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌕🌗</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">기획자, 디자이너, 개발자가 함께 모여 IT 서비스를 기획하고 개발하는 대학생 연합 IT 동아리</td></tr><tr class="hover:bg-slate-50 dark:hover:bg-slate-900"><td class="px-4 py-4"><span class="font-bold">MASH-UP</span></td><td class="px-4 py-5 text-sm font-bold"><span class="block whitespace-nowrap">1월 28일 2026</span><span class="text-slate-400">→ 2월 15일 2026</span></td><td class="px-4 py-5"><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">1월</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">2월</span></div></td><td class="px-4 py-5"><div class="flex flex-col gap-1"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span><span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">현직자</span></div></td><td class="px-4 py-5"><div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-android !text-green-800 dark:!text-green-400 text-xs font-medium">Android</span><span class="px-2 py-0.5 rounded tag-ios !text-pink-800 dark:!text-pink-400 text-xs font-medium">iOS</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span></div></td><td class="px-4 py-5 text-center"><span class="flex justify-center gap-0.5">🌕🌕🌕</span></td><td class="px-4 py-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-w-[300px]">개발과 디자인에 진심인 사람들이 모여 웹/앱 서비스 출시를 목표로 하는 IT 연합동아리</td></tr>
+            </tbody></table>
+        </div></div>
+    </div>
+</div>
+<div id="mobile-5" class="hidden mobile-frame-wrapper mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+<div class="mobile-frame-inner page-frame border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark">
+    <div class="border-b border-slate-900 dark:border-slate-700 px-4">
+        <div class="flex items-center gap-2 py-2.5"><svg aria-hidden="true" viewBox="0 -2 365 104" width="70" height="20" fill="currentColor" class="h-4 w-auto"><path d="M0 0h82v22H0zM30 39h22v61H30zM96 0h66v22H96zM96 39h50v22H96zM96 78h66v22H96z"/><path d="M253.48 20.51A41 41 0 1 0 253.48 79.49" fill="none" stroke="currentColor" stroke-width="22"/><path fill-rule="evenodd" transform="translate(265)" d="M36 0h28l36 100H75l-6.5-19h-37L25 100H0zM50 25 38.5 61h23z"/></svg><span class="ml-auto text-[11px] text-slate-500">제휴 문의 · 피드백</span></div>
+        <div class="flex gap-4 text-xs whitespace-nowrap overflow-hidden -mb-px"><span class="py-2 text-slate-500">해커톤·대회</span><span class="py-2 font-bold border-b-2 border-slate-900 dark:border-white">IT 동아리</span><span class="py-2 text-slate-500">부트캠프</span></div>
+    </div>
+    <div class="px-4 pt-5 pb-3">
+        <span class="block text-xl font-bold tracking-tight">IT 연합 동아리 모음</span>
+        <p class="mt-1 text-slate-500 dark:text-slate-400 text-xs">국내 주요 IT 연합 동아리의 모집 기간, 분야, 티어를 비교해 보세요.</p>
+        <span class="mt-3 inline-flex items-center px-3 py-1.5 rounded border border-slate-900 dark:border-slate-300 text-xs font-semibold">나에게 맞는 동아리 찾기</span>
+    </div>
+    <div class="px-4 mb-4">
+        <label class="block rounded overflow-hidden relative cursor-pointer border border-dashed border-slate-300 dark:border-slate-600">
+            <input type="file" accept="image/*" class="hidden" onchange="previewBanner(this, 'mobile')" />
+            <span class="absolute top-1 right-1.5 z-10 px-1 py-px rounded-sm bg-white/90 text-[8px] font-bold text-slate-700">AD</span>
+            <img id="mobile-banner-img" alt="모바일 광고 배너" class="w-full hidden" style="height:50px; object-fit:cover;" />
+            <div id="mobile-banner-placeholder" class="flex items-center justify-center gap-1 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" style="height:50px;">
+                <span class="material-symbols-outlined text-lg text-slate-300 dark:text-slate-500">add_photo_alternate</span>
+                <span class="text-[10px] text-slate-500 dark:text-slate-400">눌러서 모바일 배너 올리기 (320 × 50 px)</span>
+            </div>
+        </label>
+    </div>
+    <div class="px-4 mb-4">
+        <h3 class="text-sm font-bold mb-2.5 border-b border-slate-900 dark:border-slate-300 pb-1.5">다가오는 동아리 일정</h3>
+        <div class="flex gap-2.5 overflow-x-auto pb-2 notion-scroll">
+            <div class="relative block flex-shrink-0 w-56 p-3.5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-sm font-bold mb-0.5">sipe</h4><p class="text-xs font-bold text-slate-500">1월 3일 2026 ~ 1월 5일 2026</p><div class="flex flex-wrap gap-1 mt-2"><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-56 p-3.5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-sm font-bold mb-0.5">클라우드 클럽</h4><p class="text-xs font-bold text-slate-500">1월 12일 2026 ~ 1월 25일 2026</p><div class="flex flex-wrap gap-1 mt-2"><span class="px-1.5 py-0.5 rounded tag-dev !text-blue-800 dark:!text-blue-400 text-xs font-medium">클라우드</span><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div>
+        </div>
+    </div>
+    <div class="px-4 mb-3 space-y-2">
+        <input class="w-full px-3 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded outline-none text-xs" placeholder="동아리명, 기술 스택, 또는 모집 분야 검색..." type="text" tabindex="-1" readonly />
+        <div class="flex gap-2"><span class="flex-1 text-center px-3 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-xs">필터링</span><span class="flex-1 text-center px-3 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded text-xs">정렬</span></div>
+    </div>
+    <div class="px-4 pb-6">
+        <div class="border-t-2 border-slate-900 dark:border-slate-300">
+        <div class="block py-4 border-b border-slate-200 dark:border-slate-800 ">
+            <div class="flex items-start justify-between mb-3"><div class="min-w-0"><span class="font-bold text-lg">sipe (1학기)</span></div><span class="flex gap-0.5 text-sm shrink-0">🌕🌗</span></div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3 line-clamp-2">Side Project Enthusiasts의 약자로, 사이드 프로젝트에 대한 열정을 가진 사람들이 모여 함께 성장하는 동아리</p>
+            <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">모집 기간</span><span class="font-medium">1월 3일 2026 → 1월 5일 2026</span></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">활동 기간</span><div class="flex gap-1 flex-wrap"><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">2월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">신청 자격</span><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 text-xs w-fit">현직자</span></div></div>
+                <div class="flex items-start gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0 pt-0.5">모집 분야</span><div class="flex flex-wrap gap-1"><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div>
+            </div>
+        </div>
+        <div class="block py-4 border-b border-slate-200 dark:border-slate-800 ">
+            <div class="flex items-start justify-between mb-3"><div class="min-w-0"><span class="font-bold text-lg">큐시즘 (1학기)</span></div><span class="flex gap-0.5 text-sm shrink-0">🌕🌕🌗</span></div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3 line-clamp-2">기획자, 디자이너, 개발자가 함께 모여 IT 서비스를 기획하고 개발하는 대학생 연합 IT 동아리</p>
+            <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">모집 기간</span><span class="font-medium">1월 17일 2026 → 1월 24일 2026</span></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">활동 기간</span><div class="flex gap-1 flex-wrap"><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">3월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">4월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">5월</span><span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-xs">6월</span></div></div>
+                <div class="flex items-center gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0">신청 자격</span><div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 text-xs w-fit">대학생</span></div></div>
+                <div class="flex items-start gap-2"><span class="text-slate-500 dark:text-slate-400 w-16 shrink-0 pt-0.5">모집 분야</span><div class="flex flex-wrap gap-1"><span class="px-1.5 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-1.5 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-1.5 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-1.5 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">Backend</span></div></div>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- 옵션 6: 배너 광고 직접 편집 -->
+<section class="mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+    <div class="flex flex-wrap items-center gap-3 mt-14 mb-3 pb-3 border-b border-slate-900 dark:border-slate-300">
+        <span class="flex items-center justify-center w-8 h-8 rounded bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold shrink-0 tabular-nums">6</span>
+        <div class="min-w-0">
+            <h2 class="text-lg sm:text-xl font-bold">배너 광고 직접 편집</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">배너의 이모지나 사진, 제목, 내용, 배경색을 직접 바꿔 볼 수 있어요</p>
+        </div>
+    </div>
+</section>
+<div class="mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+    <div class="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-6">
+        <div class="p-5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-card-dark space-y-5 h-fit">
+            <h3 class="font-bold pb-2 border-b border-slate-900 dark:border-slate-300">배너 편집</h3>
+            <div>
+                <label class="block text-sm font-semibold text-slate-600 dark:text-slate-300 mb-2">아이콘</label>
+                <div class="flex items-center gap-2 mb-2">
+                    <button id="icon-mode-emoji" onclick="setIconMode('emoji')" class="view-toggle-btn active">이모지</button>
+                    <button id="icon-mode-image" onclick="setIconMode('image')" class="view-toggle-btn">사진 (60×60)</button>
+                </div>
+                <div id="icon-emoji-input">
+                    <input id="custom-emoji" type="text" value="🏆" maxlength="4" class="w-20 h-12 text-center text-3xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-100" oninput="updateBannerPreview()" />
+                </div>
+                <div id="icon-image-input" class="hidden">
+                    <label class="flex items-center justify-center w-[60px] h-[60px] rounded border border-dashed border-slate-300 dark:border-slate-600 cursor-pointer hover:border-slate-900 dark:hover:border-slate-300 transition-colors overflow-hidden bg-slate-50 dark:bg-slate-800">
+                        <input type="file" accept="image/*" class="hidden" onchange="previewIconImage(this)" />
+                        <img id="custom-icon-img" class="w-full h-full object-cover hidden" />
+                        <span id="custom-icon-placeholder" class="material-symbols-outlined text-slate-300 dark:text-slate-600 text-2xl">add_photo_alternate</span>
+                    </label>
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-slate-600 dark:text-slate-300 mb-2" for="custom-title">제목</label>
+                <input id="custom-title" type="text" value="테카 2027 상반기 모집 중" class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded outline-none text-sm focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-100" oninput="updateBannerPreview()" />
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-slate-600 dark:text-slate-300 mb-2" for="custom-desc">내용</label>
+                <input id="custom-desc" type="text" value="데이터 사이언스 & AI 해커톤 동아리 · 서류 마감 1월 18일" class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded outline-none text-sm focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-100" oninput="updateBannerPreview()" />
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-slate-600 dark:text-slate-300 mb-2">배경색</label>
+                <div class="grid grid-cols-3 gap-2 mb-3">
+                    <div><span class="text-[11px] text-slate-500 block mb-1">시작</span><input id="grad-from" type="color" value="#0f172a" class="w-full h-9 rounded border border-slate-300 dark:border-slate-700 cursor-pointer" oninput="updateBannerPreview()" /></div>
+                    <div><span class="text-[11px] text-slate-500 block mb-1">중간</span><input id="grad-via" type="color" value="#1e293b" class="w-full h-9 rounded border border-slate-300 dark:border-slate-700 cursor-pointer" oninput="updateBannerPreview()" /></div>
+                    <div><span class="text-[11px] text-slate-500 block mb-1">끝</span><input id="grad-to" type="color" value="#334155" class="w-full h-9 rounded border border-slate-300 dark:border-slate-700 cursor-pointer" oninput="updateBannerPreview()" /></div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="applyGradientPreset('#0f172a','#1e293b','#334155')" class="w-8 h-8 rounded border-2 border-transparent hover:border-slate-400 transition-colors" style="background:linear-gradient(135deg,#0f172a,#1e293b,#334155)" title="슬레이트"></button>
+                    <button onclick="applyGradientPreset('#1d4ed8','#1e40af','#1e3a8a')" class="w-8 h-8 rounded border-2 border-transparent hover:border-slate-400 transition-colors" style="background:linear-gradient(135deg,#1d4ed8,#1e40af,#1e3a8a)" title="블루"></button>
+                    <button onclick="applyGradientPreset('#1d4ed8','#1e40af','#7c2d12')" class="w-8 h-8 rounded border-2 border-transparent hover:border-slate-400 transition-colors" style="background:linear-gradient(135deg,#1d4ed8,#1e40af,#7c2d12)" title="오렌지"></button>
+                    <button onclick="applyGradientPreset('#047857','#065f46','#064e3b')" class="w-8 h-8 rounded border-2 border-transparent hover:border-slate-400 transition-colors" style="background:linear-gradient(135deg,#047857,#065f46,#064e3b)" title="그린"></button>
+                    <button onclick="applyGradientPreset('#6d28d9','#5b21b6','#4c1d95')" class="w-8 h-8 rounded border-2 border-transparent hover:border-slate-400 transition-colors" style="background:linear-gradient(135deg,#6d28d9,#5b21b6,#4c1d95)" title="바이올렛"></button>
+                    <button onclick="applyGradientPreset('#2563eb','#4f46e5','#7c3aed')" class="w-8 h-8 rounded border-2 border-transparent hover:border-slate-400 transition-colors" style="background:linear-gradient(135deg,#2563eb,#4f46e5,#7c3aed)" title="블루-퍼플"></button>
+                </div>
+            </div>
+            <button onclick="copyBannerToClipboard()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-semibold text-sm hover:bg-slate-700 dark:hover:bg-white transition-colors">
+                <span class="material-symbols-outlined text-base">content_copy</span>설정 복사하기
+            </button>
+            <p id="copy-success" class="text-center text-xs text-emerald-600 dark:text-emerald-400 font-medium hidden">복사했어요</p>
+        </div>
+        <div class="space-y-5 min-w-0">
+            <div>
+                <span class="text-xs font-semibold text-slate-500 mb-2 block">PC 미리 보기</span>
+                <div class="page-frame border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark">
+                    <div class="border-b border-slate-900 dark:border-slate-700">
+        <div class="px-4 sm:px-6 flex flex-wrap items-center gap-x-8">
+            <div class="flex items-center gap-2 py-3"><svg aria-hidden="true" viewBox="0 -2 365 104" width="70" height="20" fill="currentColor" class="h-5 w-auto"><path d="M0 0h82v22H0zM30 39h22v61H30zM96 0h66v22H96zM96 39h50v22H96zM96 78h66v22H96z"/><path d="M253.48 20.51A41 41 0 1 0 253.48 79.49" fill="none" stroke="currentColor" stroke-width="22"/><path fill-rule="evenodd" transform="translate(265)" d="M36 0h28l36 100H75l-6.5-19h-37L25 100H0zM50 25 38.5 61h23z"/></svg></div>
+            <div class="flex gap-6 text-[15px] whitespace-nowrap -mb-px"><span class="py-3 text-slate-500 dark:text-slate-400">해커톤·대회</span><span class="py-3 font-bold border-b-2 border-slate-900 dark:border-white">IT 동아리</span><span class="py-3 text-slate-500 dark:text-slate-400">부트캠프</span></div>
+            <div class="ml-auto flex items-center gap-4 text-sm py-3 text-slate-600 dark:text-slate-300"><span>제휴 문의</span><span>피드백</span></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 pt-8 pb-5 flex flex-wrap items-end gap-x-4 gap-y-2">
+        <div>
+            <span class="block text-2xl sm:text-3xl font-bold tracking-tight">IT 연합 동아리 모음</span>
+            <p class="mt-1 text-slate-500 dark:text-slate-400 text-sm sm:text-base">국내 주요 IT 연합 동아리의 모집 기간, 분야, 티어를 비교해 보세요.</p>
+        </div>
+        <span class="ml-auto shrink-0 inline-flex items-center px-4 py-2 rounded border border-slate-900 dark:border-slate-300 text-sm font-semibold">나에게 맞는 동아리 찾기</span>
+    </div>
+                    <div class="px-4 sm:px-6 mb-6">
+                        <div id="preview-banner-pc" class="relative rounded overflow-hidden p-5 sm:p-6" style="background:linear-gradient(to right,#0f172a,#1e293b,#334155)">
+                            <span class="absolute top-3 right-3 px-1 py-px rounded-sm bg-white/90 text-[10px] font-bold text-slate-700 tracking-wide">AD</span>
+                            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                                <div class="flex items-center gap-3">
+                                    <span id="preview-icon-pc" class="text-4xl">🏆</span>
+                                    <div>
+                                        <h3 id="preview-title-pc" class="text-white font-bold text-lg sm:text-xl">테카 2027 상반기 모집 중</h3>
+                                        <p id="preview-desc-pc" class="text-white/75 text-sm sm:text-base">데이터 사이언스 & AI 해커톤 동아리 · 서류 마감 1월 18일</p>
+                                    </div>
+                                </div>
+                                <span class="sm:ml-auto sm:mr-8 shrink-0 px-4 py-2 rounded bg-white text-slate-900 font-semibold text-sm">지원하기</span>
+                            </div>
+                        </div>
+                    </div>
+    <div class="px-4 sm:px-6 mb-6">
+        <h3 class="text-lg font-bold mb-3 flex items-baseline gap-x-3 gap-y-1 flex-wrap border-b border-slate-900 dark:border-slate-300 pb-2">다가오는 동아리 일정<span class="text-sm font-normal text-slate-400">아직 업데이트가 안 된 곳은 작년으로 남아있습니다</span></h3>
+        <div class="flex gap-4 overflow-x-auto pb-4 notion-scroll">
+            <div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">sipe</h4><p class="text-sm font-bold text-slate-500">1월 3일 2026 ~ 1월 5일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">클라우드 클럽</h4><p class="text-sm font-bold text-slate-500">1월 12일 2026 ~ 1월 25일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-dev !text-blue-800 dark:!text-blue-400 text-xs font-medium">클라우드</span><span class="px-2 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">큐시즘</h4><p class="text-sm font-bold text-slate-500">1월 17일 2026 ~ 1월 24일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-2 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">Backend</span></div></div><div class="relative block flex-shrink-0 w-72 p-5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-lg font-bold mb-1">DDD</h4><p class="text-sm font-bold text-slate-500">1월 25일 2026 ~ 2월 7일 2026</p><div class="flex flex-wrap gap-1.5 mt-3"><span class="px-2 py-0.5 rounded tag-pm !text-yellow-800 dark:!text-yellow-400 text-xs font-medium">PM</span><span class="px-2 py-0.5 rounded tag-design !text-purple-800 dark:!text-purple-400 text-xs font-medium">Design</span><span class="px-2 py-0.5 rounded tag-android !text-green-800 dark:!text-green-400 text-xs font-medium">Android</span><span class="px-2 py-0.5 rounded tag-ios !text-pink-800 dark:!text-pink-400 text-xs font-medium">iOS</span><span class="px-2 py-0.5 rounded tag-frontend !text-blue-800 dark:!text-blue-400 text-xs font-medium">WEB</span><span class="px-2 py-0.5 rounded tag-backend !text-red-800 dark:!text-red-400 text-xs font-medium">SpringBoot</span></div></div>
+        </div>
+    </div>
+                </div>
+            </div>
+            <div>
+                <span class="text-xs font-semibold text-slate-500 mb-2 block">모바일 미리 보기</span>
+                <div class="mobile-frame-wrapper">
+                    <div class="mobile-frame-inner page-frame border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark">
+    <div class="border-b border-slate-900 dark:border-slate-700 px-4">
+        <div class="flex items-center gap-2 py-2.5"><svg aria-hidden="true" viewBox="0 -2 365 104" width="70" height="20" fill="currentColor" class="h-4 w-auto"><path d="M0 0h82v22H0zM30 39h22v61H30zM96 0h66v22H96zM96 39h50v22H96zM96 78h66v22H96z"/><path d="M253.48 20.51A41 41 0 1 0 253.48 79.49" fill="none" stroke="currentColor" stroke-width="22"/><path fill-rule="evenodd" transform="translate(265)" d="M36 0h28l36 100H75l-6.5-19h-37L25 100H0zM50 25 38.5 61h23z"/></svg><span class="ml-auto text-[11px] text-slate-500">제휴 문의 · 피드백</span></div>
+        <div class="flex gap-4 text-xs whitespace-nowrap overflow-hidden -mb-px"><span class="py-2 text-slate-500">해커톤·대회</span><span class="py-2 font-bold border-b-2 border-slate-900 dark:border-white">IT 동아리</span><span class="py-2 text-slate-500">부트캠프</span></div>
+    </div>
+    <div class="px-4 pt-5 pb-3">
+        <span class="block text-xl font-bold tracking-tight">IT 연합 동아리 모음</span>
+        <p class="mt-1 text-slate-500 dark:text-slate-400 text-xs">국내 주요 IT 연합 동아리의 모집 기간, 분야, 티어를 비교해 보세요.</p>
+        <span class="mt-3 inline-flex items-center px-3 py-1.5 rounded border border-slate-900 dark:border-slate-300 text-xs font-semibold">나에게 맞는 동아리 찾기</span>
+    </div>
+                        <div class="px-4 mb-4">
+                            <div id="preview-banner-mobile" class="relative rounded overflow-hidden" style="background:linear-gradient(to right,#0f172a,#1e293b,#334155); height:50px;">
+                                <span class="absolute top-1 right-1.5 px-1 py-px rounded-sm bg-white/90 text-[8px] font-bold text-slate-700">AD</span>
+                                <div class="flex items-center gap-2 h-full px-3">
+                                    <span id="preview-icon-mobile" class="text-lg">🏆</span>
+                                    <div class="min-w-0">
+                                        <h3 id="preview-title-mobile" class="text-white font-bold text-[11px] leading-tight">테카 2027 상반기 모집 중</h3>
+                                        <p id="preview-desc-mobile" class="text-white/75 text-[9px]">데이터 사이언스 & AI 해커톤 동아리</p>
+                                    </div>
+                                    <span class="ml-auto mr-4 shrink-0 px-2 py-1 rounded bg-white text-slate-900 font-semibold text-[10px]">지원하기</span>
+                                </div>
+                            </div>
+                        </div>
+    <div class="px-4 mb-4">
+        <h3 class="text-sm font-bold mb-2.5 border-b border-slate-900 dark:border-slate-300 pb-1.5">다가오는 동아리 일정</h3>
+        <div class="flex gap-2.5 overflow-x-auto pb-2 notion-scroll">
+            <div class="relative block flex-shrink-0 w-56 p-3.5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-sm font-bold mb-0.5">sipe</h4><p class="text-xs font-bold text-slate-500">1월 3일 2026 ~ 1월 5일 2026</p><div class="flex flex-wrap gap-1 mt-2"><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div><div class="relative block flex-shrink-0 w-56 p-3.5 rounded-2xl border bg-white dark:bg-card-dark border-slate-200 dark:border-border-dark"><h4 class="text-sm font-bold mb-0.5">클라우드 클럽</h4><p class="text-xs font-bold text-slate-500">1월 12일 2026 ~ 1월 25일 2026</p><div class="flex flex-wrap gap-1 mt-2"><span class="px-1.5 py-0.5 rounded tag-dev !text-blue-800 dark:!text-blue-400 text-xs font-medium">클라우드</span><span class="px-1.5 py-0.5 rounded tag-neutral !text-slate-700 dark:!text-slate-400 text-xs font-medium">무관</span></div></div>
+        </div>
+    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="h-12"></div>
+<div class="flex flex-col justify-center items-center text-slate-500 text-xs sm:text-sm gap-1 pb-6">
+    <p>&copy; TECA. All information updated daily.</p>
+    <a href="https://dazzling-myth-cd2.notion.site/3097c67ff1e68022a012f2c5e0389e9b" target="_blank" class="hover:text-slate-700 dark:hover:text-slate-300 underline transition-colors">개인정보 처리방침</a>
+</div>
+
+</main>
+    <Fragment slot="scripts">
+<script is:inline>
+function switchView(section, view) {
+    const pc = document.getElementById('pc-' + section);
+    const mobile = document.getElementById('mobile-' + section);
+    // Find the section element that contains the toggle buttons
+    let sectionEl = pc.previousElementSibling;
+    if (!sectionEl || !sectionEl.matches('section')) {
+        let sec = pc;
+        while (sec.previousElementSibling && !sec.previousElementSibling.matches('section')) {
+            sec = sec.previousElementSibling;
+        }
+        sectionEl = sec.previousElementSibling;
+    }
+    if (sectionEl) {
+        sectionEl.querySelectorAll('.view-toggle-btn').forEach(b => {
+            b.classList.toggle('active', b.textContent === (view === 'pc' ? 'PC' : 'Mobile'));
+        });
+    }
+    if (view === 'pc') {
+        pc.classList.remove('hidden');
+        mobile.classList.add('hidden');
+    } else {
+        pc.classList.add('hidden');
+        mobile.classList.remove('hidden');
+    }
+}
+
+function previewBanner(input, type) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const img = document.getElementById(type + '-banner-img');
+        const placeholder = document.getElementById(type + '-banner-placeholder');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        img.classList.add('block');
+        placeholder.classList.add('hidden');
+    };
+    reader.readAsDataURL(file);
+}
+
+// --- 옵션 6: 배너 커스텀 편집 ---
+let iconMode = 'emoji';
+
+function setIconMode(mode) {
+    iconMode = mode;
+    document.getElementById('icon-mode-emoji').classList.toggle('active', mode === 'emoji');
+    document.getElementById('icon-mode-image').classList.toggle('active', mode === 'image');
+    document.getElementById('icon-emoji-input').classList.toggle('hidden', mode !== 'emoji');
+    document.getElementById('icon-image-input').classList.toggle('hidden', mode !== 'image');
+    updateBannerPreview();
+}
+
+function previewIconImage(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const img = document.getElementById('custom-icon-img');
+        const placeholder = document.getElementById('custom-icon-placeholder');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        updateBannerPreview();
+    };
+    reader.readAsDataURL(file);
+}
+
+function updateBannerPreview() {
+    const title = document.getElementById('custom-title').value;
+    const desc = document.getElementById('custom-desc').value;
+    const from = document.getElementById('grad-from').value;
+    const via = document.getElementById('grad-via').value;
+    const to = document.getElementById('grad-to').value;
+    const gradient = 'linear-gradient(to right,' + from + ',' + via + ',' + to + ')';
+
+    // 아이콘 처리
+    let pcIconHTML, mobileIconHTML;
+    if (iconMode === 'emoji') {
+        const emoji = document.getElementById('custom-emoji').value || '🏆';
+        pcIconHTML = '<span class="text-4xl">' + emoji + '</span>';
+        mobileIconHTML = '<span class="text-lg">' + emoji + '</span>';
+    } else {
+        const imgSrc = document.getElementById('custom-icon-img').src;
+        if (imgSrc && !document.getElementById('custom-icon-img').classList.contains('hidden')) {
+            pcIconHTML = '<img src="' + imgSrc + '" class="w-[60px] h-[60px] rounded-xl object-cover" />';
+            mobileIconHTML = '<img src="' + imgSrc + '" class="w-7 h-7 rounded-lg object-cover" />';
+        } else {
+            pcIconHTML = '<span class="text-4xl">🏆</span>';
+            mobileIconHTML = '<span class="text-lg">🏆</span>';
+        }
+    }
+
+    // PC 미리보기
+    document.getElementById('preview-banner-pc').style.background = gradient;
+    document.getElementById('preview-icon-pc').outerHTML = '<span id="preview-icon-pc">' + pcIconHTML + '</span>';
+    document.getElementById('preview-title-pc').textContent = title;
+    document.getElementById('preview-desc-pc').textContent = desc;
+
+    // 모바일 미리보기
+    document.getElementById('preview-banner-mobile').style.background = gradient;
+    document.getElementById('preview-icon-mobile').outerHTML = '<span id="preview-icon-mobile">' + mobileIconHTML + '</span>';
+    document.getElementById('preview-title-mobile').textContent = title;
+    document.getElementById('preview-desc-mobile').textContent = desc;
+}
+
+function copyBannerToClipboard() {
+    const emoji = document.getElementById('custom-emoji').value || '🏆';
+    const title = document.getElementById('custom-title').value;
+    const desc = document.getElementById('custom-desc').value;
+    const from = document.getElementById('grad-from').value;
+    const via = document.getElementById('grad-via').value;
+    const to = document.getElementById('grad-to').value;
+
+    const text = [
+        '=== TECA 배너 광고 설정 ===',
+        '',
+        '아이콘 모드: ' + (iconMode === 'emoji' ? '이모지' : '이미지'),
+        (iconMode === 'emoji' ? '이모지: ' + emoji : '이미지: (업로드된 파일)'),
+        '제목: ' + title,
+        '내용: ' + desc,
+        '',
+        '--- 배경 그라데이션 ---',
+        '시작: ' + from,
+        '중간: ' + via,
+        '끝: ' + to,
+        'CSS: background: linear-gradient(to right, ' + from + ', ' + via + ', ' + to + ');',
+    ].join('\n');
+
+    navigator.clipboard.writeText(text).then(function() {
+        const msg = document.getElementById('copy-success');
+        msg.classList.remove('hidden');
+        setTimeout(function() { msg.classList.add('hidden'); }, 2000);
+    });
+}
+
+function applyGradientPreset(from, via, to) {
+    document.getElementById('grad-from').value = from;
+    document.getElementById('grad-via').value = via;
+    document.getElementById('grad-to').value = to;
+    updateBannerPreview();
+}
+</script>
+    </Fragment>
+</Base>

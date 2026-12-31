@@ -117,7 +117,7 @@ async function handler(req, res) {
     if (!originAllowed(req)) {
         const origin = String(req.headers.origin || "").slice(0, 200);
         console.warn("hackathon submission rejected origin", origin);
-        return send(res, 403, { ok: false, message: `teca 사이트에서만 보낼 수 있어요. (보낸 곳: ${origin || "알 수 없음"})` });
+        return send(res, 403, { ok: false, message: `TECA 사이트에서만 보낼 수 있어요. (보낸 곳: ${origin || "알 수 없음"})` });
     }
     if (!process.env.GITHUB_SUBMIT_TOKEN) return send(res, 503, { ok: false, message: "지금은 등록을 받을 수 없어요. 잠시 뒤 다시 시도해 주세요." });
 

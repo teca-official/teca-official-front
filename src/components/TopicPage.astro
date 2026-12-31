@@ -1,0 +1,16 @@
+---
+// 조건별 고정 주소 페이지 (/hackathon/ai, /bootcamp/free 등). 내용은 src/lib/topic-pages.js 의 TOPICS 에 있습니다.
+import ListPage from "./ListPage.astro";
+import { renderLists } from "../lib/lists.js";
+import { BASES, getTopics, getTopicPath, getTopicPreset, getTopicJsonLd } from "../lib/topic-pages.js";
+
+const { topic } = Astro.props;
+const base = BASES[topic.page];
+const preset = getTopicPreset(topic);
+// 같은 종류의 다른 조건 페이지로 가는 글자 링크 (부트캠프)
+const siblings = topic.page === "bootcamp" ? getTopics(topic.page).filter((t) => t !== topic) : [];
+---
+<ListPage page={topic.page} title={topic.title} description={topic.description} ogDescription={topic.ogDescription} path={getTopicPath(topic)} heading={topic.h1} lists={renderLists(topic.page, preset)} jsonLd={getTopicJsonLd(topic)} {preset}>
+<nav slot="crumb" aria-label="현재 위치" class="w-full text-[13px] text-slate-500 dark:text-slate-400"><a href={base.path} class="hover:text-slate-900 dark:hover:text-white">{base.crumb}</a> <span aria-hidden="true">/</span> {topic.crumb}</nav>
+<p slot="intro" class="order-last md:order-none mt-6 md:-mt-2 md:mb-5 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">{topic.intro}{siblings.length > 0 && <Fragment> {siblings.map((t, i) => <Fragment>{i > 0 && ", "}<a href={getTopicPath(t)} class="font-medium text-slate-900 dark:text-slate-100 underline underline-offset-4">{t.crumb}</a></Fragment>)}도 따로 모아 두었어요.</Fragment>}</p>
+</ListPage>

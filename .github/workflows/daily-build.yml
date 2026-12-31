@@ -1,0 +1,42 @@
+name: 매일 사이트 새로 만들기
+
+# D-day, 접수 상태, llms.txt 의 접수 중 목록은 배포할 때의 날짜로 만들어집니다.
+# 데이터가 안 바뀐 날에도 새 날짜로 다시 배포되도록 매일 날짜 파일 하나를 커밋합니다 (main 에 커밋이 올라가면 Vercel 이 배포).
+
+on:
+  schedule:
+    - cron: "7 15 * * *" # 매일 00:07 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-build
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 날짜 파일 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 그사이 다른 커밋이 올라가면 최신 main 에서 다시 만듦
+          for try in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            TZ=Asia/Seoul date +%Y-%m-%d > .github/last-build-day.txt
+            if git diff --quiet; then echo "오늘은 이미 새로 만들었습니다."; exit 0; fi
+            git add .github/last-build-day.txt
+            git commit -m "[chore] 접수 중 목록 갱신"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          echo "세 번 시도했지만 올리지 못했습니다."
+          exit 1

@@ -1,0 +1,763 @@
+---
+import Base from "../layouts/Base.astro";
+import SiteScripts from "../components/SiteScripts.astro";
+---
+<Base
+    title="나에게 맞는 동아리 찾기 | IT 연합동아리 추천"
+    description="4가지 질문으로 나에게 맞는 IT 동아리를 추천받으세요. AI 기반 맞춤 추천."
+    ogDescription="4가지 질문으로 나에게 맞는 IT 동아리를 추천받으세요."
+    path="/recommend"
+    primary="#1d4ed8"
+    analyticsPage="recommend"
+    nav="/"
+>
+    <Fragment slot="head">
+<style is:inline>
+    @media (hover: hover) {
+        .quiz-option-multi:hover {
+            border-color: #1d4ed8;
+            background-color: rgb(239 246 255 / 1);
+        }
+        .dark .quiz-option-multi:hover {
+            background-color: rgb(30 58 138 / 0.2);
+        }
+    }
+</style>
+    </Fragment>
+<main class="flex-1 px-4 sm:px-6 pt-8 pb-12">
+<div class="max-w-3xl mx-auto">
+<h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">나에게 맞는 동아리 찾기</h1>
+<p class="mt-1 mb-8 text-slate-500 dark:text-slate-400 text-sm sm:text-base">질문 4개에 답하면 맞는 IT 연합 동아리를 골라 드려요.</p>
+
+<!-- Progress Bar -->
+<div class="mb-6 md:mb-8" id="progress-section">
+    <div class="flex justify-between items-center mb-2">
+        <span class="text-sm font-medium text-slate-500 dark:text-slate-400" id="progress-label">질문 1/4</span>
+        <span class="text-sm font-semibold tabular-nums text-slate-900 dark:text-white" id="progress-percent">25%</span>
+    </div>
+    <div class="w-full bg-slate-200 dark:bg-slate-700 h-1">
+        <div class="bg-slate-900 dark:bg-slate-100 h-1 transition-all duration-500" id="progress-bar" style="width: 25%"></div>
+    </div>
+</div>
+
+<!-- Quiz Container -->
+<div id="quiz-container">
+
+    <!-- Step 1: 현재 상태 -->
+    <div class="quiz-step" data-step="1">
+        <div>
+            <h2 class="text-lg sm:text-xl font-bold mb-1">현재 상태가 어떻게 되시나요?</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">지원할 수 있는 동아리만 골라 드려요.</p>
+            <div class="space-y-2 sm:space-y-3" id="step1-options">
+                <button class="quiz-option w-full text-left px-4 py-3 rounded border border-slate-300 dark:border-slate-700 hover:border-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all" data-value="대학생">
+                    <span class="text-base font-semibold">대학생</span>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">재학생, 휴학생 포함</p>
+                </button>
+                <button class="quiz-option w-full text-left px-4 py-3 rounded border border-slate-300 dark:border-slate-700 hover:border-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all" data-value="현직자">
+                    <span class="text-base font-semibold">현직자</span>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">직장인, 프리랜서, 취준생 등</p>
+                </button>
+                <button class="quiz-option w-full text-left px-4 py-3 rounded border border-slate-300 dark:border-slate-700 hover:border-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all" data-value="신촌지역대학생">
+                    <span class="text-base font-semibold">신촌지역 대학생</span>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">서강대, 연세대, 이화여대, 홍익대</p>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 2: 관심 분야 -->
+    <div class="quiz-step hidden" data-step="2">
+        <div>
+            <h2 class="text-lg sm:text-xl font-bold mb-1">어떤 분야에 관심이 있으신가요?</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">여러 개 고를 수 있어요. 다 고르면 다음으로를 눌러 주세요.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="step2-options">
+                <button class="quiz-option-multi px-4 py-3 rounded border border-slate-300 dark:border-slate-700 transition-all text-center" data-value="PM">
+                    <span class="text-sm font-medium">PM</span>
+                </button>
+                <button class="quiz-option-multi px-4 py-3 rounded border border-slate-300 dark:border-slate-700 transition-all text-center" data-value="디자인">
+                    <span class="text-sm font-medium">디자인</span>
+                </button>
+                <button class="quiz-option-multi px-4 py-3 rounded border border-slate-300 dark:border-slate-700 transition-all text-center" data-value="AI">
+                    <span class="text-sm font-medium">AI</span>
+                </button>
+                <button class="quiz-option-multi px-4 py-3 rounded border border-slate-300 dark:border-slate-700 transition-all text-center" data-value="웹">
+                    <span class="text-sm font-medium">웹</span>
+                </button>
+                <button class="quiz-option-multi px-4 py-3 rounded border border-slate-300 dark:border-slate-700 transition-all text-center" data-value="Android">
+                    <span class="text-sm font-medium">Android</span>
+                </button>
+                <button class="quiz-option-multi px-4 py-3 rounded border border-slate-300 dark:border-slate-700 transition-all text-center" data-value="iOS">
+                    <span class="text-sm font-medium">iOS</span>
+                </button>
+                <button class="quiz-option-multi px-4 py-3 rounded border border-slate-300 dark:border-slate-700 transition-all text-center" data-value="Flutter">
+                    <span class="text-sm font-medium">Flutter</span>
+                </button>
+                <button class="quiz-option-multi px-4 py-3 rounded border border-slate-300 dark:border-slate-700 transition-all text-center" data-value="ReactNative">
+                    <span class="text-sm font-medium">React Native</span>
+                </button>
+                <button class="quiz-option-multi px-4 py-3 rounded border border-slate-300 dark:border-slate-700 transition-all text-center" data-value="백엔드">
+                    <span class="text-sm font-medium">백엔드</span>
+                </button>
+                <button class="quiz-option-multi px-4 py-3 rounded border border-slate-300 dark:border-slate-700 transition-all text-center" data-value="클라우드">
+                    <span class="text-sm font-medium">클라우드</span>
+                </button>
+                <button class="quiz-option-multi px-4 py-3 rounded border border-slate-300 dark:border-slate-700 transition-all text-center" data-value="상관없어요">
+                    <span class="text-sm font-medium">상관없어요</span>
+                </button>
+            </div>
+            <div class="flex gap-3 mt-6">
+                <button class="quiz-back px-5 py-2.5 rounded border border-slate-300 dark:border-slate-700 hover:border-slate-900 dark:hover:border-slate-300 transition-colors text-sm font-semibold">
+                    이전으로
+                </button>
+                <button class="quiz-next px-5 py-2.5 rounded bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+                    다음으로
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 3: 경험 수준 -->
+    <div class="quiz-step hidden" data-step="3">
+        <div>
+            <h2 class="text-lg sm:text-xl font-bold mb-1">경험 수준은 어느 정도인가요?</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">경험에 맞는 티어의 동아리를 먼저 보여 드려요.</p>
+            <div class="space-y-2 sm:space-y-3 md:grid md:grid-cols-2 md:gap-3 md:space-y-0" id="step3-options">
+                <button class="quiz-option w-full text-left px-4 py-3 rounded border border-slate-300 dark:border-slate-700 hover:border-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all" data-value="1">
+                    <span class="text-base font-semibold">초보</span>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">비전공자, 신입생 - 프로젝트 경험을 시작하기 좋은 곳</p>
+                </button>
+                <button class="quiz-option w-full text-left px-4 py-3 rounded border border-slate-300 dark:border-slate-700 hover:border-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all" data-value="2">
+                    <span class="text-base font-semibold">중급</span>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">심도 있는 프로젝트를 경험하고 싶은 분</p>
+                </button>
+                <button class="quiz-option w-full text-left px-4 py-3 rounded border border-slate-300 dark:border-slate-700 hover:border-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all" data-value="3">
+                    <span class="text-base font-semibold">고급</span>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">인지도 높은 동아리, 끝판왕을 찾는 분</p>
+                </button>
+                <button class="quiz-option w-full text-left px-4 py-3 rounded border border-slate-300 dark:border-slate-700 hover:border-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all" data-value="any">
+                    <span class="text-base font-semibold">상관없어요</span>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">티어 상관없이 모두 보여주세요</p>
+                </button>
+            </div>
+            <div class="flex gap-3 mt-6">
+                <button class="quiz-back px-5 py-2.5 rounded border border-slate-300 dark:border-slate-700 hover:border-slate-900 dark:hover:border-slate-300 transition-colors text-sm font-semibold">
+                    이전으로
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 4: 활동 시기 -->
+    <div class="quiz-step hidden" data-step="4">
+        <div>
+            <h2 class="text-lg sm:text-xl font-bold mb-1">언제 활동하고 싶으신가요?</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">그때 활동하는 동아리를 먼저 보여 드려요.</p>
+            <div class="space-y-2 sm:space-y-3 md:grid md:grid-cols-2 md:gap-3 md:space-y-0" id="step4-options">
+                <button class="quiz-option w-full text-left px-4 py-3 rounded border border-slate-300 dark:border-slate-700 hover:border-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all" data-value="Q1">
+                    <span class="text-base font-semibold">1~3월</span>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">겨울방학 ~ 1학기 초</p>
+                </button>
+                <button class="quiz-option w-full text-left px-4 py-3 rounded border border-slate-300 dark:border-slate-700 hover:border-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all" data-value="Q2">
+                    <span class="text-base font-semibold">4~6월</span>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">1학기</p>
+                </button>
+                <button class="quiz-option w-full text-left px-4 py-3 rounded border border-slate-300 dark:border-slate-700 hover:border-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all" data-value="Q3">
+                    <span class="text-base font-semibold">7~9월</span>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">여름방학 ~ 2학기 초</p>
+                </button>
+                <button class="quiz-option w-full text-left px-4 py-3 rounded border border-slate-300 dark:border-slate-700 hover:border-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all" data-value="Q4">
+                    <span class="text-base font-semibold">10~12월</span>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">2학기</p>
+                </button>
+                <button class="quiz-option w-full text-left px-4 py-3 rounded border border-slate-300 dark:border-slate-700 hover:border-primary hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all" data-value="any">
+                    <span class="text-base font-semibold">상관없어요</span>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">시기 상관없이 모두 보여주세요</p>
+                </button>
+            </div>
+            <div class="flex gap-3 mt-6">
+                <button class="quiz-back px-5 py-2.5 rounded border border-slate-300 dark:border-slate-700 hover:border-slate-900 dark:hover:border-slate-300 transition-colors text-sm font-semibold">
+                    이전으로
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Results Container -->
+<div id="results-container" class="hidden">
+    <div class="mb-6">
+        <h2 class="text-lg sm:text-xl font-bold mb-1">추천 결과</h2>
+        <p class="text-slate-500 dark:text-slate-400 text-sm">답에 많이 맞는 동아리부터 보여 드려요. 누르면 공식 페이지가 열려요.</p>
+    </div>
+
+    <div id="best-matches" class="mb-6"></div>
+    <div id="good-matches" class="mb-8"></div>
+
+    <div id="no-results" class="hidden text-center py-12">
+        <p class="text-slate-500 dark:text-slate-400">조건에 맞는 동아리가 없어요.</p>
+        <p class="text-slate-400 dark:text-slate-500 text-sm mt-1">조건을 바꿔서 다시 찾아 보세요.</p>
+    </div>
+
+    <div id="ad-matches" class="mb-8"></div>
+
+    <div class="flex flex-col sm:flex-row gap-3">
+        <button id="retry-btn" class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-sm font-semibold">
+            다시 해보기
+        </button>
+        <a href="/" class="inline-flex items-center justify-center px-5 py-2.5 rounded border border-slate-300 dark:border-slate-700 hover:border-slate-900 dark:hover:border-slate-300 transition-colors text-sm font-semibold">
+            전체 동아리 보기
+        </a>
+    </div>
+</div>
+
+</div>
+</main>
+
+<footer class="py-4 flex flex-col justify-center items-center text-slate-500 dark:text-slate-500 text-xs sm:text-sm max-w-7xl mx-auto gap-1 px-4">
+    <p>&copy; TECA</p>
+    <a href="https://dazzling-myth-cd2.notion.site/3097c67ff1e68022a012f2c5e0389e9b" target="_blank" class="hover:text-slate-700 dark:hover:text-slate-300 underline transition-colors">개인정보 처리방침</a>
+</footer>
+    <Fragment slot="scripts">
+<script is:inline>window.isRecommendPage = true;</script>
+<SiteScripts />
+<script is:inline>
+(function() {
+    // --- Quiz State ---
+    let currentStep = 1;
+    const answers = {
+        eligibility: null,   // "대학생" | "현직자" | "신촌지역대학생"
+        fields: [],          // ["PM", "디자인", ...] or ["상관없어요"]
+        tier: null,          // "1" | "2" | "3" | "any"
+        timing: null         // "Q1" | "Q2" | "Q3" | "Q4" | "any"
+    };
+
+    const TOTAL_STEPS = 4;
+
+    // --- Firebase Analytics Helper ---
+    function trackEvent(name, params) {
+        if (typeof window._firebaseLogEvent === 'function') {
+            window._firebaseLogEvent(name, params);
+        }
+    }
+
+    // --- Quarter Mapping ---
+    const QUARTER_MONTHS = {
+        Q1: ["1월", "2월", "3월"],
+        Q2: ["4월", "5월", "6월"],
+        Q3: ["7월", "8월", "9월"],
+        Q4: ["10월", "11월", "12월"]
+    };
+
+    const QUARTER_ORDER = ["Q1", "Q2", "Q3", "Q4"];
+
+    // --- Category → Field Names Mapping (from script.js FilterCategory) ---
+    const FIELD_MAP = {
+        "PM": ["PM"],
+        "디자인": ["Design", "UX"],
+        "AI": ["AI", "머신러닝", "딥러닝", "LLM", "데이터 분석", "데이터 시각화", "데이터 엔지니어링"],
+        "웹": ["WEB"],
+        "Android": ["Android"],
+        "iOS": ["iOS"],
+        "Flutter": ["Flutter"],
+        "ReactNative": ["ReactNative"],
+        "백엔드": ["Backend", "SpringBoot", "Node.js", "Django"],
+        "클라우드": ["클라우드"]
+    };
+
+    // --- Tier Parsing ---
+    // 🌕 = 1, 🌗 = 0.5 (예: 🌕🌕🌗 = 2.5)
+    function parseTier(dots) {
+        return (dots.match(/🌕/g) || []).length + (dots.match(/🌗/g) || []).length * 0.5;
+    }
+
+    // 경험 수준이 이만큼 이상 차이 나면 '추천 동아리'에는 넣지 않음 (예: 초보 ↔ 🌕🌕🌗·🌕🌕🌕)
+    const TIER_GAP_FOR_BEST = 1.5;
+
+    // --- Date Parsing ---
+    function parseKoreanDate(str) {
+        const match = str.match(/(\d+)월\s*(\d+)일\s*(\d+)/);
+        if (!match) return null;
+        return new Date(Number(match[3]), Number(match[1]) - 1, Number(match[2]));
+    }
+
+    // --- Matching Algorithm ---
+    function calculateScore(club) {
+        // 0. Marketing 동아리 제외 (프로그래피 예외)
+        if (club.fields.some(f => f.name === "Marketing") && !club.name.includes("프로그래피")) return -1;
+
+        // 1. Eligibility hard filter
+        const userElig = answers.eligibility;
+        let eligible = false;
+        if (userElig === "대학생") {
+            eligible = club.eligibility.includes(Eligibility.UNIVERSITY);
+        } else if (userElig === "현직자") {
+            eligible = club.eligibility.includes(Eligibility.WORKER);
+        } else if (userElig === "신촌지역대학생") {
+            eligible = club.eligibility.includes(Eligibility.SINCHON) || club.eligibility.includes(Eligibility.UNIVERSITY);
+        }
+        if (!eligible) return -1;
+
+        let score = 0;
+        let tierTooFar = false;
+
+        // 2. Field hard filter + scoring (40 points)
+        if (answers.fields.includes("상관없어요") || answers.fields.length === 0) {
+            score += 40;
+        } else {
+            const clubFieldNames = club.fields.map(f => f.name);
+            const selectedCats = answers.fields.filter(cat => FIELD_MAP[cat]);
+
+            const specificFields = clubFieldNames.filter(f => f !== "무관");
+            if (specificFields.length === 0) {
+                // 분야가 "무관"만 있는 동아리 (예: sipe) → 절반 점수
+                score += 20;
+            } else {
+                // 선택한 분야(카테고리) 중 동아리가 모집하는 분야의 비율로 점수 계산
+                // (세부 태그 개수로 나누면 AI·백엔드처럼 태그가 많은 분야가 불리해짐)
+                const matchedCats = selectedCats.filter(cat =>
+                    FIELD_MAP[cat].some(f => specificFields.includes(f))
+                );
+                if (matchedCats.length === 0) return -1; // 매칭 분야 없으면 제외
+                score += Math.round((matchedCats.length / selectedCats.length) * 40);
+            }
+        }
+
+        // 3. Tier matching (30 points)
+        if (answers.tier === "any") {
+            score += 30;
+        } else {
+            const userTier = parseInt(answers.tier);
+            const clubTier = parseTier(club.dots);
+            const diff = Math.abs(userTier - clubTier);
+            if (diff === 0) score += 30;
+            else if (diff <= 0.5) score += 25;
+            else if (diff <= 1) score += 20;
+            else if (diff <= 1.5) score += 5;
+            if (diff >= TIER_GAP_FOR_BEST) tierTooFar = true;
+        }
+
+        // 4. Timing matching (30 points)
+        if (answers.timing === "any") {
+            score += 30;
+        } else {
+            const quarterMonths = QUARTER_MONTHS[answers.timing];
+            const hasExact = club.activity.some(m => quarterMonths.includes(m));
+            if (hasExact) {
+                score += 30;
+            } else {
+                const qi = QUARTER_ORDER.indexOf(answers.timing);
+                const adjQuarters = [
+                    QUARTER_ORDER[(qi + 3) % 4],
+                    QUARTER_ORDER[(qi + 1) % 4]
+                ];
+                const adjMonths = adjQuarters.flatMap(q => QUARTER_MONTHS[q]);
+                const hasAdj = club.activity.some(m => adjMonths.includes(m));
+                if (hasAdj) score += 15;
+            }
+        }
+
+        // 경험 수준 차이가 크면 '이런 동아리도 있어요'로만 보여줌
+        if (tierTooFar) score = Math.min(score, 69);
+
+        return score;
+    }
+
+    // --- UI Navigation ---
+    function showStep(step) {
+        document.querySelectorAll('.quiz-step').forEach(el => el.classList.add('hidden'));
+        const target = document.querySelector(`.quiz-step[data-step="${step}"]`);
+        if (target) target.classList.remove('hidden');
+
+        document.getElementById('progress-label').textContent = `질문 ${step}/${TOTAL_STEPS}`;
+        const pct = Math.round((step / TOTAL_STEPS) * 100);
+        document.getElementById('progress-percent').textContent = `${pct}%`;
+        document.getElementById('progress-bar').style.width = `${pct}%`;
+
+        document.getElementById('quiz-container').classList.remove('hidden');
+        document.getElementById('results-container').classList.add('hidden');
+        document.getElementById('progress-section').classList.remove('hidden');
+    }
+
+    function goNext() {
+        if (currentStep < TOTAL_STEPS) {
+            currentStep++;
+            showStep(currentStep);
+        }
+    }
+
+    function goBack() {
+        if (currentStep > 1) {
+            currentStep--;
+            showStep(currentStep);
+            restoreSelections();
+        }
+    }
+
+    function restoreSelections() {
+        // Restore visual state for current step
+        if (currentStep === 1) {
+            document.querySelectorAll('#step1-options .quiz-option').forEach(btn => {
+                btn.classList.toggle('!border-primary', btn.dataset.value === answers.eligibility);
+                btn.classList.toggle('bg-blue-50', btn.dataset.value === answers.eligibility);
+                btn.classList.toggle('dark:bg-blue-900/20', btn.dataset.value === answers.eligibility);
+            });
+        } else if (currentStep === 2) {
+            document.querySelectorAll('#step2-options .quiz-option-multi').forEach(btn => {
+                const selected = answers.fields.includes(btn.dataset.value);
+                btn.classList.toggle('!border-primary', selected);
+                btn.classList.toggle('bg-blue-50', selected);
+                btn.classList.toggle('dark:bg-blue-900/20', selected);
+            });
+            updateStep2NextButton();
+        } else if (currentStep === 3) {
+            document.querySelectorAll('#step3-options .quiz-option').forEach(btn => {
+                btn.classList.toggle('!border-primary', btn.dataset.value === answers.tier);
+                btn.classList.toggle('bg-blue-50', btn.dataset.value === answers.tier);
+                btn.classList.toggle('dark:bg-blue-900/20', btn.dataset.value === answers.tier);
+            });
+        }
+    }
+
+    function updateStep2NextButton() {
+        const nextBtn = document.querySelector('.quiz-step[data-step="2"] .quiz-next');
+        if (nextBtn) nextBtn.disabled = answers.fields.length === 0;
+    }
+
+    // --- Results ---
+    function showResults() {
+        document.getElementById('quiz-container').classList.add('hidden');
+        document.getElementById('progress-section').classList.add('hidden');
+        document.getElementById('results-container').classList.remove('hidden');
+
+        const allResults = [];
+        getItems('club').forEach(club => {
+            const score = calculateScore(club);
+            if (score >= 40) {
+                allResults.push({ club, score });
+            }
+        });
+
+        // 점수 순, 같은 점수면 접수중 → 접수예정 → 마감 순
+        const STATUS_RANK = { open: 0, upcoming: 1, closed: 2 };
+        allResults.sort((a, b) =>
+            (b.score - a.score) ||
+            (STATUS_RANK[getRecruitStatus(a.club)] - STATUS_RANK[getRecruitStatus(b.club)])
+        );
+
+        // 같은 동아리 중복 제거 (점수 높은 것만 남김)
+        const seen = new Set();
+        const results = allResults.filter(r => {
+            const baseName = r.club.name.replace(/\s*\(.*\)$/, '');
+            if (seen.has(baseName)) return false;
+            seen.add(baseName);
+            return true;
+        });
+
+        const bestMatches = results.filter(r => r.score >= 70);
+        const goodMatches = results.filter(r => r.score >= 40 && r.score < 70);
+
+        const bestContainer = document.getElementById('best-matches');
+        const goodContainer = document.getElementById('good-matches');
+        const noResults = document.getElementById('no-results');
+
+        bestContainer.innerHTML = '';
+        goodContainer.innerHTML = '';
+
+        if (results.length === 0) {
+            noResults.classList.remove('hidden');
+            return;
+        }
+        noResults.classList.add('hidden');
+
+        if (bestMatches.length > 0) {
+            bestContainer.innerHTML = `
+                <h3 class="text-base font-bold pb-2 border-b border-slate-900 dark:border-slate-300">추천 동아리</h3>
+                ${renderList(bestMatches)}
+            `;
+        }
+
+        if (goodMatches.length > 0) {
+            goodContainer.innerHTML = `
+                <h3 class="text-base font-bold pb-2 border-b border-slate-900 dark:border-slate-300">이런 동아리도 있어요</h3>
+                ${renderList(goodMatches)}
+            `;
+        }
+
+        // 광고 렌더링
+        renderAds();
+
+        trackEvent('quiz_complete', {
+            eligibility: answers.eligibility,
+            fields: answers.fields.join(','),
+            tier: answers.tier,
+            timing: answers.timing,
+            result_count: results.length,
+            best_count: bestMatches.length
+        });
+    }
+
+    // 처음에는 5곳만 보여 주고 나머지는 더 보기로 펼침
+    const LIST_LIMIT = 5;
+
+    function renderList(matches) {
+        const rows = list => `<div class="divide-y divide-slate-200 dark:divide-slate-800">${list.map(r => renderCard(r)).join('')}</div>`;
+        const rest = matches.slice(LIST_LIMIT);
+        if (rest.length === 0) return rows(matches);
+        return `${rows(matches.slice(0, LIST_LIMIT))}
+            <div class="hidden border-t border-slate-200 dark:border-slate-800">${rows(rest)}</div>
+            <button type="button" onclick="this.previousElementSibling.classList.remove('hidden'); this.remove();" class="mt-2 w-full px-5 py-2.5 rounded border border-slate-300 dark:border-slate-700 hover:border-slate-900 dark:hover:border-slate-300 transition-colors text-sm font-semibold">${rest.length}곳 더 보기</button>`;
+    }
+
+    // --- Ad Matching ---
+    const NON_DEV_FIELDS = new Set(["PM", "디자인"]);
+    const GENERAL_AD_CATEGORIES = ["CS", "Language", "AI 생산성", "Algorithm"];
+
+    function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function getMatchingAds() {
+        if (typeof InflearnAds === 'undefined' || InflearnAds.length === 0) return [];
+
+        const userFields = answers.fields.includes("상관없어요") ? [] : answers.fields;
+        const isNonDev = userFields.length > 0 && userFields.every(f => NON_DEV_FIELDS.has(f));
+        const isGeneral = userFields.length === 0; // 상관없어요
+
+        if (isGeneral) {
+            // 상관없어요 → CS, Language, AI 생산성, Algorithm에서 랜덤
+            const generalAds = InflearnAds.filter(ad =>
+                ad.categories.some(c => GENERAL_AD_CATEGORIES.includes(c))
+            );
+            return shuffle(generalAds).slice(0, 10);
+        }
+
+        if (isNonDev) {
+            if (userFields.includes("디자인")) {
+                // 디자인 선택 → 디자인 광고 전부 + 나머지 PM으로 채우기
+                const designAds = InflearnAds.filter(ad => ad.categories.includes("디자인"));
+                const pmAds = shuffle(InflearnAds.filter(ad =>
+                    ad.categories.includes("PM") && !ad.categories.includes("디자인")
+                ));
+                return [...designAds, ...pmAds].slice(0, 10);
+            }
+            // PM만 선택 → PM 광고만 10개
+            const matched = InflearnAds.filter(ad =>
+                ad.categories.some(c => userFields.includes(c))
+            );
+            return shuffle(matched).slice(0, 10);
+        }
+
+        // 개발 분야 선택 → 분야 매칭 광고 + AI 생산성 끼워넣기
+        const fieldAds = shuffle(InflearnAds.filter(ad =>
+            ad.categories.some(c => userFields.includes(c))
+        ));
+        const aiProdAds = shuffle(InflearnAds.filter(ad =>
+            ad.categories.includes("AI 생산성")
+        ));
+
+        // 분야 광고 7개 + AI 생산성 3개 목표, 부족하면 있는 만큼
+        const mainSlice = fieldAds.slice(0, 7);
+        const aiSlice = aiProdAds.slice(0, 3);
+
+        // AI 생산성을 중간중간 끼워넣기 (3, 6, 9번째 위치)
+        const result = [...mainSlice];
+        const insertPositions = [2, 5, 8];
+        aiSlice.forEach((ad, i) => {
+            const pos = Math.min(insertPositions[i], result.length);
+            result.splice(pos, 0, ad);
+        });
+
+        return result.slice(0, 10);
+    }
+
+    function renderAds() {
+        const adContainer = document.getElementById('ad-matches');
+        const ads = getMatchingAds();
+        if (ads.length === 0) {
+            adContainer.innerHTML = '';
+            return;
+        }
+
+        adContainer.innerHTML = `
+            <h3 class="text-base font-bold mb-3 flex items-center gap-2"><span class="px-1 py-px rounded-sm bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300 tracking-wide">AD</span>이런 강의는 어때요?</h3>
+            <div class="flex gap-3 overflow-x-auto pb-4 notion-scroll">${ads.map(ad => renderAdCard(ad)).join('')}</div>
+        `;
+    }
+
+    function renderAdCard(ad) {
+        const priceText = ad.payPrice
+            ? ad.payPrice.toLocaleString('ko-KR') + '원'
+            : '무료';
+
+        return `
+            <a href="${ad.link}" target="_blank" rel="noopener" class="block w-64 sm:w-72 md:w-80 shrink-0 bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark rounded overflow-hidden hover:border-slate-900 dark:hover:border-slate-300 transition-colors">
+                <div class="relative">
+                    <img src="${ad.thumbnailUrl}" alt="${ad.title.replace(/"/g, '&quot;')}" class="w-full h-36 object-cover" loading="lazy" />
+                    <span class="absolute top-2 left-2 px-1 py-px rounded-sm bg-white/90 text-[10px] font-bold text-slate-700 tracking-wide">AD</span>
+                </div>
+                <div class="p-4">
+                    <h4 class="font-bold text-sm truncate">${ad.title}</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${ad.instructor} · 평점 ${ad.rating}</p>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span class="text-sm font-bold tabular-nums">${priceText}</span>
+                        ${ad.discountRate ? `<span class="text-xs font-semibold tabular-nums">${ad.discountRate}% 할인</span>` : ''}
+                        ${ad.discountRate ? `<span class="text-xs text-slate-400 line-through">${ad.regularPrice.toLocaleString('ko-KR')}원</span>` : ''}
+                    </div>
+                    <div class="flex flex-wrap gap-1 mt-2">${(ad.skillTags || []).slice(0, 3).map(tag => `<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-[10px] text-slate-500 dark:text-slate-400">${tag}</span>`).join('')}</div>
+                </div>
+            </a>`;
+    }
+
+    // 모집 기간 문구: 마감된 동아리는 지난 일정임을 밝히고 다음 일정은 미정으로 표시
+    function recruitText(club) {
+        const period = `${club.recruitStart} ~ ${club.recruitEnd}`;
+        if (getRecruitStatus(club) === 'closed') return `지난 모집 ${period} · 다음 일정 미정`;
+        return `모집 ${period}`;
+    }
+
+    function renderCard(result) {
+        const { club, score } = result;
+        const pct = score;
+        const displayName = club.name.replace(/\s*\(.*\)$/, '');
+        const tierText = club.dots;
+        const fieldTags = club.fields.map(f =>
+            `<span class="px-1.5 py-0.5 rounded ${f.class} text-xs font-medium whitespace-nowrap">${f.name}</span>`
+        ).join('');
+
+        const hasLink = club.link && club.link.length > 0;
+        const tag = hasLink ? 'a' : 'div';
+        const linkAttr = hasLink ? `href="${club.link}" target="_blank" rel="noopener"` : '';
+
+        return `
+            <${tag} ${linkAttr} class="flex items-start gap-4 py-4 sm:px-2 ${hasLink ? 'hover:bg-slate-50 dark:hover:bg-slate-800/40' : ''}" onclick="trackResultClick('${club.name.replace(/'/g, "\\'")}', ${pct})">
+                <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <h4 class="font-bold text-base">${displayName}</h4>
+                        <span class="text-xs">${tierText}</span>
+                    </div>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 line-clamp-2">${club.description}</p>
+                    <div class="flex flex-wrap gap-1 mt-2">${fieldTags}</div>
+                    <div class="flex items-start gap-1.5 mt-2 text-xs text-slate-500 dark:text-slate-400">${getRecruitStatusBadge(club)}<span>${recruitText(club)}</span></div>
+                </div>
+                <div class="shrink-0 text-right">
+                    <span class="block text-lg font-bold tabular-nums ${pct >= 70 ? 'text-primary dark:text-blue-400' : 'text-slate-500 dark:text-slate-400'}">${pct}%</span>
+                    <span class="block text-xs text-slate-500 dark:text-slate-400">맞는 정도</span>
+                </div>
+            </${tag}>
+        `;
+    }
+
+    // Global function for onclick
+    window.trackResultClick = function(name, score) {
+        trackEvent('quiz_result_click', { club_name: name, match_score: score });
+    };
+
+    // --- Event Listeners ---
+    document.addEventListener('DOMContentLoaded', () => {
+        // Step 1: Single select → auto advance
+        document.querySelectorAll('#step1-options .quiz-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                answers.eligibility = btn.dataset.value;
+                document.querySelectorAll('#step1-options .quiz-option').forEach(b => {
+                    b.classList.remove('!border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
+                });
+                btn.classList.add('!border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
+                trackEvent('quiz_step_complete', { step: 1, value: answers.eligibility });
+                setTimeout(goNext, 300);
+            });
+        });
+
+        // Step 2: Multi select with "상관없어요" toggle
+        document.querySelectorAll('#step2-options .quiz-option-multi').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const val = btn.dataset.value;
+                if (val === "상관없어요") {
+                    // Deselect all others, toggle this
+                    answers.fields = answers.fields.includes("상관없어요") ? [] : ["상관없어요"];
+                    document.querySelectorAll('#step2-options .quiz-option-multi').forEach(b => {
+                        b.classList.remove('!border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
+                    });
+                    if (answers.fields.includes("상관없어요")) {
+                        btn.classList.add('!border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
+                    }
+                } else {
+                    // Remove "상관없어요" if selected
+                    answers.fields = answers.fields.filter(f => f !== "상관없어요");
+                    document.querySelector('#step2-options .quiz-option-multi[data-value="상관없어요"]')
+                        ?.classList.remove('!border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
+
+                    if (answers.fields.includes(val)) {
+                        answers.fields = answers.fields.filter(f => f !== val);
+                        btn.classList.remove('!border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
+                    } else {
+                        answers.fields.push(val);
+                        btn.classList.add('!border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
+                    }
+                }
+                updateStep2NextButton();
+            });
+        });
+
+        // Step 2 Next button
+        document.querySelector('.quiz-step[data-step="2"] .quiz-next')?.addEventListener('click', () => {
+            trackEvent('quiz_step_complete', { step: 2, value: answers.fields.join(',') });
+            goNext();
+        });
+
+        // Step 3: Single select → auto advance
+        document.querySelectorAll('#step3-options .quiz-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                answers.tier = btn.dataset.value;
+                document.querySelectorAll('#step3-options .quiz-option').forEach(b => {
+                    b.classList.remove('!border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
+                });
+                btn.classList.add('!border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
+                trackEvent('quiz_step_complete', { step: 3, value: answers.tier });
+                setTimeout(goNext, 300);
+            });
+        });
+
+        // Step 4: Single select → show results
+        document.querySelectorAll('#step4-options .quiz-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                answers.timing = btn.dataset.value;
+                document.querySelectorAll('#step4-options .quiz-option').forEach(b => {
+                    b.classList.remove('!border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
+                });
+                btn.classList.add('!border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
+                trackEvent('quiz_step_complete', { step: 4, value: answers.timing });
+                setTimeout(showResults, 300);
+            });
+        });
+
+        // Back buttons
+        document.querySelectorAll('.quiz-back').forEach(btn => {
+            btn.addEventListener('click', goBack);
+        });
+
+        // Retry button
+        document.getElementById('retry-btn')?.addEventListener('click', () => {
+            trackEvent('quiz_retry', {});
+            answers.eligibility = null;
+            answers.fields = [];
+            answers.tier = null;
+            answers.timing = null;
+            currentStep = 1;
+
+            // Reset all selections visually
+            document.querySelectorAll('.quiz-option, .quiz-option-multi').forEach(b => {
+                b.classList.remove('!border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
+            });
+            updateStep2NextButton();
+            showStep(1);
+        });
+    });
+})();
+</script>
+    </Fragment>
+</Base>

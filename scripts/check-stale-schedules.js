@@ -17,9 +17,8 @@
  */
 
 const fs = require("fs");
-const path = require("path");
+const { readDataSource, todayKST, parseDay: parseDate, parseIsoDay, formatDay: fmt } = require("./lib/site.js");
 
-const SCRIPT_PATH = path.join(__dirname, "..", "script.js");
 const SECTIONS = { Club: "동아리", Bootcamp: "부트캠프", Hackathon: "대회" };
 const UPCOMING_WINDOW_DAYS = 30;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -35,27 +34,9 @@ function parseArgs(argv) {
     return args;
 }
 
-// 한국 시간 기준 오늘 날짜 (UTC 자정으로 표현)
-function todayKST() {
-    const now = new Date(Date.now() + 9 * 60 * 60 * 1000);
-    return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-}
-
-// script.js의 parseDate()와 동일한 형식: "3월 13일 2026" 또는 "3월 13일 2026 18:00"
-function parseDate(str) {
-    const m = str.match(/^(\d+)월 (\d+)일 (\d{4})/);
-    if (!m) return null;
-    return Date.UTC(Number(m[3]), Number(m[1]) - 1, Number(m[2]));
-}
-
 function addYear(utc) {
     const d = new Date(utc);
     return Date.UTC(d.getUTCFullYear() + 1, d.getUTCMonth(), d.getUTCDate());
-}
-
-function fmt(utc) {
-    const d = new Date(utc);
-    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
 }
 
 function extractEntries(source) {
@@ -132,13 +113,13 @@ function buildReport(entries, today) {
 
 function main() {
     const args = parseArgs(process.argv.slice(2));
-    const today = args.today ? parseDate(args.today.replace(/^(\d{4})-(\d{2})-(\d{2})$/, (_, y, m, d) => `${Number(m)}월 ${Number(d)}일 ${y}`)) : todayKST();
+    const today = args.today ? parseIsoDay(args.today) : todayKST();
     if (today === null) {
         console.error("--today 형식은 YYYY-MM-DD 입니다.");
         process.exit(1);
     }
 
-    const entries = extractEntries(fs.readFileSync(SCRIPT_PATH, "utf8"));
+    const entries = extractEntries(readDataSource());
 
     if (args.json) {
         const items = entries

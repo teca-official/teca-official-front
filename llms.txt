@@ -6,7 +6,7 @@
 아래는 지금 지원할 수 있는 곳을 마감 빠른 순으로 정리한 목록이에요. 이름을 누르면 일정·상금·지원 방법을 모은 TECA 상세 페이지가 열려요. 모든 날짜는 한국 시간(KST, UTC+9)이고, 모집이 일찍 끝나거나 일정이 바뀔 수 있으니 지원 전에 공식 페이지를 확인해 주세요.
 
 <!-- OPEN_ITEMS:START -->
-목록 기준일: 2026-12-30 (한국 시간). 매일 접수 상태를 확인하고, 바뀐 내용이 있으면 갱신해요.
+목록 기준일: 2026-12-31 (한국 시간). 매일 접수 상태를 확인하고, 바뀐 내용이 있으면 갱신해요.
 
 ## 접수 중인 해커톤·대회
 
@@ -24,6 +24,8 @@
   과학기술정보통신부 주최, NST·KIST 주관 온라인 AI 연구동료 경진대회. Track 1·2 같은 기간 접수, 총상금은 Track 1 1,200만원, Track 2 2,000만원 + 크레딧 $1,000
 - [DEEPX NPU Physical AI Challenge 2027](https://teca-official.co.kr/hackathon/deepx-npu-challenge): 접수 마감 2027년 1월 8일 18:00 · 상금 4,000만원 · 대상 국내외 대학생·대학원생 (휴학생·졸업예정자 포함) · 주최 ㈜딥엑스, 한국AI반도체팹리스산업협회, 서울대 AI반도체대학원사업단 (후원 과기정통부 등) · 방식 온·오프라인 · 분야 AI · [공식 페이지](https://challenge.deepx.ai/2027/)
   딥엑스·한국AI반도체팹리스산업협회·서울대 AI반도체대학원사업단 주최 NPU 피지컬 AI 챌린지. 본선 50팀 개발키트 지원, 총상금 4,000만원
+- [Bank in Terminal: 개발자를 위한 금융 AI 해커톤](https://teca-official.co.kr/hackathon/bank-in-terminal): 접수 마감 2027년 1월 10일 23:00 · 상금 65만원 · 시상·혜택 채용우대 · 대상 만 19세 이상 프론트엔드·백엔드 개발자 (학생·취준생·직장인 모두 가능) · 주최 바이올렛페이(point3) × 스위프(SWYP) · 방식 오프라인 · 분야 AI, WEB, Backend · [공식 페이지](https://bank-in-terminal.swyp.im)
+  바이올렛페이(point3)·스위프 공동 주최 금융 AI 해커톤. 터미널에서 실제 송금되는 개발자 도구 제작, 마루180 무박 2일(1/15~16), 60명 개인 신청 후 4인 팀 배정, 참가비 33,333원, 총상금 65만원
 - [NEXT PRODUCT : 피지컬 AI 메이커톤](https://teca-official.co.kr/hackathon/next-product-makerthon): 접수 마감 2027년 1월 10일 · 상금·상품 있음 · 대상 참여대학(성균관대 인문사회과학캠퍼스, 동국대, 서울과기대, 숙명여대, 홍익대) 재학생 총 40명. 휴학생 가능, 군 휴학생 불가 · 주최 메이킷올 (이벤터스 호스트 채널) · 방식 오프라인 · 분야 AI, Developer · [공식 페이지](https://event-us.kr/m/141765/66839)
   성균관대 앵커사업단 주관 오프라인 피지컬 AI 메이커톤. 성균관대·동국대·서울과기대·숙명여대·홍익대 재학생 4인 1팀, 대상 200만원·최우수상 150만원·우수상 100만원
 - [GenRank.com 개발·영상 공모전 2027](https://teca-official.co.kr/hackathon/genrank-contest-2027): 접수 마감 2027년 1월 11일 23:59 · 상금 1,000만원 · 대상 만 14세 이상 국내 거주자 (국적 무관, 운영사 임직원·가족 제외) · 주최 GenRank.com (운영 주식회사 어크로스) · 방식 온라인 · 분야 AI, Developer · [공식 페이지](https://www.genrank.com/ko-kr/contest)
@@ -52,8 +54,6 @@
 
 ## 모집 중인 부트캠프
 
-- [대우능력개발원 AI 기반 정보보안 전문가 과정](https://teca-official.co.kr/bootcamp/dwit-ai-security): 모집 마감 2026년 12월 30일 · 비용 국비지원 · 대상 대학생 · 교육 12월~6월 · 분야 Developer, AI · [공식 페이지](https://www.dwit.ai.kr/bootcamps/ai-security)
-  대우능력개발원(상봉)의 AI 기반 정보보안(보안) 전문가 6개월 국비 과정(910시간), 교육비 0~40만원·NVIDIA DGX 실습·300개 기업 채용 협약 (26.12.30 개강)
 - [오픈패스 UX/UI 포트폴리오 과정](https://teca-official.co.kr/bootcamp/openpath-uxui-portfolio): 모집 마감 2026년 12월 31일 · 비용 국비지원 · 대상 대학생 · 교육 1월~3월 · 분야 UX, Design · [공식 페이지](https://openpath.kr/event/view/portfolio-2027-1)
   듀오톤 오픈패스의 8주 실무형 UX/UI 포트폴리오 과정(강남 오프라인 월·수·금), 내일배움카드 자부담 444,870원·듀오톤 인턴십 기회 (27.01.08~27.03.03)
 - [현대오토에버 모빌리티 SW 스쿨](https://teca-official.co.kr/bootcamp/hyundai-autoever): 모집 마감 2027년 1월 3일 · 비용 국비지원, 자부담금 60만원 (내일배움카드 결제, 국취제 1유형 참여자 면제) · 대상 대학생 · 지원 조건: 내일배움카드 보유·발급 가능, KDT 수강 이력 없음, 4년제 대학 재학생 또는 학사 이상 미취업자(전공 무관), 병역필·면제 · 운영 현대오토에버 (DX캠퍼스 운영, K-디지털 트레이닝) · 교육 12월~7월 · 분야 WEB, 앱, 클라우드 · [공식 페이지](https://edu.rapa.or.kr/recruitment/428)
@@ -113,6 +113,9 @@
 - [AI 해커톤](https://teca-official.co.kr/hackathon/ai): AI·LLM·데이터 분야 해커톤만 모은 목록
 - [AI 공모전·경진대회](https://teca-official.co.kr/hackathon/ai-contest): AI 공모전, 경진대회, 챌린지 목록
 - [부트캠프](https://teca-official.co.kr/bootcamp): 국비지원·무료 개발, AI, 데이터, 디자인 부트캠프의 모집 상태와 비용
+- [국비지원 부트캠프](https://teca-official.co.kr/bootcamp/government-funded): 내일배움카드·KDT 등 국비지원 부트캠프의 모집 일정과 자부담
+- [AI 부트캠프](https://teca-official.co.kr/bootcamp/ai): AI·LLM·데이터 분야 부트캠프만 모은 목록
+- [무료 부트캠프](https://teca-official.co.kr/bootcamp/free): 교육비가 무료이거나 국비지원으로 자부담이 0원인 부트캠프
 - [IT 연합 동아리](https://teca-official.co.kr/): 대학생·직장인이 지원할 수 있는 IT 연합 동아리의 모집 일정과 모집 분야
 - [월별 모아보기](https://teca-official.co.kr/monthly): 1월부터 12월까지 달마다 접수·모집하는 해커톤, 동아리, 부트캠프
 

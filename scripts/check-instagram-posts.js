@@ -15,10 +15,9 @@
  */
 
 const fs = require("fs");
-const path = require("path");
+const { readDataSource } = require("./lib/site.js");
 
 const API = "https://graph.facebook.com/v27.0";
-const SCRIPT_PATH = path.join(__dirname, "..", "script.js");
 const KEYWORDS = /모집|리크루팅|지원\s*(기간|하기|서|자격|마감)|서류\s*(접수|마감)|접수|신규\s*회원|\d+\s*기\b|recruit|apply/i;
 
 function parseArgs(argv) {
@@ -67,7 +66,7 @@ async function main() {
         process.exit(1);
     }
 
-    const accounts = extractInstagramAccounts(fs.readFileSync(SCRIPT_PATH, "utf8"));
+    const accounts = extractInstagramAccounts(readDataSource());
     const since = Date.now() - args.days * 24 * 60 * 60 * 1000;
     const hits = [];
     const failures = [];
