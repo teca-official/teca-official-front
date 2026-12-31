@@ -1,0 +1,21 @@
+---
+import ListPage from "../components/ListPage.astro";
+import { renderLists } from "../lib/lists.js";
+import { SITE } from "../lib/site.js";
+
+const title = "IT 연합동아리 모음 추천 순위 | TECA";
+const description = "국내 IT 연합동아리를 한눈에 비교하세요. 모집 기간, 분야, 티어별 필터링까지.";
+// 검색 결과에 보일 사이트 이름. 홈에만 둡니다.
+const siteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE}/#website`,
+    name: "TECA",
+    alternateName: ["teca", "테카"],
+    url: `${SITE}/`,
+    inLanguage: "ko-KR",
+};
+---
+<ListPage page="club" {title} {description} path="/" lists={renderLists("club")} jsonLd={siteJsonLd}>
+<meta slot="head" name="naver-site-verification" content="9c7b92db8ffca93b107b2df6c02fe35002244625" />
+</ListPage>

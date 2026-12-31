@@ -11,15 +11,10 @@
 
 const fs = require("fs");
 const path = require("path");
-const vm = require("vm");
 const sub = require("./lib/hackathon-submission.js");
+const { ROOT, DATA_FILE, readDataSource, createSiteContext, todayKST, formatDay } = require("./lib/site.js");
 
-const ROOT = path.join(__dirname, "..");
-const SCRIPT = path.join(ROOT, "script.js");
-
-function kstToday() {
-    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-}
+const SCRIPT = path.join(ROOT, DATA_FILE);
 
 function main() {
     const eventPath = process.argv[2];
@@ -32,15 +27,14 @@ function main() {
     const raw = sub.decodeFromIssue(issue.body);
     if (!raw) throw new Error("이슈 본문에서 등록 내용을 찾지 못했습니다.");
 
-    const today = kstToday();
+    const today = formatDay(todayKST());
     const submission = sub.normalizeSubmission(raw, { today });
-    const before = fs.readFileSync(SCRIPT, "utf8");
+    const before = readDataSource();
     const after = sub.applyToScript(before, submission, { today, issueNumber: issue.number });
 
     // 고친 script.js 가 실행되고 새 항목이 들어갔는지 확인
-    const ctx = vm.createContext({ window: {}, document: { addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, createElement: () => ({ style: {}, classList: { add() {}, remove() {} }, appendChild() {} }), body: { appendChild() {} } }, console, Date, Intl, URLSearchParams });
-    vm.runInContext(after, ctx, { filename: "script.js" });
-    const ok = vm.runInContext(`!!(Hackathon[${JSON.stringify(submission.key)}] && ItemDetails.hackathon[${JSON.stringify(submission.key)}])`, ctx);
+    const { run } = createSiteContext({ dataSource: after });
+    const ok = run(`!!(Hackathon[${JSON.stringify(submission.key)}] && ItemDetails.hackathon[${JSON.stringify(submission.key)}])`);
     if (!ok) throw new Error("script.js 에 항목이 들어가지 않았습니다.");
 
     fs.writeFileSync(SCRIPT, after);

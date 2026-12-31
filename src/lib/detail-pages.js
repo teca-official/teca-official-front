@@ -1,0 +1,206 @@
+/**
+ * 항목별 상세 페이지(/hackathon/<키>, /bootcamp/<키>, /club/<키>)의 내용과 마감일 캘린더 파일(.ics)
+ * 화면은 목록과 같은 컴포넌트(src/components/*List.astro)를 쓰고, 여기서 만든 제목·설명·구조화 데이터(JSON-LD)와
+ * 열린 상태의 상세 패널을 넣습니다 (검색엔진이 내용을 바로 읽도록).
+ */
+import { SITE, loadSite } from "./site.js";
+
+const PAGES = {
+    hackathon: { dir: "hackathon", label: "해커톤·대회" },
+    bootcamp: { dir: "bootcamp", label: "부트캠프" },
+    club: { dir: "club", label: "IT 동아리", listUrl: `${SITE}/` },
+};
+
+const site = loadSite(["getDetailSource", "ItemDetails", "getItemSlug", "getItemPath", "getItemCalendarTitle", "getItemCalendarDetails", "getItemDeadlineRange", "renderItemDetailInner", "renderItemPanelShell", "getItemPageTitle", "getItemPageDescription", "getItemImages", "parseDate", "getClubLinks"]);
+
+/** 상세 페이지를 만들 항목 [{ page, key, slug, path }]. 동아리는 개발 직군이 있는 IT 동아리만 */
+export function getDetailRefs(page) {
+    const refs = Object.keys(site.getDetailSource(page)).map((key) => ({ page, key, slug: site.getItemSlug(key), path: site.getItemPath(page, key) }));
+    const slugs = new Set();
+    for (const { key, slug } of refs) {
+        if (slugs.has(slug)) throw new Error(`${page} 키 ${key} 의 주소(${slug})가 겹칩니다.`);
+        slugs.add(slug);
+    }
+    return refs;
+}
+
+export function getDetailPage(page, key) {
+    const club = site.getDetailSource(page)[key];
+    const path = site.getItemPath(page, key);
+    const title = site.getItemPageTitle(page, club);
+    const description = site.getItemPageDescription(page, club);
+    return {
+        title, description, path,
+        image: site.getItemImages(club)[0], // 없으면 기본 공유 이미지
+        jsonLd: renderJsonLd(page, key, club, SITE + path, title, description),
+        // 패널을 열린 상태로 미리 그림 (날짜에 따라 바뀌는 D-day 는 화면에서 다시 그림)
+        panel: site.renderItemPanelShell(page, site.renderItemDetailInner(page, key, null), true),
+    };
+}
+
+function toIsoDate(str) {
+    const d = site.parseDate(str || "");
+    if (!d) return null;
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+// 대회·교육이 시작하는 달: activity 의 첫 달을 모집 시작(없으면 마감) 연도 기준으로 연-월로 ("2027-02")
+// 정확한 날짜가 데이터에 없어서 연-월까지만 씁니다.
+function getActivityStartMonth(club) {
+    const first = (club.activity || []).find((m) => /^\d+월$/.test(m));
+    const base = site.parseDate(club.recruitStart || "") || site.parseDate(club.recruitEnd || "");
+    if (!first || !base) return null;
+    const m = parseInt(first, 10);
+    const year = m >= base.getMonth() + 1 ? base.getFullYear() : base.getFullYear() + 1;
+    return `${year}-${String(m).padStart(2, "0")}`;
+}
+
+// 구글 행사(Event) 구조화 데이터. 데이터에 있는 값만 넣고, 없는 값은 비워 둡니다.
+// 접수(모집) 기간은 offers 의 validFrom ~ validThrough, 진행 방식은 eventAttendanceMode.
+const ATTENDANCE_MODE = {
+    "온라인": "https://schema.org/OnlineEventAttendanceMode",
+    "오프라인": "https://schema.org/OfflineEventAttendanceMode",
+    "온·오프라인": "https://schema.org/MixedEventAttendanceMode",
+};
+function isFree(page, club, det) {
+    if (page === "bootcamp") return (club.cost || []).length === 1 && club.cost[0] === "무료";
+    return /^참가비\s*무료$|^무료$/.test((det.cost || "").trim());
+}
+function renderEvent(page, club, url, description, key) {
+    // 공식 페이지에서 확인한 정확한 대회·교육 날짜(ItemDetails)가 있으면 그걸, 없으면 연-월
+    const det = (site.ItemDetails[page] || {})[key] || {};
+    const isoDay = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || "") ? v : null);
+    const startDate = isoDay(det.eventStart) || getActivityStartMonth(club);
+    const endDate = isoDay(det.eventStart) ? isoDay(det.eventEnd) : null;
+    const validFrom = toIsoDate(club.recruitStart);
+    const validThrough = toIsoDate(club.recruitEnd);
+    if (!startDate && !validFrom && !validThrough) return null; // 날짜가 하나도 없으면 행사 정보는 넣지 않음
+    const event = {
+        "@type": page === "hackathon" ? "Event" : "EducationEvent",
+        "@id": `${url}#event`,
+        name: club.name,
+        description: club.description || description,
+        url,
+        eventStatus: "https://schema.org/EventScheduled",
+    };
+    if (startDate) event.startDate = startDate;
+    if (endDate) event.endDate = endDate;
+    if (det.organizer) event.organizer = { "@type": "Organization", name: det.organizer };
+    // 구글은 Place 에 address 를 꼭 요구합니다. 데이터의 장소 문구를 그대로 주소로 씁니다.
+    const place = det.location && club.mode !== "온라인" && !/미기재|미정|추후/.test(det.location)
+        ? { "@type": "Place", name: det.location, address: { "@type": "PostalAddress", streetAddress: det.location } }
+        : null;
+    const virtual = (club.mode === "온라인" || club.mode === "온·오프라인") && club.link ? { "@type": "VirtualLocation", url: club.link } : null;
+    const locations = [place, virtual].filter(Boolean);
+    if (locations.length) event.location = locations.length === 1 ? locations[0] : locations;
+    if (club.mode && ATTENDANCE_MODE[club.mode]) event.eventAttendanceMode = ATTENDANCE_MODE[club.mode];
+    const images = site.getItemImages(club);
+    if (images.length) event.image = images;
+    if (club.link && (validFrom || validThrough)) {
+        event.offers = { "@type": "Offer", url: club.link };
+        // 무료라고 적힌 것만 0원으로 (국비지원·유료 금액은 데이터에 정확한 값이 없어 넣지 않음)
+        if (isFree(page, club, det)) Object.assign(event.offers, { price: 0, priceCurrency: "KRW" });
+        if (validFrom) event.offers.validFrom = validFrom;
+        if (validThrough) event.offers.validThrough = validThrough;
+    }
+    return event;
+}
+
+// 동아리는 행사가 아니라 단체(Organization)로. 이름의 "(1학기)" 같은 기수 표시는 빼고, 공식 링크만 넣습니다.
+function renderOrganization(key, club, url, description) {
+    const org = {
+        "@type": "Organization",
+        "@id": `${url}#organization`,
+        name: club.name.replace(/\s*\([^)]*\)\s*$/, ""),
+        description: club.description || description,
+    };
+    const sameAs = [];
+    if (club.link) {
+        if (/instagram\.com\//.test(club.link)) sameAs.push(club.link);
+        else org.url = club.link;
+    }
+    // 공식 홈페이지에 걸린 SNS 채널 (ClubLinks)
+    site.getClubLinks(key).channels.forEach((c) => { if (!sameAs.includes(c.url)) sameAs.push(c.url); });
+    if (sameAs.length) org.sameAs = sameAs;
+    return org;
+}
+
+function renderJsonLd(page, key, club, url, title, description) {
+    const conf = PAGES[page];
+    const event = page === "club" ? renderOrganization(key, club, url, description) : renderEvent(page, club, url, description, key);
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": url,
+                url,
+                name: title,
+                description,
+                inLanguage: "ko-KR",
+                isPartOf: { "@type": "WebSite", name: "TECA", url: `${SITE}/` },
+                breadcrumb: { "@id": `${url}#breadcrumb` },
+                ...(event ? { mainEntity: { "@id": event["@id"] } } : {}),
+                ...(site.getItemImages(club)[0] ? { primaryImageOfPage: site.getItemImages(club)[0] } : {}),
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": `${url}#breadcrumb`,
+                // 목록이 첫 화면(/)인 동아리는 TECA → 동아리 두 단계
+                itemListElement: (conf.listUrl === `${SITE}/`
+                    ? [{ name: "TECA IT 동아리", item: `${SITE}/` }, { name: club.name, item: url }]
+                    : [{ name: "TECA", item: `${SITE}/` }, { name: conf.label, item: `${SITE}/${conf.dir}` }, { name: club.name, item: url }]
+                ).map((x, i) => ({ "@type": "ListItem", position: i + 1, ...x })),
+            },
+            ...(event ? [event] : []),
+        ],
+    };
+}
+
+// 마감일 캘린더 파일 (.ics). 마감일 하루 종일 일정(전날 오전 9시 알림) 또는 마감 시각이 있으면 그 시각 일정(하루 전 알림)
+function icsEscape(str) {
+    return String(str).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1");
+}
+function icsFold(line) {
+    // 한 줄은 75바이트 이하로 (이어지는 줄은 공백 하나로 시작)
+    const out = [];
+    let cur = "", bytes = 0;
+    for (const ch of line) {
+        const b = Buffer.byteLength(ch);
+        if (bytes + b > (out.length ? 74 : 75)) { out.push(cur); cur = ""; bytes = 0; }
+        cur += ch; bytes += b;
+    }
+    out.push(cur);
+    return out.join("\r\n ");
+}
+/** 마감일이 없는 항목은 null */
+export function buildIcs(page, key) {
+    const club = site.getDetailSource(page)[key];
+    const range = site.getItemDeadlineRange(club);
+    if (!range) return null;
+    const url = `${SITE}${site.getItemPath(page, key)}`;
+    const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//TECA//teca-official.co.kr//KO",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        `UID:${page}-${site.getItemSlug(key)}-deadline@teca-official.co.kr`,
+        `DTSTAMP:${range.allDay ? `${range.start}T000000Z` : range.end}`,
+        range.allDay ? `DTSTART;VALUE=DATE:${range.start}` : `DTSTART:${range.start}`,
+        range.allDay ? `DTEND;VALUE=DATE:${range.end}` : `DTEND:${range.end}`,
+        `SUMMARY:${icsEscape(site.getItemCalendarTitle(page, club))}`,
+        `DESCRIPTION:${icsEscape(site.getItemCalendarDetails(page, key))}`,
+        `URL:${url}`,
+        "TRANSP:TRANSPARENT",
+        "BEGIN:VALARM",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:${icsEscape(`내일 마감: ${club.name}`)}`,
+        range.allDay ? "TRIGGER:-PT15H" : "TRIGGER:-P1D",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR",
+    ];
+    return lines.map(icsFold).join("\r\n") + "\r\n";
+}

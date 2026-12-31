@@ -1,0 +1,29 @@
+name: 테스트
+
+# 사이트를 실제로 만들어 보고 데이터, 만들어진 페이지, 등록 폼 처리를 검사합니다. 내 컴퓨터에서는 npm test
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      ASTRO_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+
+      - name: 설치
+        run: npm ci
+
+      - name: 사이트 만들고 테스트
+        run: npm test

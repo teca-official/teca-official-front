@@ -1,0 +1,5 @@
+---
+import MonthlyPage from "../components/MonthlyPage.astro";
+import { getMonthlyPages } from "../lib/monthly-pages.js";
+---
+<MonthlyPage monthly={getMonthlyPages().hub} />

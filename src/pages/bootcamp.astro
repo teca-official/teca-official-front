@@ -1,0 +1,10 @@
+---
+import ListPage from "../components/ListPage.astro";
+import { renderLists } from "../lib/lists.js";
+
+const title = "부트캠프 추천 순위 2027 · 국비지원·무료 비교 | TECA";
+const description = "국내 개발자 부트캠프를 한눈에 비교하세요. 모집 마감일, 채용 연계·지원금 같은 혜택, 교육 기간과 시간, 온·오프라인, 자부담 비용까지 보고 2027 모집 일정을 확인하세요.";
+---
+<ListPage page="bootcamp" {title} {description} ogDescription="국비지원·무료 개발자 부트캠프의 모집 일정, 혜택, 교육 시간, 비용을 한눈에 비교" path="/bootcamp" lists={renderLists("bootcamp")}>
+<p slot="intro" class="order-last md:order-none mt-6 md:-mt-2 md:mb-5 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">매주 새로 모집하는 <a href="/bootcamp/government-funded" class="font-medium text-slate-900 dark:text-slate-100 underline underline-offset-4">국비지원 부트캠프</a>, <a href="/bootcamp/ai" class="font-medium text-slate-900 dark:text-slate-100 underline underline-offset-4">AI 부트캠프</a>, <a href="/bootcamp/free" class="font-medium text-slate-900 dark:text-slate-100 underline underline-offset-4">무료 부트캠프</a>의 마감일, 혜택, 교육 기간과 시간, 온·오프라인, 비용을 한곳에서 비교해 보세요. 진행 방식, 혜택, 비용, 지역, 분야, 모집 시기 필터로 원하는 과정만 골라 볼 수 있어요.</p>
+</ListPage>

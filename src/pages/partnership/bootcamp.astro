@@ -1,0 +1,294 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base
+    title="부트캠프 홍보 옵션 | TECA"
+    description="TECA 부트캠프 페이지 광고 자리를 실제 화면으로 확인하세요. 목록 맨 위 사진 배너, 지금은 2주간 무료로 띄워 드리고 클릭 통계를 보내 드려요."
+    path="/partnership/bootcamp"
+    primary="#1d4ed8"
+    nav="/partnership"
+    navCurrent={false}
+    social={false}
+>
+    <Fragment slot="head">
+<style is:inline>
+    body { padding-bottom: 0 !important; }
+    .page-frame { border: 1px solid; border-radius: 0.375rem; overflow: hidden; }
+    .view-toggle-btn { padding: 4px 12px; border-radius: 0.25rem; font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color .15s, color .15s; color: #64748b; }
+    .view-toggle-btn.active { background: #0f172a; color: #fff; }
+    .dark .view-toggle-btn { color: #94a3b8; }
+    .dark .view-toggle-btn.active { background: #f1f5f9; color: #0f172a; }
+    .mobile-frame-wrapper { display: flex; justify-content: center; }
+    .mobile-frame-inner { width: 360px; max-width: 100%; max-height: 740px; overflow-y: auto; }
+    .page-frame input[readonly] { pointer-events: none; }
+</style>
+    </Fragment>
+<main class="flex-1 pb-12">
+<div class="px-4 sm:px-6 max-w-7xl mx-auto w-full pt-8">
+    <a href="/partnership" class="inline-flex items-center gap-1 text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">← 제휴 안내</a>
+    <h1 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">부트캠프 홍보 옵션</h1>
+    <div class="mt-5 p-5 sm:p-6 rounded border border-slate-300 dark:border-slate-700 border-l-4 border-l-[#10b981] bg-white dark:bg-card-dark flex flex-col md:flex-row md:items-center gap-4">
+        <div class="min-w-0 flex-1">
+            <p class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">지금은 홍보도 2주간 무료예요</p>
+            <p class="mt-1.5 text-[15px] sm:text-base font-semibold text-slate-800 dark:text-slate-100">홍보를 신청하면 2주 동안 무료로 띄워 드리고, 그동안 클릭 통계를 보내 드려요.</p>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">부트캠프 페이지 광고는 목록 맨 위 사진 배너 한 가지예요. 신청 폼에서 홍보할 페이지로 부트캠프를 골라 주세요.</p>
+        </div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSck-SUA47ybqzMpW6tWSV_iUrPmEU2TH6emzOeg5Sa6jC-b8Q/viewform?usp=dialog" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center justify-center px-6 py-3.5 rounded bg-[#047857] hover:bg-[#065f46] text-white text-base sm:text-lg font-bold shadow-sm transition-colors">부트캠프 홍보 신청하기</a>
+    </div>
+    <p class="mt-6 text-slate-600 dark:text-slate-400 text-sm sm:text-base">아래는 지금 부트캠프 페이지 화면 그대로예요. 첫 번째 칸에 예시 배너를 넣어 광고가 어떻게 보이는지 보여 드려요. 홍보 중인 배너에는 AD 표시가 붙어요.</p>
+    <p class="mt-3 inline-block px-2.5 py-1 rounded border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 text-xs font-medium">PC 화면에 맞춰 만들었어요. PC에서 보시면 더 정확해요.</p>
+</div>
+<section class="mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+    <div class="flex flex-wrap items-center gap-3 mt-10 mb-3 pb-3 border-b border-slate-900 dark:border-slate-300">
+        <span class="flex items-center justify-center w-8 h-8 rounded bg-[#047857] text-white font-bold shrink-0">AD</span>
+        <div class="min-w-0">
+            <h2 class="text-lg sm:text-xl font-bold">목록 맨 위 사진 배너</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">부트캠프 페이지 제목 바로 아래, 목록보다 먼저 포스터 사진이 가로 배너로 떠요. 한 줄에 4칸이고, 누르면 공식 페이지로 가요.</p>
+        </div>
+    </div>
+    <ul class="grid sm:grid-cols-3 gap-3 mb-4 text-sm">
+        <li class="p-4 rounded border border-slate-200 dark:border-slate-800"><p class="font-semibold">자리</p><p class="mt-1 text-slate-600 dark:text-slate-400">부트캠프 페이지 맨 위 배너 4칸 중 1칸. 모바일에서는 2칸씩 두 줄로 보여요.</p></li>
+        <li class="p-4 rounded border border-slate-200 dark:border-slate-800"><p class="font-semibold">비용</p><p class="mt-1 text-slate-600 dark:text-slate-400">처음 2주는 무료예요. 2주가 끝나면 클릭 통계를 보고 이어 갈지 함께 정해요.</p></li>
+        <li class="p-4 rounded border border-slate-200 dark:border-slate-800"><p class="font-semibold">준비물</p><p class="mt-1 text-slate-600 dark:text-slate-400">가로형 포스터 사진 1장(16:9 권장)과 모집 페이지 주소만 있으면 돼요.</p></li>
+    </ul>
+</section>
+<div class="overflow-x-auto notion-scroll border border-slate-300 dark:border-slate-700 rounded bg-white dark:bg-background-dark mx-4 sm:mx-6 xl:mx-auto xl:max-w-[1232px]">
+    <div class="min-w-[960px] pointer-events-none select-none">
+    <div class="border-b border-slate-900 dark:border-slate-700">
+        <div class="px-4 sm:px-6 flex flex-wrap items-center gap-x-8">
+            <div class="flex items-center gap-2 py-3"><svg aria-hidden="true" viewBox="0 -2 365 104" width="70" height="20" fill="currentColor" class="h-5 w-auto"><path d="M0 0h82v22H0zM30 39h22v61H30zM96 0h66v22H96zM96 39h50v22H96zM96 78h66v22H96z"/><path d="M253.48 20.51A41 41 0 1 0 253.48 79.49" fill="none" stroke="currentColor" stroke-width="22"/><path fill-rule="evenodd" transform="translate(265)" d="M36 0h28l36 100H75l-6.5-19h-37L25 100H0zM50 25 38.5 61h23z"/></svg></div>
+            <div class="flex gap-6 text-[15px] whitespace-nowrap -mb-px"><span class="py-3 text-slate-500 dark:text-slate-400">해커톤·대회</span><span class="py-3 text-slate-500 dark:text-slate-400">IT 동아리</span><span class="py-3 font-bold border-b-2 border-slate-900 dark:border-white">부트캠프</span></div>
+            <div class="ml-auto flex items-center gap-4 text-sm py-3 text-slate-600 dark:text-slate-300"><span>제휴 문의</span><span>피드백</span></div>
+        </div>
+    </div>
+    <div class="px-4 sm:px-6 pt-8 pb-8">
+        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-5"><span class="text-2xl sm:text-3xl font-bold tracking-tight">부트캠프 추천·비교</span><span class="text-sm text-slate-500 dark:text-slate-400 tabular-nums">전체 94곳 · 모집 중 29 · 모집 예정 0 · 12월 28일 기준</span></div>
+        <section class="mb-5" aria-label="추천 부트캠프"><p class="mb-2 text-xs font-semibold text-slate-500 dark:text-slate-400">추천 부트캠프</p><div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+        <span class="group relative block aspect-[16/9] overflow-hidden rounded ring-2 ring-[#10b981]" style="background:linear-gradient(135deg,#047857,#10b981 55%,#6ee7b7)">
+            <span class="absolute top-1.5 left-1.5 px-1 py-px rounded-sm bg-white/90 text-[10px] font-bold text-slate-700 tracking-wide">AD</span>
+            <span class="absolute inset-0 flex items-center justify-center text-white text-2xl font-extrabold tracking-tight">여기에 포스터</span>
+            <span class="absolute inset-x-0 bottom-0 px-2 pb-2 pt-8 bg-gradient-to-t from-black/70 to-transparent text-white">
+                <span class="block text-[11px] font-bold tabular-nums">D-14</span>
+                <span class="block mt-0.5 text-[12px] font-semibold leading-snug line-clamp-2">테카 부트캠프 2027</span>
+            </span>
+        </span>
+        <span  target="_blank" rel="noopener" class="group relative block aspect-[16/9] overflow-hidden rounded bg-slate-800 ring-1 ring-slate-200 dark:ring-slate-800" data-banner-id="bootcamp:KRAFTON_JUNGLE" data-banner-name="크래프톤 정글 (SW-AI 랩)" data-banner-slot="2">
+            
+            <img src="https://jungle.krafton.com/images/courses/hero/art-sw-ai-lab.webp" alt="크래프톤 정글 (SW-AI 랩)" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" style="object-position:center">
+            
+            <span class="absolute inset-x-0 bottom-0 px-2 pb-2 pt-8 bg-gradient-to-t from-black/85 via-black/50 to-transparent text-white">
+                <span class="block text-[11px] font-bold tabular-nums">D-20</span>
+                <span class="block mt-0.5 text-[12px] font-semibold leading-snug line-clamp-2">크래프톤 정글 (SW-AI 랩)</span>
+            </span>
+        </span>
+        <span  target="_blank" rel="noopener" class="group relative block aspect-[16/9] overflow-hidden rounded bg-slate-800 ring-1 ring-slate-200 dark:ring-slate-800" data-banner-id="bootcamp:AIFFEL_AI_AGENT" data-banner-name="아이펠 AI 에이전트" data-banner-slot="3">
+            
+            <img src="https://framerusercontent.com/assets/5dJFhTsNbElObs1MObhvFGz6Dc.png" alt="아이펠 AI 에이전트" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" style="object-position:left center">
+            
+            <span class="absolute inset-x-0 bottom-0 px-2 pb-2 pt-8 bg-gradient-to-t from-black/85 via-black/50 to-transparent text-white">
+                <span class="block text-[11px] font-bold tabular-nums">D-44</span>
+                <span class="block mt-0.5 text-[12px] font-semibold leading-snug line-clamp-2">아이펠 AI 에이전트</span>
+            </span>
+        </span>
+        <span  target="_blank" rel="noopener" class="group relative block aspect-[16/9] overflow-hidden rounded bg-slate-800 ring-1 ring-slate-200 dark:ring-slate-800" data-banner-id="bootcamp:AIFFEL_LLM" data-banner-name="아이펠 LLM 엔지니어" data-banner-slot="4">
+            
+            <img src="https://framerusercontent.com/assets/OIjs5WF1ICscFpuWWNE7MJOidhA.png" alt="아이펠 LLM 엔지니어" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" style="object-position:right center">
+            
+            <span class="absolute inset-x-0 bottom-0 px-2 pb-2 pt-8 bg-gradient-to-t from-black/85 via-black/50 to-transparent text-white">
+                <span class="block text-[11px] font-bold tabular-nums">D-72</span>
+                <span class="block mt-0.5 text-[12px] font-semibold leading-snug line-clamp-2">아이펠 LLM 엔지니어</span>
+            </span>
+        </span></div></section>
+        <table class="w-full text-left border-collapse border-t-2 border-slate-900 dark:border-slate-300">
+            <thead><tr class="border-b border-slate-300 dark:border-slate-700"><th class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-24">상태</th><th class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs">부트캠프</th><th class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-28">마감일</th><th class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-48">교육 기간·시간</th><th class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-40">방식</th><th class="px-3 py-2.5 font-semibold text-slate-500 dark:text-slate-400 text-xs w-32">비용</th></tr></thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+        <tr class="relative group hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors " data-club-name="엘리스트랙 AI 비즈니스 에이전트">
+            <td class="px-3 py-3.5 align-top"><span class="inline-flex px-2 py-0.5 rounded text-xs font-semibold ring-1 ring-inset whitespace-nowrap bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-900/30 dark:text-emerald-300 dark:ring-emerald-400/30">모집 중</span><span class="block mt-1 text-xs font-semibold tabular-nums whitespace-nowrap text-emerald-700 dark:text-emerald-400">D-day</span></td>
+            <td class="px-3 py-3.5 align-top"><div><span class="font-semibold text-[15px] leading-snug hover:underline underline-offset-4 after:absolute after:inset-0">엘리스트랙 AI 비즈니스 에이전트</span></div><div class="flex flex-wrap gap-1 mt-1.5"><span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-semibold whitespace-nowrap">채용 연계</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">지원금</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">장비 지원</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">비전공 가능</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">내일배움카드</span></div></td>
+            <td class="px-3 py-3.5 align-top text-sm tabular-nums whitespace-nowrap">12.28 (월)</td>
+            <td class="px-3 py-3.5 align-top text-sm"><span class="block tabular-nums">26.12.30 ~ 27.5.14</span><span class="block mt-0.5 text-[13px] text-slate-500 dark:text-slate-400">평일 10:00~18:00</span></td>
+            <td class="px-3 py-3.5 align-top text-sm">온·오프라인 · 서울 강남·부산 동구·춘천</td>
+            <td class="px-3 py-3.5 align-top"><span class="block text-sm font-semibold text-slate-900 dark:text-slate-100">자부담 0원</span><div class="flex flex-wrap gap-1 mt-1"><span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300 text-xs w-fit">국비지원</span></div></td>
+        </tr>
+        <tr class="relative group hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors " data-club-name="고려대 지능정보 SW 아카데미">
+            <td class="px-3 py-3.5 align-top"><span class="inline-flex px-2 py-0.5 rounded text-xs font-semibold ring-1 ring-inset whitespace-nowrap bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-900/30 dark:text-emerald-300 dark:ring-emerald-400/30">모집 중</span><span class="block mt-1 text-xs font-semibold tabular-nums whitespace-nowrap text-emerald-700 dark:text-emerald-400">D-day</span></td>
+            <td class="px-3 py-3.5 align-top"><div><span class="font-semibold text-[15px] leading-snug hover:underline underline-offset-4 after:absolute after:inset-0">고려대 지능정보 SW 아카데미</span></div><div class="flex flex-wrap gap-1 mt-1.5"><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">인턴십</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">지원금</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">현직자 멘토링</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">내일배움카드</span></div></td>
+            <td class="px-3 py-3.5 align-top text-sm tabular-nums whitespace-nowrap">12.28 (월)</td>
+            <td class="px-3 py-3.5 align-top text-sm"><span class="block tabular-nums">26.12.30 ~ 27.6.1</span><span class="block mt-0.5 text-[13px] text-slate-500 dark:text-slate-400">평일 09:00~18:00</span></td>
+            <td class="px-3 py-3.5 align-top text-sm">오프라인 · 서울 성북 (고려대 안암)</td>
+            <td class="px-3 py-3.5 align-top"><span class="block text-sm font-semibold text-slate-900 dark:text-slate-100">무료</span><div class="flex flex-wrap gap-1 mt-1"><span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300 text-xs w-fit">국비지원</span></div></td>
+        </tr>
+        <tr class="relative group hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors " data-club-name="코드잇 스프린트 AI 활용 데이터 분석가">
+            <td class="px-3 py-3.5 align-top"><span class="inline-flex px-2 py-0.5 rounded text-xs font-semibold ring-1 ring-inset whitespace-nowrap bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-900/30 dark:text-emerald-300 dark:ring-emerald-400/30">모집 중</span><span class="block mt-1 text-xs font-semibold tabular-nums whitespace-nowrap text-emerald-700 dark:text-emerald-400">D-day</span></td>
+            <td class="px-3 py-3.5 align-top"><div><span class="font-semibold text-[15px] leading-snug hover:underline underline-offset-4 after:absolute after:inset-0">코드잇 스프린트 AI 활용 데이터 분석가</span></div><div class="flex flex-wrap gap-1 mt-1.5"><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">인턴십</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">지원금</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">장비 지원</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">현직자 멘토링</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">내일배움카드</span></div></td>
+            <td class="px-3 py-3.5 align-top text-sm tabular-nums whitespace-nowrap">12.28 (월)</td>
+            <td class="px-3 py-3.5 align-top text-sm"><span class="block tabular-nums">26.12.29 ~ 27.7.27</span><span class="block mt-0.5 text-[13px] text-slate-500 dark:text-slate-400">월~금 09:00~19:00</span></td>
+            <td class="px-3 py-3.5 align-top text-sm">온라인</td>
+            <td class="px-3 py-3.5 align-top"><span class="block text-sm font-semibold text-slate-900 dark:text-slate-100">자부담 60만원</span><div class="flex flex-wrap gap-1 mt-1"><span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300 text-xs w-fit">국비지원</span></div></td>
+        </tr>
+        <tr class="relative group hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors " data-club-name="미래융합교육원 생성형 AI(LLM·RAG) 개발자 (NC AI)">
+            <td class="px-3 py-3.5 align-top"><span class="inline-flex px-2 py-0.5 rounded text-xs font-semibold ring-1 ring-inset whitespace-nowrap bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-900/30 dark:text-emerald-300 dark:ring-emerald-400/30">모집 중</span><span class="block mt-1 text-xs font-semibold tabular-nums whitespace-nowrap text-emerald-700 dark:text-emerald-400">D-1</span></td>
+            <td class="px-3 py-3.5 align-top"><div><span class="font-semibold text-[15px] leading-snug hover:underline underline-offset-4 after:absolute after:inset-0">미래융합교육원 생성형 AI(LLM·RAG) 개발자 (NC AI)</span></div><div class="flex flex-wrap gap-1 mt-1.5"><span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-semibold whitespace-nowrap">채용 연계</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">지원금</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">숙식 제공</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">현직자 멘토링</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">비전공 가능</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] whitespace-nowrap">내일배움카드</span></div></td>
+            <td class="px-3 py-3.5 align-top text-sm tabular-nums whitespace-nowrap">12.29 (화)</td>
+            <td class="px-3 py-3.5 align-top text-sm"><span class="block tabular-nums">26.12.30 ~ 27.7.1</span><span class="block mt-0.5 text-[13px] text-slate-500 dark:text-slate-400">09:00~18:00 (요일 미기재)</span></td>
+            <td class="px-3 py-3.5 align-top text-sm">오프라인 · 대전 서구</td>
+            <td class="px-3 py-3.5 align-top"><span class="block text-sm font-semibold text-slate-900 dark:text-slate-100">자부담 0원</span><div class="flex flex-wrap gap-1 mt-1"><span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300 text-xs w-fit">국비지원</span></div></td>
+        </tr></tbody>
+        </table>
+    </div>
+    </div>
+</div>
+<div class="h-12"></div>
+<div class="flex flex-col justify-center items-center text-slate-500 text-xs sm:text-sm gap-1 pb-6">
+    <p>&copy; TECA. All information updated daily.</p>
+    <a href="https://dazzling-myth-cd2.notion.site/3097c67ff1e68022a012f2c5e0389e9b" target="_blank" class="hover:text-slate-700 dark:hover:text-slate-300 underline transition-colors">개인정보 처리방침</a>
+</div>
+
+</main>
+    <Fragment slot="scripts">
+<script is:inline>
+function switchView(section, view) {
+    const pc = document.getElementById('pc-' + section);
+    const mobile = document.getElementById('mobile-' + section);
+    // Find the section element that contains the toggle buttons
+    let sectionEl = pc.previousElementSibling;
+    if (!sectionEl || !sectionEl.matches('section')) {
+        let sec = pc;
+        while (sec.previousElementSibling && !sec.previousElementSibling.matches('section')) {
+            sec = sec.previousElementSibling;
+        }
+        sectionEl = sec.previousElementSibling;
+    }
+    if (sectionEl) {
+        sectionEl.querySelectorAll('.view-toggle-btn').forEach(b => {
+            b.classList.toggle('active', b.textContent === (view === 'pc' ? 'PC' : 'Mobile'));
+        });
+    }
+    if (view === 'pc') {
+        pc.classList.remove('hidden');
+        mobile.classList.add('hidden');
+    } else {
+        pc.classList.add('hidden');
+        mobile.classList.remove('hidden');
+    }
+}
+
+function previewBanner(input, type) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const img = document.getElementById(type + '-banner-img');
+        const placeholder = document.getElementById(type + '-banner-placeholder');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        img.classList.add('block');
+        placeholder.classList.add('hidden');
+    };
+    reader.readAsDataURL(file);
+}
+
+// --- 옵션 6: 배너 커스텀 편집 ---
+let iconMode = 'emoji';
+
+function setIconMode(mode) {
+    iconMode = mode;
+    document.getElementById('icon-mode-emoji').classList.toggle('active', mode === 'emoji');
+    document.getElementById('icon-mode-image').classList.toggle('active', mode === 'image');
+    document.getElementById('icon-emoji-input').classList.toggle('hidden', mode !== 'emoji');
+    document.getElementById('icon-image-input').classList.toggle('hidden', mode !== 'image');
+    updateBannerPreview();
+}
+
+function previewIconImage(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const img = document.getElementById('custom-icon-img');
+        const placeholder = document.getElementById('custom-icon-placeholder');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        updateBannerPreview();
+    };
+    reader.readAsDataURL(file);
+}
+
+function updateBannerPreview() {
+    const title = document.getElementById('custom-title').value;
+    const desc = document.getElementById('custom-desc').value;
+    const from = document.getElementById('grad-from').value;
+    const via = document.getElementById('grad-via').value;
+    const to = document.getElementById('grad-to').value;
+    const gradient = 'linear-gradient(to right,' + from + ',' + via + ',' + to + ')';
+
+    // 아이콘 처리
+    let pcIconHTML, mobileIconHTML;
+    if (iconMode === 'emoji') {
+        const emoji = document.getElementById('custom-emoji').value || '🏆';
+        pcIconHTML = '<span class="text-4xl">' + emoji + '</span>';
+        mobileIconHTML = '<span class="text-lg">' + emoji + '</span>';
+    } else {
+        const imgSrc = document.getElementById('custom-icon-img').src;
+        if (imgSrc && !document.getElementById('custom-icon-img').classList.contains('hidden')) {
+            pcIconHTML = '<img src="' + imgSrc + '" class="w-[60px] h-[60px] rounded-xl object-cover" />';
+            mobileIconHTML = '<img src="' + imgSrc + '" class="w-7 h-7 rounded-lg object-cover" />';
+        } else {
+            pcIconHTML = '<span class="text-4xl">🏆</span>';
+            mobileIconHTML = '<span class="text-lg">🏆</span>';
+        }
+    }
+
+    // PC 미리보기
+    document.getElementById('preview-banner-pc').style.background = gradient;
+    document.getElementById('preview-icon-pc').outerHTML = '<span id="preview-icon-pc">' + pcIconHTML + '</span>';
+    document.getElementById('preview-title-pc').textContent = title;
+    document.getElementById('preview-desc-pc').textContent = desc;
+
+    // 모바일 미리보기
+    document.getElementById('preview-banner-mobile').style.background = gradient;
+    document.getElementById('preview-icon-mobile').outerHTML = '<span id="preview-icon-mobile">' + mobileIconHTML + '</span>';
+    document.getElementById('preview-title-mobile').textContent = title;
+    document.getElementById('preview-desc-mobile').textContent = desc;
+}
+
+function copyBannerToClipboard() {
+    const emoji = document.getElementById('custom-emoji').value || '🏆';
+    const title = document.getElementById('custom-title').value;
+    const desc = document.getElementById('custom-desc').value;
+    const from = document.getElementById('grad-from').value;
+    const via = document.getElementById('grad-via').value;
+    const to = document.getElementById('grad-to').value;
+
+    const text = [
+        '=== TECA 배너 광고 설정 ===',
+        '',
+        '아이콘 모드: ' + (iconMode === 'emoji' ? '이모지' : '이미지'),
+        (iconMode === 'emoji' ? '이모지: ' + emoji : '이미지: (업로드된 파일)'),
+        '제목: ' + title,
+        '내용: ' + desc,
+        '',
+        '--- 배경 그라데이션 ---',
+        '시작: ' + from,
+        '중간: ' + via,
+        '끝: ' + to,
+        'CSS: background: linear-gradient(to right, ' + from + ', ' + via + ', ' + to + ');',
+    ].join('\n');
+
+    navigator.clipboard.writeText(text).then(function() {
+        const msg = document.getElementById('copy-success');
+        msg.classList.remove('hidden');
+        setTimeout(function() { msg.classList.add('hidden'); }, 2000);
+    });
+}
+
+function applyGradientPreset(from, via, to) {
+    document.getElementById('grad-from').value = from;
+    document.getElementById('grad-via').value = via;
+    document.getElementById('grad-to').value = to;
+    updateBannerPreview();
+}
+</script>
+    </Fragment>
+</Base>
