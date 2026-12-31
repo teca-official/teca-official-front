@@ -1,0 +1,142 @@
+---
+// IT 동아리 목록 화면. 목록 페이지, 조건별 페이지, 상세 페이지가 같이 씁니다.
+// lists: 미리 그려 넣을 목록 (src/lib/lists.js). 상세 페이지는 빈 목록을 넣습니다.
+const { lists } = Astro.props;
+---
+<div class="px-4 sm:px-6 max-w-7xl mx-auto w-full pt-4 md:pt-8 pb-3 md:pb-5 flex flex-wrap items-center md:items-end gap-x-2 md:gap-x-4 gap-y-2">
+<div>
+<h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">IT 연합 동아리 모음</h1>
+<p class="hidden md:block mt-1 text-slate-500 dark:text-slate-400 text-base">국내 주요 IT 연합 동아리의 모집 기간, 분야, 티어를 비교해 보세요.</p>
+</div>
+<a href="/recommend" class="ml-auto shrink-0 inline-flex items-center px-2 md:px-4 py-1.5 md:py-2 rounded border border-slate-900 dark:border-slate-300 text-xs md:text-sm font-semibold hover:bg-slate-900 hover:text-white dark:hover:bg-slate-100 dark:hover:text-slate-900">나에게 맞는 동아리 찾기</a>
+</div>
+<section data-mobile-slot class="order-last md:order-none py-5 md:py-0 border-b md:border-b-0 border-slate-200 dark:border-slate-800 md:px-6 max-w-7xl mx-auto w-full md:mb-6">
+<h2 class="text-lg font-bold mb-3 flex items-baseline gap-x-3 gap-y-1 flex-wrap border-b border-slate-900 dark:border-slate-300 pb-2" id="upcoming-deadlines-title">
+다가오는 동아리 일정
+                <span class="text-sm font-normal text-slate-400">아직 업데이트가 안 된 곳은 작년으로 남아있습니다</span>
+            </h2>
+<div class="flex gap-4 overflow-x-auto pb-4 notion-scroll" id="upcoming-deadlines">
+</div>
+<script is:inline>
+(function(){
+var d='<div class="flex-shrink-0 w-72 p-5 rounded-md border border-slate-200 dark:border-border-dark bg-blue-50 dark:bg-slate-900/40 animate-pulse"><div class="flex justify-between items-start mb-4"><div class="w-8 h-8 bg-slate-200 dark:bg-slate-700 rounded"></div></div><div class="w-32 h-5 bg-slate-200 dark:bg-slate-700 rounded mb-1"></div><div class="w-40 h-4 bg-slate-200 dark:bg-slate-700 rounded"></div></div>';
+document.getElementById('upcoming-deadlines').innerHTML=d.repeat(5);
+})();
+</script>
+</section>
+<div class="px-4 sm:px-6 max-w-7xl mx-auto w-full mb-3 md:mb-4">
+<div class="flex md:flex-row gap-2 md:gap-4 items-center">
+<div class="relative flex-1 min-w-0">
+<input class="w-full px-4 py-2.5 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-100 focus:border-transparent outline-none text-sm sm:text-base" placeholder="동아리명, 기술 스택, 분야 검색" type="text" />
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="relative">
+<button class="flex items-center justify-center gap-2 px-3.5 md:px-4 py-2.5 whitespace-nowrap bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-800 text-sm sm:text-base" id="filter-button">
+<span>필터</span>
+</button>
+<div class="hidden fixed inset-x-0 bottom-0 max-h-[85vh] md:absolute md:inset-x-auto md:bottom-auto md:right-0 md:mt-2 md:w-[26rem] md:max-h-[70vh] flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-t-xl md:rounded-lg shadow-xl z-50 text-left" id="filter-dropdown" role="dialog" aria-label="동아리 필터">
+<div class="flex justify-between items-center px-5 pt-4 pb-3 border-b border-slate-200 dark:border-slate-800">
+<h3 class="text-base font-bold">필터</h3>
+<button class="text-[13px] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" id="reset-filters">초기화</button>
+</div>
+<div class="px-5 overflow-y-auto notion-scroll">
+<section class="py-4 border-b border-slate-100 dark:border-slate-800 last:border-0">
+<h4 class="mb-2.5 text-[13px] font-semibold text-slate-900 dark:text-slate-100">신청 자격</h4>
+<div class="flex flex-wrap gap-1.5" id="filter-eligibility"></div>
+</section>
+<section class="py-4 border-b border-slate-100 dark:border-slate-800 last:border-0">
+<h4 class="mb-2.5 text-[13px] font-semibold text-slate-900 dark:text-slate-100">모집 분야</h4>
+<div class="flex flex-wrap gap-1.5" id="filter-fields"></div>
+</section>
+<section class="py-4 border-b border-slate-100 dark:border-slate-800 last:border-0">
+<h4 class="mb-2.5 text-[13px] font-semibold text-slate-900 dark:text-slate-100">티어</h4>
+<div class="flex flex-wrap gap-1.5" id="filter-tiers"></div>
+</section>
+<section class="py-4 border-b border-slate-100 dark:border-slate-800 last:border-0">
+<h4 class="mb-2.5 text-[13px] font-semibold text-slate-900 dark:text-slate-100">모집 시기</h4>
+<div class="flex flex-wrap gap-1.5" id="filter-months"></div>
+</section>
+</div>
+<div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800">
+<button type="button" class="w-full py-2.5 rounded bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold tabular-nums" id="filter-result-count" data-close-filter>결과 보기</button>
+</div>
+</div>
+</div>
+<div class="relative">
+<button class="flex items-center justify-center gap-2 px-3.5 md:px-4 py-2.5 whitespace-nowrap bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-800 text-sm sm:text-base" id="sort-button">
+<span>정렬</span>
+</button>
+<div class="hidden absolute right-0 mt-2 w-48 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded shadow-md z-50 p-2" id="sort-dropdown">
+<div class="space-y-1">
+<label class="flex items-center gap-2 px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded cursor-pointer"><input checked="" class="form-radio text-primary focus:ring-primary/50" name="sort" type="radio" value="default"/><span class="text-sm">기본 정렬</span></label>
+<label class="flex items-center gap-2 px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded cursor-pointer"><input class="form-radio text-primary focus:ring-primary/50" name="sort" type="radio" value="desc"/><span class="text-sm">티어 높은순</span></label>
+<label class="flex items-center gap-2 px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded cursor-pointer"><input class="form-radio text-primary focus:ring-primary/50" name="sort" type="radio" value="asc"/><span class="text-sm">티어 낮은순</span></label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<main class="flex-1 px-4 sm:px-6 pb-8 md:pb-12">
+<!-- Desktop/Tablet Table View -->
+<div class="hidden md:block max-w-7xl mx-auto overflow-x-auto notion-scroll">
+<div class="min-w-[1000px]">
+<div class="border-t-2 border-slate-900 dark:border-slate-300">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-300 dark:border-slate-700">
+<th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-48">이름</th>
+<th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-44">서류 접수 기간</th>
+<th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-32">활동 기간</th>
+<th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-32">신청 자격</th>
+<th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-64">모집 분야</th>
+<th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm w-24 text-center">티어</th>
+<th class="px-4 py-4 font-semibold text-slate-500 dark:text-slate-400 text-sm">한 줄 설명</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-border-dark" id="club-list" set:html={lists["club-list"]}></tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Mobile Card View -->
+<div class="md:hidden max-w-7xl mx-auto">
+<div class="border-t-2 border-slate-900 dark:border-slate-300" id="club-list-mobile"></div>
+</div>
+<script is:inline>
+(function(){
+var r='<tr class="animate-pulse"><td class="px-4 py-5"><div class="flex items-center gap-2"><div class="w-6 h-6 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="w-24 h-4 bg-slate-200 dark:bg-slate-700 rounded"></div></div></td><td class="px-4 py-5"><div class="w-20 h-4 bg-slate-200 dark:bg-slate-700 rounded mb-1"></div><div class="w-16 h-3 bg-slate-100 dark:bg-slate-800 rounded"></div></td><td class="px-4 py-5"><div class="flex gap-1"><div class="w-10 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="w-10 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div></div></td><td class="px-4 py-5"><div class="w-16 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div></td><td class="px-4 py-5"><div class="flex gap-1.5"><div class="w-14 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="w-12 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div></div></td><td class="px-4 py-5 text-center"><div class="flex justify-center gap-0.5"><div class="w-4 h-4 bg-slate-200 dark:bg-slate-700 rounded-full"></div><div class="w-4 h-4 bg-slate-200 dark:bg-slate-700 rounded-full"></div></div></td><td class="px-4 py-5"><div class="w-48 h-4 bg-slate-200 dark:bg-slate-700 rounded"></div></td></tr>';
+var c='<div class="block p-4 bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark rounded-md animate-pulse"><div class="flex items-start justify-between mb-3"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="w-28 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div></div><div class="flex gap-0.5"><div class="w-4 h-4 bg-slate-200 dark:bg-slate-700 rounded-full"></div><div class="w-4 h-4 bg-slate-200 dark:bg-slate-700 rounded-full"></div></div></div><div class="w-full h-4 bg-slate-200 dark:bg-slate-700 rounded mb-1"></div><div class="w-3/4 h-4 bg-slate-200 dark:bg-slate-700 rounded mb-3"></div><div class="space-y-2"><div class="flex items-center gap-2"><div class="w-16 h-3 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="w-32 h-3 bg-slate-200 dark:bg-slate-700 rounded"></div></div><div class="flex items-center gap-2"><div class="w-16 h-3 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="w-24 h-3 bg-slate-200 dark:bg-slate-700 rounded"></div></div><div class="flex items-center gap-2"><div class="w-16 h-3 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="w-20 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div></div><div class="flex items-center gap-2"><div class="w-16 h-3 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="flex gap-1"><div class="w-14 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div><div class="w-12 h-5 bg-slate-200 dark:bg-slate-700 rounded"></div></div></div></div></div>';
+var t=document.getElementById('club-list');
+if(!t.rows.length)t.innerHTML=r.repeat(20);
+document.getElementById('club-list-mobile').innerHTML=c.repeat(20);
+})();
+</script>
+<!-- Notice -->
+<div class="mt-6 md:mt-8 max-w-7xl mx-auto">
+<div class="p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50 rounded">
+<div class="flex items-start gap-2">
+<p class="text-xs sm:text-sm text-amber-700 dark:text-amber-300">
+<span class="font-semibold">UMC, 멋쟁이사자처럼, 구름톤 유니브, Google Developer Group on Campus</span>는 학교별로 개별적으로 운영되는 동아리로, 접수 기간이나 모집 분야가 다를 수 있습니다. 반드시 본교의 공지사항을 확인하시기 바랍니다.
+</p>
+</div>
+</div>
+</div>
+<!-- Tier Guide -->
+<div class="mt-4 max-w-7xl mx-auto">
+<div class="p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded">
+<h3 class="font-semibold text-sm mb-3 flex items-center gap-2 text-slate-700 dark:text-slate-300">
+티어 선정 기준
+</h3>
+<div class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+<p><span class="font-medium">🌕</span> : 초보자, 비전공자, 신입생 - 프로젝트 경험을 시작하기 좋은 곳</p>
+<p><span class="font-medium">🌕🌕</span> : 심도 있는 프로젝트를 경험해보고 싶거나, 하나의 기술 스택을 깊게 공부하고 싶은 사람들을 위한 동아리</p>
+<p><span class="font-medium">🌕🌕🌕</span> : 끝판왕, 모두가 인정하는 동아리, 인지도가 높은 동아리</p>
+</div>
+</div>
+</div>
+<div class="mt-6 md:mt-8 flex flex-col justify-center items-center text-slate-500 dark:text-slate-500 text-xs sm:text-sm max-w-7xl mx-auto gap-1">
+<p>© TECA. All information updated daily.</p>
+<a href="https://dazzling-myth-cd2.notion.site/3097c67ff1e68022a012f2c5e0389e9b" target="_blank" class="hover:text-slate-700 dark:hover:text-slate-300 underline transition-colors">개인정보 처리방침</a>
+</div>
+</main>

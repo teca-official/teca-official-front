@@ -1,5 +1,5 @@
 /**
- * 빌드 스크립트들이 같이 쓰는 모듈: 데이터(script.js)와 화면 코드(js/)를 브라우저 없이 실행해 데이터와 화면 함수를 가져오고, 날짜·HTML 글자 처리를 돕습니다.
+ * Astro 페이지와 스크립트, 테스트가 같이 쓰는 모듈: 데이터(script.js)와 화면 코드(public/js/)를 브라우저 없이 실행해 데이터와 화면 함수를 가져오고, 날짜·HTML 글자 처리를 돕습니다.
  *   const { loadSite } = require("./lib/site.js");
  *   const site = loadSite(["Hackathon", "getItemPath"]);   // site.Hackathon, site.getItemPath(...)
  */
@@ -10,9 +10,9 @@ const vm = require("vm");
 
 const ROOT = path.join(__dirname, "..", "..");
 const SITE = "https://teca-official.co.kr";
-// 페이지가 불러오는 순서. 데이터(script.js)가 먼저이고, 파일을 더하면 HTML 의 <script> 태그에도 같은 순서로 넣습니다 (tests/pages.test.js 가 검사)
+// 페이지가 불러오는 순서. 데이터(script.js)가 먼저이고, 파일을 더하면 src/components/SiteScripts.astro 도 이 순서를 따릅니다
 const DATA_FILE = "script.js";
-const LOGIC_FILES = ["store", "analytics", "format", "items", "filters", "item-pages", "list-view", "sidebar", "detail-view", "page"].map((name) => `js/${name}.js`);
+const LOGIC_FILES = ["store", "analytics", "format", "items", "filters", "item-pages", "list-view", "sidebar", "detail-view", "page"].map((name) => `public/js/${name}.js`);
 
 const readSource = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
 const readDataSource = () => readSource(DATA_FILE);
@@ -31,7 +31,7 @@ function fakeDocument(overrides = {}) {
 }
 
 /**
- * script.js 와 js/ 를 실행한 환경을 만듭니다. 돌려받은 run("코드") 로 그 안의 값을 읽습니다.
+ * script.js 와 public/js/ 를 실행한 환경을 만듭니다. 돌려받은 run("코드") 로 그 안의 값을 읽습니다.
  * @param {object} [opts]
  * @param {string} [opts.dataSource] script.js 대신 실행할 소스 (저장하기 전에 확인할 때)
  * @param {object} [opts.window] 페이지가 넣어 두는 값 (isHackathonPage, tecaListPreset 등)
@@ -83,16 +83,4 @@ const formatDay = (utc) => new Date(utc).toISOString().slice(0, 10);
 
 const escapeHtml = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/** JSON-LD <script> 태그. 글 안의 </script> 로 태그가 일찍 닫히지 않게 < 를 바꿉니다. */
-const jsonLdTag = (data) => `<script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/</g, "\\u003c")}\n</script>`;
-
-/** <!-- 이름:START --> 와 <!-- 이름:END --> 사이를 바꿉니다. */
-function replaceBetween(html, name, content, file) {
-    const startMarker = `<!-- ${name}:START -->`;
-    const start = html.indexOf(startMarker);
-    const end = html.indexOf(`<!-- ${name}:END -->`);
-    if (start < 0 || end < start) throw new Error(`${file} 에서 ${name} 마커를 찾지 못했습니다.`);
-    return html.slice(0, start + startMarker.length) + "\n" + content + "\n" + html.slice(end);
-}
-
-module.exports = { ROOT, SITE, DATA_FILE, LOGIC_FILES, readDataSource, createSiteContext, loadSite, todayKST, parseDay, parseIsoDay, formatDay, escapeHtml, jsonLdTag, replaceBetween };
+module.exports = { ROOT, SITE, DATA_FILE, LOGIC_FILES, readDataSource, createSiteContext, loadSite, todayKST, parseDay, parseIsoDay, formatDay, escapeHtml };

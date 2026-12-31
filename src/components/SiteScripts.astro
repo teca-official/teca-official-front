@@ -1,0 +1,10 @@
+---
+// 데이터(script.js)와 화면 코드(public/js). 파일을 더하거나 순서를 바꿀 때는 scripts/lib/site.js 의 LOGIC_FILES 를 고칩니다.
+// detail: 상세 페이지가 가리키는 항목 { page, key } / preset: 조건별 페이지의 조건
+import { DATA_FILE, LOGIC_FILES } from "../lib/site.js";
+const { detail, preset } = Astro.props;
+const files = [DATA_FILE, ...LOGIC_FILES].map((file) => `/${file.replace(/^public\//, "")}`);
+---
+{detail && <script is:inline define:vars={{ detail }}>window.__TECA_DETAIL__ = detail;</script>}
+{preset && <script is:inline define:vars={{ preset }}>window.tecaListPreset = preset;</script>}
+{files.map((src) => <script is:inline {src}></script>)}

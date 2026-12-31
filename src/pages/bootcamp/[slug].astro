@@ -1,0 +1,15 @@
+---
+import TopicPage from "../../components/TopicPage.astro";
+import DetailPage from "../../components/DetailPage.astro";
+import { getTopics } from "../../lib/topic-pages.js";
+import { getDetailRefs } from "../../lib/detail-pages.js";
+
+export function getStaticPaths() {
+    return [
+        ...getTopics("bootcamp").map((topic) => ({ params: { slug: topic.slug }, props: { topic } })),
+        ...getDetailRefs("bootcamp").map((item) => ({ params: { slug: item.slug }, props: { item } })),
+    ];
+}
+const { topic, item } = Astro.props;
+---
+{topic ? <TopicPage {topic} /> : <DetailPage {item} />}

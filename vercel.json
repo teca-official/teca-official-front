@@ -1,171 +1,46 @@
 {
-  "version": 2,
-  "builds": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
     {
-      "src": "api/*.js",
-      "use": "@vercel/node"
+      "source": "/submit-hackathon",
+      "destination": "/hackathon/submit",
+      "permanent": true
     },
     {
-      "src": "*.html",
-      "use": "@vercel/static"
+      "source": "/submit-bootcamp",
+      "destination": "/bootcamp/submit",
+      "permanent": true
     },
     {
-      "src": "hackathon/*.html",
-      "use": "@vercel/static"
+      "source": "/submit-club",
+      "destination": "/club/submit",
+      "permanent": true
     },
     {
-      "src": "bootcamp/*.html",
-      "use": "@vercel/static"
+      "source": "/partnership-(hackathon|bootcamp|club)",
+      "destination": "/partnership/$1",
+      "permanent": true
     },
     {
-      "src": "monthly/*.html",
-      "use": "@vercel/static"
+      "source": "/hackathon-(ai|ai-contest)",
+      "destination": "/hackathon/$1",
+      "permanent": true
     },
     {
-      "src": "hackathon/*.ics",
-      "use": "@vercel/static"
+      "source": "/bootcamp-(ai|free|government-funded)",
+      "destination": "/bootcamp/$1",
+      "permanent": true
     },
     {
-      "src": "bootcamp/*.ics",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "club/*.html",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "club/*.ics",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "*.css",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "*.js",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "js/*.js",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "*.png",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "*.ico",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "*.txt",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "*.xml",
-      "use": "@vercel/static"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/api/([a-z0-9-]+)/?",
-      "dest": "/api/$1.js"
-    },
-    {
-      "src": "/marketing",
-      "dest": "/marketing.html"
-    },
-    {
-      "src": "/bootcamp",
-      "dest": "/bootcamp.html"
-    },
-    {
-      "src": "/bootcamp/submit/?",
-      "dest": "/submit-bootcamp.html"
-    },
-    {
-      "src": "/bootcamp/government-funded/?",
-      "dest": "/bootcamp-government-funded.html"
-    },
-    {
-      "src": "/bootcamp/ai/?",
-      "dest": "/bootcamp-ai.html"
-    },
-    {
-      "src": "/bootcamp/free/?",
-      "dest": "/bootcamp-free.html"
-    },
-    {
-      "src": "/club/submit/?",
-      "dest": "/submit-club.html"
-    },
-    {
-      "src": "/club/([a-z0-9-]+)/?",
-      "dest": "/club/$1.html"
-    },
-    {
-      "src": "/bootcamp/([a-z0-9-]+)/?",
-      "dest": "/bootcamp/$1.html"
-    },
-    {
-      "src": "/hackathon",
-      "dest": "/hackathon.html"
-    },
-    {
-      "src": "/hackathon/submit/?",
-      "dest": "/submit-hackathon.html"
-    },
-    {
-      "src": "/hackathon/ai/?",
-      "dest": "/hackathon-ai.html"
-    },
-    {
-      "src": "/hackathon/ai-contest/?",
-      "dest": "/hackathon-ai-contest.html"
-    },
-    {
-      "src": "/hackathon/([a-z0-9-]+)/?",
-      "dest": "/hackathon/$1.html"
-    },
-    {
-      "src": "/recommend",
-      "dest": "/recommend.html"
-    },
-    {
-      "src": "/partnership/hackathon/?",
-      "dest": "/partnership-hackathon.html"
-    },
-    {
-      "src": "/partnership/bootcamp/?",
-      "dest": "/partnership-bootcamp.html"
-    },
-    {
-      "src": "/partnership/club/?",
-      "dest": "/partnership-club.html"
-    },
-    {
-      "src": "/partnership",
-      "dest": "/partnership.html"
-    },
-    {
-      "src": "/monthly/?",
-      "dest": "/monthly/index.html"
-    },
-    {
-      "src": "/monthly/([a-z0-9-]+)/?",
-      "dest": "/monthly/$1.html"
-    },
-    {
-      "src": "/tournament",
-      "dest": "/tournament.html"
-    },
-    {
-      "src": "/tournament/top10",
-      "dest": "/tournament-top10.html"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/$1"
+      "source": "/tournament-top10",
+      "destination": "/tournament/top10",
+      "permanent": true
     }
   ]
 }

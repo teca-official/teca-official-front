@@ -1,0 +1,102 @@
+---
+// 모든 페이지의 틀: 검색·공유 정보, 글꼴, Tailwind, 광고, Clarity, 위쪽 메뉴, GA.
+// (월드컵 페이지만 머리말이 달라서 쓰지 않습니다)
+import Header from "../components/Header.astro";
+import Clarity from "../components/Clarity.astro";
+import FirebaseAnalytics from "../components/FirebaseAnalytics.astro";
+import { SITE } from "../lib/site.js";
+
+const {
+    title,
+    description,
+    path, // canonical 주소 ("/hackathon")
+    ogTitle = title,
+    ogDescription = description,
+    ogType = "website",
+    image = `${SITE}/og-image.png`,
+    social = true, // false 면 공유용 제목·설명을 넣지 않음
+    primary, // Tailwind 의 primary 색
+    nav = "", // 위쪽 메뉴에서 굵게 할 주소
+    navCurrent = true, // 메뉴에 aria-current 를 붙일지
+    ads = false, // 애드센스
+    analyticsPage, // GA 이벤트에 붙는 page 값. 없으면 GA 를 넣지 않음
+    jsonLd,
+} = Astro.props;
+const url = SITE + path;
+---
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>{title}</title>
+<meta name="description" content={description}/>
+<link rel="canonical" href={url}/>
+{social && <Fragment><meta property="og:title" content={ogTitle}/>
+<meta property="og:description" content={ogDescription}/>
+<meta property="og:type" content={ogType}/>
+<meta property="og:url" content={url}/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content={ogTitle}/>
+<meta name="twitter:description" content={ogDescription}/></Fragment>}
+<meta property="og:site_name" content="TECA"/>
+<meta property="og:image" content={image}/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="/favicon.ico?v=20261230" rel="icon" sizes="48x48"/>
+<link href="/favicon.png?v=20261230" rel="icon" type="image/png" sizes="192x192"/>
+<link href="/apple-touch-icon.png?v=20261230" rel="apple-touch-icon"/>
+{ads && <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4418325964986302" crossorigin="anonymous"></script>}
+<script is:inline src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<script is:inline define:vars={{ primary }}>
+        const darkModeMatcher = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function updateDarkMode(e) {
+            if (e.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        updateDarkMode(darkModeMatcher);
+        darkModeMatcher.addEventListener('change', updateDarkMode);
+
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary,
+                        "background-light": "#ffffff",
+                        "background-dark": "#0b0f19",
+                        "card-dark": "#0f172a",
+                        "border-dark": "#1e293b",
+                    },
+                    fontFamily: {
+                        sans: ["Pretendard Variable", "Pretendard", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
+                        display: ["Pretendard Variable", "Pretendard", "sans-serif"],
+                        body: ["Pretendard Variable", "Pretendard", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+<link href="/style.css" rel="stylesheet"/>
+<slot name="head" />
+<Clarity />
+{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}></script>}
+</head>
+<body class="font-sans bg-white dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<slot name="panel" />
+<div class="min-h-screen flex flex-col">
+<Header {nav} current={navCurrent} />
+<slot />
+</div>
+{analyticsPage && <FirebaseAnalytics page={analyticsPage} />}
+<slot name="scripts" />
+</body></html>

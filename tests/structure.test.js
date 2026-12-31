@@ -12,13 +12,13 @@ test("script.js 에는 데이터만 있다", () => {
     assert.doesNotMatch(withoutComments(read(DATA_FILE)), /^(async )?function |=>|\bdocument\.|\bwindow\./m);
 });
 
-test("데이터 객체는 js/store.js 만 직접 읽는다", () => {
+test("데이터 객체는 public/js/store.js 만 직접 읽는다", () => {
     const direct = /(?<![.\w'"/`])(Hackathon|Bootcamp|Club|ItemDetails|BootcampInfo|HackathonPastWinners|ClubLinks|SidebarBanners)\b(?=\s*[\[.),;?:])/;
-    for (const file of LOGIC_FILES.filter((f) => f !== "js/store.js")) {
+    for (const file of LOGIC_FILES.filter((f) => f !== "public/js/store.js")) {
         withoutComments(read(file)).split("\n").forEach((line, i) => assert.doesNotMatch(line, direct, `${file}:${i + 1}`));
     }
 });
 
 test("날짜와 필터 계산은 화면을 읽지 않는다", () => {
-    for (const file of ["js/store.js", "js/filters.js", "js/format.js"]) assert.doesNotMatch(withoutComments(read(file)), /\b(document|window|localStorage)\b/, file);
+    for (const file of ["store", "filters", "format"].map((name) => `public/js/${name}.js`)) assert.doesNotMatch(withoutComments(read(file)), /\b(document|window|localStorage)\b/, file);
 });

@@ -1,0 +1,9 @@
+---
+import MonthlyPage from "../../components/MonthlyPage.astro";
+import { getMonthlyPages } from "../../lib/monthly-pages.js";
+
+export function getStaticPaths() {
+    return getMonthlyPages().months.map(({ slug, ...monthly }) => ({ params: { slug }, props: { monthly } }));
+}
+---
+<MonthlyPage monthly={Astro.props.monthly} />

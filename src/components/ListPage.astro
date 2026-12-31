@@ -1,0 +1,37 @@
+---
+// 해커톤·대회, 부트캠프, IT 동아리 화면. 목록(/hackathon), 조건별(/hackathon/ai), 상세(/hackathon/<키>) 페이지가 같이 씁니다.
+import Base from "../layouts/Base.astro";
+import SiteScripts from "./SiteScripts.astro";
+import HackathonList from "./HackathonList.astro";
+import BootcampList from "./BootcampList.astro";
+import ClubList from "./ClubList.astro";
+
+const KINDS = {
+    hackathon: { List: HackathonList, nav: "/hackathon", primary: "#c2410c", analyticsPage: "hackathon", heading: "해커톤·대회 일정 모음" },
+    bootcamp: { List: BootcampList, nav: "/bootcamp", primary: "#10b981", analyticsPage: "bootcamp", heading: "부트캠프 추천·비교" },
+    club: { List: ClubList, nav: "/", primary: "#1d4ed8", analyticsPage: "it" },
+};
+const {
+    page, // "hackathon" | "bootcamp" | "club"
+    lists, // 미리 그려 넣을 목록 (src/lib/lists.js)
+    heading = KINDS[page].heading,
+    panel, // 상세 페이지: 열린 상태의 상세 패널
+    detail, // 상세 페이지: { page, key }
+    preset, // 조건별 페이지: 목록에 걸 조건
+    ...meta // 제목·설명·주소 등 Base 의 값
+} = Astro.props;
+const { List, nav, primary, analyticsPage } = KINDS[page];
+---
+<Base {...meta} {nav} {primary} {analyticsPage} ads>
+<slot name="head" slot="head" />
+{panel && <Fragment slot="panel" set:html={panel} />}
+<List {heading} {lists}>
+<slot name="crumb" slot="crumb" />
+<slot name="intro" slot="intro" />
+</List>
+<Fragment slot="scripts">
+{page === "hackathon" && <script is:inline>window.isHackathonPage = true;</script>}
+{page === "bootcamp" && <script is:inline>window.isBootcampPage = true;</script>}
+<SiteScripts {detail} {preset} />
+</Fragment>
+</Base>

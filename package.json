@@ -1,0 +1,16 @@
+{
+  "name": "teca-official-front",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "astro build && node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "astro": "^7.5.5"
+  }
+}

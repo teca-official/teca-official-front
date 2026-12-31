@@ -1,0 +1,10 @@
+---
+// 항목별 상세 페이지 (/hackathon/<키>, /bootcamp/<키>, /club/<키>): 목록 위에 상세 패널을 열어 둔 화면
+import ListPage from "./ListPage.astro";
+import { EMPTY_LISTS } from "../lib/lists.js";
+import { getDetailPage } from "../lib/detail-pages.js";
+
+const { page, key } = Astro.props.item;
+const { panel, ...meta } = getDetailPage(page, key);
+---
+<ListPage {page} {...meta} ogType="article" lists={EMPTY_LISTS} {panel} detail={{ page, key }} />

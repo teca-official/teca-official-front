@@ -1,27 +1,30 @@
-// 저장소에 들어 있는 HTML 이 검색과 통계에 필요한 것을 갖췄는지 검사합니다.
+// 배포할 페이지(dist)가 검색과 통계에 필요한 것을 갖췄는지 검사합니다. 먼저 npm run build 가 필요합니다 (npm test 는 같이 실행).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
 const { ROOT, SITE, DATA_FILE, LOGIC_FILES, loadSite } = require("../scripts/lib/site.js");
 
+const DIST = path.join(ROOT, "dist");
 const site = loadSite(["getDetailSource", "getItemPath"]);
-const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
-const htmlIn = (dir) => fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith(".html")).map((f) => path.join(dir, f));
+const read = (file) => fs.readFileSync(path.join(DIST, file), "utf8");
+const filesIn = (dir) => fs.readdirSync(path.join(DIST, dir), { recursive: true }).map((f) => path.join(dir, f));
+const PAGES = filesIn(".").filter((f) => f.endsWith(".html"));
 const ITEM_DIRS = ["hackathon", "bootcamp", "club"];
-const PAGES = [".", ...ITEM_DIRS, "monthly"].flatMap(htmlIn);
 // 목록·상세·월별 페이지에만 광고 코드를 둡니다
-const hasAds = (file) => !/^(submit|partnership|recommend|tournament)/.test(file);
+const hasAds = (file) => !/^(partnership|recommend|tournament)|submit\.html$/.test(file);
 const pick = (html, re) => (re.exec(html) || [])[1];
 const canonicalOf = (html) => pick(html, /<link rel="canonical" href="([^"]*)"/);
+const { redirects, cleanUrls } = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
 
-// vercel.json 의 routes 대로 주소가 가리키는 파일
-const routes = JSON.parse(read("vercel.json")).routes.map(({ src, dest }) => ({ re: new RegExp(`^${src}$`), dest }));
+// 주소를 열면 나오는 파일 (vercel.json 의 cleanUrls: /hackathon → hackathon.html)
 function fileFor(pathname) {
+    assert.ok(cleanUrls);
     if (pathname === "/") return "index.html";
-    const route = routes.find(({ re }) => re.test(pathname));
-    return pathname.replace(route.re, route.dest).slice(1);
+    const file = pathname.slice(1);
+    return path.extname(file) ? file : `${file}.html`;
 }
+const opens = (pathname) => fs.existsSync(path.join(DIST, fileFor(pathname)));
 
 test("페이지마다 제목, 설명, 광고, Clarity 가 있다", () => {
     for (const file of PAGES) {
@@ -30,14 +33,18 @@ test("페이지마다 제목, 설명, 광고, Clarity 가 있다", () => {
         if (canonicalOf(html)) assert.ok(pick(html, /<meta name="description" content="([^"]+)"/), `${file}: description`);
         assert.equal(html.includes("ca-pub-4418325964986302"), hasAds(file), `${file}: AdSense`);
         assert.ok(html.includes("xf80ewqiem"), `${file}: Clarity`);
+        assert.equal(html.match(/<body[ >]/g).length, 1, `${file}: body`);
+        assert.doesNotMatch(html, /\[object Object\]|>undefined</, file);
     }
 });
 
 test("데이터와 화면 코드를 빠짐없이 순서대로 불러온다", () => {
-    assert.deepEqual(fs.readdirSync(path.join(ROOT, "js")).map((f) => `js/${f}`).sort(), [...LOGIC_FILES].sort());
+    assert.deepEqual(fs.readdirSync(path.join(ROOT, "public/js")).map((f) => `public/js/${f}`).sort(), [...LOGIC_FILES].sort());
+    const order = [DATA_FILE, ...LOGIC_FILES].map((f) => `/${f.replace(/^public\//, "")}`);
     for (const file of PAGES) {
-        const scripts = [...read(file).matchAll(/<script src="\/?((?:js\/)?[a-z-]+\.js)"><\/script>/g)].map((m) => m[1]);
-        if (scripts.includes(DATA_FILE)) assert.deepEqual(scripts, [DATA_FILE, ...LOGIC_FILES], file);
+        const scripts = [...read(file).matchAll(/<script src="(\/(?:js\/)?[a-z-]+\.js)"><\/script>/g)].map((m) => m[1]);
+        if (scripts.includes("/script.js")) assert.deepEqual(scripts, order, file);
+        for (const src of scripts) assert.ok(opens(src), `${file}: ${src}`);
     }
 });
 
@@ -48,21 +55,46 @@ test("canonical 주소를 열면 그 파일이 나온다", () => {
     }
 });
 
+test("사이트 안 링크와 파일 주소가 모두 열린다", () => {
+    for (const file of PAGES) {
+        const html = read(file).replace(/<script[\s\S]*?<\/script>/g, "");
+        for (const [, href] of html.matchAll(/\s(?:href|src)="(\/[^"/][^"]*|\/)"/g)) {
+            assert.ok(opens(decodeURI(href.split(/[?#]/)[0])), `${file}: ${href}`);
+        }
+        assert.doesNotMatch(html, /\s(?:href|src)="(?!https?:|\/|#|mailto:|data:|javascript:)[^"]+"/, `${file}: 상대 주소`);
+    }
+    for (const { source, destination } of redirects) {
+        const names = (/\(([^)]*)\)/.exec(source) || ["", ""])[1].split("|");
+        for (const name of names) assert.ok(opens(destination.replace("$1", name)), `${source} → ${destination}`);
+    }
+});
+
 test("JSON-LD 는 모두 읽을 수 있다", () => {
     for (const file of PAGES) {
         for (const [, json] of read(file).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) assert.doesNotThrow(() => JSON.parse(json), file);
     }
 });
 
-test("항목마다 상세 페이지가 있고 사이트맵에 들어 있다", () => {
+test("항목마다 상세 페이지가 있고 사이트맵과 목록에 들어 있다", () => {
     const locs = [...read("sitemap.xml").matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
     assert.equal(new Set(locs).size, locs.length, "사이트맵에 겹치는 주소가 있습니다");
     for (const page of ITEM_DIRS) {
+        const list = read(page === "club" ? "index.html" : `${page}.html`);
         for (const key of Object.keys(site.getDetailSource(page))) {
-            const url = SITE + site.getItemPath(page, key);
-            assert.ok(locs.includes(url), url);
-            assert.equal(canonicalOf(read(fileFor(new URL(url).pathname))), url);
+            const pathname = site.getItemPath(page, key);
+            assert.ok(locs.includes(SITE + pathname), pathname);
+            assert.equal(canonicalOf(read(fileFor(pathname))), SITE + pathname);
+            assert.ok(list.includes(`href="${pathname}"`), `목록에 ${pathname} 가 없습니다`);
         }
     }
-    for (const loc of locs) assert.ok(fs.existsSync(path.join(ROOT, fileFor(new URL(loc).pathname))), loc);
+    for (const loc of locs) assert.ok(opens(new URL(loc).pathname), loc);
+});
+
+test("데이터 글자가 상세 페이지에 그대로 나온다", () => {
+    // 상금의 $1,000 같은 글자가 빌드에서 바뀌지 않는지
+    for (const page of ITEM_DIRS) {
+        for (const [key, item] of Object.entries(site.getDetailSource(page))) {
+            if (/\$\d/.test(item.prizeAmount || "")) assert.ok(read(fileFor(site.getItemPath(page, key))).includes(item.prizeAmount), `${key}: ${item.prizeAmount}`);
+        }
+    }
 });
