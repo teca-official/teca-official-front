@@ -30,15 +30,23 @@ function parseRecruitDateTime(str, endOfDay) {
     return d;
 }
 
-// "1월 4일 2027 10:00" → "1.04 (월) 10:00". 올해가 아닌 지난 날짜는 연도를 붙입니다.
-function formatShortDate(str, now = new Date()) {
+// "1월 4일 2027 10:00" → { date: "1.04 (월)", time: "10:00" }. 올해가 아닌 지난 날짜는 연도를 붙이고, 23:59는 시간을 뺍니다.
+function getShortDateParts(str, now = new Date()) {
     const d = parseDate(str || '');
-    if (!d) return str || '';
+    if (!d) return { date: str || '', time: '' };
     const t = (str.match(/(\d{1,2}:\d{2})\s*$/) || [])[1];
     const isPast = d < startOfDay(now);
     const year = isPast && d.getFullYear() !== now.getFullYear() ? `${d.getFullYear()}.` : '';
-    const time = t && t !== '23:59' ? ` ${t}` : '';
-    return `${year}${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')} (${WEEKDAYS_KO[d.getDay()]})${time}`;
+    return {
+        date: `${year}${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')} (${WEEKDAYS_KO[d.getDay()]})`,
+        time: t && t !== '23:59' ? t : ''
+    };
+}
+
+// 위 두 조각을 한 줄로: "1.04 (월) 10:00"
+function formatShortDate(str, now = new Date()) {
+    const { date, time } = getShortDateParts(str, now);
+    return time ? `${date} ${time}` : date;
 }
 
 // "1월 17일 2027 18:00" → "2027년 1월 17일 (일) 18:00". 날짜가 아니면 원문 그대로

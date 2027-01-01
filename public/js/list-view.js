@@ -58,10 +58,15 @@ function getModeTag(club) {
     return club.mode ? `<span class="font-medium text-slate-700 dark:text-slate-300">${club.mode}</span> · ` : '';
 }
 
+// 총상금: "3,200만원 + $1,000"처럼 더한 금액은 "+" 앞에서 줄을 바꿔 칸이 넓어지지 않게 합니다
+function getPrizeAmountLinesHtml(prizeAmount) {
+    return prizeAmount.split(/\s*\+\s*/).map((part, i) => `<span class="block">${i ? '+ ' : ''}${part}</span>`).join('');
+}
+
 function getHackathonPrizeHtml(club) {
-    const amount = club.prizeAmount ? `<span class="font-semibold tabular-nums whitespace-nowrap">${club.prizeAmount}</span>` : '';
+    const amount = club.prizeAmount ? `<span class="font-semibold tabular-nums break-keep">${getPrizeAmountLinesHtml(club.prizeAmount)}</span>` : '';
     const badges = club.prize.map(p => getPrizeBadge(p)).join('');
-    return `${amount}<div class="flex flex-wrap gap-1 ${amount ? 'mt-1' : ''}">${badges}</div>`;
+    return `${amount}<div class="flex flex-wrap justify-end gap-1 ${amount ? 'mt-1' : ''}">${badges}</div>`;
 }
 
 function getNewBadgeHtml(club, now) {
@@ -90,6 +95,12 @@ function updateSaveButtons(key, saved) {
     });
 }
 
+// 마감일 칸: 날짜 아래에 시간을 둡니다
+function getHackathonEndHtml(club, now) {
+    const { date, time } = getShortDateParts(club.recruitEnd, now);
+    return `${date}${time ? `<span class="block text-[13px] text-slate-500 dark:text-slate-400">${time}</span>` : ''}`;
+}
+
 function renderHackathonTable(clubs) {
     const tbody = document.getElementById('club-list');
     if (!tbody) return;
@@ -106,7 +117,7 @@ function renderHackathonTable(clubs) {
         <tr class="relative group hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors ${closed ? 'opacity-60' : ''}" data-club-name="${escapeAttr(club.name)}">
             <td class="px-3 py-3.5 align-top"><span class="font-semibold tabular-nums whitespace-nowrap ${getDdayClass(info)}">${info.label}</span></td>
             <td class="px-3 py-3.5 align-top"><div>${name}${getNewBadgeHtml(club, now)}</div><p class="mt-0.5 text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1">${getModeTag(club)}${club.description}</p>${getPastWinnersHtml(club.name, 'mt-1.5')}</td>
-            <td class="px-3 py-3.5 align-top text-sm tabular-nums whitespace-nowrap">${formatShortDate(club.recruitEnd, now)}</td>
+            <td class="px-3 py-3.5 align-top text-sm tabular-nums whitespace-nowrap">${getHackathonEndHtml(club, now)}</td>
             <td class="px-3 py-3.5 align-top text-sm text-right"><div class="flex flex-col items-end">${getHackathonPrizeHtml(club)}</div></td>
             <td class="px-3 py-3.5 align-top"><div class="flex flex-wrap gap-1">${getFieldTags(club)}</div></td>
             <td class="pl-1 pr-3 py-2.5 align-top text-right">${getSaveButtonHtml(club)}</td>
