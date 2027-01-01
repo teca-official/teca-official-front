@@ -853,6 +853,95 @@ const HackathonPastWinners = {
     ],
 };
 
+// ── 먹거리 (간식·식사) ──
+// 지난 대회 참가자 후기와 주최 안내에서 모은 간식·식사 정보. 상세 화면의 '먹거리' 칸과 '지난 대회 먹거리'에 나옵니다.
+// hackathons: 이 정보를 보여 줄 Hackathon 키 (같은 대회가 여러 번 열리면 모두)
+// official: 주최 안내에 적힌 먹거리. 후기가 없는 대회에 씁니다
+// past: 후기가 나온 대회 이름. years: 연도별로 나온 것 [{ year, food }]. tip(선택): 참가 전에 알면 좋은 한 줄
+// reviews: 참가자가 직접 쓴 후기 [{ edition, meal, snack, url }]. 평가가 담긴 글만 넣고, 식사·간식 중 평가가 없는 쪽은 비웁니다.
+//     주최·후원 글, 협찬 글, 본문을 못 읽은 글은 넣지 않습니다. 글쓴이 이름과 글 속 문장, 사진도 옮기지 않습니다.
+// 평가가 3편 이상이면 좋음·보통·아쉬움을 자동으로 계산해 보여 주고, 그보다 적으면 나온 것만 보여 줍니다.
+// 2027-01-01 수집. 새 후기를 찾으면 reviews 에 한 줄 추가하면 됩니다.
+const FoodGrade = {
+    GOOD: "좋음",
+    OK: "보통",
+    BAD: "아쉬움",
+};
+
+const HackathonFood = {
+    GOORMTHON: {
+        hackathons: ["GOORMTHON_SPRING", "GOORMTHON_SUMMER", "GOORMTHON_FALL", "GOORMTHON_WINTER"],
+        past: "구름톤 제주 3~17기",
+        years: [
+            { year: "2026", food: "식사, 비어파티, 간식" },
+            { year: "2025", food: "점심 도시락과 생선구이, 비어파티, 저녁 치킨이나 피자, 빵·커피·에너지드링크" },
+            { year: "2024", food: "햄버거·두루치기·갈치조림 점심, 비어파티(연어·수육·맥주), 저녁 치킨, 간식과 야식" },
+            { year: "2023", food: "구내식당과 수제버거 점심, 비어파티(훈제연어·스테이크·회), 저녁 치킨, 과자·커피·에너지드링크" },
+            { year: "2022", food: "점심, 비어파티(연어·고기·맥주), 저녁 치킨, 야식" },
+        ],
+        tip: "첫날 저녁은 각자 사 먹은 기수가 많아요.",
+        reviews: [
+            { edition: "17기", meal: FoodGrade.GOOD, url: "https://velog.io/@happynj2697/%EC%9D%B4%EB%A0%87%EA%B2%8C-%ED%96%89%EB%B3%B5%ED%95%9C-%ED%95%B4%EC%BB%A4%ED%86%A4%EC%9D%B4-%EC%9E%88%EC%97%88%EB%82%98-%EA%B5%AC%EB%A6%84%ED%86%A4-17%EA%B8%B0" },
+            { edition: "15기", meal: FoodGrade.GOOD, url: "https://velog.io/@elaus00/%EA%B5%AC%EB%A6%84%ED%86%A4-15%EA%B8%B0-%ED%9B%84%EA%B8%B0-2" },
+            { edition: "15기", meal: FoodGrade.GOOD, url: "https://velog.io/@changwoo/%EA%B5%AC%EB%A6%84%ED%86%A4-in-JEJU-15%EA%B8%B0-%ED%9A%8C%EA%B3%A0" },
+            { edition: "15기", meal: FoodGrade.GOOD, snack: FoodGrade.GOOD, url: "https://velog.io/@seul9085/%EA%B5%AC%EB%A6%84%ED%86%A4-in-JEJU-15%EA%B8%B0-%EC%88%98%EC%83%81-%ED%9B%84%EA%B8%B0-%EB%8C%80%EC%83%81-%EC%84%9C%EB%A5%98%ED%95%A9%EA%B2%A9-%ED%8C%81" },
+            { edition: "13기", meal: FoodGrade.GOOD, snack: FoodGrade.GOOD, url: "https://deun.dev/post/9oormthon-13th-experience" },
+            { edition: "12기", meal: FoodGrade.GOOD, url: "https://velog.io/@ieun32/12th-goormthon-in-JEJU-%ED%9A%8C%EA%B3%A0-2-4%EC%9D%BC%EA%B0%84%EC%9D%98-%EC%97%AC%EC%A0%95" },
+            { edition: "12기", meal: FoodGrade.GOOD, snack: FoodGrade.GOOD, url: "https://velog.io/@horang12/%EA%B5%AC%EB%A6%84%ED%86%A4-%EC%B5%9C%EC%9A%B0%EC%88%98%EC%83%81-%ED%9B%84%EA%B8%B0" },
+            { edition: "10기", meal: FoodGrade.GOOD, url: "https://velog.io/@hunmok1027/%EA%B5%AC%EB%A6%84%ED%86%A4-%ED%9B%84%EA%B8%B0-1%ED%83%84" },
+            { edition: "10기", meal: FoodGrade.GOOD, url: "https://velog.io/@hunmok1027/%EA%B5%AC%EB%A6%84%ED%86%A4-%EC%B5%9C%EC%9A%B0%EC%88%98%EC%83%81-%ED%9B%84%EA%B8%B0" },
+            { edition: "10기", meal: FoodGrade.GOOD, url: "https://velog.io/@5_wintaek/%EA%B5%AC%EB%A6%84%ED%86%A4-10%EA%B8%B0-%ED%9B%84%EA%B8%B0" },
+            { edition: "9기", meal: FoodGrade.GOOD, url: "https://velog.io/@seochan99/%EA%B5%AC%EB%A6%84%ED%86%A4-%EC%A0%9C%EC%A3%BC-9%EA%B8%B0-%ED%9B%84%EA%B8%B0%EC%8A%A4%EC%99%80%EC%9D%B4%ED%94%84-%EC%A0%9C%EC%A3%BC-%EA%B5%AC%EB%A6%84x%EC%B9%B4%EC%B9%B4%EC%98%A4-%EB%8C%80%EC%83%81" },
+            { edition: "7기", meal: FoodGrade.GOOD, snack: FoodGrade.GOOD, url: "https://velog.io/@lee7198/%EA%B5%AC%EB%A6%84%ED%86%A4-1" },
+            { edition: "6기", meal: FoodGrade.GOOD, snack: FoodGrade.GOOD, url: "https://velog.io/@director20844/%EA%B5%AC%EB%A6%84%ED%86%A4-6%EA%B8%B0-%ED%9B%84%EA%B8%B0" },
+            { edition: "5기", meal: FoodGrade.GOOD, url: "https://velog.io/@dev_jiminn/Kakao-X-Goorm-%EA%B5%AC%EB%A6%84%ED%86%A4-5%EA%B8%B0-%EC%96%B4%EB%95%A0%EB%83%90%EB%A9%B4%EC%9A%94-3%EB%B0%95-4%EC%9D%BC%EA%B0%84%EC%9D%98-%EC%97%AC%EC%A0%95" },
+            { edition: "2023 여름", meal: FoodGrade.GOOD, url: "https://www.un-defined.dev/post/9oormthon/second" },
+            { edition: "4기", meal: FoodGrade.GOOD, snack: FoodGrade.GOOD, url: "https://velog.io/@endmoseung/%EA%B5%AC%EB%A6%84%ED%86%A4kakao-x-goorm-4%EA%B8%B0-%ED%9B%84%EA%B8%B0" },
+            { edition: "4기", meal: FoodGrade.GOOD, url: "https://velog.io/@sjoleee_/%EC%95%BD%EA%B0%84-%EB%8A%A6%EC%9D%80-%EA%B5%AC%EB%A6%84%ED%86%A4-4%EA%B8%B0-%ED%9A%8C%EA%B3%A0" },
+            { edition: "4기", meal: FoodGrade.GOOD, url: "https://velog.io/@turn_on_the_b/%EA%B5%AC%EB%A6%84%ED%86%A4-4%EA%B8%B0-%ED%9A%8C%EA%B3%A0%EB%A1%9D%EC%A0%9C%EC%A3%BC%EA%B3%A0%EC%98%AC%EB%A0%88-%EB%86%80%EB%86%80-%ED%8C%80" },
+            { edition: "4기", meal: FoodGrade.GOOD, url: "https://velog.io/@eamon3481/%EA%B5%AC%EB%A6%84%ED%86%A4kakao-x-goorm-in-Jeju-4%EA%B8%B0-%ED%9B%84%EA%B8%B0-%EB%B0%94%EB%A1%9C%ED%95%B4%EB%A3%A8" },
+            { edition: "4기", meal: FoodGrade.GOOD, url: "https://velog.io/@zinukk/kakao-x-goorm" },
+            { edition: "3기", meal: FoodGrade.GOOD, url: "https://velog.io/@seunghw/%EA%B5%AC%EB%A6%84%ED%86%A4-3%EA%B8%B0-%ED%9B%84%EA%B8%B0" },
+            { edition: "3기", meal: FoodGrade.GOOD, url: "https://velog.io/@leeyjwinter/%EA%B5%AC%EB%A6%84%ED%86%A49oormthon-3%EA%B8%B0-%ED%95%A9%EA%B2%A9-%ED%9B%84%EA%B8%B0" },
+        ],
+    },
+    JUNCTION: {
+        hackathons: ["JUNCTIONX_KOREA_2026"],
+        past: "정션 아시아 2022~2025, JunctionX Korea 2026",
+        years: [
+            { year: "2026", food: "근처 식당 식권, 아침 식사, 야식 치킨, 샌드위치와 음료" },
+            { year: "2025", food: "백화점 식사 바우처, 넉넉한 간식" },
+            { year: "2024", food: "팀당 피자 2판, 커피·탄산음료·에너지드링크" },
+            { year: "2023", food: "근처 식당 식사 쿠폰, 야식 피자·치킨, 간식과 에너지드링크" },
+            { year: "2022", food: "식사와 식사 쿠폰, 계속 채워지는 스낵바(할랄·비건·글루텐프리 포함)" },
+        ],
+        reviews: [
+            { edition: "2026", meal: FoodGrade.GOOD, snack: FoodGrade.GOOD, url: "https://velog.io/@songyeonji_/%ED%95%B4%EC%BB%A4%ED%86%A4-%EB%82%98%EA%B0%94%EB%8B%A4%EA%B0%80-%EB%9E%9C%EC%84%AC%EC%9B%A8%EC%96%B4-%EA%B1%B8%EB%A6%B0-%EC%8D%B0-%ED%91%BC%EB%8B%A4.with-JunctionX-Korea" },
+            { edition: "2025", meal: FoodGrade.GOOD, snack: FoodGrade.GOOD, url: "https://velog.io/@studyeon5512/%EA%B3%B5%EB%AA%A8%EC%A0%84-%ED%9B%84%EA%B8%B0-JUNCTION-ASIA-2025-PM-%EA%B8%B0%ED%9A%8D" },
+            { edition: "2024", meal: FoodGrade.GOOD, snack: FoodGrade.GOOD, url: "https://velog.io/@dirini/Junction-Asia-2024-%EC%B5%9C%EC%A2%85-%EC%9A%B0%EC%8A%B9-%ED%9A%8C%EA%B3%A0" },
+            { edition: "2023", meal: FoodGrade.BAD, snack: FoodGrade.GOOD, url: "https://velog.io/@blackbean99/Junction-Asia-2023-%ED%9B%84%EA%B8%B0-%EA%B0%80%EC%9E%90-%EC%84%B8%EA%B3%84%EB%8C%80%ED%9A%8C%EB%A1%9C" },
+            { edition: "2022", meal: FoodGrade.GOOD, snack: FoodGrade.GOOD, url: "https://velog.io/@seunghw/JUCTION-ASIA-2022-%ED%9A%8C%EA%B3%A0" },
+            { edition: "2022", meal: FoodGrade.GOOD, snack: FoodGrade.GOOD, url: "https://velog.io/@shinmj1207/Junction-Asia-Hackathon-2022-%ED%9A%8C%EA%B3%A0%EB%A1%9D1-%EC%A4%80%EB%B9%84-%EA%B3%BC%EC%A0%95" },
+        ],
+    },
+    NHN_NAN: {
+        hackathons: ["NHN_NAN"],
+        past: "NAN 2026",
+        years: [{ year: "2026", food: "간식과 음료를 둔 휴식 공간" }],
+        reviews: [
+            { edition: "2026", snack: FoodGrade.GOOD, url: "https://velog.io/@tnghgks/NAN2026-%ED%95%B4%EC%BB%A4%ED%86%A4-%ED%9A%8C%EA%B3%A0" },
+        ],
+    },
+    BANK_IN_TERMINAL: { hackathons: ["BANK_IN_TERMINAL"], official: "저녁 도시락, 야식 피자, 아침 서브웨이, 밤새 커피·에너지드링크·간식" },
+    CAU_AI_STARTUP_HACKATHON: { hackathons: ["CAU_AI_STARTUP_HACKATHON"], official: "식사, 다과" },
+    HALLYM_AI_STARTUP_HACKATHON: { hackathons: ["HALLYM_AI_STARTUP_HACKATHON"], official: "점심 도시락" },
+    WEATHER_AI_HACKATHON: { hackathons: ["WEATHER_AI_HACKATHON"], official: "본선 1박 2일 식사" },
+    NEXON_MECATHON: { hackathons: ["NEXON_MECATHON"], official: "식사, 간식" },
+    BUILD_WITH_AI_DAEJEON: { hackathons: ["BUILD_WITH_AI_DAEJEON"], official: "점심 피자, 간단한 간식" },
+    CMUX_AIM_HACKATHON: { hackathons: ["CMUX_AIM_HACKATHON"], official: "아침, 점심, 저녁" },
+    DDALKKAKTON: { hackathons: ["DDALKKAKTON"], official: "점심, 참가비에 포함" },
+};
+
 // ── 동아리 공식 채널·후기 ──
 // 키는 기수 표시를 뺀 동아리 키입니다 (SOPT_1·SOPT_2 → SOPT, NEXTERS_SUMMER → NEXTERS, TOBIGS_H1 → TOBIGS). getClubLinks(key) 로 읽어요.
 // channels: 동아리 공식 홈페이지에 걸린 링크만 (모음 사이트 금지). type 은 화면에 그대로 보이는 이름 (Instagram, LinkedIn, YouTube, 블로그, 브런치, 미디엄, Facebook, Threads, GitHub, 카카오톡 채널)

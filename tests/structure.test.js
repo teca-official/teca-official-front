@@ -13,7 +13,7 @@ test("script.js 에는 데이터만 있다", () => {
 });
 
 test("데이터 객체는 public/js/store.js 만 직접 읽는다", () => {
-    const direct = /(?<![.\w'"/`])(Hackathon|Bootcamp|Club|ItemDetails|BootcampInfo|HackathonPastWinners|ClubLinks|SidebarBanners)\b(?=\s*[\[.),;?:])/;
+    const direct = /(?<![.\w'"/`])(Hackathon|Bootcamp|Club|ItemDetails|BootcampInfo|HackathonPastWinners|HackathonFood|ClubLinks|SidebarBanners)\b(?=\s*[\[.),;?:])/;
     for (const file of LOGIC_FILES.filter((f) => f !== "public/js/store.js")) {
         withoutComments(read(file)).split("\n").forEach((line, i) => assert.doesNotMatch(line, direct, `${file}:${i + 1}`));
     }
