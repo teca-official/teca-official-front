@@ -108,8 +108,16 @@ function getItemCalendarDetails(page, key) {
 }
 
 // 상세 페이지 <title>: 이름 + 연도 + 마감일 + 상금(대회) / 비용(부트캠프). 데이터에 없는 값은 뺍니다.
-// 검색 결과에서 잘리지 않도록 60자를 넘으면 뒤의 사이트 이름부터 줄입니다.
-const DETAIL_TITLE_MAX = 60;
+// 구글은 한 줄(PC 약 600px)보다 긴 제목을 자르고 뒤에 사이트 이름을 붙입니다.
+// 쓴 그대로 보이도록 한 줄을 넘으면 사이트 이름, 상금·비용, 마감일 순으로 뺍니다.
+const DETAIL_TITLE_MAX_PX = 580;
+
+// 구글 검색 제목(20px)으로 그렸을 때의 대략적인 너비
+function getSearchTitleWidth(text) {
+    return [...text].reduce((sum, ch) => sum + (
+        /[ -~·]/.test(ch) ? (/[ .,:;!|'()\[\]\/·\-fijlrtI]/.test(ch) ? 6 : /[MW@%mw]/.test(ch) ? 17 : /[A-Z&+]/.test(ch) ? 14 : 11) : 17.5
+    ), 0);
+}
 
 // 제목에 붙이는 연도: 대회·교육이 열리는 해 (정확한 시작일 → 활동 첫 달 → 마감일 순)
 function getItemPageYear(club) {
@@ -137,12 +145,13 @@ function getItemPageTitle(page, club) {
         : `${name}${year ? ` ${year}` : ''} 모집`;
     // 붙인 연도와 마감 연도가 다르면 마감일에 연도를 같이 적음 (예: 2027 대회, 2026년 12월 24일 마감)
     const endYear = end && year && String(end.getFullYear()) !== year ? `${end.getFullYear()}년 ` : '';
-    const parts = [head, end ? `${endYear}${end.getMonth() + 1}월 ${end.getDate()}일 마감` : (page === 'hackathon' ? '접수 일정' : '모집 일정')];
-    if (page === 'hackathon' && club.prizeAmount) parts.push(`총상금 ${club.prizeAmount}`);
-    if (page === 'bootcamp' && (club.cost || []).length) parts.push(club.cost.join('·'));
-    const body = parts.join(' · ');
-    const suffix = [` | ${conf.label} 일정 TECA`, ' | TECA'].find((sfx) => body.length + sfx.length <= DETAIL_TITLE_MAX);
-    return `${body}${suffix || ''}`;
+    const deadline = end ? `${endYear}${end.getMonth() + 1}월 ${end.getDate()}일 마감` : (page === 'hackathon' ? '접수 일정' : '모집 일정');
+    const extra = page === 'hackathon' ? (club.prizeAmount ? `총상금 ${club.prizeAmount}` : '')
+        : page === 'bootcamp' ? (club.cost || []).join('·') : '';
+    const short = `${head} · ${deadline}`;
+    const full = extra ? `${short} · ${extra}` : short;
+    return [`${full} | ${conf.label} 일정 TECA`, `${full} | TECA`, full, short]
+        .find((title) => getSearchTitleWidth(title) <= DETAIL_TITLE_MAX_PX) || head;
 }
 
 // 상세 페이지 meta description: 기간·상금(비용)을 앞에, 소개는 뒤에. 155자를 넘으면 자릅니다.

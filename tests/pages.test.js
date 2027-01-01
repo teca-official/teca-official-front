@@ -205,3 +205,16 @@ test("월별 페이지의 제목과 다른 달로 가는 링크에는 연도가 
         if (file !== "monthly.html") assert.match(html, /<nav aria-label="\d{4}년 [^"]*월별 모아보기"[^>]*><span[^>]*>\d{4}년<\/span>/, file);
     }
 });
+
+// 한 줄을 넘는 제목은 구글이 자르고 뒤에 사이트 이름을 붙입니다 (getSearchTitleWidth)
+test("상세 페이지 제목은 구글 검색 결과 한 줄에 들어가고 h1 은 항목 이름 하나다", () => {
+    const { getSearchTitleWidth, DETAIL_TITLE_MAX_PX } = loadSite(["getSearchTitleWidth", "DETAIL_TITLE_MAX_PX"]);
+    for (const file of PAGES.filter((f) => /^(hackathon|bootcamp|club)\//.test(f))) {
+        const html = read(file);
+        if (!html.includes('id="item-panel-title"')) continue;
+        const title = pick(html, /<title>([^<]+)</).replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+        // 이름만으로 한 줄을 넘는 항목은 이름과 연도만 남습니다
+        if (title.includes(" · ")) assert.ok(getSearchTitleWidth(title) <= DETAIL_TITLE_MAX_PX, `${file}: ${title}`);
+        assert.equal(html.match(/<h1[ >]/g).length, 1, `${file}: h1`);
+    }
+});
