@@ -25,6 +25,11 @@ function getPastWinnerMap() {
     return HackathonPastWinners;
 }
 
+// 지난 대회 간식·식사. { 이름: { hackathons: [대회 키], ... } }
+function getFoodMap() {
+    return HackathonFood;
+}
+
 // 동아리 공식 채널·후기. 키는 기수 표시를 뺀 동아리 키
 function getClubLinkRecord(clubKey) {
     return ClubLinks[clubKey] || {};

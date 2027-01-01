@@ -365,6 +365,29 @@ function getPastWinnersByName(name) {
     return pastWinnersByName[name] || [];
 }
 
+// 평가가 이 수보다 적으면 좋음·보통·아쉬움을 매기지 않습니다 (한두 사람 말로 정하지 않도록)
+const FOOD_MIN_REVIEWS = 3;
+const FOOD_GRADE_POINT = { [FoodGrade.GOOD]: 1, [FoodGrade.OK]: 0.5, [FoodGrade.BAD]: 0 };
+// 평가 목록 → { grade, count }. 평균이 0.8 이상이면 좋음, 0.45 이상이면 보통, 아래면 아쉬움
+function getFoodGrade(grades) {
+    const points = grades.filter(Boolean).map(g => FOOD_GRADE_POINT[g]);
+    const count = points.length;
+    if (count < FOOD_MIN_REVIEWS) return { grade: '', count };
+    const average = points.reduce((sum, p) => sum + p, 0) / count;
+    return { grade: average >= 0.8 ? FoodGrade.GOOD : average >= 0.45 ? FoodGrade.OK : FoodGrade.BAD, count };
+}
+// 대회 키 → 먹거리 정보 (없으면 null)
+function getHackathonFood(key) {
+    const entry = Object.values(getFoodMap()).find(f => f.hackathons.includes(key));
+    if (!entry) return null;
+    const reviews = (entry.reviews || []).filter(r => /^https:\/\//.test(r.url));
+    return {
+        official: entry.official || '', past: entry.past || '', years: entry.years || [], tip: entry.tip || '', reviews,
+        meal: getFoodGrade(reviews.map(r => r.meal)),
+        snack: getFoodGrade(reviews.map(r => r.snack)),
+    };
+}
+
 const CLUB_LINKS_MAX_REVIEWS = 5;
 function getClubLinksKey(key) {
     return String(key || '').replace(/_(\d+|H\d|SUMMER|WINTER)$/, '');

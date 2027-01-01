@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { loadSite } = require("../scripts/lib/site.js");
 
-const site = loadSite(["Hackathon", "Bootcamp", "Club", "BootcampInfo", "ItemDetails", "HackathonPastWinners", "getItemSlug", "getRecruitStatus", "sortHackathonsByStatus", "prizeToManwon"]);
+const site = loadSite(["Hackathon", "Bootcamp", "Club", "BootcampInfo", "ItemDetails", "HackathonPastWinners", "HackathonFood", "FoodGrade", "getFoodGrade", "getHackathonFood", "renderItemDetailInner", "getItemSlug", "getRecruitStatus", "sortHackathonsByStatus", "prizeToManwon"]);
 const SOURCES = { hackathon: site.Hackathon, bootcamp: site.Bootcamp, club: site.Club };
 // 고정 주소 페이지·등록 폼이 쓰는 주소라 항목 키로 쓰면 안 되는 말
 const RESERVED = { hackathon: ["ai", "ai-contest", "submit"], bootcamp: ["ai", "free", "government-funded", "submit"], club: ["submit"] };
@@ -30,6 +30,45 @@ test("추가 정보의 키는 모두 실제 항목을 가리킨다", () => {
     for (const [page, details] of Object.entries(site.ItemDetails)) for (const key of Object.keys(details)) assert.ok(SOURCES[page][key], `ItemDetails.${page}.${key}`);
     for (const key of Object.keys(site.BootcampInfo)) assert.ok(site.Bootcamp[key], `BootcampInfo.${key}`);
     for (const key of Object.keys(site.HackathonPastWinners)) assert.ok(site.Hackathon[key], `HackathonPastWinners.${key}`);
+});
+
+test("먹거리 정보는 실제 대회를 가리키고 정해진 평가만 쓴다", () => {
+    const grades = Object.values(site.FoodGrade);
+    const used = new Set();
+    for (const [name, food] of Object.entries(site.HackathonFood)) {
+        assert.ok(food.official || (food.past && food.years.length && food.reviews.length), `${name}: 주최 안내나 후기가 있어야 합니다`);
+        for (const key of food.hackathons) {
+            assert.ok(site.Hackathon[key], `HackathonFood.${name}: ${key}`);
+            assert.ok(!used.has(key), `${key} 가 두 번 들어 있습니다`);
+            used.add(key);
+        }
+        const urls = (food.reviews || []).map((r) => r.url);
+        assert.equal(new Set(urls).size, urls.length, `${name}: 같은 후기가 두 번 들어 있습니다`);
+        for (const r of food.reviews || []) {
+            assert.match(r.url, /^https:\/\//, name);
+            assert.ok(r.edition && (r.meal || r.snack), `${name}: ${r.url}`);
+            for (const g of [r.meal, r.snack].filter(Boolean)) assert.ok(grades.includes(g), `${name}: ${g}`);
+        }
+    }
+});
+
+test("먹거리 평가는 후기가 3편 이상일 때만 나온다", () => {
+    const { GOOD, OK, BAD } = site.FoodGrade;
+    const grade = (...list) => site.getFoodGrade(list).grade;
+    assert.equal(grade(GOOD, GOOD), "");
+    assert.equal(grade(GOOD, undefined, GOOD), ""); // 평가가 없는 후기는 세지 않음
+    assert.equal(grade(GOOD, GOOD, GOOD), GOOD);
+    assert.equal(grade(GOOD, OK, OK), OK);
+    assert.equal(grade(GOOD, BAD, BAD), BAD);
+});
+
+test("상세 화면에 먹거리가 나오고, 정보가 없는 대회에는 나오지 않는다", () => {
+    for (const key of Object.keys(site.Hackathon)) {
+        const { body } = site.renderItemDetailInner("hackathon", key, null);
+        const food = site.getHackathonFood(key);
+        assert.equal(body.includes(">먹거리</dt>"), Boolean(food), key);
+        assert.equal(body.includes("지난 대회 먹거리"), Boolean(food && food.reviews.length), key);
+    }
 });
 
 test("접수 상태는 시작·마감 시각을 기준으로 나뉜다", () => {

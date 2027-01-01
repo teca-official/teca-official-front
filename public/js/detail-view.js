@@ -17,6 +17,36 @@ const DETAIL_STATUS_TEXT = {
     club: { open: '모집 중', upcoming: '모집 예정', closed: '모집 마감', tbd: '일정 미정' },
 };
 
+// 먹거리 칸: 후기 평가가 충분하면 "식사 좋음 · 후기 22", 적으면 나온 것과 후기 수, 후기가 없으면 주최 안내
+function getFoodRowHtml(food) {
+    if (!food) return '';
+    const note = t => `<span class="text-slate-500 dark:text-slate-400">${t}</span>`;
+    const graded = [['식사', food.meal], ['간식', food.snack]].filter(([, x]) => x.grade)
+        .map(([label, x]) => `<p><span class="font-semibold">${label} ${x.grade}</span> ${note(`· 후기 <span class="tabular-nums">${x.count}</span>`)}</p>`).join('');
+    if (graded) return graded;
+    if (food.reviews.length && food.years.length) return `<p>${escapeHtml(food.years[0].food)} ${note(`· 후기 <span class="tabular-nums">${food.reviews.length}</span>`)}</p>`;
+    return food.official ? `<p>${escapeHtml(food.official)} ${note('(주최 안내)')}</p>` : '';
+}
+
+// 지난 대회 먹거리: 연도별로 나온 것과 최근 후기 링크 (회차마다 하나씩)
+const FOOD_MAX_LINKS = 5;
+function getFoodHistoryHtml(food) {
+    if (!food || !food.reviews.length || !food.years.length) return '';
+    const latest = food.reviews.filter((r, i, all) => all.findIndex(x => x.edition === r.edition) === i);
+    const links = latest.slice(0, FOOD_MAX_LINKS)
+        .map(r => `<a href="${escapeAttr(r.url)}" target="_blank" rel="noopener nofollow" class="underline underline-offset-2 hover:text-slate-900 dark:hover:text-white">${escapeHtml(r.edition)}</a>`).join(' · ');
+    return `
+        <section class="mt-6">
+            <h3 class="text-[13px] font-semibold text-slate-500 dark:text-slate-400 mb-1">지난 대회 먹거리</h3>
+            <dl class="text-sm divide-y divide-slate-100 dark:divide-border-dark">${food.years.map(y => `
+                <div class="flex gap-3 py-2"><dt class="shrink-0 w-10 tabular-nums text-slate-500 dark:text-slate-400">${escapeHtml(y.year)}</dt><dd class="min-w-0 text-slate-700 dark:text-slate-200">${escapeHtml(y.food)}</dd></div>`).join('')}
+            </dl>
+            ${food.tip ? `<p class="mt-1 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">${escapeHtml(food.tip)}</p>` : ''}
+            <p class="mt-1 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">${food.reviews.length > FOOD_MAX_LINKS ? '최근 참가자 후기' : '참가자 후기'}: ${links}</p>
+            <p class="mt-1 text-xs leading-relaxed text-slate-400 dark:text-slate-500">${escapeHtml(food.past)} 후기를 모은 내용이라 다음 대회에서는 달라질 수 있어요.</p>
+        </section>`;
+}
+
 // 패널 안쪽 HTML. now 가 없으면(빌드할 때) 날짜에 따라 바뀌는 D-day·상태는 빼고 그립니다.
 function renderItemDetailInner(page, key, now = null) {
     const conf = DETAIL_PAGES[page];
@@ -38,11 +68,13 @@ function renderItemDetailInner(page, key, now = null) {
     const activity = months.length ? (months.length === 1 ? months[0] : `${months[0]} ~ ${months[months.length - 1]}`) : '';
     const fields = (club.fields || []).length ? `<div class="flex flex-wrap gap-1">${getFieldTags(club)}</div>` : '';
 
+    const food = page === 'hackathon' ? getHackathonFood(key) : null;
     let rows = row(page === 'hackathon' ? '접수 기간' : '모집 기간', escapeHtml(getRecruitPeriodText(club)));
     if (page === 'hackathon') {
         rows += row('진행 방식', club.mode ? escapeHtml(club.mode) : '');
         const prizeBadges = (club.prize || []).map(p => getPrizeBadge(p)).join('');
         rows += row('상금·혜택', (club.prizeAmount || prizeBadges) ? `${club.prizeAmount ? `<span class="font-semibold tabular-nums">${escapeHtml(club.prizeAmount)}</span>` : ''}<div class="flex flex-wrap gap-1 ${club.prizeAmount ? 'mt-1' : ''}">${prizeBadges}</div>` : '');
+        rows += row('먹거리', getFoodRowHtml(food));
         rows += row('대회 기간', activity);
     } else if (page === 'club') {
         rows += row('활동 기간', activity);
@@ -80,6 +112,7 @@ function renderItemDetailInner(page, key, now = null) {
     const prizeRows = (det.prizes || []).map(x => `<tr class="border-b border-slate-100 dark:border-border-dark last:border-0"><td class="py-2 pr-3 text-slate-700 dark:text-slate-200">${text(x.rank)}</td><td class="py-2 text-right font-semibold tabular-nums text-slate-900 dark:text-slate-100 whitespace-nowrap">${text(x.amount)}</td></tr>`).join('');
     extraHtml += block('시상', (prizeRows || det.prizeNote) ? `${prizeRows ? `<table class="w-full text-sm">${prizeRows}</table>` : ''}${det.prizeNote ? `<p class="${prizeRows ? 'mt-2 ' : ''}text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">${text(det.prizeNote)}</p>` : ''}` : '');
     extraHtml += block('혜택', (det.benefits || []).length ? `<ul class="space-y-1 text-sm text-slate-700 dark:text-slate-200 list-disc pl-5">${det.benefits.map(b => `<li>${text(b)}</li>`).join('')}</ul>` : '');
+    extraHtml += getFoodHistoryHtml(food);
     const sourcesHtml = (det.sources || []).filter(u => /^https?:\/\//.test(u)).length ? `
             <p class="mt-6 text-xs leading-relaxed text-slate-400 dark:text-slate-500">확인한 공식 페이지: ${det.sources.filter(u => /^https?:\/\//.test(u)).map((u, i) => `<a href="${escapeAttr(u)}" target="_blank" rel="noopener nofollow" class="underline underline-offset-2 hover:text-slate-700 dark:hover:text-slate-300">${i + 1}</a>`).join(' · ')}</p>` : '';
 
