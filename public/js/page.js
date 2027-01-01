@@ -47,7 +47,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 해커톤·대회: 칩 필터 (대회 분야·상금/혜택·진행 방식·총상금 규모·기술·모집 시기)
     function populateHackathonFilters() {
-        const all = getAllClubs();
+        const preset = getListPreset('hackathon');
+        const all = getAllClubs().filter(club => !(preset && preset.season) || matchesSeason(club, preset.season));
         const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
         const count = fn => all.filter(fn).length;
         set('filter-themes', bootcampChips('themes', Object.values(Theme).map(t => [t, t, count(c => (c.themes || []).includes(t))]).filter(x => x[2] > 0)));
@@ -160,6 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
             status: hackathonStatus,
             filters: activeFilters,
             freeOnly: !!(listPreset && listPreset.freeOnly),
+            season: listPreset && listPreset.season,
             isSaved: isSavedHackathon
         });
         const filteredClubs = sortItems(matched, currentSortOrder);

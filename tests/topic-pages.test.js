@@ -20,3 +20,13 @@ for (const [slug, theme] of [["game", Theme.GAME], ["robot", Theme.ROBOT]]) {
         assert.ok(read("hackathon.html").includes(`href="/hackathon/${slug}"`));
     });
 }
+
+test("/hackathon/winter: 접수 중인 대회가 마감한 대회보다 먼저 나오고 1월·2월 모아보기로 이어진다", () => {
+    const html = read("hackathon/winter.html");
+    const list = /id="club-list"[^>]*>([\s\S]*?)<\/tbody>/.exec(html)[1];
+    const closed = [...list.matchAll(/<tr class="([^"]*)"/g)].map((m) => m[1].includes("opacity-60"));
+    assert.ok(closed.length > 0);
+    assert.deepEqual(closed, [...closed].sort((a, b) => a - b));
+    for (const month of ["01", "02"]) assert.ok(html.includes(`href="/monthly/hackathon-${month}"`), month);
+    assert.ok(read("hackathon.html").includes('href="/hackathon/winter"'));
+});

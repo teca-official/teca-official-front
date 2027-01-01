@@ -47,6 +47,23 @@ function matchesRecruitMonths(item, status, picked) {
     return hasAny(spanned, picked);
 }
 
+// 방학처럼 기간을 정해 모으는 페이지(/hackathon/winter): 접수 기간이 그 사이에 걸치거나, 대회가 그 사이의 달에 열리는 것.
+// activity 에는 연도가 없어서 접수를 시작한 뒤 처음 오는 그 달로 봅니다. season: { from: '2027-01-01', to: '2027-02-28' }
+function matchesSeason(item, season) {
+    const start = parseDate(item.recruitStart || ''), end = parseDate(item.recruitEnd || '');
+    if (!start || !end) return false;
+    const day = text => { const [y, m, d] = text.split('-').map(Number); return new Date(y, m - 1, d); };
+    const from = day(season.from), to = day(season.to);
+    if (start <= to && end >= from) return true;
+    const monthNo = date => date.getFullYear() * 12 + date.getMonth();
+    return (item.activity || []).some(text => {
+        const month = /^(\d+)월$/.exec(text);
+        if (!month) return false;
+        const first = monthNo(start) + ((Number(month[1]) - 1 - start.getMonth() + 12) % 12);
+        return first >= monthNo(from) && first <= monthNo(to);
+    });
+}
+
 // 동아리: 모집을 시작하는 달이 고른 분기에 드는 것
 function matchesRecruitQuarters(item, picked) {
     const month = item.recruitStart.match(/(\d+)월/);
@@ -94,9 +111,10 @@ const COMMON_FILTERS = {
  * @param {string} [query.status] 'all' | 'open' | 'upcoming' | 'closed' | 'tbd' | 'saved'
  * @param {object} [query.filters] { 필터 이름: 고른 값 Set }. 비어 있으면 거르지 않음
  * @param {boolean} [query.freeOnly] 내는 돈이 없는 부트캠프만
+ * @param {{ from: string, to: string }} [query.season] 이 기간에 접수하거나 열리는 대회만
  * @param {(item: object) => boolean} [query.isSaved] status 가 'saved' 일 때 관심 저장한 항목인지
  */
-function filterItems(items, { page, search = '', status = 'all', filters = {}, freeOnly = false, isSaved = () => false, now = new Date() }) {
+function filterItems(items, { page, search = '', status = 'all', filters = {}, freeOnly = false, season = null, isSaved = () => false, now = new Date() }) {
     const { status: statusOf, ...ownFilters } = LIST_RULES[page];
     const rules = { ...COMMON_FILTERS, ...ownFilters };
     const active = Object.entries(filters).filter(([, picked]) => picked.size > 0);
@@ -104,6 +122,7 @@ function filterItems(items, { page, search = '', status = 'all', filters = {}, f
     return items.filter(item => {
         if (status === 'saved' ? !isSaved(item) : statusOf && status !== 'all' && statusOf(item, now) !== status) return false;
         if (freeOnly && !isFreeBootcamp(item)) return false;
+        if (season && !matchesSeason(item, season)) return false;
         if (term && !matchesSearch(item, term)) return false;
         return active.every(([name, picked]) => rules[name](item, picked, now));
     });

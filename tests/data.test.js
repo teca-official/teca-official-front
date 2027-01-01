@@ -6,7 +6,7 @@ const { loadSite } = require("../scripts/lib/site.js");
 const site = loadSite(["Hackathon", "Bootcamp", "Club", "BootcampInfo", "ItemDetails", "HackathonPastWinners", "HackathonFood", "FoodGrade", "getFoodGrade", "getHackathonFood", "renderItemDetailInner", "getItemSlug", "getRecruitStatus", "sortHackathonsByStatus", "prizeToManwon"]);
 const SOURCES = { hackathon: site.Hackathon, bootcamp: site.Bootcamp, club: site.Club };
 // 고정 주소 페이지·등록 폼이 쓰는 주소라 항목 키로 쓰면 안 되는 말
-const RESERVED = { hackathon: ["ai", "ai-contest", "game", "robot", "submit"], bootcamp: ["ai", "free", "government-funded", "submit"], club: ["submit"] };
+const RESERVED = { hackathon: ["ai", "ai-contest", "game", "robot", "winter", "submit"], bootcamp: ["ai", "free", "government-funded", "submit"], club: ["submit"] };
 
 for (const [page, source] of Object.entries(SOURCES)) {
     test(`${page}: 항목마다 화면에 필요한 값이 있다`, () => {

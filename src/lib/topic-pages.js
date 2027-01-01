@@ -1,6 +1,6 @@
 /**
  * "AI 해커톤", "국비지원 부트캠프"처럼 검색이 많은 말로 들어오는 고정 주소 페이지
- *   /hackathon/ai, /hackathon/ai-contest, /hackathon/game, /hackathon/robot, /bootcamp/government-funded, /bootcamp/ai, /bootcamp/free
+ *   /hackathon/ai, /hackathon/ai-contest, /hackathon/game, /hackathon/robot, /hackathon/winter, /bootcamp/government-funded, /bootcamp/ai, /bootcamp/free
  * 내용은 전체 목록과 같고, 조건(대회 분야·기술·비용)을 건 채로 엽니다. 제목, 설명, 소개 글, 구조화 데이터(JSON-LD)는 따로 둡니다.
  * 주소를 추가할 때는 아래 TOPICS 에만 넣으면 됩니다. 페이지는 src/components/TopicPage.astro 가 그립니다.
  * 새 주소의 slug 는 항목 키와 겹치면 안 되므로 scripts/lib/hackathon-submission.js·listing-submission.js 의 금지 목록과 tests/data.test.js 의 RESERVED 에도 넣을 것.
@@ -65,6 +65,21 @@ export const TOPICS = [
         crumb: "로봇·피지컬 AI 대회",
         intro: "로봇 경진대회, 피지컬 AI 해커톤과 메이커톤, 자율주행 경진대회처럼 직접 움직이는 결과물을 만드는 대회의 접수 일정과 상금을 마감 빠른 순으로 모았어요.",
         listName: "로봇·피지컬 AI 대회 접수 일정",
+    },
+    {
+        // 다음 겨울에는 기간과 글의 연도만 바꿉니다. 1월·2월 모아보기(/monthly/hackathon-01, -02)와 소개 글에서 서로 연결합니다.
+        id: "winter-hackathon",
+        page: "hackathon",
+        slug: "winter",
+        season: { from: "2027-01-01", to: "2027-02-28" },
+        title: "2027 겨울방학 해커톤, TECA가 추천해요 · 1~2월 일정·상금",
+        description: "겨울방학에 도전할 수 있는 해커톤을 TECA가 모아 추천해요. 2027년 1월과 2월에 접수하거나 열리는 온라인·오프라인 해커톤의 마감일, 상금, 참가 대상을 한눈에 비교하세요.",
+        ogDescription: "2027년 1~2월 겨울방학에 도전할 수 있는 해커톤 일정과 상금을 한눈에",
+        h1: "TECA가 추천하는 2027 겨울방학 해커톤",
+        crumb: "겨울방학 해커톤",
+        intro: "겨울방학인 2027년 1월과 2월에 접수하거나 열리는 해커톤을 마감 빠른 순으로 모았어요. 접수가 끝난 대회는 아래에 흐리게 나와요.",
+        monthly: [["/monthly/hackathon-01", "1월"], ["/monthly/hackathon-02", "2월"]],
+        listName: "2027 겨울방학 해커톤 일정",
     },
     {
         id: "bootcamp-government-funded",
@@ -160,7 +175,7 @@ export const getTopicPath = (topic) => `${BASES[topic.page].path}/${topic.slug}`
 
 /** 화면(js/page.js)이 읽는 조건. window.tecaListPreset 으로 넣습니다. */
 export function getTopicPreset(topic) {
-    return JSON.parse(JSON.stringify({ page: topic.page, id: topic.id, themes: topic.themes, fields: topic.fields, cost: topic.cost, freeOnly: topic.freeOnly, listPath: getTopicPath(topic), listTitle: topic.title }));
+    return JSON.parse(JSON.stringify({ page: topic.page, id: topic.id, themes: topic.themes, season: topic.season, fields: topic.fields, cost: topic.cost, freeOnly: topic.freeOnly, listPath: getTopicPath(topic), listTitle: topic.title }));
 }
 
 export function getTopicJsonLd(topic) {

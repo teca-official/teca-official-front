@@ -15,6 +15,7 @@
 - [AI 공모전·경진대회](https://teca-official.co.kr/hackathon/ai-contest): AI 공모전, 경진대회, 챌린지 목록
 - [게임잼·게임 해커톤](https://teca-official.co.kr/hackathon/game): 게임잼, 게임 제작 해커톤, 게임 개발 공모전 목록
 - [로봇·피지컬 AI 대회](https://teca-official.co.kr/hackathon/robot): 로봇 경진대회, 피지컬 AI 해커톤, 자율주행 경진대회 목록
+- [2027 겨울방학 해커톤](https://teca-official.co.kr/hackathon/winter): 2027년 1월과 2월에 접수하거나 열리는 해커톤 목록
 - [부트캠프](https://teca-official.co.kr/bootcamp): 국비지원·무료 개발, AI, 데이터, 디자인 부트캠프의 모집 상태와 비용
 - [국비지원 부트캠프](https://teca-official.co.kr/bootcamp/government-funded): 내일배움카드·KDT 등 국비지원 부트캠프의 모집 일정과 자부담
 - [AI 부트캠프](https://teca-official.co.kr/bootcamp/ai): AI·LLM·데이터 분야 부트캠프만 모은 목록

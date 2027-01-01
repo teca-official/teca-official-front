@@ -40,6 +40,17 @@ test("대회: 분야로 거르고 검색하며, 분야가 없는 대회는 빠�
     assert.equal(themed({ search: "금융" }), "나");
 });
 
+test("대회: 기간 페이지는 접수가 걸치거나 그 기간에 열리는 대회만 모은다", () => {
+    const season = { from: "2027-01-01", to: "2027-02-28" };
+    const at = (recruitStart, recruitEnd, activity) => filterItems([{ ...HACKS[0], recruitStart, recruitEnd, activity }], { page: "hackathon", now, season }).length;
+    assert.equal(at("12월 1일 2026", "1월 1일 2027", []), 1); // 접수 마감이 방학 첫날
+    assert.equal(at("2월 28일 2027", "3월 9일 2027", ["4월"]), 1); // 접수 시작이 방학 마지막 날
+    assert.equal(at("5월 1일 2026", "11월 1일 2026", ["1월"]), 1); // 접수는 끝났지만 2027년 1월에 열림
+    assert.equal(at("1월 7일 2026", "1월 23일 2026", ["1월"]), 0); // 2026년 1월에 열린 대회
+    assert.equal(at("11월 1일 2026", "11월 9일 2026", ["12월"]), 0);
+    assert.equal(at("3월 1일 2027", "3월 9일 2027", ["3월"]), 0);
+});
+
 test("대회: 모집 시기는 접수 기간이 걸친 달이고 마감한 대회는 뺀다", () => {
     assert.equal(hack({ filters: { months: set("1월") } }), "가");
     assert.equal(hack({ filters: { months: set("2월", "3월") } }), "가 나");
