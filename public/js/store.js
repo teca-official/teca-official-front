@@ -25,6 +25,11 @@ function getPastWinnerMap() {
     return HackathonPastWinners;
 }
 
+// 그리드 보기용 포스터 파일이 있는 대회 키
+function getPosterKeys() {
+    return HackathonPosters;
+}
+
 // 지난 대회 간식·식사. { 이름: { hackathons: [대회 키], ... } }
 function getFoodMap() {
     return HackathonFood;

@@ -31,6 +31,7 @@ npm test        # 전체 빌드 + 테스트
 - `llms.txt`의 사이트 소개 글은 `src/lib/llms-template.txt`에서 고칩니다
 - 대회(`Hackathon`)를 새로 추가할 때는 항목에 `addedAt: "YYYY-MM-DD"`(추가한 날, 한국 시간)를 넣을 것. 해커톤 목록의 NEW 표시와 홈 메뉴의 "이번 주 +N" 배지가 이 값으로 최근 7일 안에 추가된 대회를 셉니다
 - 해커톤의 간식·식사 정보는 `HackathonFood`에 넣을 것. 참가자가 직접 쓴 후기는 `reviews`에 한 줄씩 더하면 평가가 자동으로 계산되고, 후기가 없으면 주최 안내를 `official`에 적음. 글쓴이 이름·문장·사진은 옮기지 말 것
+- 해커톤 그리드 보기(휴대폰 기본)의 사진은 항목의 `images` 첫 주소를 그대로 씁니다. 공식 포스터를 세로 3:4(480×640) webp 로 줄여 `public/posters/<주소>.webp`에 넣고 `HackathonPosters`에 키를 더하면 그 파일을 먼저 써서 더 빨리 뜹니다. 사진이 없으면 대회 이름을 적은 칸이 나옵니다
 - 상세 패널 사진은 항목에 `images: ["공식 이미지 주소"]`로 넣을 것 (공식 페이지 이미지만, 모음 사이트 이미지 금지)
 
 ## 브라우저에서 도는 코드
@@ -38,7 +39,7 @@ npm test        # 전체 빌드 + 테스트
 - `script.js`에는 데이터만 둘 것 (동아리·부트캠프·대회, 필터 값, 상세 정보). 계산과 화면 코드는 `public/js/`에 역할별로 둡니다
   - `store.js` 데이터 읽기 창구. `public/js/`의 다른 파일은 `Hackathon`·`Bootcamp`·`Club` 같은 `script.js`의 데이터 객체를 직접 쓰지 말고 `getItems()`·`getItemMap()` 등으로만 읽을 것
   - `analytics.js` 테스트 모드와 GA 이벤트 / `format.js` 날짜·글자 / `items.js` 목록 고르기·상태·관심 저장(HTML 없음) / `filters.js` 거르기·정렬(화면을 읽지 않음) / `item-pages.js` 주소·상세 제목·캘린더
-  - `list-view.js` 표와 카드 / `sidebar.js` 다가오는 일정·사이드바·배너 / `detail-view.js` 상세 패널 / `page.js` 페이지 시작과 이벤트 연결
+  - `list-view.js` 표와 카드 / `grid-view.js` 해커톤 포스터 그리드와 보기 바꾸기 / `sidebar.js` 다가오는 일정·사이드바·배너 / `detail-view.js` 상세 패널 / `page.js` 페이지 시작과 이벤트 연결
 - 파일 사이에 `import`는 없고, 순서대로 읽어 같은 전역 이름을 나눠 씁니다. `public/js/`에 파일을 더하면 `scripts/lib/site.js`의 `LOGIC_FILES`에 순서에 맞게 넣을 것 (페이지의 `<script>` 태그는 자동으로 생김)
 
 ## 스크립트와 테스트
