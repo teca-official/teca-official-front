@@ -1,8 +1,8 @@
 ---
-// IT 동아리 목록 화면. 목록 페이지, 조건별 페이지, 상세 페이지가 같이 씁니다.
-// lists: 미리 그려 넣을 목록 (src/lib/lists.js). 상세 페이지는 빈 목록을 넣습니다.
 import ItemGrid from "./ItemGrid.astro";
 import ListViewButton from "./ListViewButton.astro";
+// IT 동아리 목록 화면. 목록 페이지, 조건별 페이지, 상세 페이지가 같이 씁니다.
+// lists: 미리 그려 넣을 목록 (src/lib/lists.js). 상세 페이지는 빈 목록을 넣습니다.
 const { lists } = Astro.props;
 ---
 <div data-list-view="list" data-list-kind="club" class="group/list flex-1 flex flex-col">
