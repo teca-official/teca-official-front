@@ -1,0 +1,9 @@
+---
+// 그리드와 목록을 바꾸는 버튼. 해커톤, 부트캠프, IT 동아리 목록이 같이 씁니다 (동작은 public/js/grid-view.js).
+// data-list-view 와 group/list 를 가진 칸 안에 넣어야 지금 보기에 맞는 글자가 나옵니다.
+const { class: size = "px-2.5 xl:px-3 py-2 text-sm" } = Astro.props;
+---
+<button type="button" id="list-view-button" class={`shrink-0 inline-flex items-center justify-center xl:min-w-[5.5rem] bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap ${size}`}>
+<span class="inline-flex items-center gap-1.5 group-data-[list-view=grid]/list:hidden"><svg class="w-5 h-5 xl:w-4 xl:h-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg><span class="sr-only xl:not-sr-only">그리드</span><span class="sr-only">로 보기</span></span>
+<span class="hidden items-center gap-1.5 group-data-[list-view=grid]/list:inline-flex"><svg class="w-5 h-5 xl:w-4 xl:h-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2h14v2H1zM1 7h14v2H1zM1 12h14v2H1z"/></svg><span class="sr-only xl:not-sr-only">목록</span><span class="sr-only">으로 보기</span></span>
+</button>

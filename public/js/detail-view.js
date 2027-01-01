@@ -370,7 +370,7 @@ function setupItemDetailPanel(page) {
         if (!source) {
             if (link.closest('#club-list')) source = 'table';
             else if (link.closest('#club-list-mobile')) source = 'card';
-            else if (link.closest('#hackathon-grid')) source = 'grid';
+            else if (link.closest('[data-item-grid]')) source = 'grid';
             else if (link.closest(`#${page}-sidebar`)) source = 'sidebar';
             else source = 'link';
         }

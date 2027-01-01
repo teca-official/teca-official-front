@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         renderTable(filteredClubs);
         renderMobileCards(filteredClubs);
-        renderHackathonGrid(filteredClubs);
+        renderItemGrid(filteredClubs);
 
         // 필터 창 아래에 결과 수
         const result = document.getElementById('filter-result-count');
@@ -417,8 +417,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 해커톤: 그리드·목록 바꾸기와 통계 (public/js/grid-view.js)
-    if (window.isHackathonPage) setupHackathonListView();
+    // 그리드·목록 바꾸기와 통계 (public/js/grid-view.js)
+    setupListView();
 
     // Initial render
     if (listPreset) {
@@ -426,7 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         renderTable();
         renderMobileCards();
-        renderHackathonGrid(getAllClubs());
+        renderItemGrid(getAllClubs());
         const result = document.getElementById('filter-result-count');
         if (result) result.textContent = `${getAllClubs().length}${window.isBootcampPage ? '곳' : '개'} 보기`;
     }
