@@ -11,7 +11,7 @@ const PAGES = {
     club: { dir: "club", label: "IT 동아리", listUrl: `${SITE}/` },
 };
 
-const site = loadSite(["getDetailSource", "ItemDetails", "getItemSlug", "getItemPath", "getItemCalendarTitle", "getItemCalendarDetails", "getItemDeadlineRange", "renderItemDetailInner", "renderItemPanelShell", "getItemPageTitle", "getItemPageDescription", "getItemImages", "parseDate", "getClubLinks"]);
+const site = loadSite(["getDetailSource", "ItemDetails", "EventHosts", "getBootcampRecord", "getRecruitStatus", "getItemSlug", "getItemPath", "getItemCalendarTitle", "getItemCalendarDetails", "getItemDeadlineRange", "renderItemDetailInner", "renderItemPanelShell", "getItemPageTitle", "getItemPageDescription", "getItemImages", "parseDate", "getClubLinks"]);
 
 /** 상세 페이지를 만들 항목 [{ page, key, slug, path }]. 동아리는 개발 직군이 있는 IT 동아리만 */
 export function getDetailRefs(page) {
@@ -44,6 +44,13 @@ function toIsoDate(str) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
+// 접수 시작·마감. 시각이 적혀 있으면 한국 시간으로 같이 ("2027-01-10T18:00:00+09:00")
+function toIsoDateTime(str) {
+    const day = toIsoDate(str);
+    const time = day && /(\d{1,2}):(\d{2})\s*$/.exec(str);
+    return time ? `${day}T${time[1].padStart(2, "0")}:${time[2]}:00+09:00` : day;
+}
+
 // 대회·교육이 시작하는 달: activity 의 첫 달을 모집 시작(없으면 마감) 연도 기준으로 연-월로 ("2027-02")
 // 정확한 날짜가 데이터에 없어서 연-월까지만 씁니다.
 function getActivityStartMonth(club) {
@@ -62,9 +69,25 @@ const ATTENDANCE_MODE = {
     "오프라인": "https://schema.org/OfflineEventAttendanceMode",
     "온·오프라인": "https://schema.org/MixedEventAttendanceMode",
 };
-function isFree(page, club, det) {
-    if (page === "bootcamp") return (club.cost || []).length === 1 && club.cost[0] === "무료";
-    return /^참가비\s*무료$|^무료$/.test((det.cost || "").trim());
+// 접수 상태 → 구글이 받는 값. 접수가 끝나면 더는 신청할 수 없으므로 SoldOut,
+// 접수 전에는 맞는 값이 없어(PreOrder 는 미리 살 수 있다는 뜻) 넣지 않고 validFrom 으로만 알립니다.
+const AVAILABILITY = { open: "https://schema.org/InStock", closed: "https://schema.org/SoldOut" };
+const HOST_BY_KEY = new Map(site.EventHosts.flatMap((host) => host.items.map((key) => [key, host])));
+
+/** 참가자가 내는 돈(원). "무료", "참가비 2만원", "자부담 60만원"처럼 금액이 하나로 적힌 것만 읽고, 범위·최대·보증금처럼 정할 수 없으면 null */
+export function parsePrice(text) {
+    const t = (text || "").replace(/\s*\([^)]*\)\s*$/, "").trim(); // 끝의 괄호 설명은 빼고
+    if (/^(참가비\s*)?(무료|없음)$/.test(t)) return 0;
+    const m = /^(?:참가비|자부담)\s*([\d,]+)(만)?\s*원$/.exec(t);
+    return m ? Number(m[1].replace(/,/g, "")) * (m[2] ? 10000 : 1) : null;
+}
+function getPrice(page, club, det, key) {
+    if (page === "bootcamp") {
+        if ((club.cost || []).length === 1 && club.cost[0] === "무료") return 0;
+        const price = parsePrice(site.getBootcampRecord(key).costText);
+        if (price !== null) return price;
+    }
+    return parsePrice(det.cost);
 }
 function renderEvent(page, club, url, description, key) {
     // 공식 페이지에서 확인한 정확한 대회·교육 날짜(ItemDetails)가 있으면 그걸, 없으면 연-월
@@ -72,8 +95,8 @@ function renderEvent(page, club, url, description, key) {
     const isoDay = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || "") ? v : null);
     const startDate = isoDay(det.eventStart) || getActivityStartMonth(club);
     const endDate = isoDay(det.eventStart) ? isoDay(det.eventEnd) : null;
-    const validFrom = toIsoDate(club.recruitStart);
-    const validThrough = toIsoDate(club.recruitEnd);
+    const validFrom = toIsoDateTime(club.recruitStart);
+    const validThrough = toIsoDateTime(club.recruitEnd);
     if (!startDate && !validFrom && !validThrough) return null; // 날짜가 하나도 없으면 행사 정보는 넣지 않음
     const event = {
         "@type": page === "hackathon" ? "Event" : "EducationEvent",
@@ -85,7 +108,11 @@ function renderEvent(page, club, url, description, key) {
     };
     if (startDate) event.startDate = startDate;
     if (endDate) event.endDate = endDate;
-    if (det.organizer) event.organizer = { "@type": "Organization", name: det.organizer };
+    // 주최 기관의 공식 홈페이지를 아는 곳은 그 이름과 주소로, 모르는 곳은 적힌 이름만
+    const host = HOST_BY_KEY.get(key);
+    if (host) event.organizer = { "@type": "Organization", name: host.name, url: host.url };
+    else if (det.organizer) event.organizer = { "@type": "Organization", name: det.organizer };
+    // performer(출연자)는 공연하는 사람을 뜻해 해커톤·교육에는 해당하는 사람이 없으므로 넣지 않습니다.
     // 구글은 Place 에 address 를 꼭 요구합니다. 데이터의 장소 문구를 그대로 주소로 씁니다.
     const place = det.location && club.mode !== "온라인" && !/미기재|미정|추후/.test(det.location)
         ? { "@type": "Place", name: det.location, address: { "@type": "PostalAddress", streetAddress: det.location } }
@@ -98,8 +125,10 @@ function renderEvent(page, club, url, description, key) {
     if (images.length) event.image = images;
     if (club.link && (validFrom || validThrough)) {
         event.offers = { "@type": "Offer", url: club.link };
-        // 무료라고 적힌 것만 0원으로 (국비지원·유료 금액은 데이터에 정확한 값이 없어 넣지 않음)
-        if (isFree(page, club, det)) Object.assign(event.offers, { price: 0, priceCurrency: "KRW" });
+        const availability = AVAILABILITY[site.getRecruitStatus(club)];
+        if (availability) event.offers.availability = availability;
+        const price = getPrice(page, club, det, key);
+        if (price !== null) Object.assign(event.offers, { price, priceCurrency: "KRW" });
         if (validFrom) event.offers.validFrom = validFrom;
         if (validThrough) event.offers.validThrough = validThrough;
     }
