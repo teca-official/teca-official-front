@@ -3,6 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
+const vm = require("vm");
 const { ROOT, SITE, DATA_FILE, LOGIC_FILES, loadSite } = require("../scripts/lib/site.js");
 
 const DIST = path.join(ROOT, "dist");
@@ -36,6 +37,44 @@ test("페이지마다 제목, 설명, 광고, Clarity 가 있다", () => {
         assert.equal(html.match(/<body[ >]/g).length, 1, `${file}: body`);
         assert.doesNotMatch(html, /\[object Object\]|>undefined</, file);
     }
+});
+
+// 페이지의 내부 방문 표시 코드를 그대로 실행해, GA 보다 먼저 dataLayer 에 들어가는 값을 봅니다
+function runInternalMark(html, url, saved = {}) {
+    const code = pick(html.slice(0, html.indexOf("</head>")), /<script>\s*(\(function \(\) \{\s*var KEY = 'teca_internal_traffic';[\s\S]*?)<\/script>/);
+    assert.ok(code, "내부 방문 표시 코드가 <head> 에 없음");
+    const store = { ...saved };
+    const window = {};
+    vm.runInNewContext(code, {
+        window, URLSearchParams, location: new URL(url), document: { addEventListener: () => {} },
+        localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; }, removeItem: (k) => { delete store[k]; } },
+    });
+    const marked = JSON.stringify([...(window.dataLayer || [])].map((args) => [...args])) === '[["set",{"traffic_type":"internal"}]]';
+    assert.equal(marked, window.isTecaInternal);
+    return { internal: marked, store };
+}
+
+test("GA 가 있는 페이지는 모두 첫 이벤트 전에 내부 방문을 표시한다", () => {
+    const withGa = PAGES.filter((f) => read(f).includes("getAnalytics("));
+    for (const dir of ["monthly", "hackathon", "bootcamp", "club", "tournament"]) assert.ok(withGa.some((f) => f.startsWith(dir)), dir);
+    for (const file of withGa) {
+        const html = read(file);
+        assert.ok(runInternalMark(html, "https://teca-official-front-git-x.vercel.app/").internal, file);
+        assert.ok(html.indexOf("'teca_internal_traffic'") < html.indexOf("getAnalytics("), file);
+    }
+});
+
+test("테스트 모드와 미리보기 방문만 내부로 표시하고, 진짜 방문은 그대로 센다", () => {
+    const html = read("monthly/hackathon-10.html");
+    const KEY = "teca_internal_traffic";
+    const at = (url, saved) => runInternalMark(html, url, saved);
+    assert.equal(at("https://teca-official.co.kr/monthly/hackathon-10").internal, false);
+    assert.equal(at("https://teca--official-co-kr.translate.goog/monthly/hackathon-10").internal, false);
+    assert.equal(at("https://teca-official.co.kr/?teca_test=wrong").internal, false);
+    assert.deepEqual(at("https://teca-official.co.kr/?teca_test=k7q2"), { internal: true, store: { [KEY]: "1" } });
+    assert.equal(at("https://teca-official.co.kr/hackathon", { [KEY]: "1" }).internal, true);
+    assert.deepEqual(at("https://teca-official.co.kr/?teca_test=off", { [KEY]: "1" }), { internal: false, store: {} });
+    for (const url of ["https://teca-official-front.vercel.app/", "http://localhost:4321/", "https://notteca-official.co.kr/"]) assert.equal(at(url).internal, true, url);
 });
 
 test("메뉴의 모집 중 수는 자바스크립트 없이도 들어 있다", () => {

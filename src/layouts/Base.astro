@@ -3,6 +3,7 @@
 // (월드컵 페이지만 머리말이 달라서 쓰지 않습니다)
 import Header from "../components/Header.astro";
 import Clarity from "../components/Clarity.astro";
+import InternalTraffic from "../components/InternalTraffic.astro";
 import FirebaseAnalytics from "../components/FirebaseAnalytics.astro";
 import { SITE } from "../lib/site.js";
 
@@ -89,6 +90,7 @@ const url = SITE + path;
 <link href="/style.css" rel="stylesheet"/>
 <slot name="head" />
 <Clarity />
+<InternalTraffic />
 {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}></script>}
 </head>
 <body class="font-sans bg-white dark:bg-background-dark text-slate-900 dark:text-slate-100">
