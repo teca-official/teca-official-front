@@ -63,10 +63,9 @@ function renderDeadlines() {
     }).join('');
 }
 
-// 요약 줄 끝에 붙는 문구: 목록이 계속 늘고 있다는 것과 이번 주(최근 7일)에 추가된 수. 버튼 없이 색 글자로만 (휴대폰에서는 다음 줄)
-function getNewItemsNote(clubs, now, { label, unit, colorClass }) {
-    const count = clubs.filter(club => isNewItem(club, now)).length;
-    return `<span class="hidden sm:inline"> · </span><span class="block sm:inline whitespace-nowrap font-semibold ${colorClass}">새 ${label} 계속 추가 중${count > 0 ? ` · 이번 주 ${count}${unit}` : ''}</span>`;
+// 요약 줄 끝에 붙는 문구: 목록이 계속 늘고 있다는 것. 버튼 없이 색 글자로만 (휴대폰에서는 다음 줄)
+function getNewItemsNote(label, colorClass) {
+    return `<span class="hidden sm:inline"> · </span><span class="block sm:inline whitespace-nowrap font-semibold ${colorClass}">새 ${label} 계속 추가 중</span>`;
 }
 
 function renderHackathonSidebar() {
@@ -78,7 +77,7 @@ function renderHackathonSidebar() {
 
     const summary = document.getElementById('hackathon-summary');
     if (summary) {
-        const note = getNewItemsNote(all, now, { label: '해커톤·대회', unit: '개', colorClass: 'text-primary dark:text-orange-400' });
+        const note = getNewItemsNote('해커톤·대회', 'text-primary dark:text-orange-400');
         summary.innerHTML = `접수 중 ${open.length} · 접수 예정 ${upcoming.length} · ${now.getMonth() + 1}월 ${now.getDate()}일 기준${note}`;
     }
 
@@ -119,7 +118,7 @@ function renderBootcampSidebar() {
 
     const summary = document.getElementById('bootcamp-summary');
     if (summary) {
-        const note = getNewItemsNote(withInfo.map(x => x.club), now, { label: '부트캠프', unit: '곳', colorClass: 'text-emerald-700 dark:text-emerald-400' });
+        const note = getNewItemsNote('부트캠프', 'text-emerald-700 dark:text-emerald-400');
         summary.innerHTML = `전체 ${withInfo.length}곳 · 모집 중 ${open.length} · 모집 예정 ${upcoming.length} · ${now.getMonth() + 1}월 ${now.getDate()}일 기준${note}`;
     }
 

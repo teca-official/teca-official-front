@@ -125,7 +125,7 @@ function prizeToManwon(amount) {
     return total;
 }
 
-// ── 이번 주 추가 (대회·부트캠프) · 관심 저장 (해커톤 페이지) ──
+// ── 이번 주 추가(NEW 표시) · 관심 저장 (해커톤 페이지) ──
 // 이번 주 추가: 항목의 addedAt("YYYY-MM-DD", 한국 시간 기준 추가한 날)이 오늘 포함 최근 7일 안이면 새 항목으로 봅니다.
 // 관심 저장: 로그인 없이 이 브라우저(localStorage)에만 대회 키를 저장합니다.
 const NEW_ITEM_DAYS = 7;
@@ -138,10 +138,6 @@ function isNewItem(club, now = new Date()) {
     return diff >= 0 && diff < NEW_ITEM_DAYS;
 }
 
-// page: 'hackathon' | 'bootcamp'
-function getNewItems(page, now = new Date()) {
-    return getItems(page).filter(club => isNewItem(club, now));
-}
 const SAVED_HACKATHONS_STORAGE_KEY = 'teca:saved-hackathons';
 
 function getSavedHackathonKeys() {
@@ -223,6 +219,21 @@ function getBootcampDdayInfo(club, now = new Date()) {
     if (!end) return { status, label: '모집 중', days: null };
     const days = Math.round((startOfDay(end) - startOfDay(now)) / 86400000);
     return { status, label: days <= 0 ? 'D-day' : `D-${days}`, days };
+}
+
+// 지금 모집 중인 항목 (메뉴의 "모집 중 N"). page: 'hackathon' | 'bootcamp' | 'club'
+function getOpenItems(page, now = new Date()) {
+    if (page === 'club') {
+        // IT 동아리 목록에 나오는 곳 중 모집 기간이 정확히 나온 곳만. 상·하반기로 나뉜 같은 동아리는 한 번만 셉니다
+        const seen = new Set();
+        return getItems('club').filter(club => {
+            const name = club.name.replace(/\s*\([^)]*\)\s*$/, '');
+            if (seen.has(name) || !hasDevPosition(club) || !parseDate(club.recruitStart) || !parseDate(club.recruitEnd) || getRecruitStatus(club, now) !== 'open') return false;
+            return seen.add(name);
+        });
+    }
+    const getStatus = page === 'bootcamp' ? getBootcampStatus : getRecruitStatus;
+    return getItems(page).filter(club => getStatus(club, now) === 'open');
 }
 
 // ── 부트캠프 필터용 지역 (BootcampInfo.location 글자로 나눕니다. 여러 곳에서 하면 여러 지역) ──

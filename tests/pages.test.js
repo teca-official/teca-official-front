@@ -6,7 +6,7 @@ const path = require("path");
 const { ROOT, SITE, DATA_FILE, LOGIC_FILES, loadSite } = require("../scripts/lib/site.js");
 
 const DIST = path.join(ROOT, "dist");
-const site = loadSite(["getDetailSource", "getItemPath", "getNewItems"]);
+const site = loadSite(["getDetailSource", "getItemPath", "getOpenItems"]);
 const read = (file) => fs.readFileSync(path.join(DIST, file), "utf8");
 const filesIn = (dir) => fs.readdirSync(path.join(DIST, dir), { recursive: true }).map((f) => path.join(dir, f));
 const PAGES = filesIn(".").filter((f) => f.endsWith(".html"));
@@ -38,14 +38,22 @@ test("페이지마다 제목, 설명, 광고, Clarity 가 있다", () => {
     }
 });
 
-test("메뉴의 이번 주 추가 수는 자바스크립트 없이도 들어 있다", () => {
+test("메뉴의 모집 중 수는 자바스크립트 없이도 들어 있다", () => {
     // 브라우저에서 끼워 넣으면 페이지를 옮길 때마다 메뉴가 밀립니다
-    for (const page of ["hackathon", "bootcamp"]) {
-        const count = site.getNewItems(page).length;
+    for (const page of ["hackathon", "bootcamp", "club"]) {
+        const count = site.getOpenItems(page).length;
         for (const file of PAGES.filter((f) => read(f).includes('aria-label="카테고리"'))) {
-            const shown = pick(read(file), new RegExp(`data-new-badge="${page}"[\\s\\S]*?data-new-count[^>]*>(\\d+)<`));
-            assert.equal(Number(shown || 0), count, `${file}: ${page}`);
+            const shown = pick(read(file), new RegExp(`data-open-badge="${page}"[\\s\\S]*?data-open-count[^>]*>(\\d+)<`));
+            assert.equal(shown, String(count), `${file}: ${page}`);
         }
+    }
+});
+
+test("메뉴의 모집 중 수는 목록 위의 수와 같다", () => {
+    for (const [page, re] of [["hackathon", /접수 중 (\d+)/], ["bootcamp", /모집 중 (\d+)/]]) {
+        const html = read(`${page}.html`);
+        const summary = pick(html, new RegExp(`id="${page}-summary"[^>]*>([\\s\\S]*?)</p>`));
+        assert.equal(pick(summary, re), String(site.getOpenItems(page).length), page);
     }
 });
 
