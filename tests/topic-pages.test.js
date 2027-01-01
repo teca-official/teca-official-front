@@ -27,6 +27,9 @@ test("/hackathon/winter: 접수 중인 대회가 마감한 대회보다 먼저 �
     const closed = [...list.matchAll(/<tr class="([^"]*)"/g)].map((m) => m[1].includes("opacity-60"));
     assert.ok(closed.length > 0);
     assert.deepEqual(closed, [...closed].sort((a, b) => a - b));
-    for (const month of ["01", "02"]) assert.ok(html.includes(`href="/monthly/hackathon-${month}"`), month);
+    for (const month of ["01", "02"]) {
+        assert.ok(html.includes(`href="/monthly/hackathon-${month}"`), month);
+        assert.ok(read(`monthly/hackathon-${month}.html`).includes('href="/hackathon/winter"'), month);
+    }
     assert.ok(read("hackathon.html").includes('href="/hackathon/winter"'));
 });
