@@ -11,6 +11,7 @@ npm test        # 전체 빌드 + 테스트
 ```
 
 - 새로운 페이지는 `src/pages/`에 만들고 틀은 반드시 `src/layouts/Base.astro`를 쓸 것 (제목·설명·canonical·공유 정보, 글꼴, 광고, Clarity, GA, 메뉴가 들어 있음)
+- 운영자 테스트 모드와 미리보기 주소의 방문을 통계에서 빼는 표시는 `src/components/InternalTraffic.astro`에 있습니다. `Base.astro`를 쓰지 않는 페이지에 GA를 넣으면 이것도 `<head>`에 넣을 것
 - 위쪽 메뉴는 `src/components/Header.astro` 한 곳만 고치면 모든 페이지에 들어갑니다
 - 목록·조건별·상세 페이지는 `src/components/ListPage.astro`를 같이 씁니다. 화면 뼈대는 `HackathonList.astro`·`BootcampList.astro`·`ClubList.astro`, 표와 카드 모양은 `public/js/list-view.js`에 있습니다
 - `src/lib/`는 빌드할 때 데이터로 페이지 내용을 만드는 곳입니다: `lists.js` 미리 넣는 목록 / `detail-pages.js` 상세 페이지와 `.ics` / `topic-pages.js` 조건별 페이지(`TOPICS`에 넣으면 주소·사이트맵까지 생김) / `monthly-pages.js` 월별 / `sitemap.js` / `llms-txt.js`
@@ -39,7 +40,7 @@ npm test        # 전체 빌드 + 테스트
 
 - `script.js`에는 데이터만 둘 것 (동아리·부트캠프·대회, 필터 값, 상세 정보). 계산과 화면 코드는 `public/js/`에 역할별로 둡니다
   - `store.js` 데이터 읽기 창구. `public/js/`의 다른 파일은 `Hackathon`·`Bootcamp`·`Club` 같은 `script.js`의 데이터 객체를 직접 쓰지 말고 `getItems()`·`getItemMap()` 등으로만 읽을 것
-  - `analytics.js` 테스트 모드와 GA 이벤트 / `format.js` 날짜·글자 / `items.js` 목록 고르기·상태·관심 저장(HTML 없음) / `filters.js` 거르기·정렬(화면을 읽지 않음) / `item-pages.js` 주소·상세 제목·캘린더
+  - `analytics.js` GA 이벤트 / `format.js` 날짜·글자 / `items.js` 목록 고르기·상태·관심 저장(HTML 없음) / `filters.js` 거르기·정렬(화면을 읽지 않음) / `item-pages.js` 주소·상세 제목·캘린더
   - `list-view.js` 표와 카드 / `grid-view.js` 해커톤 포스터 그리드와 보기 바꾸기 / `sidebar.js` 다가오는 일정·사이드바·배너 / `detail-view.js` 상세 패널 / `page.js` 페이지 시작과 이벤트 연결
 - 파일 사이에 `import`는 없고, 순서대로 읽어 같은 전역 이름을 나눠 씁니다. `public/js/`에 파일을 더하면 `scripts/lib/site.js`의 `LOGIC_FILES`에 순서에 맞게 넣을 것 (페이지의 `<script>` 태그는 자동으로 생김)
 

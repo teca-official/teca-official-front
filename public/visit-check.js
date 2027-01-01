@@ -45,10 +45,8 @@
 
     function send() {
         const params = {};
-        // 운영자 테스트 모드(?teca_test)는 이 이벤트도 내부 트래픽으로 남깁니다.
-        try {
-            if (localStorage.getItem('teca_internal_traffic') === '1') params.traffic_type = 'internal';
-        } catch (e) { /* 저장이 막힌 브라우저는 테스트 모드가 아님 */ }
+        // 통계에서 뺄 방문(InternalTraffic.astro)은 이 이벤트도 내부 트래픽으로 남깁니다.
+        if (window.isTecaInternal) params.traffic_type = 'internal';
         window._firebaseLogEvent(EVENT_NAME, params);
         lastSaved = 0;
         touch(Date.now());
