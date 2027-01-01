@@ -21,6 +21,7 @@ npm test        # 전체 빌드 + 테스트
 ## 데이터 수정 규칙
 
 - 새로운 동아리/부트캠프/대회를 추가하거나 일정을 수정할 때는 저장소 맨 위 `script.js`의 데이터만 수정할 것. 목록, 상세 페이지, 월별 페이지, 사이트맵, `llms.txt`는 배포할 때 자동으로 만들어지므로 따로 실행할 스크립트가 없습니다. PR에는 `script.js`만 넣고 `npm test`로 확인할 것
+- 부트캠프(`Bootcamp`)도 대회와 똑같이 `addedAt: "YYYY-MM-DD"`(추가한 날, 한국 시간)를 꼭 넣을 것. 메뉴의 "이번 주 +N"과 두 목록 위의 "계속 추가 중 · 이번 주 N" 문구가 이 값으로 최근 7일 안에 추가된 항목을 셉니다
 - 항목 키가 곧 주소(`SWIFT_CHALLENGE` → `/hackathon/swift-challenge`, `UMC_1` → `/club/umc-1`)이므로 이미 있는 키는 바꾸지 말 것. 조건별 페이지의 주소(`ai`, `ai-contest`, `free`, `government-funded`)와 `submit`은 키로 쓰지 말 것
 - D-day와 접수 상태는 배포한 날 기준으로 미리 그려집니다. GitHub Actions(`daily-build.yml`)가 매일 0시 무렵 날짜 파일을 커밋해 사이트를 다시 배포합니다
 - `llms.txt`의 사이트 소개 글은 `src/lib/llms-template.txt`에서 고칩니다

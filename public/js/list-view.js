@@ -65,7 +65,7 @@ function getHackathonPrizeHtml(club) {
 }
 
 function getNewBadgeHtml(club, now) {
-    return isNewHackathon(club, now) ? `<span class="ml-1.5 align-middle text-[11px] font-bold tracking-wide text-primary">NEW</span>` : '';
+    return isNewItem(club, now) ? `<span class="ml-1.5 align-middle text-[11px] font-bold tracking-wide text-primary">NEW</span>` : '';
 }
 
 function getSaveButtonHtml(club, extraClass = '-m-1') {

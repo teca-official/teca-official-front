@@ -55,3 +55,12 @@ test("상금 글자를 만원 단위로 바꾼다", () => {
     assert.equal(site.prizeToManwon("$30,000"), 4200);
     assert.equal(site.prizeToManwon(""), 0);
 });
+
+test("대회와 부트캠프에는 추가한 날이 있고 최근 7일만 새 항목으로 센다", () => {
+    for (const page of ["hackathon", "bootcamp"]) {
+        for (const [key, item] of Object.entries(SOURCES[page])) assert.match(item.addedAt || "", /^\d{4}-\d{2}-\d{2}$/, `${key}.addedAt`);
+    }
+    const { isNewItem } = loadSite(["isNewItem"]);
+    const isNew = (day) => isNewItem({ addedAt: day }, new Date("2027-01-08T00:30:00+09:00"));
+    assert.deepEqual(["2027-01-01", "2027-01-02", "2027-01-08", "2027-01-09"].map(isNew), [false, true, true, false]);
+});

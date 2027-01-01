@@ -125,21 +125,22 @@ function prizeToManwon(amount) {
     return total;
 }
 
-// ── 이번 주 추가 · 관심 저장 (해커톤 페이지) ──
-// 이번 주 추가: 대회 항목의 addedAt("YYYY-MM-DD", 한국 시간 기준 추가한 날)이 오늘 포함 최근 7일 안이면 새 대회로 봅니다.
+// ── 이번 주 추가 (대회·부트캠프) · 관심 저장 (해커톤 페이지) ──
+// 이번 주 추가: 항목의 addedAt("YYYY-MM-DD", 한국 시간 기준 추가한 날)이 오늘 포함 최근 7일 안이면 새 항목으로 봅니다.
 // 관심 저장: 로그인 없이 이 브라우저(localStorage)에만 대회 키를 저장합니다.
-const NEW_HACKATHON_DAYS = 7;
+const NEW_ITEM_DAYS = 7;
 
-function isNewHackathon(club, now = new Date()) {
+function isNewItem(club, now = new Date()) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(club.addedAt || '');
     if (!m) return false;
     const added = Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000);
     const diff = getKstDayNumber(now) - added;
-    return diff >= 0 && diff < NEW_HACKATHON_DAYS;
+    return diff >= 0 && diff < NEW_ITEM_DAYS;
 }
 
-function getNewHackathons(now = new Date()) {
-    return getItems('hackathon').filter(club => isNewHackathon(club, now));
+// page: 'hackathon' | 'bootcamp'
+function getNewItems(page, now = new Date()) {
+    return getItems(page).filter(club => isNewItem(club, now));
 }
 const SAVED_HACKATHONS_STORAGE_KEY = 'teca:saved-hackathons';
 
