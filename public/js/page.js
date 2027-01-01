@@ -223,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (cb.value === value) cb.checked = false;
                 });
                 applyFilters();
-                trackEvent('filter_apply', { filter_type: key, filter_value: value, action: 'remove', source: 'chip', page: getPageName() });
+                trackEvent('filter_apply', { filter_type: key, filter_value: value, action: 'remove', from_area: 'chip', page: getPageName() });
             });
         }
         row.classList.toggle('hidden', active.length === 0);
