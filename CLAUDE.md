@@ -23,13 +23,14 @@ npm test        # 전체 빌드 + 테스트
 - 새로운 동아리/부트캠프/대회를 추가하거나 일정을 수정할 때는 저장소 맨 위 `script.js`의 데이터만 수정할 것. 목록, 상세 페이지, 월별 페이지, 사이트맵, `llms.txt`는 배포할 때 자동으로 만들어지므로 따로 실행할 스크립트가 없습니다. PR에는 `script.js`만 넣고 `npm test`로 확인할 것
 - 부트캠프(`Bootcamp`)도 대회와 똑같이 `addedAt: "YYYY-MM-DD"`(추가한 날, 한국 시간)를 꼭 넣을 것
 - 메뉴의 "모집 중 N" 배지는 `addedAt`이 아니라 `recruitStart`·`recruitEnd`로 지금 모집 중인 항목을 셉니다. `addedAt`은 해커톤 목록의 NEW 표시에만 씁니다 ("이번 주 +N" 배지는 없앴음)
-- 항목 키가 곧 주소(`SWIFT_CHALLENGE` → `/hackathon/swift-challenge`, `UMC_1` → `/club/umc-1`)이므로 이미 있는 키는 바꾸지 말 것. 조건별 페이지의 주소(`ai`, `ai-contest`, `free`, `government-funded`)와 `submit`은 키로 쓰지 말 것
+- 항목 키가 곧 주소(`SWIFT_CHALLENGE` → `/hackathon/swift-challenge`, `UMC_1` → `/club/umc-1`)이므로 이미 있는 키는 바꾸지 말 것. 조건별 페이지의 주소(`ai`, `ai-contest`, `game`, `robot`, `free`, `government-funded`)와 `submit`은 키로 쓰지 말 것
 - 상세 페이지의 구글용 행사 정보(JSON-LD)에서 접수 상태는 접수 기간으로 자동 계산됩니다. 새 대회·부트캠프를 넣을 때 아래 두 가지는 공식 페이지에서 확인된 것만 같이 넣고, 모르면 비워 둘 것 (경고를 없애려고 추측한 값 금지)
   - 주최 기관의 공식 홈페이지: `EventHosts`에 항목 키를 넣을 것 (행사 페이지가 아니라 기관 홈페이지, 모음 사이트 금지)
   - 참가비: 대회는 `ItemDetails`의 `cost`, 부트캠프는 `BootcampInfo`의 `costText`에 `"참가비 무료"`, `"참가비 2만원"`, `"자부담 60만원"`처럼 적을 것. 이 모양일 때만 금액으로 읽습니다
 - D-day와 접수 상태는 배포한 날 기준으로 미리 그려집니다. GitHub Actions(`daily-build.yml`)가 매일 0시 무렵 날짜 파일을 커밋해 사이트를 다시 배포합니다
 - `llms.txt`의 사이트 소개 글은 `src/lib/llms-template.txt`에서 고칩니다
 - 대회(`Hackathon`)를 새로 추가할 때는 항목에 `addedAt: "YYYY-MM-DD"`(추가한 날, 한국 시간)를 넣을 것. 해커톤 목록의 NEW 표시와 홈 메뉴의 "이번 주 +N" 배지가 이 값으로 최근 7일 안에 추가된 대회를 셉니다
+- 대회(`Hackathon`)에는 대회 분야 `themes: [Theme.GAME]`도 넣을 것. 공식 페이지의 주제를 보고 `Theme`에서 1~2개를 고르고, 딱 맞는 게 없으면 넣지 않음 (그때는 분야 칸에 `fields`가 나옴). `fields`는 전처럼 기술·직군을 적음
 - 해커톤의 간식·식사 정보는 `HackathonFood`에 넣을 것. 참가자가 직접 쓴 후기는 `reviews`에 한 줄씩 더하면 평가가 자동으로 계산되고, 후기가 없으면 주최 안내를 `official`에 적음. 글쓴이 이름·문장·사진은 옮기지 말 것
 - 상세 패널 사진은 항목에 `images: ["공식 이미지 주소"]`로 넣을 것 (공식 페이지 이미지만, 모음 사이트 이미지 금지)
 

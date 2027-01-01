@@ -31,6 +31,15 @@ test("대회: 고른 값끼리는 하나라도, 필터끼리는 모두 맞아야
     assert.equal(hack({ filters: { eligibility: set(), mode: set() } }), "가 나 다");
 });
 
+test("대회: 분야로 거르고 검색하며, 분야가 없는 대회는 빠진다", () => {
+    const items = [{ ...HACKS[0], themes: ["게임", "창업"] }, { ...HACKS[1], themes: ["금융"] }, HACKS[2]];
+    const themed = (query) => names(filterItems(items, { page: "hackathon", now, ...query }));
+    assert.equal(themed({ filters: { themes: set("게임") } }), "가");
+    assert.equal(themed({ filters: { themes: set("게임", "금융") } }), "가 나");
+    assert.equal(themed({ filters: { themes: set("게임", "금융"), fields: set("AI") } }), "가");
+    assert.equal(themed({ search: "금융" }), "나");
+});
+
 test("대회: 모집 시기는 접수 기간이 걸친 달이고 마감한 대회는 뺀다", () => {
     assert.equal(hack({ filters: { months: set("1월") } }), "가");
     assert.equal(hack({ filters: { months: set("2월", "3월") } }), "가 나");

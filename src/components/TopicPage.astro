@@ -7,8 +7,8 @@ import { BASES, getTopics, getTopicPath, getTopicPreset, getTopicJsonLd } from "
 const { topic } = Astro.props;
 const base = BASES[topic.page];
 const preset = getTopicPreset(topic);
-// 같은 종류의 다른 조건 페이지로 가는 글자 링크 (부트캠프)
-const siblings = topic.page === "bootcamp" ? getTopics(topic.page).filter((t) => t !== topic) : [];
+// 같은 종류의 다른 조건 페이지로 가는 글자 링크
+const siblings = getTopics(topic.page).filter((t) => t !== topic);
 ---
 <ListPage page={topic.page} title={topic.title} description={topic.description} ogDescription={topic.ogDescription} path={getTopicPath(topic)} heading={topic.h1} lists={renderLists(topic.page, preset)} jsonLd={getTopicJsonLd(topic)} {preset}>
 <nav slot="crumb" aria-label="현재 위치" class="w-full text-[13px] text-slate-500 dark:text-slate-400"><a href={base.path} class="hover:text-slate-900 dark:hover:text-white">{base.crumb}</a> <span aria-hidden="true">/</span> {topic.crumb}</nav>

@@ -25,7 +25,7 @@ const { List, nav, primary, analyticsPage } = KINDS[page];
 <Base {...meta} {nav} {primary} {analyticsPage} ads>
 <slot name="head" slot="head" />
 {panel && <Fragment slot="panel" set:html={panel} />}
-<List {heading} {lists}>
+<List {heading} {lists} {preset}>
 <slot name="crumb" slot="crumb" />
 <slot name="intro" slot="intro" />
 </List>

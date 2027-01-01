@@ -111,7 +111,7 @@ function normalizeSubmission(input, opts = {}) {
 
     const slug = cleanField(input, "slug", 40, { required: true, label: "페이지 주소" }).toLowerCase();
     if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(slug) || slug.length < 3) throw new SubmissionError("slug", "페이지 주소는 영문 소문자·숫자·하이픈(-)으로 3자 이상 적어 주세요.");
-    if (["submit", "index", "api", "ai", "ai-contest"].includes(slug)) throw new SubmissionError("slug", "다른 페이지 주소를 적어 주세요.");
+    if (["submit", "index", "api", "ai", "ai-contest", "game", "robot"].includes(slug)) throw new SubmissionError("slug", "다른 페이지 주소를 적어 주세요.");
 
     const name = cleanField(input, "name", LIMITS.name, { required: true, label: "대회 이름", min: 2 });
     const link = cleanUrl(input.link, "link", "공식 페이지", { required: true });

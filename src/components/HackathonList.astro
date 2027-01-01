@@ -1,7 +1,13 @@
 ---
 // 해커톤·대회 목록 화면. 목록 페이지, 조건별 페이지, 상세 페이지가 같이 씁니다.
 // lists: 미리 그려 넣을 목록 (src/lib/lists.js). 상세 페이지는 빈 목록을 넣습니다.
-const { heading, lists } = Astro.props;
+// preset: 조건별 페이지의 조건 (분야 버튼을 눌린 채로 그립니다)
+import { loadSite } from "../lib/site.js";
+const { heading, lists, preset } = Astro.props;
+
+// 목록 위 분야 버튼. 대회가 있는 분야만, 그 분야의 대회 수와 같이
+const { Theme, getItems } = loadSite(["Theme", "getItems"]);
+const themes = Object.values(Theme).map((name) => ({ name, count: getItems("hackathon").filter((item) => (item.themes || []).includes(name)).length })).filter(({ count }) => count > 0);
 ---
 <main class="flex-1 px-4 sm:px-6 pb-8 md:pb-12">
 <div class="max-w-7xl mx-auto w-full pt-4 md:pt-8 lg:flex lg:items-start lg:gap-10">
@@ -32,6 +38,10 @@ const { heading, lists } = Astro.props;
 </div>
 <div class="px-5 overflow-y-auto notion-scroll">
 <section class="py-4 border-b border-slate-100 dark:border-slate-800 last:border-0">
+<h4 class="mb-2.5 text-[13px] font-semibold text-slate-900 dark:text-slate-100">대회 분야</h4>
+<div class="flex flex-wrap gap-1.5" id="filter-themes"></div>
+</section>
+<section class="py-4 border-b border-slate-100 dark:border-slate-800 last:border-0">
 <h4 class="mb-2.5 text-[13px] font-semibold text-slate-900 dark:text-slate-100">상금/혜택</h4>
 <div class="flex flex-wrap gap-1.5" id="filter-eligibility"></div>
 </section>
@@ -44,7 +54,7 @@ const { heading, lists } = Astro.props;
 <div class="flex flex-wrap gap-1.5" id="filter-prize-size"></div>
 </section>
 <section class="py-4 border-b border-slate-100 dark:border-slate-800 last:border-0">
-<h4 class="mb-2.5 text-[13px] font-semibold text-slate-900 dark:text-slate-100">대회 분야</h4>
+<h4 class="mb-2.5 text-[13px] font-semibold text-slate-900 dark:text-slate-100">기술</h4>
 <div class="flex flex-wrap gap-1.5" id="filter-fields"></div>
 </section>
 <section class="py-4 border-b border-slate-100 dark:border-slate-800 last:border-0">
@@ -67,6 +77,9 @@ const { heading, lists } = Astro.props;
 </div>
 </div>
 </div>
+</div>
+<div class="hidden md:flex flex-wrap gap-1.5 mb-4" role="group" aria-label="대회 분야">
+{themes.map(({ name, count }) => <button type="button" data-theme-chip={name} aria-pressed={(preset?.themes || []).includes(name) ? "true" : "false"} class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border text-[13px] border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-500 aria-pressed:bg-slate-900 aria-pressed:border-slate-900 aria-pressed:text-white dark:aria-pressed:bg-slate-100 dark:aria-pressed:text-slate-900 transition-colors">{name}<span class="tabular-nums text-[11px] opacity-60">{count}</span></button>)}
 </div>
 <!-- Desktop/Tablet Table View -->
 <div class="hidden md:block overflow-x-auto notion-scroll">

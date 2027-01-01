@@ -6,7 +6,7 @@ const { loadSite } = require("../scripts/lib/site.js");
 const site = loadSite(["Hackathon", "Bootcamp", "Club", "BootcampInfo", "ItemDetails", "HackathonPastWinners", "HackathonFood", "FoodGrade", "getFoodGrade", "getHackathonFood", "renderItemDetailInner", "getItemSlug", "getRecruitStatus", "sortHackathonsByStatus", "prizeToManwon"]);
 const SOURCES = { hackathon: site.Hackathon, bootcamp: site.Bootcamp, club: site.Club };
 // 고정 주소 페이지·등록 폼이 쓰는 주소라 항목 키로 쓰면 안 되는 말
-const RESERVED = { hackathon: ["ai", "ai-contest", "submit"], bootcamp: ["ai", "free", "government-funded", "submit"], club: ["submit"] };
+const RESERVED = { hackathon: ["ai", "ai-contest", "game", "robot", "submit"], bootcamp: ["ai", "free", "government-funded", "submit"], club: ["submit"] };
 
 for (const [page, source] of Object.entries(SOURCES)) {
     test(`${page}: 항목마다 화면에 필요한 값이 있다`, () => {
@@ -25,6 +25,15 @@ for (const [page, source] of Object.entries(SOURCES)) {
         for (const slug of RESERVED[page]) assert.ok(!slugs.includes(slug), slug);
     });
 }
+
+test("대회 분야는 Theme 에 있는 것만 2개까지 쓴다", () => {
+    const { Theme } = loadSite(["Theme"]);
+    const all = Object.values(Theme);
+    for (const [key, { themes = [] }] of Object.entries(site.Hackathon)) {
+        assert.ok(themes.every((t) => all.includes(t)) && themes.length <= 2 && new Set(themes).size === themes.length, `${key}.themes`);
+    }
+    for (const t of all) assert.ok(Object.values(site.Hackathon).some((item) => (item.themes || []).includes(t)), `쓰지 않는 분야: ${t}`);
+});
 
 test("추가 정보의 키는 모두 실제 항목을 가리킨다", () => {
     for (const [page, details] of Object.entries(site.ItemDetails)) for (const key of Object.keys(details)) assert.ok(SOURCES[page][key], `ItemDetails.${page}.${key}`);

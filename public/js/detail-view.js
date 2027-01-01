@@ -66,6 +66,7 @@ function renderItemDetailInner(page, key, now = null) {
     const eligibility = (club.eligibility || []).map(e => getEligibilityBadge(e)).filter(Boolean).join('');
     const months = (club.activity || []).filter(m => /^\d+월$/.test(m));
     const activity = months.length ? (months.length === 1 ? months[0] : `${months[0]} ~ ${months[months.length - 1]}`) : '';
+    const themes = (club.themes || []).length ? `<div class="flex flex-wrap gap-1">${getThemeTags(club)}</div>` : '';
     const fields = (club.fields || []).length ? `<div class="flex flex-wrap gap-1">${getFieldTags(club)}</div>` : '';
 
     const food = page === 'hackathon' ? getHackathonFood(key) : null;
@@ -88,7 +89,8 @@ function renderItemDetailInner(page, key, now = null) {
         rows += row('혜택', (bi.tags || []).length ? `<div class="flex flex-wrap gap-1">${getBootcampTagsHtml(club)}</div>` : '');
     }
     rows += row('대상', eligibility ? `<div class="flex flex-wrap gap-1">${eligibility}</div>` : '');
-    rows += row('분야', fields);
+    rows += row('분야', themes || fields);
+    if (themes) rows += row('기술', fields);
     const det = getItemDetailRecord(page, key);
     const text = v => v ? escapeHtml(v) : '';
     rows += row('주최', text(det.organizer));

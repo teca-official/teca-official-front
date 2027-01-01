@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const activeFilters = {
         eligibility: new Set(),
         fields: new Set(),
+        themes: new Set(),
         tiers: new Set(),
         months: new Set(),
         mode: new Set(),
@@ -44,11 +45,12 @@ document.addEventListener('DOMContentLoaded', () => {
         set('filter-months', bootcampChips('months', Array.from({ length: 12 }, (_, i) => [`${i + 1}월`, `${i + 1}월`])));
     }
 
-    // 해커톤·대회: 칩 필터 (항목은 그대로: 상금/혜택·진행 방식·총상금 규모·분야·모집 시기)
+    // 해커톤·대회: 칩 필터 (대회 분야·상금/혜택·진행 방식·총상금 규모·기술·모집 시기)
     function populateHackathonFilters() {
         const all = getAllClubs();
         const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
         const count = fn => all.filter(fn).length;
+        set('filter-themes', bootcampChips('themes', Object.values(Theme).map(t => [t, t, count(c => (c.themes || []).includes(t))]).filter(x => x[2] > 0)));
         set('filter-eligibility', bootcampChips('eligibility', Object.values(HackathonPrize).map(p => [p, p, count(c => (c.prize || []).includes(p))]).filter(x => x[2] > 0)));
         const modeOf = c => !c.mode ? [] : c.mode === HackathonMode.HYBRID ? [HackathonMode.ONLINE, HackathonMode.OFFLINE] : [c.mode];
         set('filter-mode', bootcampChips('mode', [HackathonMode.ONLINE, HackathonMode.OFFLINE].map(m => [m, m, count(c => modeOf(c).includes(m))])));
@@ -176,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ACTIVE_FILTER_LABELS = window.isBootcampPage
         ? { bcMode: '방식', bcTags: '혜택', eligibility: '비용', bcRegion: '지역', fields: '분야', months: '모집 시기' }
         : window.isHackathonPage
-            ? { eligibility: '상금/혜택', mode: '진행 방식', prizeSize: '총상금', fields: '분야', months: '모집 시기', tiers: '등급' }
+            ? { themes: '분야', eligibility: '상금/혜택', mode: '진행 방식', prizeSize: '총상금', fields: '기술', months: '모집 시기', tiers: '등급' }
             : { eligibility: '신청 자격', fields: '분야', tiers: '티어', months: '모집 시기' };
     // 글자는 진하게 두고, 주황은 개수 배지에만 씁니다 (읽기 쉽게)
     const FILTER_BUTTON_IDLE = ['border-slate-300', 'dark:border-slate-700'];
@@ -194,6 +196,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 : '필터';
             button.setAttribute('aria-label', on ? `필터 ${active.length}개 적용됨` : '필터');
         }
+        // 목록 위 분야 버튼(PC)에 눌린 상태 표시
+        document.querySelectorAll('[data-theme-chip]').forEach(chip => {
+            chip.setAttribute('aria-pressed', activeFilters.themes.has(chip.dataset.themeChip) ? 'true' : 'false');
+        });
         let row = document.getElementById('active-filter-chips');
         if (!row) {
             // 칩 줄은 검색·필터 줄 바로 아래 (동아리 페이지는 상태 탭이 없어 필터 버튼이 있는 줄 기준)
@@ -267,6 +273,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // 목록 위 분야 버튼(PC): 필터 창의 같은 칸을 대신 눌러 줍니다
+    document.querySelectorAll('[data-theme-chip]').forEach(chip => {
+        chip.addEventListener('click', () => {
+            [...document.querySelectorAll('#filter-themes input')].find(cb => cb.value === chip.dataset.themeChip)?.click();
+        });
+    });
+
     // Sort UI Logic
     if (sortButton && sortDropdown) {
         sortButton.addEventListener('click', (e) => {
@@ -305,6 +318,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // 고정 주소 페이지(/hackathon/ai, /bootcamp/ai 등): 분야·비용 필터를 켠 채로 시작
     const listPreset = getListPreset(getPageName());
     if (listPreset) {
+        (listPreset.themes || []).forEach(theme => {
+            activeFilters.themes.add(theme);
+            document.querySelectorAll('#filter-themes input').forEach(cb => {
+                if (cb.value === theme) cb.checked = true;
+            });
+        });
         (listPreset.fields || []).forEach(category => {
             if (!FilterCategory[category]) return;
             activeFilters.fields.add(category);

@@ -1,8 +1,9 @@
 /**
  * "AI 해커톤", "국비지원 부트캠프"처럼 검색이 많은 말로 들어오는 고정 주소 페이지
- *   /hackathon/ai, /hackathon/ai-contest, /bootcamp/government-funded, /bootcamp/ai, /bootcamp/free
- * 내용은 전체 목록과 같고, 조건(분야·비용)을 건 채로 엽니다. 제목, 설명, 소개 글, 구조화 데이터(JSON-LD)는 따로 둡니다.
- * 주소를 추가할 때는 아래 TOPICS 에만 넣으면 됩니다. 페이지는 src/components/HackathonTopic.astro, BootcampTopic.astro 가 그립니다.
+ *   /hackathon/ai, /hackathon/ai-contest, /hackathon/game, /hackathon/robot, /bootcamp/government-funded, /bootcamp/ai, /bootcamp/free
+ * 내용은 전체 목록과 같고, 조건(대회 분야·기술·비용)을 건 채로 엽니다. 제목, 설명, 소개 글, 구조화 데이터(JSON-LD)는 따로 둡니다.
+ * 주소를 추가할 때는 아래 TOPICS 에만 넣으면 됩니다. 페이지는 src/components/TopicPage.astro 가 그립니다.
+ * 새 주소의 slug 는 항목 키와 겹치면 안 되므로 scripts/lib/hackathon-submission.js·listing-submission.js 의 금지 목록과 tests/data.test.js 의 RESERVED 에도 넣을 것.
  */
 import { SITE, loadSite, todayKST, parseDay as parseDate, formatDay as fmt } from "./site.js";
 
@@ -38,6 +39,32 @@ export const TOPICS = [
         crumb: "AI 공모전",
         intro: "AI 공모전, AI 경진대회, 생성형 AI·데이터 활용 챌린지의 접수 일정과 상금을 마감 빠른 순으로 모았어요. 진행 방식, 상금 규모, 모집 시기 필터로 원하는 대회만 골라 볼 수 있어요.",
         listName: "AI 공모전·경진대회 접수 일정",
+    },
+    {
+        id: "game-hackathon",
+        page: "hackathon",
+        slug: "game",
+        themes: ["게임"],
+        title: "게임잼·게임 해커톤 일정 2027 · 게임 개발 공모전 상금·마감 | TECA",
+        description: "글로벌 게임잼, 게임 제작 해커톤, 게임 개발 공모전의 접수 일정과 상금을 마감 빠른 순으로 모았어요. 대학생·일반인이 참가할 수 있는 국내·온라인 게임잼을 한눈에 비교하세요.",
+        ogDescription: "게임잼, 게임 해커톤, 게임 개발 공모전 일정과 상금을 한눈에",
+        h1: "게임잼·게임 해커톤 일정 모음",
+        crumb: "게임잼·게임 해커톤",
+        intro: "정해진 시간 안에 게임을 만드는 게임잼과 게임 해커톤, 완성한 게임을 내는 게임 개발 공모전의 접수 일정과 상금을 마감 빠른 순으로 모았어요.",
+        listName: "게임잼·게임 해커톤 접수 일정",
+    },
+    {
+        id: "robot-contest",
+        page: "hackathon",
+        slug: "robot",
+        themes: ["로봇·피지컬 AI"],
+        title: "로봇 대회·피지컬 AI 해커톤 일정 2027 · 자율주행 경진대회 상금 | TECA",
+        description: "대학생 로봇 대회, 피지컬 AI 해커톤과 메이커톤, 자율주행 경진대회의 접수 일정과 상금을 마감 빠른 순으로 모았어요. 참가 자격과 팀 구성, 지난 대회 일정까지 한눈에 비교하세요.",
+        ogDescription: "로봇 대회, 피지컬 AI 해커톤, 자율주행 경진대회 일정과 상금을 한눈에",
+        h1: "로봇·피지컬 AI 대회 일정 모음",
+        crumb: "로봇·피지컬 AI 대회",
+        intro: "로봇 경진대회, 피지컬 AI 해커톤과 메이커톤, 자율주행 경진대회처럼 직접 움직이는 결과물을 만드는 대회의 접수 일정과 상금을 마감 빠른 순으로 모았어요.",
+        listName: "로봇·피지컬 AI 대회 접수 일정",
     },
     {
         id: "bootcamp-government-funded",
@@ -133,7 +160,7 @@ export const getTopicPath = (topic) => `${BASES[topic.page].path}/${topic.slug}`
 
 /** 화면(js/page.js)이 읽는 조건. window.tecaListPreset 으로 넣습니다. */
 export function getTopicPreset(topic) {
-    return JSON.parse(JSON.stringify({ page: topic.page, id: topic.id, fields: topic.fields, cost: topic.cost, freeOnly: topic.freeOnly, listPath: getTopicPath(topic), listTitle: topic.title }));
+    return JSON.parse(JSON.stringify({ page: topic.page, id: topic.id, themes: topic.themes, fields: topic.fields, cost: topic.cost, freeOnly: topic.freeOnly, listPath: getTopicPath(topic), listTitle: topic.title }));
 }
 
 export function getTopicJsonLd(topic) {

@@ -7,7 +7,7 @@ const QUARTER_MONTHS = { '1~3월': [1, 2, 3], '4~6월': [4, 5, 6], '7~9월': [7,
 const hasAny = (values, picked) => values.some(v => picked.has(v));
 
 function matchesSearch(item, search) {
-    return [item.name, item.description, ...item.fields.map(f => f.name)].join(' ').toLowerCase().includes(search);
+    return [item.name, item.description, ...(item.themes || []), ...item.fields.map(f => f.name)].join(' ').toLowerCase().includes(search);
 }
 
 // 분야 칩은 분류(예: '백엔드')라서, 고른 분류에 든 분야를 하나라도 모집하면 통과
@@ -58,6 +58,7 @@ const LIST_RULES = {
     hackathon: {
         status: (item, now) => getRecruitStatus(item, now),
         eligibility: (item, picked) => hasAny(item.prize, picked), // 상금/혜택
+        themes: (item, picked) => hasAny(item.themes || [], picked), // 대회 분야
         months: (item, picked, now) => matchesRecruitMonths(item, getRecruitStatus(item, now), picked),
     },
     bootcamp: {
