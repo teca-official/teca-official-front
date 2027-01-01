@@ -27,7 +27,8 @@ function showPosterFallback(img) {
     frame.querySelector('[data-poster-name]').classList.remove('hidden');
 }
 
-function getPosterHtml(club, eager) {
+// 접수 상태는 포스터 제목을 가리지 않게 왼쪽 아래에 둡니다
+function getPosterHtml(club, info, eager) {
     const poster = getHackathonPoster(club);
     const attrs = `${eager ? '' : 'loading="lazy" '}decoding="async" referrerpolicy="no-referrer" onerror="showPosterFallback(this)"`;
     let images = '';
@@ -37,22 +38,21 @@ function getPosterHtml(club, eager) {
             <span class="relative block aspect-[3/4] overflow-hidden rounded bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200 dark:ring-slate-800" data-poster>
                 <span class="${images ? 'hidden ' : ''}absolute inset-0 flex items-center p-4 bg-slate-900 text-white text-lg font-bold leading-snug break-keep" data-poster-name aria-hidden="true"><span class="line-clamp-6">${club.name}</span></span>
                 ${images}
+                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-white dark:bg-slate-900 shadow-sm text-[13px] font-bold tabular-nums ${getDdayClass(info)}">${info.label}</span>
             </span>`;
 }
 
 function getGridCardHtml(club, now, eager) {
     const info = getDdayInfo(club, now);
     const end = info.status === 'upcoming' ? '' : formatShortDate(club.recruitEnd, now);
-    const details = [club.prizeAmount ? `<span class="font-semibold tabular-nums">${club.prizeAmount}</span>` : '', club.mode || ''].filter(Boolean).join(' · ');
     return `
         <div class="relative flex flex-col min-w-0 ${info.status === 'closed' ? 'opacity-60' : ''}" data-club-name="${escapeAttr(club.name)}">
-            ${getPosterHtml(club, eager)}
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-white dark:bg-slate-900 shadow-sm text-[13px] font-bold tabular-nums ${getDdayClass(info)}">${info.label}</span>
+            ${getPosterHtml(club, info, eager)}
             <a ${getItemLinkAttrs(club)} class="mt-2 font-semibold text-[15px] leading-snug line-clamp-2 break-keep hover:underline underline-offset-4 after:absolute after:inset-0">${club.name}${getNewBadgeHtml(club, now)}</a>
             <div class="mt-1 flex items-start gap-1 text-[13px] text-slate-600 dark:text-slate-300">
                 <div class="min-w-0 flex-1">
                     ${end ? `<span class="block tabular-nums">마감 ${end}</span>` : ''}
-                    ${details ? `<span class="block">${details}</span>` : ''}
+                    <span class="flex flex-wrap gap-x-1.5">${club.prizeAmount ? `<span class="font-semibold tabular-nums">${club.prizeAmount}</span>` : ''}${club.mode ? `<span>${club.mode}</span>` : ''}</span>
                 </div>
                 ${getSaveButtonHtml(club, '-mt-1 -mr-1.5')}
             </div>

@@ -18,8 +18,8 @@ const { heading, lists } = Astro.props;
 <button type="button" data-status-tab="upcoming" aria-pressed="false" class="shrink-0 px-3.5 py-2 rounded border text-sm font-semibold border-slate-300 dark:border-slate-700">접수 예정</button>
 <button type="button" data-status-tab="closed" aria-pressed="false" class="shrink-0 px-3.5 py-2 rounded border text-sm font-semibold border-slate-300 dark:border-slate-700">마감</button>
 </div>
-<div class="flex gap-2 md:ml-auto">
-<label class="relative flex-1 md:w-64">
+<div class="flex gap-2 md:ml-auto md:min-w-[18.5rem] md:shrink-[999]">
+<label class="relative flex-1 min-w-0 md:w-64">
 <span class="sr-only">대회 검색</span>
 <input class="w-full px-3.5 py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-100 focus:border-transparent outline-none text-sm" placeholder="대회명, 주최, 분야 검색" type="text" />
 </label>
@@ -66,9 +66,9 @@ const { heading, lists } = Astro.props;
 </div>
 </div>
 </div>
-<button type="button" id="list-view-button" class="shrink-0 inline-flex items-center justify-center px-2.5 md:px-3 md:min-w-[5.5rem] py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-800 text-sm whitespace-nowrap">
-<span class="inline-flex items-center gap-1.5 group-data-[list-view=grid]/list:hidden"><svg class="w-5 h-5 md:w-4 md:h-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg><span class="sr-only md:not-sr-only">그리드</span><span class="sr-only">로 보기</span></span>
-<span class="hidden items-center gap-1.5 group-data-[list-view=grid]/list:inline-flex"><svg class="w-5 h-5 md:w-4 md:h-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2h14v2H1zM1 7h14v2H1zM1 12h14v2H1z"/></svg><span class="sr-only md:not-sr-only">목록</span><span class="sr-only">으로 보기</span></span>
+<button type="button" id="list-view-button" class="shrink-0 inline-flex items-center justify-center px-2.5 xl:px-3 xl:min-w-[5.5rem] py-2 bg-white dark:bg-card-dark border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-800 text-sm whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 group-data-[list-view=grid]/list:hidden"><svg class="w-5 h-5 xl:w-4 xl:h-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg><span class="sr-only xl:not-sr-only">그리드</span><span class="sr-only">로 보기</span></span>
+<span class="hidden items-center gap-1.5 group-data-[list-view=grid]/list:inline-flex"><svg class="w-5 h-5 xl:w-4 xl:h-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2h14v2H1zM1 7h14v2H1zM1 12h14v2H1z"/></svg><span class="sr-only xl:not-sr-only">목록</span><span class="sr-only">으로 보기</span></span>
 </button>
 </div>
 </div>
