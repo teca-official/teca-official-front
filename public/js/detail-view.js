@@ -320,7 +320,7 @@ function setupItemDetailPanel(page) {
         document.title = getItemPageTitle(page, club);
         const closeBtn = document.getElementById('item-panel-close');
         if (closeBtn) closeBtn.focus({ preventScroll: true });
-        trackEvent('detail_open', { club_name: club.name, item_key: key, source, page: getPageName() });
+        trackEvent('detail_open', { club_name: club.name, item_key: key, from_area: source, page: getPageName() });
         return true;
     }
 
