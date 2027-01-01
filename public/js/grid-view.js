@@ -101,7 +101,7 @@ const GRID_CARDS = {
             closed: false,
             badge: info.status === 'closed' ? null : { label: info.label, tone: getDdayClass(info) },
             lines: `<span class="block tabular-nums">모집 ${short(club.recruitStart)} ~ ${short(club.recruitEnd)}</span>
-                    <span class="flex gap-1.5"><span class="shrink-0" role="img" aria-label="티어">${club.dots}</span><span class="min-w-0 line-clamp-1">${club.fields.map(f => f.name).join('·')}</span></span>`,
+                    <span class="flex gap-1.5"><span class="shrink-0" role="img" aria-label="티어">${club.dots}</span><span class="min-w-0 truncate">${club.fields.map(f => f.name).join('·')}</span></span>`,
         };
     },
 };
