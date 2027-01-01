@@ -51,7 +51,7 @@ const CATS = {
         h1: (y, m) => `${y}년 ${m}월 부트캠프 모아보기`,
         pastTitle: (when) => `${when}에 모집한 부트캠프`,
         pastNote: (y, m) => `${y}년 ${m}월에 모집하거나 개강한 과정이에요.`,
-        undatedTitle: "공고 확인이 필요한 부트캠프",
+        undatedTitle: (y) => `${y}년 공고 확인이 필요한 부트캠프`,
     },
     club: {
         label: "IT 동아리",
@@ -256,7 +256,7 @@ ${it.description ? `<p class="mt-1 text-sm text-slate-500 dark:text-slate-400">$
 function renderSection(cat, title, list, id, note) {
     if (!list.length) return "";
     return `<section class="mb-10" aria-labelledby="${id}">
-<h2 id="${id}" class="text-lg font-bold border-b border-slate-900 dark:border-slate-300 pb-2 flex items-baseline gap-2">${esc(title)} <span class="shrink-0 text-sm font-normal text-slate-400">${list.length}${CATS[cat].unit}</span></h2>
+<h2 id="${id}" class="text-lg font-bold break-keep border-b border-slate-900 dark:border-slate-300 pb-2 flex items-baseline gap-2">${esc(title)} <span class="shrink-0 text-sm font-normal text-slate-400">${list.length}${CATS[cat].unit}</span></h2>
 ${note ? `<p class="mt-3 text-sm text-slate-500 dark:text-slate-400">${esc(note)}</p>` : ""}
 <ul>
 ${list.map((e) => renderItem(cat, e)).join("\n")}
@@ -316,19 +316,20 @@ function buildDescription(page) {
     return text;
 }
 
-function monthNav(cat, months, current) {
+function monthNav(cat, years, current) {
     const conf = CATS[cat];
-    const chips = [];
+    const y = years.get(current);
+    const chips = [`<span class="py-1.5 mr-1 text-sm font-bold text-slate-900 dark:text-white">${y}년</span>`];
     for (let m = 1; m <= 12; m++) {
-        if (!months.has(m)) {
+        if (!years.has(m)) {
             chips.push(`<span class="px-3 py-1.5 rounded border border-slate-200 dark:border-border-dark text-slate-300 dark:text-slate-600 text-sm">${m}월</span>`);
         } else if (m === current) {
             chips.push(`<span aria-current="page" class="px-3 py-1.5 rounded border-2 ${conf.border} ${conf.accent} font-bold text-sm">${m}월</span>`);
         } else {
-            chips.push(`<a href="${monthPath(cat, m)}" class="px-3 py-1.5 rounded border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-900 dark:hover:border-white text-sm">${m}월</a>`);
+            chips.push(`<a href="${monthPath(cat, m)}" class="px-3 py-1.5 rounded border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-900 dark:hover:border-white text-sm">${years.get(m) === y ? "" : `${years.get(m)}년 `}${m}월</a>`);
         }
     }
-    return `<nav aria-label="${conf.label} 월별 모아보기" class="flex flex-wrap gap-2">${chips.join("")}</nav>`;
+    return `<nav aria-label="${y}년 ${conf.label} 월별 모아보기" class="flex flex-wrap gap-2">${chips.join("")}</nav>`;
 }
 
 function breadcrumb(items) {
@@ -338,7 +339,7 @@ function breadcrumb(items) {
     };
 }
 
-function buildMonthPage(page, monthsByCat) {
+function buildMonthPage(page, yearsByCat) {
     const { cat, y, m, recruit, second, carry, undated, past } = page;
     const conf = CATS[cat];
     const url = `${SITE}${monthPath(cat, m)}`;
@@ -374,35 +375,37 @@ function buildMonthPage(page, monthsByCat) {
         ],
     };
 
-    const others = CAT_ORDER.filter((c) => c !== cat && monthsByCat[c].has(m))
-        .map((c) => `<a href="${monthPath(c, m)}" class="underline hover:text-slate-900 dark:hover:text-white">${m}월 ${CATS[c].short}</a>`);
-    const prev = ((m + 10) % 12) + 1, next = (m % 12) + 1;
-    const prevNext = [
-        monthsByCat[cat].has(prev) ? `<a href="${monthPath(cat, prev)}" class="hover:underline">← ${prev}월 ${conf.short}</a>` : "<span></span>",
-        monthsByCat[cat].has(next) ? `<a href="${monthPath(cat, next)}" class="hover:underline">${next}월 ${conf.short} →</a>` : "<span></span>",
-    ];
+    const others = CAT_ORDER.filter((c) => c !== cat && yearsByCat[c].has(m))
+        .map((c) => `<a href="${monthPath(c, m)}" class="underline hover:text-slate-900 dark:hover:text-white">${yearsByCat[c].get(m)}년 ${m}월 ${CATS[c].short}</a>`);
+    // 바로 앞뒤 달. 연도까지 이어질 때만 넣습니다 (2027년 1월의 이전 달로 2027년 12월이 나오지 않게)
+    const neighbor = (step) => {
+        const k = y * 12 + m - 1 + step, ny = Math.floor(k / 12), nm = (k % 12) + 1;
+        if (yearsByCat[cat].get(nm) !== ny) return "<span></span>";
+        const name = `${ny}년 ${nm}월 ${conf.short}`;
+        return `<a href="${monthPath(cat, nm)}" class="hover:underline">${step < 0 ? `← ${name}` : `${name} →`}</a>`;
+    };
 
     const body = `<div class="px-4 sm:px-6 max-w-4xl mx-auto w-full pt-8 pb-12">
-<nav aria-label="현재 위치" class="text-sm text-slate-500 dark:text-slate-400">${conf.listPath === "/" ? "" : `<a href="/" class="hover:underline">TECA</a> › `}<a href="${conf.listPath}" class="hover:underline">${conf.listPath === "/" ? "TECA IT 동아리" : conf.label}</a> › <a href="/monthly" class="hover:underline">월별 모아보기</a></nav>
+<nav aria-label="현재 위치" class="text-sm text-slate-500 dark:text-slate-400">${conf.listPath === "/" ? "" : `<a href="/" class="hover:underline">TECA</a> › `}<a href="${conf.listPath}" class="hover:underline">${conf.listPath === "/" ? "TECA IT 동아리" : conf.label}</a> › <a href="/monthly" class="hover:underline">${THIS_YEAR}년 월별 모아보기</a></nav>
 <h1 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">${esc(conf.h1(y, m))}</h1>
 <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">${esc(intro)}</p>
 <p class="mt-2 text-sm text-slate-400">일정은 바뀔 수 있으니 지원하기 전에 공식 페이지에서 꼭 확인해 주세요.</p>
-<div class="mt-6">${monthNav(cat, monthsByCat[cat], m)}</div>
+<div class="mt-6">${monthNav(cat, yearsByCat[cat], m)}</div>
 <div class="mt-8">
 ${renderSection(cat, conf.recruitTitle(y, m), recruit, "recruit")}
 ${conf.secondTitle ? renderSection(cat, conf.secondTitle(y, m), second, "second") : ""}
 ${conf.carryTitle ? renderSection(cat, conf.carryTitle(when, y), carry, "carry") : ""}
-${conf.undatedTitle ? renderSection(cat, conf.undatedTitle, undated, "undated", `보통 ${m}월 무렵에 개강하지만 이번 모집 일정이 아직 확인되지 않은 곳이에요.`) : ""}
+${conf.undatedTitle ? renderSection(cat, conf.undatedTitle(y), undated, "undated", `보통 ${m}월 무렵에 개강하지만 이번 모집 일정이 아직 확인되지 않은 곳이에요.`) : ""}
 ${renderSection(cat, conf.pastTitle(when), past, "past", conf.pastNote(y - 1, m))}
 </div>
-<div class="flex justify-between text-sm ${conf.accent}">${prevNext.join("")}</div>
+<div class="flex justify-between text-sm ${conf.accent}">${neighbor(-1)}${neighbor(1)}</div>
 ${others.length ? `<p class="mt-6 text-sm text-slate-500 dark:text-slate-400">같은 달 다른 일정: ${others.join(" · ")}</p>` : ""}
 <p class="mt-2 text-sm text-slate-500 dark:text-slate-400"><a href="${conf.listPath}" class="underline hover:text-slate-900 dark:hover:text-white">${conf.listAnchor}</a> (필터·정렬로 더 찾아보기)</p>
 </div>`;
     return { title, description, path: monthPath(cat, m), primary: conf.primary, nav: conf.navHref, jsonLd, body, status: conf.status };
 }
 
-function buildHub(picked, monthsByCat) {
+function buildHub(picked, yearsByCat) {
     const pageOf = (cat, m) => picked.find((p) => p.cat === cat && p.m === m);
     const url = `${SITE}/monthly`;
     const title = `${THIS_YEAR}년 월별 해커톤·IT 동아리·부트캠프 일정 모아보기 | TECA`;
@@ -411,8 +414,8 @@ function buildHub(picked, monthsByCat) {
         const conf = CATS[cat];
         const links = [];
         for (let m = 1; m <= 12; m++) {
-            if (!monthsByCat[cat].has(m)) continue;
-            links.push(`<li><a href="${monthPath(cat, m)}" class="flex justify-between py-2 border-b border-slate-200 dark:border-border-dark hover:underline"><span>${m}월 ${conf.short}</span><span class="text-slate-400 text-sm">${pageOf(cat, m).count || "공고 전"}</span></a></li>`);
+            if (!yearsByCat[cat].has(m)) continue;
+            links.push(`<li><a href="${monthPath(cat, m)}" class="flex justify-between py-2 border-b border-slate-200 dark:border-border-dark hover:underline"><span>${yearsByCat[cat].get(m)}년 ${m}월 ${conf.short}</span><span class="text-slate-400 text-sm">${pageOf(cat, m).count || "공고 전"}</span></a></li>`);
         }
         return `<section aria-labelledby="hub-${cat}">
 <h2 id="hub-${cat}" class="text-lg font-bold border-b-2 ${conf.border} pb-2 ${conf.accent}">${conf.label}</h2>
@@ -431,9 +434,9 @@ function buildHub(picked, monthsByCat) {
                 description,
                 inLanguage: "ko-KR",
                 isPartOf: { "@type": "WebSite", name: "TECA", url: `${SITE}/` },
-                hasPart: CAT_ORDER.flatMap((cat) => [...monthsByCat[cat]].sort((a, b) => a - b).map((m) => ({ "@type": "CollectionPage", name: CATS[cat].h1(pageOf(cat, m).y, m), url: `${SITE}${monthPath(cat, m)}` }))),
+                hasPart: CAT_ORDER.flatMap((cat) => [...yearsByCat[cat]].map(([m, y]) => ({ "@type": "CollectionPage", name: CATS[cat].h1(y, m), url: `${SITE}${monthPath(cat, m)}` }))),
             },
-            breadcrumb([{ name: "TECA", url: `${SITE}/` }, { name: "월별 모아보기", url }]),
+            breadcrumb([{ name: "TECA", url: `${SITE}/` }, { name: `${THIS_YEAR}년 월별 모아보기`, url }]),
         ],
     };
     const body = `<div class="px-4 sm:px-6 max-w-5xl mx-auto w-full pt-8 pb-12">
@@ -456,9 +459,10 @@ export function getMonthlyPages() {
             if (page) picked.push(page);
         }
     }
-    const monthsByCat = Object.fromEntries(CAT_ORDER.map((cat) => [cat, new Set(picked.filter((p) => p.cat === cat).map((p) => p.m))]));
+    // 분야마다 { 달 → 그 달 페이지의 연도 }. 페이지가 있는 달만 들어 있습니다.
+    const yearsByCat = Object.fromEntries(CAT_ORDER.map((cat) => [cat, new Map(picked.filter((p) => p.cat === cat).map((p) => [p.m, p.y]))]));
     return {
-        hub: buildHub(picked, monthsByCat),
-        months: picked.map((page) => ({ slug: monthSlug(page.cat, page.m), ...buildMonthPage(page, monthsByCat) })),
+        hub: buildHub(picked, yearsByCat),
+        months: picked.map((page) => ({ slug: monthSlug(page.cat, page.m), ...buildMonthPage(page, yearsByCat) })),
     };
 }
