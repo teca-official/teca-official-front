@@ -1,9 +1,11 @@
 ---
+import ItemGrid from "./ItemGrid.astro";
+import ListViewButton from "./ListViewButton.astro";
 // 부트캠프 목록 화면. 목록 페이지, 조건별 페이지, 상세 페이지가 같이 씁니다.
 // lists: 미리 그려 넣을 목록 (src/lib/lists.js). 상세 페이지는 빈 목록을 넣습니다.
 const { heading, lists, Heading = "h1" } = Astro.props;
 ---
-<main class="flex-1 px-4 sm:px-6 pb-8 md:pb-12">
+<main data-list-view="list" data-list-kind="bootcamp" class="group/list flex-1 px-4 sm:px-6 pb-8 md:pb-12">
 <div class="max-w-7xl mx-auto w-full pt-4 md:pt-8">
 <div class="min-w-0 flex flex-col md:block">
 <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-3 md:mb-5">
@@ -72,10 +74,11 @@ const { heading, lists, Heading = "h1" } = Astro.props;
 </div>
 </div>
 </div>
+<ListViewButton />
 </div>
 </div>
 <!-- Desktop/Tablet Table View -->
-<div class="hidden md:block overflow-x-auto notion-scroll">
+<div class="hidden md:block group-data-[list-view=grid]/list:hidden overflow-x-auto notion-scroll">
 <table class="w-full min-w-[900px] text-left border-collapse border-t-2 border-slate-900 dark:border-slate-300">
 <thead>
 <tr class="border-b border-slate-300 dark:border-slate-700">
@@ -91,7 +94,7 @@ const { heading, lists, Heading = "h1" } = Astro.props;
 </table>
 </div>
 <!-- Mobile List View -->
-<div class="md:hidden border-t-2 border-slate-900 dark:border-slate-300" id="club-list-mobile"></div>
+<div class="md:hidden group-data-[list-view=grid]/list:hidden border-t-2 border-slate-900 dark:border-slate-300" id="club-list-mobile"></div>
 <script is:inline>
 (function(){
 var r='<tr class="animate-pulse"><td class="px-3 py-4"><div class="w-10 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div></td><td class="px-3 py-4"><div class="w-64 h-4 bg-slate-200 dark:bg-slate-800 rounded mb-2"></div><div class="w-80 h-3 bg-slate-100 dark:bg-slate-900 rounded"></div></td><td class="px-3 py-4"><div class="w-16 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div></td><td class="px-3 py-4"><div class="w-28 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div></td><td class="px-3 py-4"><div class="w-20 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div></td><td class="px-3 py-4"><div class="w-16 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div></td></tr>';
@@ -101,6 +104,7 @@ if(!t.rows.length)t.innerHTML=r.repeat(15);
 document.getElementById('club-list-mobile').innerHTML=c.repeat(15);
 })();
 </script>
+<ItemGrid kind="bootcamp" />
 </div>
 </div>
 <div class="max-w-7xl mx-auto">

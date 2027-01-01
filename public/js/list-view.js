@@ -373,18 +373,23 @@ function renderTable(clubs = getAllClubs()) {
 }
 
 // 모바일(768px 미만)은 목록이 첫 화면부터 보이도록, PC에서 목록 위에 있는 칸(data-mobile-slot:
-// 부트캠프 추천 배너, 다가오는 동아리 일정)을 목록 세 번째 항목 아래로 옮깁니다. PC에서는 원래 자리로 돌아갑니다.
-const MOBILE_SLOT_AFTER = 3;
+// 부트캠프 추천 배너, 다가오는 동아리 일정)을 목록 세 번째 항목 아래(그리드는 두 줄 아래)로 옮깁니다. PC에서는 원래 자리로 돌아갑니다.
+const MOBILE_SLOT_AFTER = { list: 3, grid: 4 };
+const MOBILE_SLOT_GRID_CLASS = ['col-span-full', 'min-w-0', '!order-none'];
 const mobileSlotAnchors = new Map(); // 칸 → 원래 자리 표시
 
 function restoreMobileSlots() {
-    mobileSlotAnchors.forEach((anchor, slot) => anchor.after(slot));
+    mobileSlotAnchors.forEach((anchor, slot) => {
+        anchor.after(slot);
+        slot.classList.remove(...MOBILE_SLOT_GRID_CLASS);
+    });
 }
 
 function placeMobileSlots() {
-    const list = document.getElementById('club-list-mobile');
+    const view = getListView();
+    const target = view === 'grid' ? document.querySelector('[data-item-grid]') : document.getElementById('club-list-mobile');
     const slots = [...document.querySelectorAll('[data-mobile-slot]')];
-    if (!list || slots.length === 0) return;
+    if (!target || slots.length === 0) return;
     slots.forEach(slot => {
         if (mobileSlotAnchors.has(slot)) return;
         const anchor = document.createComment('mobile-slot');
@@ -392,8 +397,9 @@ function placeMobileSlots() {
         mobileSlotAnchors.set(slot, anchor);
     });
     restoreMobileSlots();
-    if (!window.matchMedia('(max-width: 767px)').matches || !list.children.length) return;
-    list.children[Math.min(MOBILE_SLOT_AFTER, list.children.length) - 1].after(...slots);
+    if (!window.matchMedia('(max-width: 767px)').matches || !target.children.length) return;
+    if (view === 'grid') slots.forEach(slot => slot.classList.add(...MOBILE_SLOT_GRID_CLASS));
+    target.children[Math.min(MOBILE_SLOT_AFTER[view], target.children.length) - 1].after(...slots);
 }
 
 function renderMobileCards(clubs = getAllClubs()) {

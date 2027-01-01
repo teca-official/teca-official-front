@@ -30,6 +30,11 @@ function getPosterKeys() {
     return HackathonPosters;
 }
 
+// 그리드 보기용 로고. { 파일 이름: [항목 키, ...] }. page 는 'bootcamp' | 'club'
+function getLogoMap(page) {
+    return LogoImages[page] || {};
+}
+
 // 지난 대회 간식·식사. { 이름: { hackathons: [대회 키], ... } }
 function getFoodMap() {
     return HackathonFood;

@@ -1,8 +1,11 @@
 ---
+import ItemGrid from "./ItemGrid.astro";
+import ListViewButton from "./ListViewButton.astro";
 // IT 동아리 목록 화면. 목록 페이지, 조건별 페이지, 상세 페이지가 같이 씁니다.
 // lists: 미리 그려 넣을 목록 (src/lib/lists.js). 상세 페이지는 빈 목록을 넣습니다.
 const { lists, Heading = "h1" } = Astro.props;
 ---
+<div data-list-view="list" data-list-kind="club" class="group/list flex-1 flex flex-col">
 <div class="px-4 sm:px-6 max-w-7xl mx-auto w-full pt-4 md:pt-8 pb-3 md:pb-5 flex flex-wrap items-center md:items-end gap-x-2 md:gap-x-4 gap-y-2">
 <div>
 <Heading class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">IT 연합 동아리 모음</Heading>
@@ -74,12 +77,13 @@ document.getElementById('upcoming-deadlines').innerHTML=d.repeat(5);
 </div>
 </div>
 </div>
+<ListViewButton class="self-stretch px-2.5 md:px-4 text-sm sm:text-base" />
 </div>
 </div>
 </div>
 <main class="flex-1 px-4 sm:px-6 pb-8 md:pb-12">
 <!-- Desktop/Tablet Table View -->
-<div class="hidden md:block max-w-7xl mx-auto overflow-x-auto notion-scroll">
+<div class="hidden md:block group-data-[list-view=grid]/list:hidden max-w-7xl mx-auto overflow-x-auto notion-scroll">
 <div class="min-w-[1000px]">
 <div class="border-t-2 border-slate-900 dark:border-slate-300">
 <table class="w-full text-left border-collapse">
@@ -100,7 +104,7 @@ document.getElementById('upcoming-deadlines').innerHTML=d.repeat(5);
 </div>
 </div>
 <!-- Mobile Card View -->
-<div class="md:hidden max-w-7xl mx-auto">
+<div class="md:hidden group-data-[list-view=grid]/list:hidden max-w-7xl mx-auto">
 <div class="border-t-2 border-slate-900 dark:border-slate-300" id="club-list-mobile"></div>
 </div>
 <script is:inline>
@@ -112,6 +116,7 @@ if(!t.rows.length)t.innerHTML=r.repeat(20);
 document.getElementById('club-list-mobile').innerHTML=c.repeat(20);
 })();
 </script>
+<div class="max-w-7xl mx-auto"><ItemGrid kind="club" /></div>
 <!-- Notice -->
 <div class="mt-6 md:mt-8 max-w-7xl mx-auto">
 <div class="p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50 rounded">
@@ -140,3 +145,4 @@ document.getElementById('club-list-mobile').innerHTML=c.repeat(20);
 <a href="https://dazzling-myth-cd2.notion.site/3097c67ff1e68022a012f2c5e0389e9b" target="_blank" class="hover:text-slate-700 dark:hover:text-slate-300 underline transition-colors">개인정보 처리방침</a>
 </div>
 </main>
+</div>
