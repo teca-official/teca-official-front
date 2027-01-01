@@ -30,7 +30,7 @@ function showPosterFallback(img) {
 // 접수 상태는 포스터 제목을 가리지 않게 왼쪽 아래에 둡니다
 function getPosterHtml(club, info, eager) {
     const poster = getHackathonPoster(club);
-    const attrs = `${eager ? '' : 'loading="lazy" '}decoding="async" referrerpolicy="no-referrer" onerror="showPosterFallback(this)"`;
+    const attrs = `${eager && poster && poster.ready ? '' : 'loading="lazy" '}decoding="async" referrerpolicy="no-referrer" onerror="showPosterFallback(this)"`;
     let images = '';
     if (poster && poster.ready) images = `<img src="${escapeAttr(poster.src)}" alt="" width="480" height="640" ${attrs} class="absolute inset-0 w-full h-full object-cover">`;
     else if (poster) images = `<img src="${escapeAttr(poster.src)}" alt="" ${attrs} class="absolute inset-0 w-full h-full object-cover scale-125 blur-xl"><img src="${escapeAttr(poster.src)}" alt="" ${attrs} class="absolute inset-0 w-full h-full object-contain">`;
