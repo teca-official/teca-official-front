@@ -1,12 +1,14 @@
 /**
  * 월별 모아보기 페이지(/monthly, /monthly/hackathon-01, /monthly/bootcamp-01, /monthly/club-01 …)의 내용
  * "1월 해커톤", "2월 IT 동아리 모집"처럼 월로 검색하는 사람이 들어오는 입구 페이지입니다.
- * 연도와 상관없이 그 달에 접수(모집)하는 곳을 모읍니다. 해커톤은 그 달에 열리는 대회, 부트캠프는 그 달에 개강하는 과정도 함께 보여 줍니다.
- * 날짜에 따라 바뀌는 접수 상태(접수 중·마감 등)는 화면에서 그립니다 (src/pages/monthly/[slug].astro).
+ * 올해 그 달에 접수(모집)하는 곳을 모읍니다. 해커톤은 그 달에 열리는 대회, 부트캠프는 그 달에 개강하는 과정도 함께 보여 줍니다.
+ * 작년 일정은 맨 아래 "작년에 열린 대회"로 따로 둡니다. 해커톤은 올해 대회가 아직 없는 달에만 남깁니다.
+ * 날짜에 따라 바뀌는 접수 상태(접수 중·마감 등)와 마감된 곳의 흐린 표시는 화면에서 그립니다 (src/components/MonthlyPage.astro).
  */
 import { SITE, loadSite, escapeHtml as esc } from "./site.js";
 
-const site = loadSite(["getDetailSource", "ItemDetails", "getItemPath", "parseDate"]);
+const site = loadSite(["getDetailSource", "ItemDetails", "getItemPath", "parseDate", "getRecruitStatus"]);
+const THIS_YEAR = new Date().getFullYear(); // 빌드한 날의 연도 (매일 다시 배포됨)
 
 // 분야별 설정. 색은 각 목록 페이지와 같게 (해커톤 주황, 부트캠프 초록, 동아리 파랑), 포인트에만 씁니다.
 const CATS = {
@@ -19,13 +21,17 @@ const CATS = {
         primary: "#c2410c",
         accent: "text-orange-700 dark:text-orange-400",
         border: "border-orange-700 dark:border-orange-400",
-        recruitTitle: (m) => `${m}월에 접수하는 해커톤·대회`,
-        secondTitle: (m) => `${m}월에 열리는 해커톤·대회`,
+        recruitTitle: (y, m) => `${y}년 ${m}월에 접수하는 해커톤·대회`,
+        secondTitle: (y, m) => `${y}년 ${m}월에 열리는 해커톤·대회`,
         status: { open: "접수 중", upcoming: "접수 예정", closed: "접수 마감" },
         periodLabel: "접수",
         unit: "대회",
-        pageTitle: (m) => `${m}월 해커톤·공모전·대회 일정 모음 | TECA`,
-        h1: (m) => `${m}월 해커톤·대회 모아보기`,
+        pageTitle: (y, m) => `${y}년 ${m}월 해커톤·공모전·대회 일정 모음 | TECA`,
+        h1: (y, m) => `${y}년 ${m}월 해커톤·대회 모아보기`,
+        pastTitle: (when) => `${when}에 열린 대회`,
+        pastNote: (y, m) => `${y}년 ${m}월에 접수하거나 열린 대회예요.`,
+        carryTitle: (when, y) => `${when}에 접수를 시작해 ${y}년에 열리는 대회`,
+        pastOnlyWhenEmpty: true, // 올해 대회가 있는 달에는 작년 대회를 보여 주지 않음
     },
     bootcamp: {
         label: "부트캠프",
@@ -36,13 +42,16 @@ const CATS = {
         primary: "#10b981",
         accent: "text-emerald-700 dark:text-emerald-400",
         border: "border-emerald-600 dark:border-emerald-400",
-        recruitTitle: (m) => `${m}월에 모집하는 부트캠프`,
-        secondTitle: (m) => `${m}월에 개강하는 부트캠프`,
+        recruitTitle: (y, m) => `${y}년 ${m}월에 모집하는 부트캠프`,
+        secondTitle: (y, m) => `${y}년 ${m}월에 개강하는 부트캠프`,
         status: { open: "모집 중", upcoming: "모집 예정", closed: "모집 마감" },
         periodLabel: "모집",
         unit: "곳",
-        pageTitle: (m) => `${m}월 부트캠프 모집 일정 모음 (국비지원·무료) | TECA`,
-        h1: (m) => `${m}월 부트캠프 모아보기`,
+        pageTitle: (y, m) => `${y}년 ${m}월 부트캠프 모집 일정 모음 (국비지원·무료) | TECA`,
+        h1: (y, m) => `${y}년 ${m}월 부트캠프 모아보기`,
+        pastTitle: (when) => `${when}에 모집한 부트캠프`,
+        pastNote: (y, m) => `${y}년 ${m}월에 모집하거나 개강한 과정이에요.`,
+        undatedTitle: "공고 확인이 필요한 부트캠프",
     },
     club: {
         label: "IT 동아리",
@@ -53,13 +62,15 @@ const CATS = {
         primary: "#1d4ed8",
         accent: "text-blue-700 dark:text-blue-400",
         border: "border-blue-700 dark:border-blue-400",
-        recruitTitle: (m) => `${m}월에 모집하는 IT 연합 동아리`,
+        recruitTitle: (y, m) => `${y}년 ${m}월에 모집하는 IT 연합 동아리`,
         secondTitle: null,
         status: { open: "모집 중", upcoming: "모집 예정", closed: "모집 마감" },
         periodLabel: "모집",
         unit: "곳",
-        pageTitle: (m) => `${m}월 IT 동아리 모집 일정 모음 (연합 동아리) | TECA`,
-        h1: (m) => `${m}월 IT 동아리 모아보기`,
+        pageTitle: (y, m) => `${y}년 ${m}월 IT 동아리 모집 일정 모음 (연합 동아리) | TECA`,
+        h1: (y, m) => `${y}년 ${m}월 IT 동아리 모아보기`,
+        pastTitle: (when) => `${when}에 모집한 동아리`,
+        pastNote: (y, m) => `${y}년 ${m}월에 모집한 동아리예요.`,
     },
 };
 const CAT_ORDER = ["hackathon", "club", "bootcamp"];
@@ -135,60 +146,81 @@ function periodText(item) {
     return [item.recruitStart, item.recruitEnd].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(" · ") || "일정 미정";
 }
 
-// 접수(모집) 기간이 걸친 달 번호들 (1~12)
+// 아래 recruit·second 는 달 하나를 숫자 하나로 적습니다 (ymKey: 연도 × 12 + 달 - 1). 그래야 2026년 10월과 2027년 10월이 구분됩니다.
+const range = (from, to) => Array.from({ length: Math.min(Math.max(to - from + 1, 0), 12) }, (_, i) => from + i);
+
+// 접수(모집) 기간이 걸친 달들
 function recruitMonths(item) {
     const s = site.parseDate(item.recruitStart || ""), e = site.parseDate(item.recruitEnd || "");
-    const a = s || e, b = e || s;
-    if (!a) return [];
-    const out = new Set();
-    for (let k = ymKey(a); k <= ymKey(b) && out.size < 12; k++) out.add((k % 12) + 1);
-    return [...out];
+    return s || e ? range(ymKey(s || e), ymKey(e || s)) : [];
 }
+// 활동하는 달들. activity 에는 연도가 없어서("12월", "1월") 첫 달은 접수 시작에 가장 가까운 해로 보고, 나머지는 그 뒤로 이어서 셉니다.
+function activityMonths(item, eventStart) {
+    const months = (item.activity || []).filter((v) => /^\d+월$/.test(v)).map((v) => parseInt(v, 10) - 1);
+    const anchor = eventStart ? ymKey(eventStart) : recruitMonths(item)[0];
+    if (!months.length || anchor === undefined) return [];
+    // 접수 시작 3달 전 ~ 8달 뒤 사이에서 첫 달을 찾음
+    let key = anchor - 3 + ((((months[0] - (anchor - 3)) % 12) + 12) % 12);
+    return months.map((m, i) => (key += i ? (((m - months[i - 1]) % 12) + 12) % 12 : 0));
+}
+const isoDate = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || "") ? new Date(`${v}T00:00`) : null);
+const detailOf = (page, key) => (site.ItemDetails[page] || {})[key] || {};
+
 // 해커톤이 열리는 달: 상세 정보의 실제 날짜가 있으면 그것, 없으면 activity 의 달
-function eventMonths(page, key, item) {
-    const det = (site.ItemDetails[page] || {})[key] || {};
-    const iso = /^(\d{4})-(\d{2})-\d{2}$/;
-    if (iso.test(det.eventStart || "")) {
-        const s = det.eventStart.match(iso), e = (det.eventEnd || "").match(iso) || s;
-        const out = new Set();
-        for (let k = +s[1] * 12 + (+s[2] - 1); k <= +e[1] * 12 + (+e[2] - 1) && out.size < 12; k++) out.add((k % 12) + 1);
-        return [...out];
-    }
-    return (item.activity || []).filter((m) => /^\d+월$/.test(m)).map((m) => parseInt(m, 10));
-}
-// 부트캠프가 개강하는 달: activity 의 첫 달
-function startMonth(item) {
-    const first = (item.activity || []).find((m) => /^\d+월$/.test(m));
-    return first ? parseInt(first, 10) : null;
+function eventMonths(key, item) {
+    const det = detailOf("hackathon", key);
+    const s = isoDate(det.eventStart);
+    return s ? range(ymKey(s), ymKey(isoDate(det.eventEnd) || s)) : activityMonths(item);
 }
 
 function collect() {
-    const entries = { hackathon: [], bootcamp: [], club: [] };
-    for (const [key, item] of Object.entries(site.getDetailSource("hackathon"))) {
-        entries.hackathon.push({ key, item, href: site.getItemPath("hackathon", key), internal: true, recruit: recruitMonths(item), second: eventMonths("hackathon", key, item) });
+    const list = (page, second) => Object.entries(site.getDetailSource(page))
+        .map(([key, item]) => ({ key, item, href: site.getItemPath(page, key), internal: true, recruit: recruitMonths(item), second: second(key, item) }));
+    const bootcamp = list("bootcamp", (key, item) => activityMonths(item, isoDate(detailOf("bootcamp", key).eventStart)).slice(0, 1));
+    // 모집 일정도 개강일도 없어서 연도를 알 수 없는 부트캠프는 보통 개강하는 달(activity 의 첫 달)만 적어 둠
+    for (const e of bootcamp) {
+        const first = (e.item.activity || []).find((v) => /^\d+월$/.test(v));
+        if (!e.recruit.length && !e.second.length && first) e.undated = parseInt(first, 10);
     }
-    for (const [key, item] of Object.entries(site.getDetailSource("bootcamp"))) {
-        const sm = startMonth(item);
-        entries.bootcamp.push({ key, item, href: site.getItemPath("bootcamp", key), internal: true, recruit: recruitMonths(item), second: sm ? [sm] : [] });
-    }
-    // IT 동아리 목록(/)·상세 페이지(/club/<키>)와 같은 기준: 개발 직군이 있는 동아리
-    for (const [key, item] of Object.entries(site.getDetailSource("club"))) {
-        entries.club.push({ key, item, href: site.getItemPath("club", key), internal: true, recruit: recruitMonths(item), second: [] });
-    }
-    return entries;
+    // 동아리는 IT 동아리 목록(/)·상세 페이지(/club/<키>)와 같은 기준: 개발 직군이 있는 동아리
+    return { hackathon: list("hackathon", eventMonths), bootcamp, club: list("club", () => []) };
 }
 
-// 마감 연도가 최신인 것 먼저, 같은 해 안에서는 마감(없으면 시작)이 빠른 순
+// 목록 페이지와 같은 순서: 접수 중(마감 임박 순) → 접수 예정(시작 빠른 순) → 마감(최근 마감 순) → 날짜 없음
 function sortEntries(list) {
-    const t = (e) => site.parseDate(e.item.recruitEnd || "") || site.parseDate(e.item.recruitStart || "") || null;
-    return list.slice().sort((a, b) => {
-        const da = t(a), db = t(b);
-        if (!da && !db) return a.item.name.localeCompare(b.item.name, "ko");
-        if (!da) return 1;
-        if (!db) return -1;
-        if (da.getFullYear() !== db.getFullYear()) return db.getFullYear() - da.getFullYear();
-        return da - db || a.item.name.localeCompare(b.item.name, "ko");
-    });
+    const rank = { open: 0, upcoming: 1, closed: 2 };
+    return list.map((e) => {
+        const s = site.parseDate(e.item.recruitStart || ""), d = site.parseDate(e.item.recruitEnd || "") || s;
+        const status = site.getRecruitStatus(e.item);
+        return { e, rank: d ? rank[status] : 3, t: !d ? 0 : status === "closed" ? -d : status === "upcoming" ? +s : +d };
+    }).sort((a, b) => a.rank - b.rank || a.t - b.t || a.e.item.name.localeCompare(b.e.item.name, "ko")).map((x) => x.e);
+}
+
+// 그 달 페이지가 보여 줄 연도: 올해. 이미 지난 달은 내년 일정이 올라오면 내년으로 넘어갑니다.
+function targetYear(list, m) {
+    const next = (THIS_YEAR + 1) * 12 + m - 1;
+    return m - 1 < new Date().getMonth() && list.some((e) => e.recruit.includes(next) || e.second.includes(next)) ? THIS_YEAR + 1 : THIS_YEAR;
+}
+
+// 한 달 페이지에 들어갈 곳을 나눕니다. 어느 해에도 일정이 없던 달이면 null (페이지를 만들지 않음)
+function pickMonth(cat, list, m) {
+    const conf = CATS[cat];
+    const known = (e) => e.undated === m || [...e.recruit, ...e.second].some((k) => k % 12 === m - 1);
+    if (!list.some(known)) return null;
+    const y = targetYear(list, m), now = y * 12 + m - 1, before = now - 12;
+    const recruit = sortEntries(list.filter((e) => e.recruit.includes(now)));
+    const second = sortEntries(list.filter((e) => e.second.includes(now)));
+    const current = new Set([...recruit, ...second]);
+    const old = conf.pastOnlyWhenEmpty && current.size ? []
+        : sortEntries(list.filter((e) => !current.has(e) && (e.recruit.includes(before) || e.second.includes(before))));
+    // 작년 이 달에 접수했지만 접수 마감이나 대회 시작이 올해인 곳은 "작년에 열린 대회"가 아니므로 따로 둡니다
+    const carries = (e) => Boolean(conf.carryTitle) && Math.max(e.recruit.at(-1) ?? 0, e.second[0] ?? 0) >= y * 12;
+    return {
+        cat, y, m, recruit, second, count: current.size,
+        carry: old.filter(carries),
+        undated: sortEntries(list.filter((e) => e.undated === m)),
+        past: old.filter((e) => !carries(e)),
+    };
 }
 
 function renderTags(cat, item) {
@@ -221,39 +253,46 @@ ${it.description ? `<p class="mt-1 text-sm text-slate-500 dark:text-slate-400">$
 </li>`;
 }
 
-function renderSection(cat, title, list, id) {
+function renderSection(cat, title, list, id, note) {
     if (!list.length) return "";
     return `<section class="mb-10" aria-labelledby="${id}">
-<h2 id="${id}" class="text-lg font-bold border-b border-slate-900 dark:border-slate-300 pb-2 flex items-baseline gap-2">${esc(title)} <span class="text-sm font-normal text-slate-400">${list.length}${CATS[cat].unit}</span></h2>
+<h2 id="${id}" class="text-lg font-bold border-b border-slate-900 dark:border-slate-300 pb-2 flex items-baseline gap-2">${esc(title)} <span class="shrink-0 text-sm font-normal text-slate-400">${list.length}${CATS[cat].unit}</span></h2>
+${note ? `<p class="mt-3 text-sm text-slate-500 dark:text-slate-400">${esc(note)}</p>` : ""}
 <ul>
 ${list.map((e) => renderItem(cat, e)).join("\n")}
 </ul>
 </section>`;
 }
 
+// 아직 접수가 끝나지 않은 곳 중에서 마감이 가장 빠른 곳
 function earliestDeadline(list) {
-    // 가장 최신 연도의 항목 중에서 마감이 가장 빠른 곳
-    const withEnd = list.map((e) => ({ e, d: site.parseDate(e.item.recruitEnd || "") })).filter((x) => x.d);
-    if (!withEnd.length) return null;
-    const maxYear = Math.max(...withEnd.map((x) => x.d.getFullYear()));
-    return withEnd.filter((x) => x.d.getFullYear() === maxYear).sort((a, b) => a.d - b.d)[0];
+    return list.map((e) => ({ e, d: site.parseDate(e.item.recruitEnd || "") }))
+        .filter((x) => x.d && site.getRecruitStatus(x.e.item) !== "closed")
+        .sort((a, b) => a.d - b.d)[0] || null;
 }
 
-function buildIntro(cat, m, recruit, second) {
+function buildIntro(page) {
+    const { cat, y, m, recruit, second, carry, past } = page;
     const conf = CATS[cat];
     const parts = [MONTH_NOTES[cat][m]];
+    if (!recruit.length && !second.length) {
+        const noun = { hackathon: "대회는", bootcamp: "부트캠프는", club: "동아리 모집 일정은" }[cat];
+        parts.push(`아직 TECA에 올라온 ${y}년 ${m}월 ${noun} 없어요. 공고가 나오면 이 페이지에 추가할게요.`);
+        if (carry.length || past.length) parts.push(`그때까지 ${y - 1}년 ${m}월 일정을 참고해 보세요.`);
+        return parts.join(" ");
+    }
     if (cat === "hackathon") {
         const counts = [recruit.length ? `${m}월에 접수하는 대회 ${recruit.length}개` : "", second.length ? `${m}월에 열리는 대회 ${second.length}개` : ""].filter(Boolean).join(", ");
-        parts.push(`TECA가 정리한 ${counts}를 한 페이지에 모았어요.`);
-        const prized = recruit.filter((e) => e.item.prizeAmount).length;
+        parts.push(`TECA가 정리한 ${y}년 ${counts}를 한 페이지에 모았어요.`);
+        const prized = new Set([...recruit, ...second].filter((e) => e.item.prizeAmount)).size;
         if (prized) parts.push(`그중 ${prized}개는 상금 규모가 공개돼 있어요.`);
     } else if (cat === "bootcamp") {
         const counts = [recruit.length ? `${m}월에 모집하는 과정 ${recruit.length}곳` : "", second.length ? `${m}월에 개강하는 과정 ${second.length}곳` : ""].filter(Boolean).join(", ");
-        parts.push(`TECA가 정리한 ${counts}을 한 페이지에 모았어요.`);
+        parts.push(`TECA가 정리한 ${y}년 ${counts}을 한 페이지에 모았어요.`);
         const free = recruit.filter((e) => (e.item.cost || []).some((c) => c === "무료" || c === "국비지원")).length;
         if (free) parts.push(free === recruit.length ? `${m}월에 모집하는 곳은 모두 무료이거나 국비지원 과정이에요.` : `${m}월에 모집하는 곳 가운데 ${free}곳이 무료이거나 국비지원 과정이에요.`);
     } else {
-        parts.push(`TECA가 정리한 ${m}월 모집 IT 연합 동아리 ${recruit.length}곳을 한 페이지에 모았어요.`);
+        parts.push(`TECA가 정리한 ${y}년 ${m}월 모집 IT 연합 동아리 ${recruit.length}곳을 한 페이지에 모았어요.`);
         const workers = recruit.filter((e) => (e.item.eligibility || []).includes("현직자")).length;
         if (workers) parts.push(workers === recruit.length ? `모두 직장인(현직자)도 지원할 수 있어요.` : `그중 ${workers}곳은 직장인(현직자)도 지원할 수 있어요.`);
     }
@@ -262,14 +301,17 @@ function buildIntro(cat, m, recruit, second) {
     return parts.join(" ");
 }
 
-function buildDescription(cat, m, recruit, second) {
+function buildDescription(page) {
+    const { cat, y, m, recruit, second, carry, past } = page;
     const conf = CATS[cat];
-    const names = [...recruit, ...second].map((e) => e.item.name).filter((v, i, a) => a.indexOf(v) === i).slice(0, 4).join(", ");
-    const head = cat === "hackathon" ? `${m}월에 접수하거나 열리는 해커톤·공모전·대회 일정을 한눈에.`
-        : cat === "bootcamp" ? `${m}월에 모집하거나 개강하는 부트캠프(국비지원·무료) 일정을 한눈에.`
-        : `${m}월에 모집하는 IT 연합 동아리 일정을 한눈에.`;
-    let text = `${head} ${names}${names ? " 등" : ""} ${conf.periodLabel} 기간과 마감일을 비교해 보세요.`;
-    text = text.replace(/\s+/g, " ").trim();
+    const namesOf = (list) => list.map((e) => e.item.name).filter((v, i, a) => a.indexOf(v) === i).slice(0, 4).join(", ");
+    const head = cat === "hackathon" ? `${y}년 ${m}월에 접수하거나 열리는 해커톤·공모전·대회 일정을 한눈에.`
+        : cat === "bootcamp" ? `${y}년 ${m}월에 모집하거나 개강하는 부트캠프(국비지원·무료) 일정을 한눈에.`
+        : `${y}년 ${m}월에 모집하는 IT 연합 동아리 일정을 한눈에.`;
+    const names = namesOf([...recruit, ...second]), before = namesOf([...carry, ...past]);
+    const tail = names ? `${names} 등 ${conf.periodLabel} 기간과 마감일을 비교해 보세요.`
+        : `공고가 나오는 대로 추가해요.${before ? ` ${y - 1}년 ${m}월에는 ${before} 등이 있었어요.` : ""}`;
+    let text = `${head} ${tail}`.replace(/\s+/g, " ").trim();
     if (text.length > 160) text = text.slice(0, 157).replace(/\s+\S*$/, "") + "…";
     return text;
 }
@@ -296,13 +338,15 @@ function breadcrumb(items) {
     };
 }
 
-function buildMonthPage(cat, m, recruit, second, monthsByCat) {
+function buildMonthPage(page, monthsByCat) {
+    const { cat, y, m, recruit, second, carry, undated, past } = page;
     const conf = CATS[cat];
     const url = `${SITE}${monthPath(cat, m)}`;
-    const title = conf.pageTitle(m);
-    const description = buildDescription(cat, m, recruit, second);
-    const intro = buildIntro(cat, m, recruit, second);
-    const all = [...recruit, ...second].filter((e, i, a) => a.indexOf(e) === i);
+    const title = conf.pageTitle(y, m);
+    const description = buildDescription(page);
+    const intro = buildIntro(page);
+    const all = [...new Set([...recruit, ...second, ...carry, ...undated, ...past])];
+    const when = y === THIS_YEAR ? "작년" : `${y - 1}년`;
     const jsonLd = {
         "@context": "https://schema.org",
         "@graph": [
@@ -325,7 +369,7 @@ function buildMonthPage(cat, m, recruit, second, monthsByCat) {
                 ...(conf.listPath === "/"
                     ? [{ name: "TECA IT 동아리", url: `${SITE}/` }]
                     : [{ name: "TECA", url: `${SITE}/` }, { name: conf.label, url: `${SITE}${conf.listPath}` }]),
-                { name: conf.h1(m), url },
+                { name: conf.h1(y, m), url },
             ]),
         ],
     };
@@ -340,13 +384,16 @@ function buildMonthPage(cat, m, recruit, second, monthsByCat) {
 
     const body = `<div class="px-4 sm:px-6 max-w-4xl mx-auto w-full pt-8 pb-12">
 <nav aria-label="현재 위치" class="text-sm text-slate-500 dark:text-slate-400">${conf.listPath === "/" ? "" : `<a href="/" class="hover:underline">TECA</a> › `}<a href="${conf.listPath}" class="hover:underline">${conf.listPath === "/" ? "TECA IT 동아리" : conf.label}</a> › <a href="/monthly" class="hover:underline">월별 모아보기</a></nav>
-<h1 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">${esc(conf.h1(m))}</h1>
+<h1 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">${esc(conf.h1(y, m))}</h1>
 <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">${esc(intro)}</p>
-<p class="mt-2 text-sm text-slate-400">연도와 상관없이 ${m}월에 ${conf.periodLabel}하는 곳을 모았어요. 아직 올해 공고가 안 나온 곳은 지난 일정으로 남아 있으니 공식 페이지에서 꼭 확인해 주세요.</p>
+<p class="mt-2 text-sm text-slate-400">일정은 바뀔 수 있으니 지원하기 전에 공식 페이지에서 꼭 확인해 주세요.</p>
 <div class="mt-6">${monthNav(cat, monthsByCat[cat], m)}</div>
 <div class="mt-8">
-${renderSection(cat, conf.recruitTitle(m), recruit, "recruit")}
-${conf.secondTitle ? renderSection(cat, conf.secondTitle(m), second, "second") : ""}
+${renderSection(cat, conf.recruitTitle(y, m), recruit, "recruit")}
+${conf.secondTitle ? renderSection(cat, conf.secondTitle(y, m), second, "second") : ""}
+${conf.carryTitle ? renderSection(cat, conf.carryTitle(when, y), carry, "carry") : ""}
+${conf.undatedTitle ? renderSection(cat, conf.undatedTitle, undated, "undated", `보통 ${m}월 무렵에 개강하지만 이번 모집 일정이 아직 확인되지 않은 곳이에요.`) : ""}
+${renderSection(cat, conf.pastTitle(when), past, "past", conf.pastNote(y - 1, m))}
 </div>
 <div class="flex justify-between text-sm ${conf.accent}">${prevNext.join("")}</div>
 ${others.length ? `<p class="mt-6 text-sm text-slate-500 dark:text-slate-400">같은 달 다른 일정: ${others.join(" · ")}</p>` : ""}
@@ -355,16 +402,17 @@ ${others.length ? `<p class="mt-6 text-sm text-slate-500 dark:text-slate-400">�
     return { title, description, path: monthPath(cat, m), primary: conf.primary, nav: conf.navHref, jsonLd, body, status: conf.status };
 }
 
-function buildHub(counts, monthsByCat) {
+function buildHub(picked, monthsByCat) {
+    const pageOf = (cat, m) => picked.find((p) => p.cat === cat && p.m === m);
     const url = `${SITE}/monthly`;
-    const title = "월별 해커톤·IT 동아리·부트캠프 일정 모아보기 | TECA";
-    const description = "1월부터 12월까지, 달마다 접수하는 해커톤·대회, 모집하는 IT 연합 동아리와 부트캠프를 한눈에 모아 봤어요.";
+    const title = `${THIS_YEAR}년 월별 해커톤·IT 동아리·부트캠프 일정 모아보기 | TECA`;
+    const description = `${THIS_YEAR}년 1월부터 12월까지, 달마다 접수하는 해커톤·대회, 모집하는 IT 연합 동아리와 부트캠프를 한눈에 모아 봤어요.`;
     const cols = CAT_ORDER.map((cat) => {
         const conf = CATS[cat];
         const links = [];
         for (let m = 1; m <= 12; m++) {
             if (!monthsByCat[cat].has(m)) continue;
-            links.push(`<li><a href="${monthPath(cat, m)}" class="flex justify-between py-2 border-b border-slate-200 dark:border-border-dark hover:underline"><span>${m}월 ${conf.short}</span><span class="text-slate-400 text-sm">${counts[cat][m]}</span></a></li>`);
+            links.push(`<li><a href="${monthPath(cat, m)}" class="flex justify-between py-2 border-b border-slate-200 dark:border-border-dark hover:underline"><span>${m}월 ${conf.short}</span><span class="text-slate-400 text-sm">${pageOf(cat, m).count || "공고 전"}</span></a></li>`);
         }
         return `<section aria-labelledby="hub-${cat}">
 <h2 id="hub-${cat}" class="text-lg font-bold border-b-2 ${conf.border} pb-2 ${conf.accent}">${conf.label}</h2>
@@ -383,14 +431,14 @@ function buildHub(counts, monthsByCat) {
                 description,
                 inLanguage: "ko-KR",
                 isPartOf: { "@type": "WebSite", name: "TECA", url: `${SITE}/` },
-                hasPart: CAT_ORDER.flatMap((cat) => [...monthsByCat[cat]].sort((a, b) => a - b).map((m) => ({ "@type": "CollectionPage", name: CATS[cat].h1(m), url: `${SITE}${monthPath(cat, m)}` }))),
+                hasPart: CAT_ORDER.flatMap((cat) => [...monthsByCat[cat]].sort((a, b) => a - b).map((m) => ({ "@type": "CollectionPage", name: CATS[cat].h1(pageOf(cat, m).y, m), url: `${SITE}${monthPath(cat, m)}` }))),
             },
             breadcrumb([{ name: "TECA", url: `${SITE}/` }, { name: "월별 모아보기", url }]),
         ],
     };
     const body = `<div class="px-4 sm:px-6 max-w-5xl mx-auto w-full pt-8 pb-12">
-<h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">월별 모아보기</h1>
-<p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">해커톤·대회, IT 연합 동아리, 부트캠프를 달별로 모았어요. 궁금한 달을 누르면 그 달에 접수·모집하는 곳과 마감일을 한 번에 볼 수 있어요. 오른쪽 숫자는 그 달 페이지에 있는 곳의 수예요.</p>
+<h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">${THIS_YEAR}년 월별 모아보기</h1>
+<p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">해커톤·대회, IT 연합 동아리, 부트캠프를 달별로 모았어요. 궁금한 달을 누르면 그 달에 접수·모집하는 곳과 마감일을 한 번에 볼 수 있어요. 오른쪽 숫자는 지금까지 올라온 일정의 수예요.</p>
 <div class="mt-8 grid gap-8 sm:grid-cols-3">
 ${cols.join("\n")}
 </div>
@@ -398,27 +446,19 @@ ${cols.join("\n")}
     return { title, description, path: "/monthly", primary: "#c2410c", nav: "", jsonLd, body };
 }
 
-/** 모음 페이지(hub)와 달마다 한 페이지씩(months). 항목이 없는 달은 만들지 않습니다. */
+/** 모음 페이지(hub)와 달마다 한 페이지씩(months). 한 번도 일정이 없던 달은 만들지 않습니다. */
 export function getMonthlyPages() {
     const entries = collect();
-    const monthsByCat = {};
-    const counts = {};
     const picked = [];
     for (const cat of CAT_ORDER) {
-        monthsByCat[cat] = new Set();
-        counts[cat] = {};
         for (let m = 1; m <= 12; m++) {
-            const recruit = sortEntries(entries[cat].filter((e) => e.recruit.includes(m)));
-            const second = CATS[cat].secondTitle ? sortEntries(entries[cat].filter((e) => e.second.includes(m))) : [];
-            const total = new Set([...recruit, ...second]).size;
-            if (!total) continue;
-            monthsByCat[cat].add(m);
-            counts[cat][m] = total;
-            picked.push({ cat, m, recruit, second });
+            const page = pickMonth(cat, entries[cat], m);
+            if (page) picked.push(page);
         }
     }
+    const monthsByCat = Object.fromEntries(CAT_ORDER.map((cat) => [cat, new Set(picked.filter((p) => p.cat === cat).map((p) => p.m))]));
     return {
-        hub: buildHub(counts, monthsByCat),
-        months: picked.map(({ cat, m, recruit, second }) => ({ slug: monthSlug(cat, m), ...buildMonthPage(cat, m, recruit, second, monthsByCat) })),
+        hub: buildHub(picked, monthsByCat),
+        months: picked.map((page) => ({ slug: monthSlug(page.cat, page.m), ...buildMonthPage(page, monthsByCat) })),
     };
 }

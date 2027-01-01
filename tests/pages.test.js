@@ -141,3 +141,15 @@ test("행사 구조화 데이터의 접수 상태와 참가비가 데이터와 �
     }
     assert.ok(checked > 0);
 });
+
+test("월별 해커톤 페이지의 위쪽 목록에는 그 연도의 대회만 있고, 작년 대회는 올해 대회가 없는 달에만 있다", () => {
+    for (let m = 1; m <= 12; m++) {
+        const file = `monthly/hackathon-${String(m).padStart(2, "0")}.html`;
+        const html = read(file);
+        const year = pick(html, /<h1[^>]*>(\d{4})년 /);
+        assert.match(pick(html, /<title>([^<]+)</), new RegExp(`^${year}년 ${m}월 `), file);
+        const section = (id) => pick(html, new RegExp(`<section[^>]*aria-labelledby="${id}"[^>]*>([\\s\\S]*?)</section>`)) || "";
+        for (const [, end] of section("recruit").matchAll(/data-end="(\d{4})-[^"]*"/g)) assert.ok(end >= year, `${file}: ${end}`);
+        if (section("recruit") || section("second")) assert.equal(section("past"), "", `${file}: 작년 대회`);
+    }
+});
