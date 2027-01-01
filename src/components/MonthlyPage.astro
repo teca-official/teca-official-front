@@ -6,9 +6,9 @@ const { body, status, ...meta } = Astro.props.monthly;
 <Base {...meta} navCurrent={false} analyticsPage="monthly" ads>
 <Fragment set:html={body} />
 {status && <script is:inline define:vars={{ T: status }}>
-// 접수 상태 배지 (오늘 날짜 기준이라 화면에서 그림)
+// 접수 상태 배지 (오늘 날짜 기준이라 화면에서 그림). 마감된 곳은 목록 페이지처럼 흐리게 하고 목록 맨 뒤로 보냄
 var C={open:'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300',upcoming:'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300',closed:'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400'};
-var now=new Date();
+var now=new Date(),closed=[];
 function p(v){if(!v)return null;var m=v.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/);return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],59):null;}
 document.querySelectorAll('.monthly-status').forEach(function(el){
 var s=p(el.dataset.start),e=p(el.dataset.end);if(!s&&!e)return;
@@ -16,7 +16,9 @@ var st=e&&now>e?'closed':(s&&now<s?'upcoming':'open');
 var t=T[st];
 if(st==='open'&&e){var d=Math.ceil((new Date(e.getFullYear(),e.getMonth(),e.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);t+=d===0?' · 오늘 마감':' · D-'+d;}
 el.className='px-1.5 py-0.5 rounded text-xs font-semibold whitespace-nowrap '+C[st];el.textContent=t;
+if(st==='closed')closed.push(el.closest('li'));
 });
+closed.forEach(function(li){li.classList.add('opacity-60');li.parentNode.appendChild(li);});
 </script>}
 <script slot="scripts" is:inline src="/visit-check.js"></script>
 </Base>
