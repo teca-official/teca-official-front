@@ -340,16 +340,16 @@ document.addEventListener('DOMContentLoaded', () => {
         tab.classList.toggle('hidden', count === 0 && hackathonStatus !== 'saved');
     }
 
-    // 메뉴의 "이번 주 +N": 배포할 때 Header.astro 가 미리 그려 둡니다. 여기서는 오늘 기준 숫자로만 바꿉니다.
+    // 메뉴의 "모집 중 N": 배포할 때 Header.astro 가 미리 그려 둡니다. 여기서는 지금 기준 숫자로만 바꿉니다.
     // (여기서 새로 끼워 넣으면 페이지를 옮길 때마다 사라졌다 나타나면서 옆 메뉴가 밀립니다)
-    document.querySelectorAll('[data-new-badge]').forEach(badge => {
-        const page = badge.dataset.newBadge;
-        const count = getNewItems(page).length;
+    document.querySelectorAll('[data-open-badge]').forEach(badge => {
+        const page = badge.dataset.openBadge;
+        const count = getOpenItems(page).length;
         const link = badge.closest('a');
-        badge.querySelector('[data-new-count]').textContent = count;
+        badge.querySelector('[data-open-count]').textContent = count;
         badge.classList.toggle('invisible', count === 0);
         link.setAttribute('aria-label', link.getAttribute('aria-label').replace(/\d+/, count));
-        link.addEventListener('click', () => trackEvent(`${page}_new_badge_click`, { new_count: count, page: getPageName() }));
+        link.addEventListener('click', () => trackEvent(`${page}_open_badge_click`, { open_count: count, page: getPageName() }));
     });
 
     // 관심 저장 별 버튼 (목록 표·모바일 카드)

@@ -77,3 +77,25 @@ test("대회와 부트캠프에는 추가한 날이 있고 최근 7일만 새 �
     const isNew = (day) => isNewItem({ addedAt: day }, new Date("2027-01-08T00:30:00+09:00"));
     assert.deepEqual(["2027-01-01", "2027-01-02", "2027-01-08", "2027-01-09"].map(isNew), [false, true, true, false]);
 });
+
+test("모집 중 수는 시작하거나 마감한 때에 맞춰 바뀐다", () => {
+    const { getOpenItems } = loadSite(["getOpenItems"]);
+    for (const page of ["hackathon", "bootcamp"]) {
+        const dated = Object.entries(SOURCES[page]).find(([, item]) => /^\d+월 \d+일 \d{4}$/.test(item.recruitStart) && /^\d+월 \d+일 \d{4}$/.test(item.recruitEnd));
+        const [key, item] = dated;
+        const day = (str, plus, ...time) => { const [m, d, y] = str.match(/\d+/g).map(Number); return new Date(y, m - 1, d + plus, ...time); };
+        const isOpen = (now) => getOpenItems(page, now).some((x) => x.name === item.name);
+        assert.deepEqual([day(item.recruitStart, -1, 23, 59), day(item.recruitStart, 0, 0, 0), day(item.recruitEnd, 0, 23, 59), day(item.recruitEnd, 1, 0, 0)].map(isOpen), [false, true, true, false], key);
+    }
+});
+
+test("동아리 모집 중 수는 같은 동아리를 한 번만, 지난 일정은 빼고 센다", () => {
+    const { getOpenItems } = loadSite(["getOpenItems"]);
+    for (let day = 0; day < 365; day += 5) {
+        const now = new Date(2026, 1, 1 + day, 12);
+        const open = getOpenItems("club", now);
+        const names = open.map((club) => club.name.replace(/\s*\([^)]*\)\s*$/, ""));
+        assert.equal(new Set(names).size, names.length, names.join());
+        for (const club of open) assert.equal(site.getRecruitStatus(club, now), "open", club.name);
+    }
+});
