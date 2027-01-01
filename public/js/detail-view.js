@@ -143,7 +143,7 @@ function renderItemDetailInner(page, key, now = null) {
     const imagesHtml = images.length ? `
         <section class="mt-6">
             <h3 class="text-[13px] font-semibold text-slate-500 dark:text-slate-400 mb-2">공식 이미지</h3>
-            <div class="space-y-2">${images.map((src, i) => `<img src="${escapeAttr(src)}" alt="${escapeAttr(club.name)} 공식 이미지${images.length > 1 ? ` ${i + 1}` : ''}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="w-full h-auto rounded border border-slate-200 dark:border-border-dark bg-slate-50 dark:bg-slate-900">`).join('')}</div>
+            <div class="space-y-2">${images.map((src, i) => `<img ${getOfficialImageAttrs(src, { withSize: true })} alt="${escapeAttr(club.name)} 공식 이미지${images.length > 1 ? ` ${i + 1}` : ''}" class="w-full h-auto rounded border border-slate-200 dark:border-border-dark bg-slate-50 dark:bg-slate-900">`).join('')}</div>
         </section>` : '';
 
     let winnersHtml = '';
@@ -307,6 +307,7 @@ function setupItemDetailPanel(page) {
         if (!club) return false;
         const inner = renderItemDetailInner(page, key, new Date());
         body.innerHTML = inner.body;
+        watchOfficialImages(body);
         footer.innerHTML = inner.footer;
         footer.classList.toggle('hidden', !inner.footer);
         body.scrollTop = 0;

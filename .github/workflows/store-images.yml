@@ -1,0 +1,60 @@
+name: 공식 이미지 사본 저장
+
+# 상세 페이지와 배너에 링크로 걸린 공식 이미지를 줄여서 public/item-images/ 에 넣습니다.
+# 공식 사이트에서 사진이 안 뜰 때 대신 보여 주는 사본입니다. 새 항목이 main 에 들어오면 실행되고, 새 사본이 있으면 커밋해 다시 배포됩니다.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - script.js
+      - scripts/store-images.js
+      - .github/workflows/store-images.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: store-images
+  cancel-in-progress: false
+
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false # 바깥 이미지를 읽는 동안에는 저장소 쓰기 권한을 두지 않음
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+
+      - name: 설치
+        run: npm ci
+
+      - name: 사본 만들기
+        run: node scripts/store-images.js
+
+      - name: 커밋
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public/item-images public/js/stored-images.js
+          if git diff --cached --quiet; then echo "새 사본이 없습니다."; exit 0; fi
+          git commit -m "[add] 공식 이미지 사본 저장"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          # 그사이 다른 커밋이 올라가면 그 위에 다시 올림
+          for try in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          echo "세 번 시도했지만 올리지 못했습니다."
+          exit 1

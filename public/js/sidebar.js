@@ -208,8 +208,8 @@ function renderSidebarBanners(page) {
         const ad = b.sponsored ? `<span class="absolute top-1.5 left-1.5 px-1 py-px rounded-sm bg-white/90 text-[10px] font-bold text-slate-700 tracking-wide">AD</span>` : '';
         return `
         <a href="${b.club.link}" target="_blank" rel="noopener${b.sponsored ? ' sponsored' : ''}" class="group relative block ${top ? 'aspect-[16/9]' : 'aspect-square'} overflow-hidden rounded bg-slate-800 ring-1 ring-slate-200 dark:ring-slate-800" data-banner-id="${escapeAttr(id)}" data-banner-name="${escapeAttr(b.club.name)}" data-banner-slot="${i + 1}">
-            ${b.fit === 'contain' ? `<img src="${escapeAttr(b.image)}" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover scale-125 blur-md opacity-70">` : ''}
-            <img src="${escapeAttr(b.image)}" alt="${escapeAttr(b.club.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="absolute inset-0 w-full h-full ${b.fit === 'contain' ? 'object-contain' : 'object-cover'} transition-transform duration-300 group-hover:scale-105" style="object-position:${escapeAttr(b.position || 'center')}">
+            ${b.fit === 'contain' ? `<img ${getOfficialImageAttrs(b.image)} alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover scale-125 blur-md opacity-70">` : ''}
+            <img ${getOfficialImageAttrs(b.image)} alt="${escapeAttr(b.club.name)}" class="absolute inset-0 w-full h-full ${b.fit === 'contain' ? 'object-contain' : 'object-cover'} transition-transform duration-300 group-hover:scale-105" style="object-position:${escapeAttr(b.position || 'center')}">
             ${ad}
             <span class="absolute inset-x-0 bottom-0 px-2 pb-2 pt-8 bg-gradient-to-t from-black/85 via-black/50 to-transparent text-white">
                 <span class="block text-[11px] font-bold tabular-nums">${b.info.label}</span>
@@ -218,6 +218,7 @@ function renderSidebarBanners(page) {
         </a>`;
     }).join('')}</div>`;
     container.hidden = false;
+    watchOfficialImages(container);
 
     // 노출: 배너가 화면에 절반 이상 보이면 페이지를 열 때마다 1번 기록
     const tiles = container.querySelectorAll('a[data-banner-id]');

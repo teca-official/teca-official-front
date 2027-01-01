@@ -47,6 +47,9 @@ npm test        # 전체 빌드 + 테스트
 ## 스크립트와 테스트
 
 - `scripts/`에는 등록 폼 처리와 일정 점검처럼 GitHub Actions가 돌리는 것만 둡니다. `script.js`를 실행하거나 날짜를 다룰 때는 `scripts/lib/site.js`의 함수를 쓸 것
+- 상세 페이지와 배너의 공식 이미지는 공식 링크를 먼저 보여 주고, 오류가 나거나 화면에 들어온 뒤 3초 안에 안 뜨면 저장해 둔 사본으로 바꿉니다 (`public/js/image-fallback.js`)
+  - 새 항목을 넣을 때는 전처럼 `images`·`banner`에 공식 주소만 적으면 됩니다. main 에 합쳐지면 `store-images.yml`이 사본을 만들어 `public/item-images/`와 목록(`public/js/stored-images.js`)에 커밋합니다. 사본이 생기기 전이거나 공식 사이트가 내려받기를 막으면 공식 링크만 쓰고, 못 불러오면 사진이 빠집니다
+  - 직접 만들 때는 `node scripts/store-images.js`. 목록 파일은 손으로 고치지 말 것. 같은 주소에서 사진만 바뀌었으면 그 줄을 지우고 다시 실행 (파일 이름이 내용으로 정해져서, 브라우저에 1년 저장해도 옛 사진이 남지 않음)
 - 수정한 뒤에는 `npm test`를 실행할 것. PR마다 GitHub Actions(`test.yml`)도 같은 테스트를 돌립니다
 
 ## 로직 수정 금지
