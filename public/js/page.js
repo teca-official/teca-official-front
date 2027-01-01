@@ -451,15 +451,6 @@ document.addEventListener('DOMContentLoaded', () => {
         setupItemDetailPanel('club');
     }
 
-    // Analytics: page_view
-    const pageName = getPageName();
-    const pageLabels = { it: 'IT 동아리', marketing: '마케팅/경영', bootcamp: '부트캠프', hackathon: '해커톤/대회' };
-    trackEvent('page_view', {
-        page: pageName,
-        page_title: pageLabels[pageName] || pageName,
-        ...(listPreset ? { list_preset: listPreset.id } : {})
-    });
-
     // Analytics: link_click (desktop table)
     const clubList = document.getElementById('club-list');
     if (clubList) {

@@ -1,9 +1,11 @@
 ---
 // GA(Firebase Analytics). page 는 모든 이벤트에 붙는 값입니다.
+// 조회(page_view)는 여기서만, 페이지를 한 번 열 때 한 번 보냅니다. Firebase 가 자동으로 보내는 조회는 끕니다
+// (둘 다 보내면 조회수가 두 배가 됩니다). 사람 확인(visit-check.js)도 GA 가 있는 페이지면 여기서 같이 불러옵니다.
 const { page } = Astro.props;
 const code = `
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
-  import { getAnalytics, logEvent, setDefaultEventParameters } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-analytics.js";
+  import { getAnalytics, initializeAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-analytics.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyBuvBZ3EZAE5GjdVVggGEa21wgTf6DAwqs",
@@ -16,18 +18,23 @@ const code = `
   };
 
   const app = initializeApp(firebaseConfig);
+  initializeAnalytics(app, { config: { send_page_view: false } });
   const analytics = getAnalytics(app);
-  setDefaultEventParameters({ page: ${JSON.stringify(page)} });
 
   const isDebug = new URLSearchParams(window.location.search).has('debug_mode');
 
   window._firebaseLogEvent = function(name, params) {
+    params = { page: ${JSON.stringify(page)}, ...params };
     if (isDebug) {
       params = { ...params, debug_mode: true };
       console.log('[Analytics]', name, params);
     }
     logEvent(analytics, name, params);
   };
+
+  const preset = window.tecaListPreset; // 조건별 페이지(/hackathon/ai 등)
+  window._firebaseLogEvent('page_view', preset ? { list_preset: preset.id } : {});
 `;
 ---
 <script is:inline type="module" set:html={code}></script>
+<script is:inline defer src="/visit-check.js"></script>

@@ -1,6 +1,7 @@
 ---
 import Clarity from "../../components/Clarity.astro";
 import InternalTraffic from "../../components/InternalTraffic.astro";
+import FirebaseAnalytics from "../../components/FirebaseAnalytics.astro";
 ---
 <!DOCTYPE html>
 <html lang="ko"><head>
@@ -46,8 +47,8 @@ import InternalTraffic from "../../components/InternalTraffic.astro";
     };
 </script>
 <link href="/style.css" rel="stylesheet"/>
-<Clarity />
 <InternalTraffic />
+<Clarity />
 </head>
 <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-200">
 <div class="min-h-screen flex flex-col">
@@ -163,6 +164,7 @@ import InternalTraffic from "../../components/InternalTraffic.astro";
 </footer>
 </div>
 
+<FirebaseAnalytics page="tournament_top10" />
 <script is:inline type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
   import { getFirestore, collection, query, orderBy, limit, getDocs } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";

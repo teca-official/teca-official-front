@@ -20,7 +20,7 @@ const {
     nav = "", // 위쪽 메뉴에서 굵게 할 주소
     navCurrent = true, // 메뉴에 aria-current 를 붙일지
     ads = false, // 애드센스
-    analyticsPage, // GA 이벤트에 붙는 page 값. 없으면 GA 를 넣지 않음
+    analyticsPage, // GA 이벤트에 붙는 page 값. 모든 페이지에 꼭 넣을 것 (없으면 통계가 남지 않아 테스트가 실패함)
     jsonLd,
 } = Astro.props;
 const url = SITE + path;
@@ -89,8 +89,8 @@ const url = SITE + path;
     </script>
 <link href="/style.css" rel="stylesheet"/>
 <slot name="head" />
-<Clarity />
 <InternalTraffic />
+<Clarity />
 {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}></script>}
 </head>
 <body class="font-sans bg-white dark:bg-background-dark text-slate-900 dark:text-slate-100">
