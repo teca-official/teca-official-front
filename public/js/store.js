@@ -49,3 +49,9 @@ function getClubLinkRecord(clubKey) {
 function getPinnedBanners(page) {
     return SidebarBanners[page] || [];
 }
+
+// 공식 이미지 주소의 사본 { src, width, height }. 저장해 둔 게 없으면 null
+function getStoredImage(url) {
+    const stored = StoredImages[url];
+    return stored ? { src: `/item-images/${stored[0]}`, width: stored[1], height: stored[2] } : null;
+}
