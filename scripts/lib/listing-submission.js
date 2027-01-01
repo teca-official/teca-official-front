@@ -202,7 +202,7 @@ function activityMonths(sub) {
 const js = v => JSON.stringify(v);
 
 // Bootcamp / Club 항목 한 줄
-function buildItemLine(sub) {
+function buildItemLine(sub, today) {
     const conf = getKind(sub.kind);
     const parts = [
         `name: ${js(sub.name)}`,
@@ -218,6 +218,7 @@ function buildItemLine(sub) {
     if (sub.kind === "bootcamp") parts.push(`cost: [${sub.cost.map(c => COST[c]).join(", ")}]`);
     parts.push(`description: ${js(sub.description)}`);
     parts.push(`fields: [${sub.fields.map(f => `Field.${f}`).join(", ")}]`);
+    if (sub.kind === "bootcamp" && today) parts.push(`addedAt: ${js(today)}`);
     return `    ${sub.key}: { ${parts.join(", ")} },`;
 }
 
@@ -250,7 +251,7 @@ function keyTaken(source, kind, key) {
 function applyToScript(source, sub, { today, issueNumber } = {}) {
     const conf = getKind(sub.kind);
     if (keyTaken(source, sub.kind, sub.key)) throw new SubmissionError("slug", `영문 이름 '${sub.slug}' 는 이미 쓰고 있어요.`);
-    let out = insertBeforeClose(source, `const ${conf.object} = {`, "};", buildItemLine(sub));
+    let out = insertBeforeClose(source, `const ${conf.object} = {`, "};", buildItemLine(sub, today));
     if (conf.details) {
         const detailsStart = out.indexOf("const ItemDetails = {");
         const marker = out.indexOf(`    ${conf.details}: {`, detailsStart);

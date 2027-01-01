@@ -27,6 +27,7 @@ for (const [kind, object, extra] of [["bootcamp", "Bootcamp", { cost: ["무료"]
         const item = load(listing.applyToScript(readDataSource(), again, { today, issueNumber: 1 }), `${object}.ZZ_TEST_ITEM`);
         assert.equal(item.name, "테스트 항목");
         assert.deepEqual([...item.activity], ["3월", "4월", "5월", "6월"]);
+        assert.equal(item.addedAt, kind === "bootcamp" ? today : undefined);
     });
 }
 

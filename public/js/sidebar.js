@@ -63,6 +63,12 @@ function renderDeadlines() {
     }).join('');
 }
 
+// 요약 줄 끝에 붙는 문구: 목록이 계속 늘고 있다는 것과 이번 주(최근 7일)에 추가된 수. 버튼 없이 색 글자로만 (휴대폰에서는 다음 줄)
+function getNewItemsNote(clubs, now, { label, unit, colorClass }) {
+    const count = clubs.filter(club => isNewItem(club, now)).length;
+    return `<span class="hidden sm:inline"> · </span><span class="block sm:inline whitespace-nowrap font-semibold ${colorClass}">새 ${label} 계속 추가 중${count > 0 ? ` · 이번 주 ${count}${unit}` : ''}</span>`;
+}
+
 function renderHackathonSidebar() {
     const now = new Date();
     const all = getItems('hackathon').filter(matchesListPreset);
@@ -72,10 +78,8 @@ function renderHackathonSidebar() {
 
     const summary = document.getElementById('hackathon-summary');
     if (summary) {
-        // 이번 주(최근 7일) 새로 추가된 대회 수는 버튼 없이 주황 문구로만
-        const newCount = all.filter(club => isNewHackathon(club, now)).length;
-        const newText = newCount > 0 ? ` · <span class="font-semibold text-primary dark:text-orange-400">이번 주 ${newCount}개 새로 추가</span>` : '';
-        summary.innerHTML = `접수 중 ${open.length} · 접수 예정 ${upcoming.length}${newText} · ${now.getMonth() + 1}월 ${now.getDate()}일 기준`;
+        const note = getNewItemsNote(all, now, { label: '해커톤·대회', unit: '개', colorClass: 'text-primary dark:text-orange-400' });
+        summary.innerHTML = `접수 중 ${open.length} · 접수 예정 ${upcoming.length} · ${now.getMonth() + 1}월 ${now.getDate()}일 기준${note}`;
     }
 
     const linkItem = (club, right, rightClass) => {
@@ -114,7 +118,10 @@ function renderBootcampSidebar() {
     const upcoming = withInfo.filter(x => x.info.status === 'upcoming');
 
     const summary = document.getElementById('bootcamp-summary');
-    if (summary) summary.textContent = `전체 ${withInfo.length}곳 · 모집 중 ${open.length} · 모집 예정 ${upcoming.length} · ${now.getMonth() + 1}월 ${now.getDate()}일 기준`;
+    if (summary) {
+        const note = getNewItemsNote(withInfo.map(x => x.club), now, { label: '부트캠프', unit: '곳', colorClass: 'text-emerald-700 dark:text-emerald-400' });
+        summary.innerHTML = `전체 ${withInfo.length}곳 · 모집 중 ${open.length} · 모집 예정 ${upcoming.length} · ${now.getMonth() + 1}월 ${now.getDate()}일 기준${note}`;
+    }
 
     const linkItem = (club, right, rightClass) => {
         const name = `<a ${getItemLinkAttrs(club)} class="hover:underline underline-offset-4" data-club-name="${escapeAttr(club.name)}">${club.name}</a>`;
