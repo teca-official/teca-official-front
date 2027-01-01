@@ -224,8 +224,10 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
         row.classList.toggle('hidden', active.length === 0);
+        // 분야는 PC에서 목록 위 버튼으로 보이므로 여기서는 모바일에만 (누를 때 버튼 줄이 밀리지 않게)
+        row.classList.toggle('md:hidden', active.every(({ key }) => key === 'themes'));
         row.innerHTML = active.map(({ key, value }) => `
-            <button type="button" data-filter-key="${escapeAttr(key)}" data-remove-filter="${escapeAttr(value)}" aria-label="${escapeAttr(value)} 필터 해제" class="inline-flex items-center gap-1 pl-3 pr-2 py-1.5 rounded-full border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 text-[13px] text-slate-900 dark:text-slate-100 hover:border-slate-900 dark:hover:border-slate-100">
+            <button type="button" data-filter-key="${escapeAttr(key)}" data-remove-filter="${escapeAttr(value)}" aria-label="${escapeAttr(value)} 필터 해제" class="inline-flex ${key === 'themes' ? 'md:hidden ' : ''}items-center gap-1 pl-3 pr-2 py-1.5 rounded-full border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 text-[13px] text-slate-900 dark:text-slate-100 hover:border-slate-900 dark:hover:border-slate-100">
                 <span><span class="text-slate-500 dark:text-slate-400">${ACTIVE_FILTER_LABELS[key]}</span> <span class="font-semibold">${escapeAttr(value)}</span></span>
                 <span class="material-symbols-outlined text-[16px] leading-none text-slate-500 dark:text-slate-400" aria-hidden="true">close</span>
             </button>`).join('');
