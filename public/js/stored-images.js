@@ -15,6 +15,7 @@ const StoredImages = {
     "https://challenge.deepx.ai/media/og-2027.jpg": ["5f4e1c977bd4.webp", 960, 504],
     "https://codeit-assets.codeit.com/admin/production/65e80af5ea17f569453d32a9/image/1715158863335/sp-main-image.png": ["ad704a70209c.webp", 960, 504],
     "https://codyssey.kr/og-image.png": ["5f2b75d960f8.webp", 960, 470],
+    "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/636/541/datas/large.png": ["b105063e7d00.webp", 300, 300],
     "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/786/948/datas/large.png": ["afae53999c06.webp", 300, 300],
     "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/839/029/datas/large.png": ["ccc96d9ab2e7.webp", 300, 300],
     "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/215/045/datas/large.png": ["4d8f35c61048.webp", 300, 300],
