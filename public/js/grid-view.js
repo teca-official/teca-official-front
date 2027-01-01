@@ -20,7 +20,13 @@ function getHackathonPoster(club) {
     return src ? { src, ready: false } : null;
 }
 
-// 공식 이미지를 못 불러오면 사진을 빼고 뒤에 있는 대회 이름 칸을 보여 줍니다
+// 공식 주소의 이미지는 파일이 커서 늦게 뜰 수 있어, 다 뜰 때까지 대회 이름 칸을 보여 줍니다
+function showPosterImage(img) {
+    img.classList.remove('opacity-0');
+    img.closest('[data-poster]').querySelector('[data-poster-name]').classList.add('hidden');
+}
+
+// 이미지를 못 불러오면 사진을 빼고 대회 이름 칸을 보여 줍니다
 function showPosterFallback(img) {
     const frame = img.closest('[data-poster]');
     frame.querySelectorAll('img').forEach(el => el.remove());
@@ -33,10 +39,10 @@ function getPosterHtml(club, info, eager) {
     const attrs = `${eager && poster && poster.ready ? '' : 'loading="lazy" '}decoding="async" referrerpolicy="no-referrer" onerror="showPosterFallback(this)"`;
     let images = '';
     if (poster && poster.ready) images = `<img src="${escapeAttr(poster.src)}" alt="" width="480" height="640" ${attrs} class="absolute inset-0 w-full h-full object-cover">`;
-    else if (poster) images = `<img src="${escapeAttr(poster.src)}" alt="" ${attrs} class="absolute inset-0 w-full h-full object-cover scale-125 blur-xl"><img src="${escapeAttr(poster.src)}" alt="" ${attrs} class="absolute inset-0 w-full h-full object-contain">`;
+    else if (poster) images = `<img src="${escapeAttr(poster.src)}" alt="" ${attrs} onload="showPosterImage(this)" class="opacity-0 absolute inset-0 w-full h-full object-cover scale-125 blur-xl"><img src="${escapeAttr(poster.src)}" alt="" ${attrs} onload="showPosterImage(this)" class="opacity-0 absolute inset-0 w-full h-full object-contain">`;
     return `
             <span class="relative block aspect-[3/4] overflow-hidden rounded bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-200 dark:ring-slate-800" data-poster>
-                <span class="${images ? 'hidden ' : ''}absolute inset-0 flex items-center p-4 bg-slate-900 text-white text-lg font-bold leading-snug break-keep" data-poster-name aria-hidden="true"><span class="line-clamp-6">${club.name}</span></span>
+                <span class="${poster && poster.ready ? 'hidden ' : ''}absolute inset-0 flex items-center p-4 bg-slate-900 text-white text-lg font-bold leading-snug break-keep" data-poster-name aria-hidden="true"><span class="line-clamp-6">${club.name}</span></span>
                 ${images}
                 <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-white dark:bg-slate-900 shadow-sm text-[13px] font-bold tabular-nums ${getDdayClass(info)}">${info.label}</span>
             </span>`;
@@ -70,6 +76,8 @@ function renderHackathonGrid(clubs) {
     grid.innerHTML = clubs.length
         ? clubs.map((club, i) => getGridCardHtml(club, now, i < 4)).join('')
         : `<div class="col-span-full text-center py-12 text-slate-500">조건에 맞는 대회가 없습니다.</div>`;
+    // 필터를 바꿔 다시 그릴 때, 이미 받아 둔 사진은 이름 칸을 거치지 않고 바로 보여 줍니다
+    grid.querySelectorAll('img.opacity-0').forEach(img => { if (img.complete && img.naturalWidth) showPosterImage(img); });
 }
 
 function setupHackathonListView() {

@@ -28,8 +28,11 @@ test("대회마다 카드에 상세 링크와 사진 또는 이름 칸이 있다
         const html = site.getGridCardHtml(club, now, false);
         assert.ok(html.includes(`href="/hackathon/${site.getItemSlug(key)}"`), key);
         assert.doesNotMatch(html, /undefined|\[object Object\]/, key);
-        const nameOnly = !/class="hidden [^"]*" data-poster-name/.test(html);
-        assert.equal(nameOnly, !site.getHackathonPoster(club), key);
-        assert.equal(/<img /.test(html), !nameOnly, key);
+        // 줄여 둔 포스터가 있으면 바로 사진, 공식 주소의 사진은 뜰 때까지 이름 칸, 사진이 없으면 이름 칸만
+        const poster = site.getHackathonPoster(club);
+        const nameHidden = /class="hidden [^"]*" data-poster-name/.test(html);
+        assert.equal(nameHidden, !!(poster && poster.ready), key);
+        assert.equal((html.match(/<img /g) || []).length, !poster ? 0 : poster.ready ? 1 : 2, key);
+        assert.equal((html.match(/onload="showPosterImage\(this\)" class="opacity-0 /g) || []).length, poster && !poster.ready ? 2 : 0, key);
     }
 });
