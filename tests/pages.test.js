@@ -109,3 +109,27 @@ test("데이터 글자가 상세 페이지에 그대로 나온다", () => {
         }
     }
 });
+
+test("행사 구조화 데이터의 접수 상태와 참가비가 데이터와 맞는다", () => {
+    // 마감 시각이 없으면 한국 시간으로 그날 끝까지
+    const closesAt = (v) => Date.parse(v.includes("T") ? v : `${v}T23:59:59+09:00`);
+    const opensAt = (v) => Date.parse(v.includes("T") ? v : `${v}T00:00:00+09:00`);
+    const now = Date.now();
+    let checked = 0;
+    for (const file of PAGES.filter((f) => /^(hackathon|bootcamp)\//.test(f))) {
+        const json = pick(read(file), /<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+        const event = json && (JSON.parse(json)["@graph"] || []).find((x) => /Event$/.test(x["@type"]));
+        if (!event) continue;
+        if (event.organizer) assert.ok(event.organizer.name, `${file}: organizer`);
+        const offer = event.offers;
+        if (!offer) continue;
+        checked++;
+        const closed = Boolean(offer.validThrough) && closesAt(offer.validThrough) < now;
+        const upcoming = !closed && Boolean(offer.validFrom) && opensAt(offer.validFrom) > now;
+        const expected = closed ? "https://schema.org/SoldOut" : upcoming ? undefined : "https://schema.org/InStock";
+        assert.equal(offer.availability, expected, `${file}: availability`);
+        assert.equal(offer.price === undefined, offer.priceCurrency === undefined, `${file}: priceCurrency`);
+        if (offer.price !== undefined) assert.ok(Number.isFinite(offer.price) && offer.price >= 0, `${file}: price`);
+    }
+    assert.ok(checked > 0);
+});

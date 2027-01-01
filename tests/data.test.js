@@ -42,6 +42,19 @@ test("접수 상태는 시작·마감 시각을 기준으로 나뉜다", () => {
     assert.equal(site.getRecruitStatus({ ...item, recruitEnd: "1월 20일 2027" }, new Date(2027, 0, 20, 23, 0)), "open"); // 시각이 없으면 그날 끝까지
 });
 
+test("주최 기관은 실제 항목을 한 번씩만 가리키고 공식 홈페이지 주소를 쓴다", () => {
+    const { EventHosts } = loadSite(["EventHosts"]);
+    const { isAggregator } = require("../scripts/lib/hackathon-submission.js");
+    const keys = EventHosts.flatMap((host) => host.items);
+    assert.equal(new Set(keys).size, keys.length);
+    for (const key of keys) assert.ok(site.Hackathon[key] || site.Bootcamp[key], `EventHosts: ${key}`);
+    for (const { name, url } of EventHosts) {
+        assert.ok(name, url);
+        assert.match(url, /^https:\/\//, name);
+        assert.ok(!isAggregator(url), `${name}: 모음 사이트`);
+    }
+});
+
 test("대회 목록은 접수 중, 접수 예정, 마감 순서다", () => {
     const now = new Date(2027, 0, 5);
     const order = { open: 0, upcoming: 1, closed: 2 };
