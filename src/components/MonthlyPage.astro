@@ -1,10 +1,14 @@
 ---
 // 월별 모아보기 페이지의 틀. 내용(body)은 src/lib/monthly-pages.js 가 만듭니다.
 import Base from "../layouts/Base.astro";
+import { TOPICS, getTopicPath } from "../lib/topic-pages.js";
 const { body, status, ...meta } = Astro.props.monthly;
+// 이 달을 묶어 보여 주는 조건별 페이지 (1월·2월 해커톤 → 겨울방학 해커톤)
+const related = TOPICS.filter((topic) => (topic.monthly || []).some(([href]) => href === meta.path));
 ---
 <Base {...meta} navCurrent={false} analyticsPage="monthly" ads>
 <Fragment set:html={body} />
+{related.map((topic) => <p class="px-4 sm:px-6 max-w-4xl mx-auto w-full -mt-10 pb-12 text-sm text-slate-500 dark:text-slate-400">방학 일정으로 모아 보기: <a href={getTopicPath(topic)} class="underline hover:text-slate-900 dark:hover:text-white">{topic.h1}</a></p>)}
 {status && <script is:inline define:vars={{ T: status }}>
 // 접수 상태 배지 (오늘 날짜 기준이라 화면에서 그림). 마감된 곳은 목록 페이지처럼 흐리게 하고 목록 맨 뒤로 보냄
 var C={open:'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300',upcoming:'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300',closed:'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400'};

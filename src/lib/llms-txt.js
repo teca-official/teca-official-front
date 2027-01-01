@@ -76,7 +76,8 @@ function renderItem(site, section, key, item, status) {
     if (item.mode) facts.push(`방식 ${text(item.mode)}`);
     if (section.page !== "hackathon" && monthsText(item)) facts.push(`${section.page === "club" ? "활동" : "교육"} ${monthsText(item)}`);
     const fields = [...new Set((item.fields || []).map((f) => text(f.name)))];
-    if (fields.length) facts.push(`분야 ${fields.join(", ")}`);
+    const themes = (item.themes || []).map(text);
+    if (themes.length || fields.length) facts.push(`분야 ${[...themes, ...fields].join(", ")}`);
     if (/^https?:\/\//.test(item.link || "")) {
         // 공식 페이지만 연결. 모음 사이트 주소는 넣지 않음
         if (isAggregator(item.link)) console.error(`모음 사이트 링크라 뺐습니다: ${section.page} ${key}`);

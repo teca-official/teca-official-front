@@ -54,6 +54,12 @@ function getFieldTags(club) {
     return club.fields.map(f => `<span class="px-1.5 py-0.5 rounded ${f.class} text-xs font-medium whitespace-nowrap">${f.name}</span>`).join('');
 }
 
+// 대회 분야 태그(회색). 딱 맞는 분야가 없는 대회는 기술 태그로 대신합니다
+function getThemeTags(club) {
+    if (!(club.themes || []).length) return getFieldTags(club);
+    return club.themes.map(t => `<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium whitespace-nowrap">${t}</span>`).join('');
+}
+
 function getModeTag(club) {
     return club.mode ? `<span class="font-medium text-slate-700 dark:text-slate-300">${club.mode}</span> · ` : '';
 }
@@ -119,7 +125,7 @@ function renderHackathonTable(clubs) {
             <td class="px-3 py-3.5 align-top"><div>${name}${getNewBadgeHtml(club, now)}</div><p class="mt-0.5 text-[13px] text-slate-500 dark:text-slate-400 line-clamp-1">${getModeTag(club)}${club.description}</p>${getPastWinnersHtml(club.name, 'mt-1.5')}</td>
             <td class="px-3 py-3.5 align-top text-sm tabular-nums whitespace-nowrap">${getHackathonEndHtml(club, now)}</td>
             <td class="px-3 py-3.5 align-top text-sm text-right"><div class="flex flex-col items-end">${getHackathonPrizeHtml(club)}</div></td>
-            <td class="px-3 py-3.5 align-top"><div class="flex flex-wrap gap-1">${getFieldTags(club)}</div></td>
+            <td class="px-3 py-3.5 align-top"><div class="flex flex-wrap gap-1">${getThemeTags(club)}</div></td>
             <td class="pl-1 pr-3 py-2.5 align-top text-right">${getSaveButtonHtml(club)}</td>
         </tr>`;
     }).join('');
@@ -149,7 +155,7 @@ function renderHackathonMobile(clubs) {
                     ${club.mode ? `<span class="text-slate-600 dark:text-slate-300">${club.mode}</span>` : ''}
                     ${prize}
                     ${club.prize.map(p => getPrizeBadge(p)).join('')}
-                    ${getFieldTags(club)}
+                    ${getThemeTags(club)}
                 </span>
             </span>
             ${getSaveButtonHtml(club, '-mt-1 -mr-1.5')}

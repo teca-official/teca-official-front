@@ -266,8 +266,9 @@ function isFreeBootcamp(club) {
 }
 
 // AI 해커톤(/hackathon/ai), 국비지원 부트캠프(/bootcamp/government-funded)처럼 조건을 건 채로 여는 고정 주소 페이지.
-// 조건별 페이지(src/components/TopicPage.astro)가 window.tecaListPreset = { page, id, fields, cost, freeOnly, listPath, listTitle } 를 넣습니다.
-//   fields: 분야 필터, cost: 비용 필터(부트캠프), freeOnly: 내는 돈이 없는 부트캠프만 (필터 창에 없는 조건이라 늘 걸려 있음)
+// 조건별 페이지(src/components/TopicPage.astro)가 window.tecaListPreset = { page, id, themes, season, fields, cost, freeOnly, listPath, listTitle } 를 넣습니다.
+//   themes: 대회 분야 필터(해커톤), season: 이 기간에 접수하거나 열리는 대회만(해커톤, 필터 창에 없는 조건이라 늘 걸려 있음),
+//   fields: 기술·분야 필터, cost: 비용 필터(부트캠프), freeOnly: 내는 돈이 없는 부트캠프만 (필터 창에 없는 조건이라 늘 걸려 있음)
 function getListPreset(page) {
     const preset = window.tecaListPreset;
     return preset && preset.page === page ? preset : null;
@@ -279,12 +280,14 @@ function matchesListPreset(club) {
 }
 
 function matchesPreset(club, preset) {
+    if ((preset.themes || []).length && !(club.themes || []).some(t => preset.themes.includes(t))) return false;
     if ((preset.fields || []).length) {
         const names = new Set(preset.fields.flatMap(category => FilterCategory[category] || []));
         if (!(club.fields || []).some(f => names.has(f.name))) return false;
     }
     if ((preset.cost || []).length && !(club.cost || []).some(c => preset.cost.includes(c))) return false;
     if (preset.freeOnly && !isFreeBootcamp(club)) return false;
+    if (preset.season && !matchesSeason(club, preset.season)) return false;
     return true;
 }
 
@@ -324,18 +327,19 @@ function getItemStatusInfo(page, club, now) {
     return page === 'hackathon' ? getDdayInfo(club, now) : getBootcampDdayInfo(club, now);
 }
 
-// 같은 분야의 접수 중·예정 항목 (최대 4개)
+// 같은 분야의 접수 중·예정 항목 (최대 4개). 대회는 대회 분야(themes)가 같은 것부터
 function getRelatedItems(page, key, now) {
     const source = getDetailSource(page);
     const club = source[key];
     const names = new Set((club.fields || []).map(f => f.name));
+    const sameTheme = c => (c.themes || []).some(t => (club.themes || []).includes(t));
     return Object.entries(source)
-        .filter(([k, c]) => k !== key && (c.fields || []).some(f => names.has(f.name)))
-        .map(([k, c]) => ({ key: k, club: c, info: getItemStatusInfo(page, c, now) }))
+        .filter(([k, c]) => k !== key && (sameTheme(c) || (c.fields || []).some(f => names.has(f.name))))
+        .map(([k, c]) => ({ key: k, club: c, info: getItemStatusInfo(page, c, now), far: sameTheme(c) ? 0 : 1 }))
         .filter(x => x.info.status === 'open' || x.info.status === 'upcoming')
         .sort((a, b) => {
             const ra = a.info.status === 'open' ? 0 : 1, rb = b.info.status === 'open' ? 0 : 1;
-            return (ra - rb) || ((a.info.days ?? 999) - (b.info.days ?? 999));
+            return (a.far - b.far) || (ra - rb) || ((a.info.days ?? 999) - (b.info.days ?? 999));
         })
         .slice(0, 4);
 }
