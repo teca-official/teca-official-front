@@ -1,8 +1,9 @@
 ---
-// Microsoft Clarity
+// Microsoft Clarity. 통계에서 뺄 방문(InternalTraffic.astro: 테스트 모드, 미리보기)에서는 불러오지 않습니다
+// (GA 처럼 나중에 걸러 주는 필터가 없어서, 불러오면 방문 수에 그대로 들어갑니다)
 ---
 <script is:inline type="text/javascript">
-    (function(c,l,a,r,i,t,y){
+    if (!window.isTecaInternal) (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);

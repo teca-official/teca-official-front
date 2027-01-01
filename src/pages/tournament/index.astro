@@ -1,6 +1,7 @@
 ---
 import Clarity from "../../components/Clarity.astro";
 import InternalTraffic from "../../components/InternalTraffic.astro";
+import FirebaseAnalytics from "../../components/FirebaseAnalytics.astro";
 ---
 <!DOCTYPE html>
 <html lang="ko"><head>
@@ -132,8 +133,8 @@ import InternalTraffic from "../../components/InternalTraffic.astro";
         transform: scale(0.98);
     }
 </style>
-<Clarity />
 <InternalTraffic />
+<Clarity />
 </head>
 <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-200">
 <div class="min-h-screen flex flex-col">
@@ -269,9 +270,9 @@ import InternalTraffic from "../../components/InternalTraffic.astro";
 </footer>
 </div>
 
+<FirebaseAnalytics page="tournament" />
 <script is:inline type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
-  import { getAnalytics, logEvent, setDefaultEventParameters } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-analytics.js";
   import { getFirestore, doc, setDoc, getDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -285,19 +286,9 @@ import InternalTraffic from "../../components/InternalTraffic.astro";
   };
 
   const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
   const db = getFirestore(app);
-  setDefaultEventParameters({ page: 'tournament' });
 
   const isDebug = new URLSearchParams(window.location.search).has('debug_mode');
-
-  window._firebaseLogEvent = function(name, params) {
-    if (isDebug) {
-      params = { ...params, debug_mode: true };
-      console.log('[Analytics]', name, params);
-    }
-    logEvent(analytics, name, params);
-  };
 
   // 우승 기록을 Firestore에 저장 (wins 필드 +1)
   window._firebaseWriteWin = async function(project) {
@@ -323,6 +314,5 @@ import InternalTraffic from "../../components/InternalTraffic.astro";
     }
   };
 </script>
-<script is:inline src="/visit-check.js"></script>
 <script is:inline src="/tournament.js"></script>
 </body></html>
