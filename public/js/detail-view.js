@@ -205,7 +205,7 @@ function renderItemDetailInner(page, key, now = null) {
     const browseMonth = parseDate(club.recruitEnd || '') || parseDate(club.recruitStart || '');
     const browseLinks = [
         { href: getItemListPath(page), text: conf.listAnchor },
-        browseMonth ? { href: `/monthly/${page}-${String(browseMonth.getMonth() + 1).padStart(2, '0')}`, text: `${browseMonth.getMonth() + 1}월 ${page === 'hackathon' ? '해커톤·대회' : page === 'bootcamp' ? '부트캠프' : 'IT 동아리'} 모아보기` } : null,
+        browseMonth ? { href: `/monthly/${page}-${String(browseMonth.getMonth() + 1).padStart(2, '0')}`, text: `${Math.max(browseMonth.getFullYear(), new Date().getFullYear())}년 ${browseMonth.getMonth() + 1}월 ${page === 'hackathon' ? '해커톤·대회' : page === 'bootcamp' ? '부트캠프' : 'IT 동아리'} 모아보기` } : null,
         ...Object.keys(DETAIL_PAGES).filter(p => p !== page).map(p => ({ href: getItemListPath(p), text: p === 'hackathon' ? '해커톤·대회 일정' : p === 'bootcamp' ? '부트캠프 추천·비교' : 'IT 연합동아리' })),
     ].filter(Boolean);
     const browseHtml = `

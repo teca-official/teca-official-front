@@ -153,3 +153,16 @@ test("월별 해커톤 페이지의 위쪽 목록에는 그 연도의 대회만 
         if (section("recruit") || section("second")) assert.equal(section("past"), "", `${file}: 작년 대회`);
     }
 });
+
+test("월별 페이지의 제목과 다른 달로 가는 링크에는 연도가 있다", () => {
+    for (const file of PAGES.filter((f) => /^monthly/.test(f))) {
+        const html = read(file);
+        assert.match(pick(html, /<title>([^<]+)</), /^\d{4}년 /, file);
+        assert.match(pick(html, /<h1[^>]*>([^<]+)</), /^\d{4}년 /, file);
+        for (const [, text] of html.matchAll(/<a href="\/monthly\/[^"]*"[^>]*>(?:<span>)?([^<]+)</g)) {
+            // 달 버튼("10월")은 앞에 연도가 한 번 나옵니다
+            if (!/^\d+월$/.test(text)) assert.match(text, /\d{4}년 /, `${file}: ${text}`);
+        }
+        if (file !== "monthly.html") assert.match(html, /<nav aria-label="\d{4}년 [^"]*월별 모아보기"[^>]*><span[^>]*>\d{4}년<\/span>/, file);
+    }
+});
