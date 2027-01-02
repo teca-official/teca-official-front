@@ -36,3 +36,8 @@ test("이미 있는 주소와 모음 사이트 링크는 받지 않는다", () =
     assert.throws(() => listing.applyToScript(readDataSource(), listing.normalizeSubmission("club", input, { today }), {}), listing.SubmissionError);
     assert.throws(() => listing.normalizeSubmission("club", { ...input, link: "https://linkareer.com/activity/1" }, { today }), listing.SubmissionError);
 });
+
+test("오늘은 한국 시간 기준이다 (오전 9시 전에도 어제가 아님)", () => {
+    assert.equal(hackathon.todayInKorea(Date.parse("2027-01-05T00:10:00+09:00")), "2027-01-05");
+    assert.equal(hackathon.todayInKorea(Date.parse("2027-01-05T23:50:00+09:00")), "2027-01-05");
+});

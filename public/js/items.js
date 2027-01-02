@@ -405,7 +405,3 @@ function getClubLinks(key) {
         .slice(0, CLUB_LINKS_MAX_REVIEWS);
     return { channels, reviews };
 }
-
-function getReviews(clubName) {
-    return ReviewData[clubName] || [];
-}

@@ -129,13 +129,13 @@ function filterItems(items, { page, search = '', status = 'all', filters = {}, f
 }
 
 // 'default'(받은 순서) | 'prize'(상금 높은 순) | 'eduStart'(교육 시작 빠른 순) | 'desc'·'asc'(티어). 값이 같으면 받은 순서를 지킵니다.
-function sortItems(items, order) {
+function sortItems(items, order, now = new Date()) {
     if (order === 'default') return items;
     const sorted = [...items];
     if (order === 'prize') return sorted.sort((a, b) => prizeToManwon(b.prizeAmount) - prizeToManwon(a.prizeAmount));
     if (order === 'eduStart') {
-        // 오늘 이후 시작만 앞에, 날짜 없는 곳은 뒤
-        const today = new Date().toISOString().slice(0, 10);
+        // 오늘(한국 시간) 이후 시작만 앞에, 날짜 없는 곳은 뒤
+        const today = new Date(getKstDayNumber(now) * 86400000).toISOString().slice(0, 10);
         const startOf = item => { const day = getBootcampInfo(item).eduStart; return day && day >= today ? day : '9999'; };
         return sorted.sort((a, b) => startOf(a).localeCompare(startOf(b)));
     }
