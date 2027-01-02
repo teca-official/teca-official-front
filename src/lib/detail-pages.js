@@ -11,7 +11,7 @@ const PAGES = {
     club: { dir: "club", label: "IT 동아리", listUrl: `${SITE}/` },
 };
 
-const site = loadSite(["getDetailSource", "ItemDetails", "EventHosts", "getBootcampRecord", "getRecruitStatus", "getItemSlug", "getItemPath", "getItemCalendarTitle", "getItemCalendarDetails", "getItemDeadlineRange", "renderItemDetailInner", "renderItemPanelShell", "getItemPageTitle", "getItemPageDescription", "getItemImages", "parseDate", "getClubLinks"]);
+const site = loadSite(["getDetailSource", "ItemDetails", "EventHosts", "EventPlaces", "getBootcampRecord", "getRecruitStatus", "getItemSlug", "getItemPath", "getItemCalendarTitle", "getItemCalendarDetails", "getItemDeadlineRange", "renderItemDetailInner", "renderItemPanelShell", "getItemPageTitle", "getItemPageDescription", "getItemImages", "parseDate", "getClubLinks"]);
 
 /** 상세 페이지를 만들 항목 [{ page, key, slug, path }]. 동아리는 개발 직군이 있는 IT 동아리만 */
 export function getDetailRefs(page) {
@@ -65,7 +65,6 @@ function getActivityStartMonth(club) {
 // 구글 행사(Event) 구조화 데이터. 데이터에 있는 값만 넣고, 없는 값은 비워 둡니다.
 // 접수(모집) 기간은 offers 의 validFrom ~ validThrough, 진행 방식은 eventAttendanceMode.
 const ATTENDANCE_MODE = {
-    "온라인": "https://schema.org/OnlineEventAttendanceMode",
     "오프라인": "https://schema.org/OfflineEventAttendanceMode",
     "온·오프라인": "https://schema.org/MixedEventAttendanceMode",
 };
@@ -89,6 +88,16 @@ function getPrice(page, club, det, key) {
     }
     return parsePrice(det.cost);
 }
+/**
+ * 행사가 실제로 열리는 장소. 온라인으로만 하거나 장소를 모르면 null
+ * 장소 문구에 온라인 안내나 "추후 공지"가 섞인 곳은 EventPlaces 에 적은 장소를, 부트캠프는 목록의 지역(BootcampInfo.location)을 씁니다.
+ */
+function getEventPlace(page, club, det, key) {
+    const info = page === "bootcamp" ? site.getBootcampRecord(key) : {};
+    if ((club.mode || info.mode) === "온라인") return null;
+    const usable = (text) => (text && !/온라인|미기재|미정|추후|별도/.test(text) ? text : null);
+    return site.EventPlaces[key] || usable(det.location) || usable(info.location);
+}
 function renderEvent(page, club, url, description, key) {
     // 공식 페이지에서 확인한 정확한 대회·교육 날짜(ItemDetails)가 있으면 그걸, 없으면 연-월
     const det = (site.ItemDetails[page] || {})[key] || {};
@@ -97,7 +106,9 @@ function renderEvent(page, club, url, description, key) {
     const endDate = isoDay(det.eventStart) ? isoDay(det.eventEnd) : null;
     const validFrom = toIsoDateTime(club.recruitStart);
     const validThrough = toIsoDateTime(club.recruitEnd);
-    if (!startDate && !validFrom && !validThrough) return null; // 날짜가 하나도 없으면 행사 정보는 넣지 않음
+    // 구글은 시작일과 실제 장소를 꼭 요구하고, 온라인으로만 하는 행사는 받지 않습니다. 둘 중 하나라도 없으면 행사 정보를 넣지 않음
+    const place = getEventPlace(page, club, det, key);
+    if (!startDate || !place) return null;
     const event = {
         "@type": page === "hackathon" ? "Event" : "EducationEvent",
         "@id": `${url}#event`,
@@ -105,22 +116,17 @@ function renderEvent(page, club, url, description, key) {
         description: club.description || description,
         url,
         eventStatus: "https://schema.org/EventScheduled",
+        startDate,
+        location: { "@type": "Place", name: place, address: { "@type": "PostalAddress", streetAddress: place } },
     };
-    if (startDate) event.startDate = startDate;
     if (endDate) event.endDate = endDate;
     // 주최 기관의 공식 홈페이지를 아는 곳은 그 이름과 주소로, 모르는 곳은 적힌 이름만
     const host = HOST_BY_KEY.get(key);
     if (host) event.organizer = { "@type": "Organization", name: host.name, url: host.url };
     else if (det.organizer) event.organizer = { "@type": "Organization", name: det.organizer };
     // performer(출연자)는 공연하는 사람을 뜻해 해커톤·교육에는 해당하는 사람이 없으므로 넣지 않습니다.
-    // 구글은 Place 에 address 를 꼭 요구합니다. 데이터의 장소 문구를 그대로 주소로 씁니다.
-    const place = det.location && club.mode !== "온라인" && !/미기재|미정|추후/.test(det.location)
-        ? { "@type": "Place", name: det.location, address: { "@type": "PostalAddress", streetAddress: det.location } }
-        : null;
-    const virtual = (club.mode === "온라인" || club.mode === "온·오프라인") && club.link ? { "@type": "VirtualLocation", url: club.link } : null;
-    const locations = [place, virtual].filter(Boolean);
-    if (locations.length) event.location = locations.length === 1 ? locations[0] : locations;
-    if (club.mode && ATTENDANCE_MODE[club.mode]) event.eventAttendanceMode = ATTENDANCE_MODE[club.mode];
+    const mode = club.mode || (page === "bootcamp" ? site.getBootcampRecord(key).mode : "");
+    if (ATTENDANCE_MODE[mode]) event.eventAttendanceMode = ATTENDANCE_MODE[mode];
     const images = site.getItemImages(club);
     if (images.length) event.image = images;
     if (club.link && (validFrom || validThrough)) {

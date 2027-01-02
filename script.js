@@ -1354,3 +1354,23 @@ const EventHosts = [
     { name: "그렙", url: "https://www.grepp.co/", items: ["PROGRAMMERS_DEVCOURSE_BE"] },
     { name: "스위프(SWYP)", url: "https://swyp.im/", items: ["SWYP_WEB_17"] },
 ];
+
+// ── 행사 장소 ──
+// 상세 페이지의 구조화 데이터(location)에 넣는 실제 장소. 화면에는 보이지 않습니다.
+// ItemDetails 의 location 에 온라인 안내나 "추후 공지"가 섞여 그대로 주소로 쓸 수 없는 곳만, 공식 페이지에서 확인된 본선·본행사 장소를 적습니다.
+// 자세한 주소가 안 나왔으면 도시 이름까지만 적고, 장소를 모르면 넣지 않습니다. 2027-01-02 확인.
+const EventPlaces = {
+    SCPC: "삼성전자 서울R&D캠퍼스 (서울 서초구 우면동)",
+    ZERO100_BUILDERTHON: "서울",
+    HRD_AI_CHALLENGE: "부산 벡스코 제2전시장 4A~4D홀",
+    SKHYNIX_AI_HACKATHON: "서울 코엑스",
+    KRAFTON_AI_RND: "크래프톤 역삼 오피스 (센터필드 EAST타워)",
+    WEATHER_AI_HACKATHON: "천안 MG인재개발원",
+    QUANTUM_BRIDGE_2027: "한양대학교 백남학술정보관 (서울)",
+    RGMC_ICRA_2027: "서울 코엑스",
+    CHEONAN_AI_IDEA_CONTEST: "충청남도 천안시",
+    NEXT_PRODUCT_MAKERTHON: "성균관대학교 (서울 종로구 성균관로 25-2)",
+    KAKAO_TECH_FULLSTACK: "경기 성남시 분당구 대왕판교로 660 유스페이스1 (판교 교육장)",
+    KAKAO_TECH_AI: "경기 성남시 분당구 대왕판교로 660 유스페이스1 (판교 교육장)",
+    KAKAO_TECH_CLOUD: "경기 성남시 분당구 대왕판교로 660 유스페이스1 (판교 교육장)",
+};

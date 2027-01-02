@@ -25,9 +25,10 @@ npm test        # 전체 빌드 + 테스트
 - 부트캠프(`Bootcamp`)도 대회와 똑같이 `addedAt: "YYYY-MM-DD"`(추가한 날, 한국 시간)를 꼭 넣을 것
 - 메뉴의 "모집 중 N" 배지는 `addedAt`이 아니라 `recruitStart`·`recruitEnd`로 지금 모집 중인 항목을 셉니다. `addedAt`은 해커톤 목록의 NEW 표시에만 씁니다 ("이번 주 +N" 배지는 없앴음)
 - 항목 키가 곧 주소(`SWIFT_CHALLENGE` → `/hackathon/swift-challenge`, `UMC_1` → `/club/umc-1`)이므로 이미 있는 키는 바꾸지 말 것. 조건별 페이지의 주소(`ai`, `ai-contest`, `game`, `robot`, `winter`, `free`, `government-funded`)와 `submit`은 키로 쓰지 말 것
-- 상세 페이지의 구글용 행사 정보(JSON-LD)에서 접수 상태는 접수 기간으로 자동 계산됩니다. 새 대회·부트캠프를 넣을 때 아래 두 가지는 공식 페이지에서 확인된 것만 같이 넣고, 모르면 비워 둘 것 (경고를 없애려고 추측한 값 금지)
+- 상세 페이지의 구글용 행사 정보(JSON-LD)에서 접수 상태는 접수 기간으로 자동 계산됩니다. 새 대회·부트캠프를 넣을 때 아래 세 가지는 공식 페이지에서 확인된 것만 같이 넣고, 모르면 비워 둘 것 (경고를 없애려고 추측한 값 금지)
   - 주최 기관의 공식 홈페이지: `EventHosts`에 항목 키를 넣을 것 (행사 페이지가 아니라 기관 홈페이지, 모음 사이트 금지)
   - 참가비: 대회는 `ItemDetails`의 `cost`, 부트캠프는 `BootcampInfo`의 `costText`에 `"참가비 무료"`, `"참가비 2만원"`, `"자부담 60만원"`처럼 적을 것. 이 모양일 때만 금액으로 읽습니다
+  - 장소: 대회는 `ItemDetails`의 `location`, 부트캠프는 `BootcampInfo`의 `location`에 실제 장소를 적을 것. 문구에 "온라인"이나 "추후 공지"가 섞이면 본선·본행사 장소만 `EventPlaces`에 따로 넣을 것. 온라인으로만 하거나 장소를 모르는 곳은 구글 기준에 맞지 않아 행사 정보가 자동으로 빠집니다
 - D-day와 접수 상태는 배포한 날 기준으로 미리 그려집니다. GitHub Actions(`daily-build.yml`)가 매일 0시 무렵 날짜 파일을 커밋해 사이트를 다시 배포합니다
 - `llms.txt`의 사이트 소개 글은 `src/lib/llms-template.txt`에서 고칩니다
 - 대회(`Hackathon`)를 새로 추가할 때는 항목에 `addedAt: "YYYY-MM-DD"`(추가한 날, 한국 시간)를 넣을 것. 해커톤 목록의 NEW 표시와 홈 메뉴의 "이번 주 +N" 배지가 이 값으로 최근 7일 안에 추가된 대회를 셉니다

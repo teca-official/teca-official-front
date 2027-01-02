@@ -103,6 +103,14 @@ test("주최 기관은 실제 항목을 한 번씩만 가리키고 공식 홈페
     }
 });
 
+test("행사 장소는 실제 항목을 가리키고 온라인·미정 문구가 없다", () => {
+    const { EventPlaces } = loadSite(["EventPlaces"]);
+    for (const [key, place] of Object.entries(EventPlaces)) {
+        assert.ok(site.Hackathon[key] || site.Bootcamp[key], `EventPlaces: ${key}`);
+        assert.doesNotMatch(place, /온라인|미정|추후|별도/, key);
+    }
+});
+
 test("대회 목록은 접수 중, 접수 예정, 마감 순서다", () => {
     const now = new Date(2027, 0, 5);
     const order = { open: 0, upcoming: 1, closed: 2 };
