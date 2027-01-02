@@ -1,6 +1,6 @@
 // 그리드 보기: 사진과 이름으로 훑어보는 목록. 해커톤은 세로 포스터, 부트캠프와 IT 동아리는 가로 로고입니다.
-// 휴대폰은 그리드, PC 는 글 목록이 기본이고 버튼으로 바꿉니다.
-// 지금 보기 방식은 목록 화면의 data-list-view 에, 목록 종류는 data-list-kind('hackathon' | 'bootcamp' | 'club')에 있고, 직접 고르면 종류마다 이 브라우저(localStorage)에 기억합니다.
+// 휴대폰은 그리드, PC 는 창 크기와 상관없이 글 목록이 기본이고 버튼으로 바꿉니다.
+// 지금 보기 방식은 목록 화면의 data-list-view 에, 목록 종류는 data-list-kind('hackathon' | 'bootcamp' | 'club')에 있고, 직접 고르면 이 브라우저(localStorage)에 기억해 세 목록 모두 마지막에 고른 보기로 엽니다.
 // 통계: GA 이벤트 이름만으로 그리드와 목록을 비교할 수 있게 나눠 보냅니다 (맞춤 측정기준 등록이 필요 없음). <종류>는 data-list-kind
 //   <종류>_grid_seen   / <종류>_list_seen    그 보기를 본 방문 (실제 입력이 있었던 페이지에서만 한 번씩, human_confirmed 와 같은 기준)
 //   <종류>_grid_open   / <종류>_list_open    그 보기에서 항목을 누름
@@ -165,12 +165,14 @@ function setupListView() {
     button.addEventListener('click', () => {
         const view = getListView() === 'grid' ? 'list' : 'grid';
         setView(view);
-        try { localStorage.setItem(`teca:${kind}-view`, view); } catch (e) { /* 저장이 막힌 브라우저는 이 페이지에서만 */ } // ItemGrid.astro 의 getTecaListView 와 같은 이름
+        try { localStorage.setItem('teca:list-view', view); } catch (e) { /* 저장이 막힌 브라우저는 이 페이지에서만 */ } // ItemGrid.astro 의 getTecaListView 와 같은 이름
         trackEvent(`${kind}_${view}_select`, { page: getPageName() });
         logSeen();
     });
-    // 창 크기가 바뀌면 직접 고르지 않은 경우에만 기본값을 다시 따릅니다
-    window.matchMedia('(max-width: 767px)').addEventListener('change', () => setView(window.getTecaListView()));
+    // 휴대폰을 돌리면 직접 고르지 않은 경우에만 기본값을 다시 따릅니다
+    window.tecaPhoneMedia.addEventListener('change', () => setView(window.getTecaListView()));
+    // 뒤로 가기로 예전 화면이 그대로 되살아났을 때도 마지막에 고른 보기로 맞춥니다
+    window.addEventListener('pageshow', (e) => { if (e.persisted) setView(window.getTecaListView()); });
 
     // 사람 확인은 visit-check.js 와 같은 기준: 자동화 브라우저가 아니고 실제 입력이 있었던 때
     ['pointermove', 'pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(type => window.addEventListener(type, (e) => {
