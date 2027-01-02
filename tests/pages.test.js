@@ -167,6 +167,11 @@ test("행사 구조화 데이터의 접수 상태와 참가비가 데이터와 �
         const json = pick(read(file), /<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
         const event = json && (JSON.parse(json)["@graph"] || []).find((x) => /Event$/.test(x["@type"]));
         if (!event) continue;
+        // 구글의 행사 필수 항목: 이름, 시작일, 실제 장소와 주소
+        assert.ok(event.name && event.startDate, `${file}: startDate`);
+        assert.equal(event.location?.["@type"], "Place", `${file}: location`);
+        assert.ok(event.location.name && event.location.address.streetAddress, `${file}: address`);
+        assert.doesNotMatch(event.location.name, /온라인|추후|미정/, `${file}: location`);
         if (event.organizer) assert.ok(event.organizer.name, `${file}: organizer`);
         const offer = event.offers;
         if (!offer) continue;
