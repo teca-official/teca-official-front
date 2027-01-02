@@ -11,6 +11,9 @@
  *   node scripts/check-instagram-posts.js [--days 8] [--out report.md] [--debug]
  *   --debug: 계정별 최근 게시물 날짜와 캡션 앞부분을 stderr로 출력 (키워드 점검용)
  *
+ * 모든 계정을 읽지 못하면(토큰 만료 등) '감지 0건'과 구분되게 이유를 로그에 남기고 broken=true 를 내보냅니다.
+ * 워크플로(instagram-watch.yml)가 이슈를 열고 실패로 끝냅니다.
+ *
  * 프로페셔널(비즈니스/크리에이터) 계정만 조회할 수 있습니다. 개인 계정은 리포트 하단에 '조회 불가'로 표시됩니다.
  */
 
@@ -52,6 +55,11 @@ async function fetchRecentMedia(username, token, igUserId) {
     return json.business_discovery.media?.data || [];
 }
 
+// 하나도 읽지 못했으면 계정 문제가 아니라 감지 자체가 멈춘 것으로 봅니다
+function isBroken(accountCount, failureCount) {
+    return accountCount === 0 || failureCount === accountCount;
+}
+
 function excerpt(caption) {
     const oneLine = (caption || "").replace(/\s+/g, " ").trim();
     return oneLine.length > 140 ? oneLine.slice(0, 140) + "…" : oneLine;
@@ -81,16 +89,19 @@ async function main() {
                 hits.push({ username, entries, post });
             }
         } catch (e) {
-            failures.push({ username, entries, reason: e.message.includes("110") ? "개인 계정이거나 사용자명이 바뀜" : e.message });
+            failures.push({ username, entries, reason: e.message.startsWith("110:") ? "개인 계정이거나 사용자명이 바뀜" : e.message });
         }
     }
 
+    const broken = isBroken(accounts.size, failures.length);
     const names = (entries) => entries.map((e) => `${e.name} (\`${e.key}\`: ${e.recruitStart} ~ ${e.recruitEnd})`).join("<br>");
     const lines = [
         `> 자동 생성 리포트 · 최근 ${args.days}일 · 인스타그램 계정 ${accounts.size}개 검사`,
         "",
     ];
-    if (hits.length) {
+    if (broken) {
+        lines.push("## 🔴 감지가 멈췄습니다", "", "모든 계정을 읽지 못했습니다. 토큰이 만료됐을 수 있습니다. 아래 이유를 확인하고 `bash scripts/setup-ig-token.sh`로 토큰을 다시 저장해 주세요.", "");
+    } else if (hits.length) {
         lines.push(
             `## 📸 모집 공고로 보이는 게시물 (${hits.length})`,
             "",
@@ -119,7 +130,8 @@ async function main() {
     if (args.out) fs.writeFileSync(args.out, markdown + "\n");
     else console.log(markdown);
 
-    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `hits=${hits.length}\n`);
+    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `hits=${hits.length}\nbroken=${broken}\n`);
+    failures.forEach(({ username, reason }) => console.error(`[@${username}] 조회 불가: ${reason}`));
     console.error(`계정 ${accounts.size}개 / 감지 ${hits.length}건 / 조회 불가 ${failures.length}개`);
 }
 
