@@ -233,14 +233,6 @@ import SiteScripts from "../components/SiteScripts.astro";
 
     const TOTAL_STEPS = 4;
 
-    // 답을 누른 뒤와 질문이 바뀐 직후(0.3초씩)에는 누르기를 받지 않습니다. 빠르게 두 번 누르면 다음 질문을 건너뛰거나 결과가 두 번 기록됩니다
-    const STEP_DELAY = 300;
-    let isLocked = false;
-    function lockFor(then) {
-        isLocked = true;
-        setTimeout(() => { isLocked = false; if (then) then(); }, STEP_DELAY);
-    }
-
     // --- Firebase Analytics Helper ---
     function trackEvent(name, params) {
         if (typeof window._firebaseLogEvent === 'function') {
@@ -368,6 +360,14 @@ import SiteScripts from "../components/SiteScripts.astro";
         if (tierTooFar) score = Math.min(score, 69);
 
         return score;
+    }
+
+    // 답을 누른 뒤와 질문이 바뀐 직후(0.3초씩)에는 누르기를 받지 않습니다. 빠르게 두 번 누르면 다음 질문을 건너뛰거나 결과가 두 번 기록됩니다
+    const STEP_DELAY = 300;
+    let isLocked = false;
+    function lockFor(then) {
+        isLocked = true;
+        setTimeout(() => { isLocked = false; if (then) then(); }, STEP_DELAY);
     }
 
     // --- UI Navigation ---
