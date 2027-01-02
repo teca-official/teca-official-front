@@ -5,25 +5,27 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
-const { ROOT } = require("../scripts/lib/site.js");
+const { ROOT, createSiteContext } = require("../scripts/lib/site.js");
 
 const DIST = path.join(ROOT, "dist");
 const PAGES = fs.readdirSync(DIST, { recursive: true }).filter((f) => f.endsWith(".html"));
 const read = (file) => fs.readFileSync(path.join(DIST, file), "utf8");
 const count = (text, part) => text.split(part).length - 1;
-const gaModule = (html) => (/<script type="module">((?:(?!<\/script>)[\s\S])*initializeAnalytics\([\s\S]*?)<\/script>/.exec(html) || [])[1];
+const landingScript = (html) => (/<script>(window\.tecaLanding = [^<]*)<\/script>/.exec(html) || [])[1];
+const gaModule = (html) => (/<script type="module" async>((?:(?!<\/script>)[\s\S])*initializeAnalytics\([\s\S]*?)<\/script>/.exec(html) || [])[1];
 
 // 페이지에 들어간 GA 코드를 가짜 Firebase 로 실행해, 실제로 보내는 이벤트를 봅니다
 function runAnalytics(html, window = {}) {
     const sent = [];
     const options = [];
+    const page = Object.assign({ tecaLanding: { page_location: "https://teca-official.co.kr/처음", page_title: "처음 제목" } }, window, { location: { search: "" } });
     vm.runInNewContext(gaModule(html).replace(/^\s*import .*$/gm, ""), {
-        window: Object.assign(window, { location: { search: "" } }), URLSearchParams, console,
+        window: page, URLSearchParams, console,
         initializeApp: () => ({}), getAnalytics: () => ({}),
         initializeAnalytics: (app, o) => options.push(o),
         logEvent: (analytics, name, params) => sent.push({ name, ...params }),
     });
-    return { sent, options, log: window._firebaseLogEvent };
+    return { sent, options, log: page._firebaseLogEvent };
 }
 
 test("모든 페이지가 조회를 한 번만, 어느 페이지인지와 함께 보낸다", () => {
@@ -35,7 +37,10 @@ test("모든 페이지가 조회를 한 번만, 어느 페이지인지와 함께
         assert.equal(options[0].config.send_page_view, false, `${file}: 자동 조회가 켜져 있음`);
         assert.deepEqual(sent.map((e) => e.name), ["page_view"], file);
         assert.match(sent[0].page, /^[a-z0-9_]+$/, file);
-        assert.ok(!("page_title" in sent[0]), `${file}: 진짜 제목을 덮어씀`);
+        assert.equal(sent[0].page_location, "https://teca-official.co.kr/처음", `${file}: 처음 연 주소가 아님`);
+        assert.equal(sent[0].page_title, "처음 제목", `${file}: 처음 연 제목이 아님`);
+        assert.match(landingScript(html), /page_location: location\.href, page_title: document\.title/, file);
+        assert.ok(html.indexOf("window.tecaLanding = ") > html.lastIndexOf("window.tecaListPreset = preset"), `${file}: 조건(tecaListPreset)보다 GA 가 먼저임`);
     }
 });
 
@@ -63,4 +68,36 @@ test("사람 확인과 Clarity 는 페이지마다 한 번이고, Clarity 는 �
         assert.ok(html.indexOf("window.isTecaInternal = ") < html.indexOf("if (!window.isTecaInternal) (function(c,l,a,r,i,t,y)"), `${file}: 표시보다 Clarity 가 먼저임`);
         assert.ok(html.includes("if (!window.isTecaInternal) (function(c,l,a,r,i,t,y)"), `${file}: Clarity 조건`);
     }
+});
+
+test("GA 를 받는 동안의 이벤트는 모았다가 조회 다음에 차례로 보낸다", () => {
+    const window = {};
+    const { run } = createSiteContext({ window });
+    run(`trackEvent('detail_open', { item_key: 'A' }); trackEvent('link_click', { item_key: 'B' })`);
+    const { sent } = runAnalytics(read("hackathon.html"), window);
+    assert.deepEqual(sent.map((e) => [e.name, e.item_key, e.page]), [["page_view", undefined, "hackathon"], ["detail_open", "A", "hackathon"], ["link_click", "B", "hackathon"]]);
+    assert.equal(window.tecaEventQueue.length, 0);
+});
+
+test("배너 노출은 상세 패널에 가려진 동안 세지 않고, 닫았을 때 보이는 배너만 한 번씩 센다", () => {
+    const tiles = [1, 2, 3, 4].map((slot) => ({ dataset: { bannerId: `b${slot}`, bannerName: "배너", bannerSlot: String(slot) } }));
+    const container = { querySelectorAll: (selector) => (selector.startsWith("a[") ? tiles : []), addEventListener() {} };
+    const seen = [], listeners = {};
+    let notify;
+    const body = { dataset: { itemPanelLock: "0" }, appendChild() {} };
+    const window = { isHackathonPage: true, _firebaseLogEvent: (name, params) => seen.push([name, params.slot]) };
+    const document = { body, getElementById: (id) => (id === "hackathon-banners" ? container : null), addEventListener: (type, fn) => (listeners[type] = fn) };
+    const { run } = createSiteContext({ window, document });
+    window.IntersectionObserver = class { constructor(fn) { notify = fn; } observe() {} unobserve() {} };
+    run("globalThis.IntersectionObserver = window.IntersectionObserver; renderSidebarBanners('hackathon')");
+
+    notify(tiles.map((target) => ({ target, isIntersecting: true })));
+    assert.deepEqual(seen, []); // 패널이 덮고 있음
+    notify([{ target: tiles[3], isIntersecting: false }]); // 4번은 닫기 전에 화면 밖으로
+    delete body.dataset.itemPanelLock;
+    listeners["teca:panel-closed"]();
+    assert.deepEqual(seen, [["banner_impression", 1], ["banner_impression", 2], ["banner_impression", 3]]);
+    notify([{ target: tiles[3], isIntersecting: true }, { target: tiles[0], isIntersecting: true }]);
+    listeners["teca:panel-closed"]();
+    assert.deepEqual(seen.map(([, slot]) => slot), [1, 2, 3, 4]);
 });

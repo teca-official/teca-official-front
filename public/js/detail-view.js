@@ -333,6 +333,7 @@ function setupItemDetailPanel(page) {
         overlay.classList.remove('opacity-100');
         overlay.classList.add('opacity-0', 'pointer-events-none');
         unlockScroll();
+        document.dispatchEvent(new Event('teca:panel-closed')); // 가려져 있던 배너의 노출을 이제 셉니다 (sidebar.js)
         document.title = listTitle;
         if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
     }
