@@ -26,8 +26,6 @@
 ## 그 밖의 페이지
 
 - [동아리 추천](https://teca-official.co.kr/recommend): 관심 분야와 목표를 고르면 맞는 동아리를 추천
-- [동아리 월드컵](https://teca-official.co.kr/tournament): 방문자가 좋아하는 동아리를 고르는 투표
-- [동아리 월드컵 TOP 10](https://teca-official.co.kr/tournament/top10): 투표 결과로 본 인기 동아리
 - [마케팅·경영 동아리](https://teca-official.co.kr/marketing): 마케팅, 광고, 브랜딩, 경영 동아리
 - [대회 등록](https://teca-official.co.kr/hackathon/submit), [부트캠프 등록](https://teca-official.co.kr/bootcamp/submit), [동아리 등록](https://teca-official.co.kr/club/submit): 주최 측이 직접 정보를 올리는 곳
 - [제휴 안내](https://teca-official.co.kr/partnership): 홍보와 제휴 문의
