@@ -3,6 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
+const vm = require("vm");
 const { ROOT, loadSite } = require("../scripts/lib/site.js");
 
 const site = loadSite(["getItemMap", "getPosterKeys", "getLogoMap", "getItemSlug", "getItemRef", "getGridImage", "getGridCardHtml"]);
@@ -75,4 +76,31 @@ test("모집이 끝난 부트캠프는 흐리게, 동아리는 모집 중·예�
     assert.match(card("bootcamp", key, later), /opacity-60/);
     assert.match(card("club", "DDD_1", later), /모집 /);
     assert.doesNotMatch(card("club", "DDD_1", later), /opacity-60|마감</);
+});
+
+// ItemGrid.astro 의 인라인 스크립트를 그대로 실행해, 처음 열었을 때의 보기를 확인합니다
+function openListPage({ kind = "club", width, touch, saved = {} }) {
+    const source = fs.readFileSync(path.join(ROOT, "src/components/ItemGrid.astro"), "utf8").match(/<script is:inline>([\s\S]*?)<\/script>/)[1];
+    const root = { dataset: { listKind: kind, listView: "list" } };
+    const window = { matchMedia: (query) => ({ matches: width <= Number(query.match(/max-width: (\d+)px/)[1]) && (!query.includes("pointer: coarse") || touch) }) };
+    const document = { querySelector: (selector) => (selector === "[data-list-view]" ? root : {}) };
+    const localStorage = { getItem: (key) => (key in saved ? saved[key] : null) };
+    vm.runInNewContext(source, { window, document, localStorage });
+    return root.dataset.listView;
+}
+
+test("처음에는 PC 는 창 크기와 상관없이 목록, 휴대폰은 그리드다", () => {
+    for (const kind of KINDS) {
+        for (const width of [1800, 900, 756, 500]) assert.equal(openListPage({ kind, width, touch: false }), "list", `${kind} ${width}`);
+        assert.equal(openListPage({ kind, width: 390, touch: true }), "grid", kind);
+    }
+});
+
+test("직접 고른 보기가 있으면 세 목록 모두 그 보기로 연다", () => {
+    for (const kind of KINDS) {
+        assert.equal(openListPage({ kind, width: 1800, touch: false, saved: { "teca:list-view": "grid" } }), "grid", kind);
+        assert.equal(openListPage({ kind, width: 390, touch: true, saved: { "teca:list-view": "list" } }), "list", kind);
+    }
+    // 저장하는 쪽(grid-view.js)도 같은 이름을 쓴다
+    assert.match(fs.readFileSync(path.join(ROOT, "public/js/grid-view.js"), "utf8"), /setItem\('teca:list-view', view\)/);
 });

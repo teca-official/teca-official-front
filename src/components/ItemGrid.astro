@@ -12,8 +12,11 @@ const COLUMNS = {
 <script is:inline>
 (function(){
 var root=document.querySelector('[data-list-view]'),kind=root.dataset.listKind;
-// 보기 방식: 고른 것이 있으면 그것, 없으면 휴대폰은 그리드·PC 는 목록. 화면이 깜빡이지 않게 여기서 먼저 정합니다 (public/js/grid-view.js 도 이 함수를 씀)
-window.getTecaListView=function(){var v=null;try{v=localStorage.getItem('teca:'+kind+'-view')}catch(e){}return v==='grid'||v==='list'?v:window.matchMedia('(max-width: 767px)').matches?'grid':'list'};
+// 보기 방식: 마지막에 고른 것이 있으면 그것(해커톤·부트캠프·IT 동아리가 같이 씀), 없으면 휴대폰은 그리드·PC 는 목록.
+// PC 는 창을 좁혀도 목록이 먼저 나오게, 너비만 보지 않고 손가락으로 쓰는 화면(pointer: coarse)인지도 봅니다.
+// 화면이 깜빡이지 않게 여기서 먼저 정합니다 (public/js/grid-view.js 도 이 값을 씀)
+window.tecaPhoneMedia=window.matchMedia('(max-width: 767px) and (pointer: coarse)');
+window.getTecaListView=function(){var v=null;try{v=localStorage.getItem('teca:list-view')}catch(e){}return v==='grid'||v==='list'?v:window.tecaPhoneMedia.matches?'grid':'list'};
 root.dataset.listView=window.getTecaListView();
 document.querySelector('[data-item-grid]').innerHTML=('<div class="animate-pulse"><div class="'+(kind==='hackathon'?'aspect-[3/4]':'aspect-[3/2]')+' bg-slate-200 dark:bg-slate-800 rounded"></div><div class="mt-2 w-3/4 h-4 bg-slate-200 dark:bg-slate-800 rounded"></div><div class="mt-2 w-1/2 h-3 bg-slate-100 dark:bg-slate-900 rounded"></div></div>').repeat(8);
 })();
