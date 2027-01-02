@@ -44,8 +44,18 @@
       "permanent": true
     },
     {
+      "source": "/tournament",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tournament/top10",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/tournament-top10",
-      "destination": "/tournament/top10",
+      "destination": "/",
       "permanent": true
     }
   ]

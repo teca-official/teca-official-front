@@ -13,7 +13,7 @@ const filesIn = (dir) => fs.readdirSync(path.join(DIST, dir), { recursive: true 
 const PAGES = filesIn(".").filter((f) => f.endsWith(".html"));
 const ITEM_DIRS = ["hackathon", "bootcamp", "club"];
 // 목록·상세·월별 페이지에만 광고 코드를 둡니다
-const hasAds = (file) => !/^(partnership|recommend|tournament)|submit\.html$/.test(file);
+const hasAds = (file) => !/^(partnership|recommend)|submit\.html$/.test(file);
 const pick = (html, re) => (re.exec(html) || [])[1];
 const canonicalOf = (html) => pick(html, /<link rel="canonical" href="([^"]*)"/);
 const { redirects, cleanUrls } = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
@@ -56,7 +56,7 @@ function runInternalMark(html, url, saved = {}) {
 
 test("GA 가 있는 페이지는 모두 첫 이벤트 전에 내부 방문을 표시한다", () => {
     const withGa = PAGES.filter((f) => read(f).includes("getAnalytics("));
-    for (const dir of ["monthly", "hackathon", "bootcamp", "club", "tournament"]) assert.ok(withGa.some((f) => f.startsWith(dir)), dir);
+    for (const dir of ["monthly", "hackathon", "bootcamp", "club"]) assert.ok(withGa.some((f) => f.startsWith(dir)), dir);
     for (const file of withGa) {
         const html = read(file);
         assert.ok(runInternalMark(html, "https://teca-official-front-git-x.vercel.app/").internal, file);
