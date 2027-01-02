@@ -75,3 +75,14 @@ test("정렬: 받은 배열은 그대로 두고 같은 값은 받은 순서를 �
     assert.equal(names(sortItems(HACKS, "asc")), "다 가 나");
     assert.equal(names(HACKS), "가 나 다");
 });
+
+test("부트캠프: 교육 시작 빠른 순은 한국 시간의 오늘 이후가 앞이고, 오전 9시 전에도 같다", () => {
+    const { sortItems: sort, getItems, getBootcampInfo } = loadSite(["sortItems", "getItems", "getBootcampInfo"]);
+    const starts = (now) => sort(getItems("bootcamp"), "eduStart", now).map((item) => getBootcampInfo(item).eduStart);
+    // 데이터에 있는 시작일 하루를 골라, 그 다음 날 아침 8시와 낮 12시를 비교합니다
+    const day = starts(new Date(0)).find(Boolean);
+    const next = new Date(Date.parse(`${day}T08:00:00+09:00`) + 86400000);
+    assert.ok(starts(new Date(`${day}T08:00:00+09:00`))[0] === day);
+    assert.notEqual(starts(next)[0], day);
+    assert.deepEqual([...starts(next)], [...starts(new Date(+next + 4 * 3600000))]);
+});

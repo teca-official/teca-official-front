@@ -67,6 +67,9 @@ function cleanUrl(v, field, label, { required = false } = {}) {
     return u.toString();
 }
 
+// 한국 시간으로 오늘 "YYYY-MM-DD" (Vercel 과 GitHub Actions 는 UTC 로 돌아가서, 그대로 쓰면 오전 9시 전에는 어제가 됨)
+const todayInKorea = (now = Date.now()) => new Date(now + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const TIME_RE = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
@@ -107,7 +110,7 @@ function slugToKey(slug) {
  */
 function normalizeSubmission(input, opts = {}) {
     if (!input || typeof input !== "object") throw new SubmissionError("", "제출 내용이 비어 있어요.");
-    const today = opts.today || new Date().toISOString().slice(0, 10);
+    const today = opts.today || todayInKorea();
 
     const slug = cleanField(input, "slug", 40, { required: true, label: "페이지 주소" }).toLowerCase();
     if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(slug) || slug.length < 3) throw new SubmissionError("slug", "페이지 주소는 영문 소문자·숫자·하이픈(-)으로 3자 이상 적어 주세요.");
@@ -394,7 +397,7 @@ function decryptContact(body, secret) {
 module.exports = {
     SubmissionError, normalizeSubmission, applyToScript, buildHackathonLine, buildDetailLine,
     encodeForIssue, decodeFromIssue, toFormShape, issueTitle, issueBody, summaryText, isAggregator, slugToKey,
-    cleanEmail, encryptContact, decryptContact,
+    cleanEmail, encryptContact, decryptContact, todayInKorea,
     ISSUE_TITLE_PREFIX: "[대회 등록 요청] ",
     OPTIONS: { ELIGIBILITY, PRIZE, MODE, FIELDS, PAST_WINNER_TYPE },
 };

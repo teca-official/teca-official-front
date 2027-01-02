@@ -355,6 +355,14 @@ import SiteScripts from "../components/SiteScripts.astro";
         return score;
     }
 
+    // 답을 누른 뒤와 질문이 바뀐 직후(0.3초씩)에는 누르기를 받지 않습니다. 빠르게 두 번 누르면 다음 질문을 건너뛰거나 결과가 두 번 기록됩니다
+    const STEP_DELAY = 300;
+    let isLocked = false;
+    function lockFor(then) {
+        isLocked = true;
+        setTimeout(() => { isLocked = false; if (then) then(); }, STEP_DELAY);
+    }
+
     // --- UI Navigation ---
     function showStep(step) {
         document.querySelectorAll('.quiz-step').forEach(el => el.classList.add('hidden'));
@@ -369,6 +377,7 @@ import SiteScripts from "../components/SiteScripts.astro";
         document.getElementById('quiz-container').classList.remove('hidden');
         document.getElementById('results-container').classList.add('hidden');
         document.getElementById('progress-section').classList.remove('hidden');
+        lockFor();
     }
 
     function goNext() {
@@ -652,6 +661,10 @@ import SiteScripts from "../components/SiteScripts.astro";
 
     // --- Event Listeners ---
     document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('quiz-container').addEventListener('click', (e) => {
+            if (isLocked) e.stopPropagation();
+        }, true);
+
         // Step 1: Single select → auto advance
         document.querySelectorAll('#step1-options .quiz-option').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -661,7 +674,7 @@ import SiteScripts from "../components/SiteScripts.astro";
                 });
                 btn.classList.add('!border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
                 trackEvent('quiz_step_complete', { step: 1, value: answers.eligibility });
-                setTimeout(goNext, 300);
+                lockFor(goNext);
             });
         });
 
@@ -711,7 +724,7 @@ import SiteScripts from "../components/SiteScripts.astro";
                 });
                 btn.classList.add('!border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
                 trackEvent('quiz_step_complete', { step: 3, value: answers.tier });
-                setTimeout(goNext, 300);
+                lockFor(goNext);
             });
         });
 
@@ -724,7 +737,7 @@ import SiteScripts from "../components/SiteScripts.astro";
                 });
                 btn.classList.add('!border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
                 trackEvent('quiz_step_complete', { step: 4, value: answers.timing });
-                setTimeout(showResults, 300);
+                lockFor(showResults);
             });
         });
 

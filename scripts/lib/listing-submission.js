@@ -118,7 +118,7 @@ function getKind(kind) {
 function normalizeSubmission(kind, input, opts = {}) {
     const conf = getKind(kind);
     if (!input || typeof input !== "object") throw new SubmissionError("", "제출 내용이 비어 있어요.");
-    const today = opts.today || new Date().toISOString().slice(0, 10);
+    const today = opts.today || hack.todayInKorea();
 
     const slug = cleanField(input, "slug", 40, { required: true, label: "영문 이름" }).toLowerCase();
     if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(slug) || slug.length < 3) throw new SubmissionError("slug", "영문 이름은 영문 소문자·숫자·하이픈(-)으로 3자 이상 적어 주세요.");
