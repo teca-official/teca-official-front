@@ -233,13 +233,6 @@ import SiteScripts from "../components/SiteScripts.astro";
 
     const TOTAL_STEPS = 4;
 
-    // --- Firebase Analytics Helper ---
-    function trackEvent(name, params) {
-        if (typeof window._firebaseLogEvent === 'function') {
-            window._firebaseLogEvent(name, params);
-        }
-    }
-
     // --- Quarter Mapping ---
     const QUARTER_MONTHS = {
         Q1: ["1월", "2월", "3월"],

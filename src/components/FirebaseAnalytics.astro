@@ -2,7 +2,11 @@
 // GA(Firebase Analytics). page 는 모든 이벤트에 붙는 값입니다.
 // 조회(page_view)는 여기서만, 페이지를 한 번 열 때 한 번 보냅니다. Firebase 가 자동으로 보내는 조회는 끕니다
 // (둘 다 보내면 조회수가 두 배가 됩니다). 사람 확인(visit-check.js)도 GA 가 있는 페이지면 여기서 같이 불러옵니다.
+// async 라서 목록·필터는 GA 를 다 받기 전에 시작합니다. 그사이의 이벤트는 window.tecaEventQueue 에 모았다가 조회 다음에 차례로 보냅니다.
+// 처음 연 주소와 제목은 먼저 적어 둡니다 (GA 가 늦게 오면 그사이 상세 패널이 주소를 바꿔, 다른 페이지를 본 것으로 기록됩니다).
+// 조건별 페이지의 값(tecaListPreset)을 읽으므로 페이지의 다른 <script> 뒤에 둡니다.
 const { page } = Astro.props;
+const landing = `window.tecaLanding = { page_location: location.href, page_title: document.title };`;
 const code = `
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
   import { getAnalytics, initializeAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-analytics.js";
@@ -33,8 +37,10 @@ const code = `
   };
 
   const preset = window.tecaListPreset; // 조건별 페이지(/hackathon/ai 등)
-  window._firebaseLogEvent('page_view', preset ? { list_preset: preset.id } : {});
+  window._firebaseLogEvent('page_view', { ...window.tecaLanding, ...(preset ? { list_preset: preset.id } : {}) });
+  (window.tecaEventQueue || []).splice(0).forEach(([name, params]) => window._firebaseLogEvent(name, params));
 `;
 ---
-<script is:inline type="module" set:html={code}></script>
+<script is:inline set:html={landing}></script>
+<script is:inline type="module" async set:html={code}></script>
 <script is:inline defer src="/visit-check.js"></script>

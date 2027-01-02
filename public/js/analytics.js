@@ -11,5 +11,8 @@ function trackEvent(name, params) {
     if (window.isTecaInternal) params = { ...params, traffic_type: 'internal' };
     if (typeof window._firebaseLogEvent === 'function') {
         window._firebaseLogEvent(name, params);
+    } else {
+        // GA 를 아직 받는 중: 모아 두면 FirebaseAnalytics.astro 가 준비되는 대로 보냅니다
+        (window.tecaEventQueue = window.tecaEventQueue || []).push([name, params]);
     }
 }

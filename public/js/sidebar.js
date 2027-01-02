@@ -221,22 +221,24 @@ function renderSidebarBanners(page) {
     watchOfficialImages(container);
 
     // 노출: 배너가 화면에 절반 이상 보이면 페이지를 열 때마다 1번 기록
+    // 상세 패널이 목록을 덮고 있는 동안은 세지 않고, 닫았을 때 보이는 배너를 셉니다
     const tiles = container.querySelectorAll('a[data-banner-id]');
     const logImpression = (el) => {
-        if (el.dataset.seen) return;
+        if (el.dataset.seen || document.body.dataset.itemPanelLock !== undefined) return;
         el.dataset.seen = '1';
         trackEvent('banner_impression', { banner_id: el.dataset.bannerId, club_name: el.dataset.bannerName, slot: Number(el.dataset.bannerSlot), page: getPageName() });
     };
     if ('IntersectionObserver' in window) {
+        const inView = new Set();
         const io = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    logImpression(entry.target);
-                    io.unobserve(entry.target);
-                }
+                if (entry.isIntersecting) inView.add(entry.target);
+                else inView.delete(entry.target);
             });
+            inView.forEach(logImpression);
         }, { threshold: 0.5 });
         tiles.forEach(el => io.observe(el));
+        document.addEventListener('teca:panel-closed', () => inView.forEach(logImpression));
     } else {
         tiles.forEach(logImpression);
     }

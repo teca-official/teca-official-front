@@ -99,6 +99,6 @@ const url = SITE + path;
 <Header {nav} current={navCurrent} />
 <slot />
 </div>
-{analyticsPage && <FirebaseAnalytics page={analyticsPage} />}
 <slot name="scripts" />
+{analyticsPage && <FirebaseAnalytics page={analyticsPage} />}
 </body></html>
