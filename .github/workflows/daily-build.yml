@@ -5,7 +5,11 @@ name: 매일 사이트 새로 만들기
 
 on:
   schedule:
+    # GitHub 예약은 몇 시간씩 늦게 돌기도 해서 여러 번 걸어 둡니다. 그날 처음 돈 것만 커밋하고 나머지는 바로 끝납니다
     - cron: "7 15 * * *" # 매일 00:07 KST
+    - cron: "37 16 * * *" # 01:37 KST
+    - cron: "7 18 * * *" # 03:07 KST
+    - cron: "37 19 * * *" # 04:37 KST
   workflow_dispatch:
 
 permissions:

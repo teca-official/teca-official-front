@@ -40,7 +40,7 @@ jobs:
           cat report.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: 감지 결과 이슈 생성
-        if: github.event_name != 'pull_request' && steps.check.outputs.hits != '0'
+        if: github.event_name != 'pull_request' && steps.check.outputs.hits != '0' && steps.check.outputs.broken != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           HITS: ${{ steps.check.outputs.hits }}
@@ -51,3 +51,24 @@ jobs:
             --title "[chore] 인스타그램 모집 공고 감지 ${HITS}건 ($(TZ=Asia/Seoul date +%Y-%m-%d))" \
             --body-file report.md \
             --label "$LABEL"
+
+      # 모든 계정을 읽지 못하면 '감지 0건'처럼 조용히 넘어가지 않게 이슈를 열고 실패로 끝냄
+      - name: 감지 멈춤 알리기
+        if: steps.check.outputs.broken == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            echo "::warning::인스타그램 계정을 하나도 읽지 못했습니다. 이유는 위 단계의 로그에 있습니다."
+            exit 0
+          fi
+          LABEL="instagram-watch-broken"
+          gh label create "$LABEL" --color D93F0B --description "인스타그램 모집 공고 감지가 멈춤" 2>/dev/null || true
+          ISSUE=$(gh issue list --label "$LABEL" --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$ISSUE" ]; then
+            gh issue edit "$ISSUE" --body-file report.md
+          else
+            gh issue create --title "[fix] 인스타그램 모집 공고 감지가 멈춤" --body-file report.md --label "$LABEL"
+          fi
+          exit 1
